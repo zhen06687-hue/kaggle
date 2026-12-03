@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "n_folds": 5,
+  "enveda_sample_size": 1000,
+  "mass_min": 157.0,
+  "mass_max": 1159.0,
+  "max_query_spectra": 16,
+  "class_fractions": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333],
+  "batch_size": 65536,
+  "sample_spectra_per_library": 2000,
+  "normalization_timeout_seconds": 60,
+  "intensity_floor": 0.0001,
+  "top_k": 256,
+  "max_abs_precursor_error_ppm": 50.0,
+  "notes": "Class ratios are a configurable local stress test, not an estimate of the hidden class distribution."
+}

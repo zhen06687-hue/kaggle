@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "status": "blocked_on_official_data_authentication",
+  "dataset_kind": "official_data_not_downloaded",
+  "all_required_checks_verified": false,
+  "folds": [],
+  "synthetic_integration_summary": "../reports/stage1-integration-smoke/cv_protocol_summary.json",
+  "note": "No official folds or model scores are claimed. The synthetic five-fold test is separately labelled."
+}

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/workspace/kaggle-stage1/casmi26/src/utils/runtime.py", line 97, in run_guarded
+    return operation()
+           ^^^^^^^^^^^
+  File "/workspace/kaggle-stage1/casmi26/scripts/run_stage1.py", line 235, in <lambda>
+    run_guarded(lambda: run(args), repo_root=PROJECT.parent,
+                        ^^^^^^^^^
+  File "/workspace/kaggle-stage1/casmi26/scripts/run_stage1.py", line 89, in run
+    subprocess.run([str(Path(sys.executable).with_name("kaggle")), "competitions", "download", "-c",
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/workspace/kaggle-stage1/.venv/bin/kaggle', 'competitions', 'download', '-c', 'enveda-CASMI26-molecule-id-mass-spectra', '-p', '/workspace/casmi26-artifacts/raw']' returned non-zero exit status 1.

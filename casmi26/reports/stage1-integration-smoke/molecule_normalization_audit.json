@@ -1,0 +1,20 @@
+{
+  "unique_smiles": 80,
+  "normalization_status_counts": [
+    {
+      "normalization_status": "ok",
+      "len": 80
+    }
+  ],
+  "enumeration_status_counts": [
+    {
+      "enumeration_status": "Completed",
+      "len": 80
+    }
+  ],
+  "shipped_key_comparable_unique_smiles": 80,
+  "shipped_key_changed_unique_smiles": 0,
+  "shipped_key_changed_fraction": 0.0,
+  "denominator": "Unique normalized_smiles with nonnull shipped and recomputed keys",
+  "prompt_1_82_percent_claim": "not assumed; measure from this exact input version"
+}

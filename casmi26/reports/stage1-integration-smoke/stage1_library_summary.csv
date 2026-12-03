@@ -1,0 +1,5 @@
+dataset,ingest_lib,spectra,unique_tautomer_inchikey14,canonical_mapping_failed_rows,median_num_peaks,p95_num_peaks,num_peaks_quantiles_exact,abs_ppm_over20_fraction_of_finite,abs_ppm_over50_fraction_of_finite,sampled_spectra,sample_mean_weak_peak_fraction
+train,enveda-180,600,60,0,3.0,3.0,True,0.0,0.0,600,0.0
+train,enveda-np-examples,200,20,0,3.0,3.0,True,0.0,0.0,200,0.0
+train,gnps,200,40,0,3.0,3.0,True,0.0,0.0,200,0.0
+test,<test>,24,0,0,3.0,3.0,True,,,24,0.0

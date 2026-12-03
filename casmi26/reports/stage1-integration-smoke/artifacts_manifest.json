@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "run_id": "stage1-integration-smoke",
+  "dataset_kind": "synthetic_fixture_1000_row_smoke",
+  "created_at": "2026-12-03T08:02:38.370459+00:00",
+  "storage_root": "/workspace/casmi26-integration-artifacts",
+  "autodl_persistent_disk": false,
+  "files": [
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_0/candidate_structures.parquet",
+      "size_bytes": 3327,
+      "sha256": "78df853001a9283845402573e4c49ddb1930e6fa9e0383427656ca3edab254fe"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_0/forbidden_candidate_keys.parquet",
+      "size_bytes": 774,
+      "sha256": "ecfeb8a03afa9c219e21db83bc839b370feb8729e158f1442b97cee1c6597afe"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_0/ground_truth.parquet",
+      "size_bytes": 2877,
+      "sha256": "de387ce3affc70ca14585f0c44c08404dee5a3c4ef00b195d70f23f4de8fb88f"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_0/query_indices.parquet",
+      "size_bytes": 1510,
+      "sha256": "e2d1e42dcf395f4ec1a64ad6e612ec8fcf50f8ce02cb2f319c41a3ef827dee84"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_0/reference_indices.parquet",
+      "size_bytes": 3022,
+      "sha256": "e32b7ba38f7f69766be0a660b061eadd470a4a8279e4ef15811670bfe55fb60e"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_0/train_indices.parquet",
+      "size_bytes": 2933,
+      "sha256": "551b2794cff4550e4b9d9a739939272146a540769fbaf4809970bd73c401805b"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_1/candidate_structures.parquet",
+      "size_bytes": 3326,
+      "sha256": "d1be1d2608d47fe9d1f3207e40dd6034128dea4279dd400f6390d0bce7c4652b"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_1/forbidden_candidate_keys.parquet",
+      "size_bytes": 773,
+      "sha256": "8eb685d767c208247da1774adb24da86fc4c27aa30f42679ff59d86616dc7314"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_1/ground_truth.parquet",
+      "size_bytes": 2882,
+      "sha256": "1c80844dd344665a04fc444953e0eee7f6110905de72c18344b0ab9792cc7a9f"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_1/query_indices.parquet",
+      "size_bytes": 1507,
+      "sha256": "6fa260b4a9743f5746cec701fe1c183eaf454a3b6ed7895d22b18279a60d61fd"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_1/reference_indices.parquet",
+      "size_bytes": 3024,
+      "sha256": "e6f70933948e416cfb737853e61e1202b30d30fe5144be5a802ae4decf137eca"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_1/train_indices.parquet",
+      "size_bytes": 2943,
+      "sha256": "0bceb3a85c398e53bdd9ea409269cc20d2b6fd8a1778d81802c851ea9a97fd42"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_2/candidate_structures.parquet",
+      "size_bytes": 3323,
+      "sha256": "6d5e3aa1bdf174f27e610a1f79e05b16ac8f7612dcb13d0815527b12b1315999"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_2/forbidden_candidate_keys.parquet",
+      "size_bytes": 772,
+      "sha256": "059c84bd40ea8f300954e7299307495b978fbba4b815ef4c78a99faf4f79b422"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_2/ground_truth.parquet",
+      "size_bytes": 2870,
+      "sha256": "3028f2e0c5ee49189131948ee588c20ae98ea3f0711f5b03469b9f37478ecc98"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_2/query_indices.parquet",
+      "size_bytes": 1495,
+      "sha256": "3de5ff39f34bf4b1455ca558bdcee78c562ef2491d7e06076072ea8281623cab"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_2/reference_indices.parquet",
+      "size_bytes": 3023,
+      "sha256": "d79a3af331350d33b00f097c4e26dd6fc67e72f0f4d05296dd70708ddf3a2272"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_2/train_indices.parquet",
+      "size_bytes": 2952,
+      "sha256": "10dbdf321a2b123c91c9b931350046c86f91c8c82f96f89fee2a6fbc4c71542c"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_3/candidate_structures.parquet",
+      "size_bytes": 3324,
+      "sha256": "4fc321c36a92310150e68ef70d749d4dfb6ee183c2afcfd83b4fe8924d3c0a87"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_3/forbidden_candidate_keys.parquet",
+      "size_bytes": 774,
+      "sha256": "8f977a8c5d199d794e008cf353a4fdf7f5a37d3472f4ae79b1d7717b3977e36c"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_3/ground_truth.parquet",
+      "size_bytes": 2867,
+      "sha256": "34e5d89a3298dc557c1a25146c5d0a0fa9d2e358c7b03eca29f43c336cbf7a42"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_3/query_indices.parquet",
+      "size_bytes": 1532,
+      "sha256": "d32795896754c471e43df5f00892b986696e91d61b4839951b8ee3ab52709d24"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_3/reference_indices.parquet",
+      "size_bytes": 2843,
+      "sha256": "3a59da2e4829f8f6cb87c97340ecab17bee2bf5513d004705df38f13eaf04203"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_3/train_indices.parquet",
+      "size_bytes": 2759,
+      "sha256": "7ca54fa3a42d8528d22bc7a99794b19ac091cbfef4dbeaacfbbd09a26fe28aef"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_4/candidate_structures.parquet",
+      "size_bytes": 3320,
+      "sha256": "f2eeb55be48d766a07231fe8cfe6f9faad61daefab8fc936ca6ec183fb35e0f6"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_4/forbidden_candidate_keys.parquet",
+      "size_bytes": 774,
+      "sha256": "152ddbeba023962ab774f06917ff9f5eee5511f31bda53f5460fcff7feee5c48"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_4/ground_truth.parquet",
+      "size_bytes": 2878,
+      "sha256": "cd349ee840fcaa331e2258c806d152235844a9bda06c3042f9177def73622077"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_4/query_indices.parquet",
+      "size_bytes": 1495,
+      "sha256": "13be7a63411d2b512d11d44565c4a068d8fe83fffc21d91c72c4cf5814d67203"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_4/reference_indices.parquet",
+      "size_bytes": 2974,
+      "sha256": "a6e32ee7d5ba8054eb12740149df51e2448edf6a1d00f238edab5075fc2fff04"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/fold_4/train_indices.parquet",
+      "size_bytes": 2942,
+      "sha256": "b211fb84beec027259ba9c06c5ccf15460df2d5267b532adb21797ebd8c4a3bb"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/processed/clean_train_meta.parquet",
+      "size_bytes": 52068,
+      "sha256": "9e09f7ee4104d9cc564e619f3c8a4d2084120e1afc33d50d98151f286cf6ee76"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/processed/unique_molecules.parquet",
+      "size_bytes": 7274,
+      "sha256": "8c250a83de37c590694bdf3084a5cba370e2be6ca04c23884f88ea189fe53f57"
+    },
+    {
+      "path": "/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/train.parquet",
+      "size_bytes": 19595,
+      "sha256": "9b2a8321759b8b68313766ae602ba6deda7b2f01797980160a8fa855d9b23770"
+    },
+    {
+      "path": "/workspace/casmi26-integration-fixture/sample_submission.csv",
+      "size_bytes": 265,
+      "sha256": "a1e947c6d98f05071c4b404b9959ee85a7553b7787e994d6c0194e45607c49f6"
+    },
+    {
+      "path": "/workspace/casmi26-integration-fixture/test.parquet",
+      "size_bytes": 5788,
+      "sha256": "e7580c41117bb537430a1a697063ffeef6ef0478a0d926855f7680392e45a32c"
+    }
+  ]
+}

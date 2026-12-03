@@ -1,0 +1,14 @@
+[project]
+name = "casmi26-stage1"
+version = "0.1.0"
+description = "Reproducible chemistry, spectral audit and three-class local CV harness"
+requires-python = ">=3.11"
+dependencies = [
+  "rdkit==2026.3.3", "polars", "pyarrow", "numpy", "scipy", "numba",
+  "tqdm", "pytest", "kaggle", "six",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

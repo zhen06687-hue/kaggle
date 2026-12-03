@@ -1,0 +1,67 @@
+{
+  "train.parquet": {
+    "path": "/workspace/casmi26-integration-fixture/train.parquet",
+    "size_bytes": 17802,
+    "rows": 1000,
+    "row_groups": 1,
+    "columns": {
+      "ingest_lib": "large_string",
+      "normalized_smiles": "large_string",
+      "inchikey": "large_string",
+      "inchikey14": "large_string",
+      "molecular_formula": "large_string",
+      "ionization_mode": "large_string",
+      "instrument_type": "large_string",
+      "adduct": "large_string",
+      "adduct_orig": "large_string",
+      "precursor_mz": "double",
+      "precursor_error_ppm": "double",
+      "ms2_mzs": "large_list<element: double>",
+      "ms2_normalized_intensities": "large_list<element: double>",
+      "num_peaks": "int64",
+      "base_peak_intensity": "double",
+      "collision_energy_ev": "large_list<element: double>",
+      "collision_energy_orig": "large_string",
+      "collision_energy_orig_units": "large_string"
+    },
+    "schema_validation": {
+      "kind": "train",
+      "missing_columns": [],
+      "type_errors": [],
+      "schema_valid": true
+    }
+  },
+  "test.parquet": {
+    "path": "/workspace/casmi26-integration-fixture/test.parquet",
+    "size_bytes": 5788,
+    "rows": 24,
+    "row_groups": 1,
+    "columns": {
+      "ionization_mode": "large_string",
+      "instrument_type": "large_string",
+      "adduct": "large_string",
+      "precursor_mz": "double",
+      "ms2_mzs": "large_list<element: double>",
+      "ms2_normalized_intensities": "large_list<element: double>",
+      "base_peak_intensity": "double",
+      "collision_energy_ev": "large_list<element: double>",
+      "collision_energy_orig": "large_string",
+      "collision_energy_orig_units": "large_string",
+      "molecule_id": "large_string",
+      "spectrum_id": "large_string"
+    },
+    "schema_validation": {
+      "kind": "test",
+      "missing_columns": [],
+      "type_errors": [],
+      "schema_valid": true
+    }
+  },
+  "sample_submission.csv": {
+    "rows": 8,
+    "columns": [
+      "molecule_id",
+      "smiles"
+    ]
+  }
+}

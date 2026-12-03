@@ -1,0 +1,20 @@
+{
+  "stage": 1,
+  "status": "blocked_on_official_data_authentication",
+  "rdkit_runtime": "2026.03.3",
+  "unit_tests_passed": 111,
+  "synthetic_integration": {
+    "status": "passed",
+    "spectra": 1000,
+    "structures": 80,
+    "folds": 5,
+    "all_required_leakage_checks_verified": true,
+    "report": "../reports/stage1-integration-smoke/"
+  },
+  "official_download": {"attempted": true, "exit_code": 1, "reason": "Kaggle API authentication required"},
+  "official_data_eda_complete": false,
+  "real_cv_scores": null,
+  "leaderboard_score": null,
+  "autodl_instance_started": false,
+  "gpu_shutdown_executed": false
+}

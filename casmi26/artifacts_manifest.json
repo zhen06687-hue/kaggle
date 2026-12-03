@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "status": "awaiting_authenticated_official_data_download",
+  "requested_autodl_root": "/root/autodl-tmp/casmi26",
+  "current_cloud_root": "/workspace/casmi26-artifacts",
+  "files": []
+}

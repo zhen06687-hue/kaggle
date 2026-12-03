@@ -10,3 +10,25 @@ access_token.txt
 *.key
 __pycache__/
 .ipynb_checkpoints/
+
+# Stage 1: keep data, weights, environments and credentials outside ordinary Git.
+.venv/
+.pytest_cache/
+*.pyc
+*.parquet
+*.mgf
+*.ckpt
+*.pt
+*.safetensors
+*.bin
+*.feather
+*.duckdb
+*.zip
+*.tar
+*.tar.gz
+*.npy
+*.npz
+casmi26/.runtime/
+casmi26/raw/
+casmi26/processed/
+casmi26/cv_splits/

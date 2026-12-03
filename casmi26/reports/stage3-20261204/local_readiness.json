@@ -1,0 +1,157 @@
+{
+  "scope": "frozen_stage1_artifact_integrity_only",
+  "ready": false,
+  "all_required_hashes_verified": false,
+  "required_count": 35,
+  "verified_count": 0,
+  "manifest_errors": [],
+  "missing_manifest_entries": [],
+  "files": [
+    {
+      "path": "cv_splits/fold_0/candidate_structures.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_0/forbidden_candidate_keys.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_0/ground_truth.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_0/query_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_0/reference_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_0/train_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_1/candidate_structures.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_1/forbidden_candidate_keys.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_1/ground_truth.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_1/query_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_1/reference_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_1/train_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_2/candidate_structures.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_2/forbidden_candidate_keys.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_2/ground_truth.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_2/query_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_2/reference_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_2/train_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_3/candidate_structures.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_3/forbidden_candidate_keys.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_3/ground_truth.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_3/query_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_3/reference_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_3/train_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_4/candidate_structures.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_4/forbidden_candidate_keys.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_4/ground_truth.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_4/query_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_4/reference_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "cv_splits/fold_4/train_indices.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "processed/clean_train_meta.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "processed/unique_molecules.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "raw/sample_submission.csv",
+      "status": "missing"
+    },
+    {
+      "path": "raw/test.parquet",
+      "status": "missing"
+    },
+    {
+      "path": "raw/train.parquet",
+      "status": "missing"
+    }
+  ],
+  "status_counts": {
+    "missing": 35
+  },
+  "observation": "Current local CPU workspace only; remote AutoDL filesystem and hardware were not inspected by this validator.",
+  "remote_observed": false,
+  "stage3_complete": false
+}

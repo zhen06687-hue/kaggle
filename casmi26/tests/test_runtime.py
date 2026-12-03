@@ -81,3 +81,49 @@ def test_explicit_kaggle_credential_directory_is_preserved(monkeypatch, tmp_path
     env = runtime.kaggle_environment(tmp_path / "fallback")
     assert env["KAGGLE_CONFIG_DIR"] == str(tmp_path / "existing")
     assert not (tmp_path / "fallback").exists()
+
+
+def test_autodl_connection_details_redacted(monkeypatch):
+    monkeypatch.setenv("AUTODL_SSH_HOST", "fixture-host.invalid")
+    monkeypatch.setenv("AUTODL_SSH_PASSWORD", "fixture-password-123")
+    monkeypatch.setenv("AUTODL_JUPYTER_URL", "https://fixture-jupyter.invalid/jupyter/lab?token=fixture-query-token")
+    text = runtime.redact_sensitive("fixture-host.invalid fixture-password-123 fixture-jupyter.invalid fixture-query-token Authorization: Bearer fixture-header-secret")
+    assert all(value not in text for value in ["fixture-host.invalid", "fixture-password-123", "fixture-jupyter.invalid", "fixture-query-token", "fixture-header-secret"])
+
+
+def test_git_guard_checks_staged_blob_not_working_file(monkeypatch, tmp_path):
+    import subprocess
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    monkeypatch.setenv("AUTODL_SSH_PASSWORD", "fixture-password-123")
+    path = tmp_path / "report.md"
+    path.write_text("fixture-password-123")
+    subprocess.run(["git", "add", "report.md"], cwd=tmp_path, check=True)
+    path.write_text("clean working tree bytes")
+    with pytest.raises(RuntimeError, match="runtime credential"):
+        runtime.assert_git_payload_safe(tmp_path)
+
+
+def test_git_guard_accepts_secret_names_and_redacted_values(monkeypatch, tmp_path):
+    import subprocess
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    monkeypatch.setenv("AUTODL_SSH_PASSWORD", "fixture-password-123")
+    (tmp_path / "report.md").write_text("AUTODL_SSH_PASSWORD=[REDACTED]")
+    subprocess.run(["git", "add", "report.md"], cwd=tmp_path, check=True)
+    runtime.assert_git_payload_safe(tmp_path)
+
+
+def test_port_digits_do_not_corrupt_remote_results(monkeypatch):
+    monkeypatch.setenv("AUTODL_SSH_PORT", "22")
+    assert runtime.redact_sensitive('{"count": 122, "mass": 222.2}') == '{"count": 122, "mass": 222.2}'
+    assert "192.0.2.123" not in runtime.redact_sensitive("connect failed on 192.0.2.123")
+
+
+def test_git_guard_rejects_removed_working_tree_binary(tmp_path):
+    import subprocess
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    path = tmp_path / "weights.pt"
+    path.write_text("tiny staged model fixture")
+    subprocess.run(["git", "add", "weights.pt"], cwd=tmp_path, check=True)
+    path.unlink()
+    with pytest.raises(RuntimeError, match="data/weight"):
+        runtime.assert_git_payload_safe(tmp_path)

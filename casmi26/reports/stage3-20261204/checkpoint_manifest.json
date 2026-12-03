@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-03T22:54:53.275682+00:00",
+  "client_timezone": "Asia/Shanghai",
+  "status": "STAGE3_REMOTE_UNAVAILABLE",
+  "base_commit": "4b1a499af99322293cf69e7842d31b2074388b00",
+  "branch": "codex/stage3-autodl",
+  "tests": {
+    "passed": 377,
+    "failed": 0,
+    "skipped": 0,
+    "official_notebook_sha256": "bf8535f01bf73268a52819b38e7f6b205e37ec127c268e48081b780a10b609dd"
+  },
+  "external_release_inputs_acquired": 0,
+  "remote_hardware_observed": false,
+  "stage3_training_started": false,
+  "stage3_cv_mrr25": null,
+  "stage3_inference_bundle_created": false,
+  "new_kaggle_competition_submission": false,
+  "autodl_shutdown_command_sent": false,
+  "autodl_shutdown_verified": false,
+  "files": [
+    {
+      "path": "casmi26/STATUS.md",
+      "size_bytes": 6123,
+      "sha256": "66b05914c008e531ab13313f24e40acee16c59181197cd98708577a71564e9cd"
+    },
+    {
+      "path": "casmi26/docs/stage3_candidate_sources.md",
+      "size_bytes": 5803,
+      "sha256": "e24a4bc558316ac93f1e53bbfd6276d34150dc891e4241a47c102ee22b9871b6"
+    },
+    {
+      "path": "casmi26/docs/stage3_operations.md",
+      "size_bytes": 4370,
+      "sha256": "5e15d256f8580c07ab7410ce141d8eb1dd37541bf405c546a5f73bd9df0b9bf0"
+    },
+    {
+      "path": "casmi26/experiments/leaderboard_log.csv",
+      "size_bytes": 1420,
+      "sha256": "64df7ee13a2281aeea8284adb85665da220a7296cc0bebfce8e326f1aedcf558"
+    },
+    {
+      "path": "casmi26/reports/stage3-20261204/local_readiness.json",
+      "size_bytes": 3833,
+      "sha256": "a1a42e8086ef54467f7f121cb02750c51ee21831c5450b07037557167c84a089"
+    },
+    {
+      "path": "casmi26/reports/stage3-20261204/pytest.txt",
+      "size_bytes": 501,
+      "sha256": "4a6342df5700811b482a80ddf8f1f1ac9327522cf9b3e42cbfa94c88065da656"
+    },
+    {
+      "path": "casmi26/reports/stage3-20261204/remote_inspection.json",
+      "size_bytes": 916,
+      "sha256": "deed598ec4a96b0fdb3f9710b15d875783482248c3a118b6d5f9796970aa7c1a"
+    },
+    {
+      "path": "casmi26/reports/stage3_retrieval_report.md",
+      "size_bytes": 4687,
+      "sha256": "4d30e7d0f6c9544c1c2ed88fb9871e13b6f6f381d4852579320aeccb22f331ed"
+    },
+    {
+      "path": "casmi26/requirements_stage3_control_lock.txt",
+      "size_bytes": 245,
+      "sha256": "bbe8c786fa8db069e12aafe92b46bb37f6ab37c73c27870aee798427ec588672"
+    },
+    {
+      "path": "casmi26/scripts/inspect_stage3_remote.py",
+      "size_bytes": 3114,
+      "sha256": "d40ba7ec4194782a940492452917ab0b9114451eabe224f86182067dc1351a34"
+    },
+    {
+      "path": "casmi26/src/pipeline/stage3_readiness.py",
+      "size_bytes": 10975,
+      "sha256": "11150fac90637c88220a813d0a34e78788f573420b7c8b6779b5f8a39e945460"
+    },
+    {
+      "path": "casmi26/src/retrieval/candidate_db.py",
+      "size_bytes": 24375,
+      "sha256": "33a57b870a424813384946cf05f93fc2933859457f4cf95b3457c6a2a8520995"
+    },
+    {
+      "path": "casmi26/src/utils/autodl_remote.py",
+      "size_bytes": 26609,
+      "sha256": "72b5d50d8af9ea9ed95408c765f5b2b83b007f37e3eeedb32391cfd22c531de0"
+    },
+    {
+      "path": "casmi26/src/utils/runtime.py",
+      "size_bytes": 7513,
+      "sha256": "8d29b3373fa647d443af8b9454357270badc2201a2dd01913864fc260afd9ec5"
+    },
+    {
+      "path": "casmi26/tests/test_autodl_remote.py",
+      "size_bytes": 13679,
+      "sha256": "c97bad950d5410a7aae4f70b5edcee45ffcdc6ac7fb2fd8e1cf65980a0b60245"
+    },
+    {
+      "path": "casmi26/tests/test_candidate_db.py",
+      "size_bytes": 10412,
+      "sha256": "2f9ef29ffd8f83b64ebd66129a4cd9b103be71620bd30c88252476c88991ba64"
+    },
+    {
+      "path": "casmi26/tests/test_runtime.py",
+      "size_bytes": 6124,
+      "sha256": "8382159065a52ac468a82b5dad17b4e616188e16b1bf24f9297cdcda0afc6cd6"
+    },
+    {
+      "path": "casmi26/tests/test_stage3_inspection.py",
+      "size_bytes": 1832,
+      "sha256": "059503a8e903e4b8dcef41e945a12c1e826bf352ab666f2880870512edee355d"
+    },
+    {
+      "path": "casmi26/tests/test_stage3_readiness.py",
+      "size_bytes": 6841,
+      "sha256": "23e3b4cd2b798e4b40f959a9c7500866db5658d03f84c22a090113e6c1aa7ab5"
+    }
+  ]
+}

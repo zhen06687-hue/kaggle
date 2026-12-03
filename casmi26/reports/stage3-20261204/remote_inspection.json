@@ -1,0 +1,20 @@
+{
+  "created_at_utc": "2026-12-03T22:48:27.963532+00:00",
+  "status": "STAGE3_REMOTE_UNAVAILABLE",
+  "configured": {
+    "AUTODL_SSH_HOST": true,
+    "AUTODL_SSH_PORT": true,
+    "AUTODL_SSH_PASSWORD": true,
+    "AUTODL_SSH_KEY": false,
+    "AUTODL_JUPYTER_URL": true,
+    "KAGGLE_API_TOKEN": true
+  },
+  "remote_inspected": false,
+  "training_started": false,
+  "kaggle_submission_started": false,
+  "autodl_shutdown_command_sent": false,
+  "autodl_shutdown_verified": false,
+  "shutdown_verification_scope": "No shutdown is inferred from an initial connection failure.",
+  "error": "No AutoDL channel connected: [{\"backend\": \"ssh\", \"error\": \"[Errno None] Unable to connect to port [REDACTED] on [REDACTED_IP]\"}, {\"backend\": \"ssh-connect\", \"error\": \"Error reading SSH protocol banner\"}, {\"backend\": \"jupyter\", \"error\": \"Jupyter API GET failed (HTTP 403)\"}]",
+  "error_type": "RemoteError"
+}

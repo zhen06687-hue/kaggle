@@ -1,3 +1,15 @@
+# 当前状态：Stage 3 远端连接受阻
+
+Status: **STAGE3_REMOTE_UNAVAILABLE**。更新：2026-12-04（Asia/Shanghai）。
+
+完整测试 **377 passed，0 skipped**（含官方 v14 Notebook 一致性）。已实现并测试云端安全脱敏、SSH/CONNECT/Jupyter 远程执行器、后台任务监控、35 文件 SHA-256 就绪检查及合规候选库构建器。当前凭证下直连 SSH 被拒绝，CONNECT 隧道在 SSH 握手时断开，Jupyter API 返回 403。未能读取远端硬件或数据，也未执行关机；`autodl_shutdown_verified=false`。
+
+当前云端历史大文件缓存 35/35 缺失。尚未构建真实外部全量候选库、实现/训练 Stage 3 神经模型、运行五折评测或制作离线部署包；因此不标记 `STAGE3_DATA_READY_FOR_GPU` 或 `STAGE3_COMPLETED`，不填造 CV 分数，也未新增 Kaggle 提交。请在环境设置更新可用 AutoDL 连接信息后继续。
+
+详细证据：[Stage 3 报告](reports/stage3_retrieval_report.md)、[远端连接检查](reports/stage3-20261204/remote_inspection.json)、[本地缓存检查](reports/stage3-20261204/local_readiness.json)、[操作说明](docs/stage3_operations.md)。历史 Stage 2 成绩保持可追溯如下。
+
+---
+
 # 当前状态：Stage 2 已正式提交，等待评分
 
 Status: **STAGE2_SUBMITTED_SCORING_PENDING**。更新：2026-12-04（Asia/Shanghai）。Stage1完成后已按`2.md`进入Stage2；真实五折MRR@25为0.186582 / 0.189781 / 0.193222 / 0.203751，297项测试通过，400分子本地离线推理约19分钟。Kaggle私有CPU/断网Notebook第二版已成功完成（44.54分钟，全部10项断言通过），正式提交59318980等待隐藏评分，LB暂空。详细状态、消融及运行链接见[STAGE2_STATUS.md](STAGE2_STATUS.md)。

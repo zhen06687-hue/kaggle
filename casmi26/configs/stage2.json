@@ -1,0 +1,44 @@
+{
+  "pipeline_config": {
+    "variant": "entropy_multi_analog",
+    "weights": {
+      "entropy": 0.5775065158441632,
+      "neutral_loss_entropy": 0.388817886353728,
+      "sqrt_cosine": 0.03367559780210886,
+      "instrument_match": 0.007788697607903244,
+      "adduct_match": 0.062483031915792075,
+      "energy_match": 0.025687215535987858,
+      "max_aggregation_weight": 0.4922140079604036,
+      "top3_aggregation_weight": 0.0
+    },
+    "mass_ppm": 15.0,
+    "analog_ppm": 12.0,
+    "max_mass_hypotheses": 3,
+    "max_analog_parents": 6,
+    "max_products_per_transform": 16,
+    "max_analog_candidates": 64,
+    "max_query_spectra_analog": 2,
+    "analog_weight": 0.7,
+    "analog_parent_min_score": 0.15,
+    "top_k": 25
+  },
+  "inference": {
+    "max_runtime_seconds": 30600
+  },
+  "selection": "Highest reported nested OOF MRR among the four prespecified ablations; prefer simple entropy on exact ties. Production exact fusion weights separately tune on all OOF Class 1; analog weight remains fixed.",
+  "production_tuning": {
+    "class1_molecules": 263,
+    "trials": 24,
+    "tuning_mrr_at_25": 0.9226914720260728,
+    "params": {
+      "entropy": 0.7402394888579041,
+      "loss": 0.49838113606835976,
+      "cosine": 0.043164893590125486,
+      "instrument": 0.007788697607903244,
+      "adduct": 0.062483031915792075,
+      "energy": 0.025687215535987858,
+      "max_aggregation": 0.4922140079604036
+    },
+    "note": "Tuning objective only; never report as a held-out validation score."
+  }
+}

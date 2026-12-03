@@ -1,0 +1,1030 @@
+{
+  "original_inchikey14_comparison": {
+    "rows": 277566,
+    "original_to_auxiliary_key_different_rows": 4469,
+    "original_to_auxiliary_key_different_fraction": 0.01610067515473797,
+    "original_to_literal_official_key_different_rows": 4467,
+    "original_to_literal_official_key_different_fraction": 0.016093469661269753,
+    "original_key_missing_rows": 0
+  },
+  "persistence_and_metric_provenance": {
+    "rdkit_version": "2026.03.3",
+    "official_notebook_sha256": "bf8535f01bf73268a52819b38e7f6b205e37ec127c268e48081b780a10b609dd",
+    "official_function_ast_sha256": "3057976fe4c07f99aff70bf98d370ddf9d5eacc9ac89ad9f193ed3150be6ee9b",
+    "source_mapping_sha256": "853db67bd07edb98943909a0a3eec17deaa78907aee2bdf0369b16ef2396aa44",
+    "source_rows": 277566,
+    "input_order_sha256": "698b2e0a0d02738b8bfeebb217ebf61dcc7ea3662ec13e0b88b31406a26555c3",
+    "result_origins": {
+      "fresh_literal_canonicalize": 87566,
+      "recovered_verified_zero_difference_prefix": 190000
+    },
+    "verified_cache_source_rows_crosschecked": 40698,
+    "literal_results_disagreeing_with_verified_cache": 0,
+    "external_cache_agreement_verified": true,
+    "prefix_recovery_is_prior_executed_result_recovery_not_fresh_per_key_computation": true,
+    "checkpoint_database_path": "/workspace/casmi26-artifacts/official_identity_audit/literal_official_keys.sqlite3"
+  },
+  "status": "AUDIT_COMPLETE",
+  "official_notebook_sha256": "bf8535f01bf73268a52819b38e7f6b205e37ec127c268e48081b780a10b609dd",
+  "source_mapping_sha256": "853db67bd07edb98943909a0a3eec17deaa78907aee2bdf0369b16ef2396aa44",
+  "mapping_rows": 277566,
+  "literal_official_invalid_rows": 0,
+  "mapping_rows_with_changed_key": 2,
+  "key_changes_by_old_enumeration_status": {
+    "Completed": 2
+  },
+  "unique_old_keys": 274193,
+  "unique_literal_official_keys": 274195,
+  "old_keys_splitting_into_multiple_official_keys": 2,
+  "official_keys_merging_multiple_old_keys": 0,
+  "mapping_key_artifact_sha256": "71471a999cfee1679ea2a93227cddf36e399ddbf48da1765d101f54c9bd8d0e6",
+  "mapping_key_difference_artifact_sha256": "62367bb68c56f4483397c8b8b2646bb8b7d0fa4d38c4423d71bb0e9a8f826b42",
+  "private_artifacts_contain_original_smiles_and_keys": true,
+  "public_report_contains_molecule_identifiers_or_structures": false,
+  "source_data_and_cv_and_index_modified": false,
+  "validation_domain_reselection": {
+    "original_config_and_seed_reused": true,
+    "old_pool_reproduced_exactly": true,
+    "old_selection": {
+      "natural_product_molecules_available": 250,
+      "natural_product_molecules_selected": 250,
+      "enveda_180_molecules_available_in_mass_range": 182941,
+      "enveda_180_molecules_requested": 1000,
+      "enveda_180_molecules_selected": 1000
+    },
+    "new_literal_official_selection": {
+      "natural_product_molecules_available": 250,
+      "natural_product_molecules_selected": 250,
+      "enveda_180_molecules_available_in_mass_range": 182941,
+      "enveda_180_molecules_requested": 1000,
+      "enveda_180_molecules_selected": 1000
+    },
+    "old_selected_pool_count": 1250,
+    "old_pool_literal_official_alias_count": 1250,
+    "new_selected_pool_count": 1250,
+    "new_selected_pool_sha256": "8b9137f96605f756f6b643e40367c81940e35159e37cabfbc2343de8d2275665",
+    "old_selected_pool_keys_changed": 0,
+    "old_and_new_selected_pool_official_intersection": 1250,
+    "officially_rekeyed_old_pool_members_not_selected_by_fresh_protocol": 0,
+    "fresh_protocol_selected_official_members_absent_from_old_pool": 0,
+    "old_np_official_alias_count": 250,
+    "new_np_official_count": 250,
+    "old_np_official_set_equals_new_np_set": true,
+    "old_selected_np_count": 250,
+    "new_selected_np_count": 250,
+    "old_selected_pool_query_domain_official_alias_count": 1250,
+    "query_domain_old_and_new_pool_official_intersection": 1250,
+    "query_domain_old_pool_members_not_selected_by_fresh_protocol": 0,
+    "query_domain_new_pool_members_absent_from_old_pool": 0,
+    "all_source_alias_pool_counts_are_conservative": true
+  },
+  "old_split_official_identity_audit": {
+    "folds": [
+      {
+        "fold": 0,
+        "counts": {
+          "validation_truth_molecules": 250,
+          "truth_representative_official_key_changes": 0,
+          "candidate_structure_rows_with_key_change": 1,
+          "query_spectrum_rows": 1438,
+          "query_molecules_with_spectrum_truth_key_disagreement": 0,
+          "query_molecules_with_multiple_official_keys": 0,
+          "validation_official_keys_present_in_supervised_train": 0,
+          "validation_official_keys_with_tims_reference_spectra": 0
+        },
+        "by_class": {
+          "1": {
+            "molecules": 53,
+            "official_key_present_in_reference": 53,
+            "official_key_present_in_independent_public_reference": 53,
+            "official_key_present_in_candidate_database": 53,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 53,
+            "any_old_group_official_alias_present_in_candidate_database": 53,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          },
+          "2": {
+            "molecules": 99,
+            "official_key_present_in_reference": 0,
+            "official_key_present_in_independent_public_reference": 0,
+            "official_key_present_in_candidate_database": 99,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 0,
+            "any_old_group_official_alias_present_in_candidate_database": 99,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          },
+          "3": {
+            "molecules": 98,
+            "official_key_present_in_reference": 0,
+            "official_key_present_in_independent_public_reference": 0,
+            "official_key_present_in_candidate_database": 0,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 0,
+            "any_old_group_official_alias_present_in_candidate_database": 0,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          }
+        },
+        "class_isolation_checks": {
+          "all_validation_official_truth_keys_absent_from_supervised_train": true,
+          "all_validation_official_truth_keys_absent_from_tims_reference": true,
+          "class1_has_independent_reference": true,
+          "class2_and_class3_absent_from_reference": true,
+          "class2_present_in_candidate_database": true,
+          "class3_absent_from_candidate_database": true,
+          "query_spectrum_official_keys_equal_ground_truth": true
+        }
+      },
+      {
+        "fold": 1,
+        "counts": {
+          "validation_truth_molecules": 250,
+          "truth_representative_official_key_changes": 0,
+          "candidate_structure_rows_with_key_change": 1,
+          "query_spectrum_rows": 1512,
+          "query_molecules_with_spectrum_truth_key_disagreement": 0,
+          "query_molecules_with_multiple_official_keys": 0,
+          "validation_official_keys_present_in_supervised_train": 0,
+          "validation_official_keys_with_tims_reference_spectra": 0
+        },
+        "by_class": {
+          "1": {
+            "molecules": 52,
+            "official_key_present_in_reference": 52,
+            "official_key_present_in_independent_public_reference": 52,
+            "official_key_present_in_candidate_database": 52,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 52,
+            "any_old_group_official_alias_present_in_candidate_database": 52,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          },
+          "2": {
+            "molecules": 99,
+            "official_key_present_in_reference": 0,
+            "official_key_present_in_independent_public_reference": 0,
+            "official_key_present_in_candidate_database": 99,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 0,
+            "any_old_group_official_alias_present_in_candidate_database": 99,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          },
+          "3": {
+            "molecules": 99,
+            "official_key_present_in_reference": 0,
+            "official_key_present_in_independent_public_reference": 0,
+            "official_key_present_in_candidate_database": 0,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 0,
+            "any_old_group_official_alias_present_in_candidate_database": 0,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          }
+        },
+        "class_isolation_checks": {
+          "all_validation_official_truth_keys_absent_from_supervised_train": true,
+          "all_validation_official_truth_keys_absent_from_tims_reference": true,
+          "class1_has_independent_reference": true,
+          "class2_and_class3_absent_from_reference": true,
+          "class2_present_in_candidate_database": true,
+          "class3_absent_from_candidate_database": true,
+          "query_spectrum_official_keys_equal_ground_truth": true
+        }
+      },
+      {
+        "fold": 2,
+        "counts": {
+          "validation_truth_molecules": 250,
+          "truth_representative_official_key_changes": 0,
+          "candidate_structure_rows_with_key_change": 1,
+          "query_spectrum_rows": 1499,
+          "query_molecules_with_spectrum_truth_key_disagreement": 0,
+          "query_molecules_with_multiple_official_keys": 0,
+          "validation_official_keys_present_in_supervised_train": 0,
+          "validation_official_keys_with_tims_reference_spectra": 0
+        },
+        "by_class": {
+          "1": {
+            "molecules": 53,
+            "official_key_present_in_reference": 53,
+            "official_key_present_in_independent_public_reference": 53,
+            "official_key_present_in_candidate_database": 53,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 53,
+            "any_old_group_official_alias_present_in_candidate_database": 53,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          },
+          "2": {
+            "molecules": 99,
+            "official_key_present_in_reference": 0,
+            "official_key_present_in_independent_public_reference": 0,
+            "official_key_present_in_candidate_database": 99,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 0,
+            "any_old_group_official_alias_present_in_candidate_database": 99,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          },
+          "3": {
+            "molecules": 98,
+            "official_key_present_in_reference": 0,
+            "official_key_present_in_independent_public_reference": 0,
+            "official_key_present_in_candidate_database": 0,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 0,
+            "any_old_group_official_alias_present_in_candidate_database": 0,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          }
+        },
+        "class_isolation_checks": {
+          "all_validation_official_truth_keys_absent_from_supervised_train": true,
+          "all_validation_official_truth_keys_absent_from_tims_reference": true,
+          "class1_has_independent_reference": true,
+          "class2_and_class3_absent_from_reference": true,
+          "class2_present_in_candidate_database": true,
+          "class3_absent_from_candidate_database": true,
+          "query_spectrum_official_keys_equal_ground_truth": true
+        }
+      },
+      {
+        "fold": 3,
+        "counts": {
+          "validation_truth_molecules": 250,
+          "truth_representative_official_key_changes": 0,
+          "candidate_structure_rows_with_key_change": 1,
+          "query_spectrum_rows": 1457,
+          "query_molecules_with_spectrum_truth_key_disagreement": 0,
+          "query_molecules_with_multiple_official_keys": 0,
+          "validation_official_keys_present_in_supervised_train": 0,
+          "validation_official_keys_with_tims_reference_spectra": 0
+        },
+        "by_class": {
+          "1": {
+            "molecules": 52,
+            "official_key_present_in_reference": 52,
+            "official_key_present_in_independent_public_reference": 52,
+            "official_key_present_in_candidate_database": 52,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 52,
+            "any_old_group_official_alias_present_in_candidate_database": 52,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          },
+          "2": {
+            "molecules": 99,
+            "official_key_present_in_reference": 0,
+            "official_key_present_in_independent_public_reference": 0,
+            "official_key_present_in_candidate_database": 99,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 0,
+            "any_old_group_official_alias_present_in_candidate_database": 99,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          },
+          "3": {
+            "molecules": 99,
+            "official_key_present_in_reference": 0,
+            "official_key_present_in_independent_public_reference": 0,
+            "official_key_present_in_candidate_database": 0,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 0,
+            "any_old_group_official_alias_present_in_candidate_database": 0,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          }
+        },
+        "class_isolation_checks": {
+          "all_validation_official_truth_keys_absent_from_supervised_train": true,
+          "all_validation_official_truth_keys_absent_from_tims_reference": true,
+          "class1_has_independent_reference": true,
+          "class2_and_class3_absent_from_reference": true,
+          "class2_present_in_candidate_database": true,
+          "class3_absent_from_candidate_database": true,
+          "query_spectrum_official_keys_equal_ground_truth": true
+        }
+      },
+      {
+        "fold": 4,
+        "counts": {
+          "validation_truth_molecules": 250,
+          "truth_representative_official_key_changes": 0,
+          "candidate_structure_rows_with_key_change": 1,
+          "query_spectrum_rows": 1508,
+          "query_molecules_with_spectrum_truth_key_disagreement": 0,
+          "query_molecules_with_multiple_official_keys": 0,
+          "validation_official_keys_present_in_supervised_train": 0,
+          "validation_official_keys_with_tims_reference_spectra": 0
+        },
+        "by_class": {
+          "1": {
+            "molecules": 53,
+            "official_key_present_in_reference": 53,
+            "official_key_present_in_independent_public_reference": 53,
+            "official_key_present_in_candidate_database": 53,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 53,
+            "any_old_group_official_alias_present_in_candidate_database": 53,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          },
+          "2": {
+            "molecules": 99,
+            "official_key_present_in_reference": 0,
+            "official_key_present_in_independent_public_reference": 0,
+            "official_key_present_in_candidate_database": 99,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 0,
+            "any_old_group_official_alias_present_in_candidate_database": 99,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          },
+          "3": {
+            "molecules": 98,
+            "official_key_present_in_reference": 0,
+            "official_key_present_in_independent_public_reference": 0,
+            "official_key_present_in_candidate_database": 0,
+            "official_key_present_in_supervised_train": 0,
+            "old_validation_key_maps_to_multiple_official_keys": 0,
+            "any_old_group_official_alias_present_in_reference": 0,
+            "any_old_group_official_alias_present_in_candidate_database": 0,
+            "any_old_group_official_alias_present_in_supervised_train": 0
+          }
+        },
+        "class_isolation_checks": {
+          "all_validation_official_truth_keys_absent_from_supervised_train": true,
+          "all_validation_official_truth_keys_absent_from_tims_reference": true,
+          "class1_has_independent_reference": true,
+          "class2_and_class3_absent_from_reference": true,
+          "class2_present_in_candidate_database": true,
+          "class3_absent_from_candidate_database": true,
+          "query_spectrum_official_keys_equal_ground_truth": true
+        }
+      }
+    ],
+    "total_truth_molecules": 1250,
+    "distinct_official_truth_keys": 1250,
+    "all_folds_required_checks_pass": true,
+    "cross_fold_official_truth_keys_disjoint": true,
+    "representative_only_checks_pass": true
+  },
+  "strict_original_group_alias_audit": {
+    "scope_definitions": {
+      "all_source_conservative": "Every official alias of every original mapping SMILES assigned to an old validation key, including nonclean/nonquery rows. A failed conservative check is not alone proof of actual supervised-training contamination.",
+      "eligible_clean": "Aliases actually represented among eligible clean, finite-positive-mass metadata rows.",
+      "enveda_query_domain": "Aliases represented among eligible timsTOF Enveda NP/examples or enveda-180 query-domain rows."
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "scopes": {
+          "all_source_conservative": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class3_groups_with_alias_in_candidate_database": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          },
+          "eligible_clean": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class3_groups_with_alias_in_candidate_database": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          },
+          "enveda_query_domain": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class3_groups_with_alias_in_candidate_database": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          }
+        }
+      },
+      {
+        "fold": 1,
+        "scopes": {
+          "all_source_conservative": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class3_groups_with_alias_in_candidate_database": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          },
+          "eligible_clean": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class3_groups_with_alias_in_candidate_database": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          },
+          "enveda_query_domain": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class3_groups_with_alias_in_candidate_database": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "scopes": {
+          "all_source_conservative": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0,
+              "class3_groups_with_alias_in_candidate_database": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          },
+          "eligible_clean": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0,
+              "class3_groups_with_alias_in_candidate_database": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          },
+          "enveda_query_domain": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0,
+              "class3_groups_with_alias_in_candidate_database": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "scopes": {
+          "all_source_conservative": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0,
+              "class3_groups_with_alias_in_candidate_database": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          },
+          "eligible_clean": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0,
+              "class3_groups_with_alias_in_candidate_database": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          },
+          "enveda_query_domain": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0,
+              "class3_groups_with_alias_in_candidate_database": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "scopes": {
+          "all_source_conservative": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0,
+              "class3_groups_with_alias_in_candidate_database": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          },
+          "eligible_clean": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0,
+              "class3_groups_with_alias_in_candidate_database": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          },
+          "enveda_query_domain": {
+            "counts": {
+              "old_validation_groups": 250,
+              "old_groups_with_multiple_official_aliases": 0,
+              "groups_with_any_official_alias_in_supervised_train": 0,
+              "groups_with_any_official_alias_in_tims_reference": 0,
+              "class2_or_class3_groups_with_alias_in_reference": 0,
+              "class1_groups_with_alias_in_disallowed_reference_source": 0,
+              "class3_groups_with_alias_in_candidate_database": 0
+            },
+            "checks": {
+              "all_validation_aliases_absent_from_supervised_train": true,
+              "all_validation_aliases_absent_from_tims_reference": true,
+              "class1_alias_references_use_independent_public_nontims_sources_only": true,
+              "class2_and_class3_aliases_absent_from_reference": true,
+              "class3_aliases_absent_from_candidate_database": true
+            },
+            "all_checks_pass": true
+          }
+        }
+      }
+    ],
+    "cross_fold_alias_checks": {
+      "all_source_conservative": {
+        "official_alias_keys_shared_across_folds": 0,
+        "pairwise_fold_alias_overlap_counts": [
+          {
+            "fold_a": 0,
+            "fold_b": 1,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 0,
+            "fold_b": 2,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 0,
+            "fold_b": 3,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 0,
+            "fold_b": 4,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 1,
+            "fold_b": 2,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 1,
+            "fold_b": 3,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 1,
+            "fold_b": 4,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 2,
+            "fold_b": 3,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 2,
+            "fold_b": 4,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 3,
+            "fold_b": 4,
+            "official_alias_overlap_count": 0
+          }
+        ],
+        "cross_fold_aliases_disjoint": true
+      },
+      "eligible_clean": {
+        "official_alias_keys_shared_across_folds": 0,
+        "pairwise_fold_alias_overlap_counts": [
+          {
+            "fold_a": 0,
+            "fold_b": 1,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 0,
+            "fold_b": 2,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 0,
+            "fold_b": 3,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 0,
+            "fold_b": 4,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 1,
+            "fold_b": 2,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 1,
+            "fold_b": 3,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 1,
+            "fold_b": 4,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 2,
+            "fold_b": 3,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 2,
+            "fold_b": 4,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 3,
+            "fold_b": 4,
+            "official_alias_overlap_count": 0
+          }
+        ],
+        "cross_fold_aliases_disjoint": true
+      },
+      "enveda_query_domain": {
+        "official_alias_keys_shared_across_folds": 0,
+        "pairwise_fold_alias_overlap_counts": [
+          {
+            "fold_a": 0,
+            "fold_b": 1,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 0,
+            "fold_b": 2,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 0,
+            "fold_b": 3,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 0,
+            "fold_b": 4,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 1,
+            "fold_b": 2,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 1,
+            "fold_b": 3,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 1,
+            "fold_b": 4,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 2,
+            "fold_b": 3,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 2,
+            "fold_b": 4,
+            "official_alias_overlap_count": 0
+          },
+          {
+            "fold_a": 3,
+            "fold_b": 4,
+            "official_alias_overlap_count": 0
+          }
+        ],
+        "cross_fold_aliases_disjoint": true
+      }
+    },
+    "all_fold_and_cross_fold_checks_by_scope": {
+      "all_source_conservative": true,
+      "eligible_clean": true,
+      "enveda_query_domain": true
+    },
+    "all_scopes_and_cross_fold_checks_pass": true
+  },
+  "audited_input_sha256": {
+    "clean_metadata": "d8f6fc105a7159f4bd956e9852d2ad4d6d8cd495dfa13543e5d785d37fd46c40",
+    "cv_summary": "8928f0672fbb809b488e75900711666cac272a2f4a6882512c167d19f3e669f3",
+    "fold_artifacts": [
+      {
+        "fold": 0,
+        "file": "ground_truth.parquet",
+        "sha256": "46e55159a1122dae42d52cba307028e3ed2d68f61e6398e123daea5a191021b0"
+      },
+      {
+        "fold": 0,
+        "file": "query_indices.parquet",
+        "sha256": "4fab249fb7f9450026e225976a78b3eb27e0e8b2e09c1b7c3fbc3df35b3597d6"
+      },
+      {
+        "fold": 0,
+        "file": "train_indices.parquet",
+        "sha256": "18708acaa7561008c3f66d872a709e8e33b29ac11d4208d005c8181e82911208"
+      },
+      {
+        "fold": 0,
+        "file": "reference_indices.parquet",
+        "sha256": "24a374a8a15b91ee7bd4b982e732a115140d116a5d5a19287e5ed11b67e534b3"
+      },
+      {
+        "fold": 0,
+        "file": "candidate_structures.parquet",
+        "sha256": "c61dfbbec4b159e5184dbc488e512b5baf272a391251543805e6b6065ec52cc1"
+      },
+      {
+        "fold": 0,
+        "file": "forbidden_candidate_keys.parquet",
+        "sha256": "655edfc008c11992eaf00115c96cd76a1d8b3113f864aff2b300382f0926c79f"
+      },
+      {
+        "fold": 1,
+        "file": "ground_truth.parquet",
+        "sha256": "0dbe116284e4f4d35fec9dc8862d3ae8d1ec9bdeaa4760b781ead68dff5efe25"
+      },
+      {
+        "fold": 1,
+        "file": "query_indices.parquet",
+        "sha256": "757c5bcb20e72bbee9b706b09b086a9a41306e8d4c784f83e344180fe03d3f30"
+      },
+      {
+        "fold": 1,
+        "file": "train_indices.parquet",
+        "sha256": "d4847b71c8cf40a2b53bc68d3a8fd3ed0c85497b4519c994e076fcf055eb3ea1"
+      },
+      {
+        "fold": 1,
+        "file": "reference_indices.parquet",
+        "sha256": "e702e39549a9ad6fb4974cb6fe6ce1ff2d2a782e0c0812fcb3235917e1e02e1c"
+      },
+      {
+        "fold": 1,
+        "file": "candidate_structures.parquet",
+        "sha256": "6392e166b089306bf561043928cf2a30e2a84be4ad9b112c26ed93e93ff081dd"
+      },
+      {
+        "fold": 1,
+        "file": "forbidden_candidate_keys.parquet",
+        "sha256": "de4b0cb984ecaccb386c3439c5dd0cf283674de44d8a08f7d070e9e026ae280c"
+      },
+      {
+        "fold": 2,
+        "file": "ground_truth.parquet",
+        "sha256": "e231028dac74a2d63f355f5526179486fb125527045f003d7539f94d2d582a71"
+      },
+      {
+        "fold": 2,
+        "file": "query_indices.parquet",
+        "sha256": "d1c84b18fc87738ee8927c25015181dc29252d7968a61da2777222a48b7a47e3"
+      },
+      {
+        "fold": 2,
+        "file": "train_indices.parquet",
+        "sha256": "7bd83b4a7de11bd1b3c9104ea85dbaba9940a072d6ac8dcd66602fe4295656c2"
+      },
+      {
+        "fold": 2,
+        "file": "reference_indices.parquet",
+        "sha256": "7dcd3d7e7b4e9ffc72f55391c42ec410a6c11eb8fd4ca6dae744d0706962db7d"
+      },
+      {
+        "fold": 2,
+        "file": "candidate_structures.parquet",
+        "sha256": "86ceb1b0e61d20d7fc5f3db64700fe12a8c9658f08b581339dc7531e28e5a82a"
+      },
+      {
+        "fold": 2,
+        "file": "forbidden_candidate_keys.parquet",
+        "sha256": "a3d397d1641affd2eda07f4d86b5739d50e562dfe2c21ae627102b58a8edfa51"
+      },
+      {
+        "fold": 3,
+        "file": "ground_truth.parquet",
+        "sha256": "c6bd979e7af72d6a29895c9d39d4d277493131c304290feece7459233b21c5d9"
+      },
+      {
+        "fold": 3,
+        "file": "query_indices.parquet",
+        "sha256": "92a2cde34c30b3ff5505eb2cbbaafb49ce64e8718523cdd5c4ffede265addbd1"
+      },
+      {
+        "fold": 3,
+        "file": "train_indices.parquet",
+        "sha256": "4ba95a13a2ece30fbba94c6cb19132b3455c00fc8f63c3b20b5419e783b6895b"
+      },
+      {
+        "fold": 3,
+        "file": "reference_indices.parquet",
+        "sha256": "4384a443242f5c9aa4e77904fa1ff6aae877dad320e5ebeff43ea5459ffa11d5"
+      },
+      {
+        "fold": 3,
+        "file": "candidate_structures.parquet",
+        "sha256": "01ae8d333b3b2673c354ef2f0916157e68fab9d18328ea6a5c94c25d1ea4272c"
+      },
+      {
+        "fold": 3,
+        "file": "forbidden_candidate_keys.parquet",
+        "sha256": "e406a4859783257a32bd269b11aaff8042697d6b45201808714873dc302a1fd2"
+      },
+      {
+        "fold": 4,
+        "file": "ground_truth.parquet",
+        "sha256": "cedb82066a549d7dc134d34f7588fe76b54b58defe9978091ed66be7c94b6ba4"
+      },
+      {
+        "fold": 4,
+        "file": "query_indices.parquet",
+        "sha256": "eccdfaee205a86965f7fad7f638335d379f2994f6a442fcf91dfcad567ae9f61"
+      },
+      {
+        "fold": 4,
+        "file": "train_indices.parquet",
+        "sha256": "7d3f2e7fd7489e1f55c7c6831ae99dca0be404cbc586872794b2cbab143156a6"
+      },
+      {
+        "fold": 4,
+        "file": "reference_indices.parquet",
+        "sha256": "b5d0f43063449f1c0901edc860ab16478e0bcbf00039e9cd67ccaad28a1cb180"
+      },
+      {
+        "fold": 4,
+        "file": "candidate_structures.parquet",
+        "sha256": "bf7a6bec6f687baae47deeb5373a6dfeb20d43a0fa50ebea6a21e881f97b5c5e"
+      },
+      {
+        "fold": 4,
+        "file": "forbidden_candidate_keys.parquet",
+        "sha256": "c0773e975b80dc6a7419f5eb6cdee6dfca356ffa80304d491c37658d586cba3a"
+      }
+    ],
+    "recovery_evidence": "1f90233d063c6eef72f046448f9ef26811285b0fa8e2e57821b71a3649f76259",
+    "audit_script": "368814ee9b7ee6f7faa8dc437612f809cdcc127ea290ccce34d16a5a18e596f0"
+  },
+  "external_cache_crosscheck_pass": true,
+  "elapsed_seconds": 15.707813588996942
+}

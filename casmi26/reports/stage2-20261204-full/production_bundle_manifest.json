@@ -1,0 +1,288 @@
+{
+  "format": "casmi26-stage2-offline-v1",
+  "created_at_utc": "2026-12-03T20:50:14.605220+00:00",
+  "asset_copy_mode": "hardlink immutable index/wheels when possible; independent source copies",
+  "python_target": "3.13",
+  "rdkit_runtime": "2026.03.3",
+  "source_git_revision": "ad31a75120cb276ef78d84eb021a2138914cd913",
+  "source_git_dirty": true,
+  "source_allowlist": [
+    "LICENSE",
+    "NOTICE.md",
+    "src/__init__.py",
+    "src/chemistry/__init__.py",
+    "src/chemistry/adducts.py",
+    "src/chemistry/mol_utils.py",
+    "src/chemistry/mass_triangulation.py",
+    "src/chemistry/official_identity.py",
+    "src/data/__init__.py",
+    "src/data/spectra.py",
+    "src/data/parquet.py",
+    "src/retrieval/__init__.py",
+    "src/retrieval/index.py",
+    "src/retrieval/spectral_library.py",
+    "src/analog/__init__.py",
+    "src/analog/transformations.py",
+    "src/analog/analog_propagation.py",
+    "src/pipeline/__init__.py",
+    "src/pipeline/stage2.py",
+    "src/evaluation/metrics.py",
+    "src/inference/__init__.py",
+    "src/inference/bundle.py",
+    "src/inference/submission.py",
+    "src/inference/pipeline.py",
+    "src/inference/worker.py"
+  ],
+  "index_allowlist": [
+    "manifest.json",
+    "metadata.parquet",
+    "mz.npy",
+    "intensity.npy",
+    "entropy_intensity.npy",
+    "offsets.npy",
+    "mass_order.npy",
+    "sorted_masses.npy",
+    "row_id_to_index.npy"
+  ],
+  "runtime_requirements": [
+    "llvmlite==0.50.0",
+    "numba==0.68.1",
+    "numpy==2.5.5",
+    "pillow==13.0.0",
+    "polars-runtime-32==2.2.0",
+    "polars==2.2.0",
+    "pyarrow==26.0.1",
+    "rdkit==2026.3.3"
+  ],
+  "entrypoint": "src.inference.pipeline.run_inference",
+  "files": [
+    {
+      "path": "LICENSE",
+      "size_bytes": 1085,
+      "sha256": "b5f001e7a565f35d6f531f17748a31aed35f144b91439d9c17bc48140b94251f"
+    },
+    {
+      "path": "NOTICE.md",
+      "size_bytes": 1023,
+      "sha256": "12b335e1656663833070538e304b24af6f3af8e0ebfbfb3d66c36a5fd478d3ff"
+    },
+    {
+      "path": "config.json",
+      "size_bytes": 1513,
+      "sha256": "91fe622e4ca383c348b47fac73a133d21319c5c2afc23047c9d5d3d08d0bde71"
+    },
+    {
+      "path": "index/entropy_intensity.npy",
+      "size_bytes": 581868164,
+      "sha256": "0a68af6679f282c8956757ca3c7f65c541d510dca0172d7646a3983302c73724"
+    },
+    {
+      "path": "index/intensity.npy",
+      "size_bytes": 581868164,
+      "sha256": "853326c68c3e59da49f1123125ce6ca9c4bcc26f5f3585bec8a97cb4ad0ffdc8"
+    },
+    {
+      "path": "index/manifest.json",
+      "size_bytes": 3565,
+      "sha256": "8c947b24ab959963514ec83caf784d498651ff6a35e719c18a197d641f051f76"
+    },
+    {
+      "path": "index/mass_order.npy",
+      "size_bytes": 19350744,
+      "sha256": "1212af54c0a512ce358f2c4dc6a9270315ee6f0797a975eba5b50c3c53ce7c8d"
+    },
+    {
+      "path": "index/metadata.parquet",
+      "size_bytes": 31600158,
+      "sha256": "7211507182e842ff8bb80c29fc08eab90b3b5e6cb4e47b615a573de6bf5d3b15"
+    },
+    {
+      "path": "index/mz.npy",
+      "size_bytes": 581868164,
+      "sha256": "63f55c610fcd0798a149ca4adf146058451b41bef950a29b2a2000fb1932b696"
+    },
+    {
+      "path": "index/offsets.npy",
+      "size_bytes": 19350752,
+      "sha256": "141f8bbb04d6cd2e40a72a68ac16b82ef463b106a99d0a362b5e9bd24e58b34f"
+    },
+    {
+      "path": "index/row_id_to_index.npy",
+      "size_bytes": 20316992,
+      "sha256": "527928ea097115fc1bc8c934036c1f1e03360da896b71bd01097ca98c7efc3a4"
+    },
+    {
+      "path": "index/sorted_masses.npy",
+      "size_bytes": 19350744,
+      "sha256": "1aaf005a29d3a372fdc005b5c23829a12ea72515588f0fdf9e26560285d13936"
+    },
+    {
+      "path": "offline_requirements.txt",
+      "size_bytes": 130,
+      "sha256": "d1f69885f3169914be56cce4226cb03da8909321afbaa9d5bf4ace31f081256c"
+    },
+    {
+      "path": "src/__init__.py",
+      "size_bytes": 82,
+      "sha256": "56ff4ebdf36ddab4a4c283851bdcc7253d5514709a11fc47385a6f6172ff859f"
+    },
+    {
+      "path": "src/analog/__init__.py",
+      "size_bytes": 579,
+      "sha256": "06e297a550d4432cf0c76d7dce1e96326e3def4bcfb0fafab2f7109a7a908754"
+    },
+    {
+      "path": "src/analog/analog_propagation.py",
+      "size_bytes": 16688,
+      "sha256": "160fe8b6a725cb311739dac57666dd2ca649a313d77a6c2d0398039bbe79a174"
+    },
+    {
+      "path": "src/analog/transformations.py",
+      "size_bytes": 11148,
+      "sha256": "03d3d8d19485ff6c10eb7abca1f63ec36b4e71febfb4a5064975a99d0fbeb5f9"
+    },
+    {
+      "path": "src/chemistry/__init__.py",
+      "size_bytes": 60,
+      "sha256": "f61daedb003ab1de0e55aa9ce477f4a773fe52a0503857ede7534a6a4f19860a"
+    },
+    {
+      "path": "src/chemistry/adducts.py",
+      "size_bytes": 4916,
+      "sha256": "e571c6ecdcdfbe072779e1a906f5a12b2877f3dfbb5d2ba05cc38b52e1e687b1"
+    },
+    {
+      "path": "src/chemistry/mass_triangulation.py",
+      "size_bytes": 12405,
+      "sha256": "48219a8e4ecbb695b2b2d312d458a8b527f10c8bd379c3ef3c2b9d13187e6977"
+    },
+    {
+      "path": "src/chemistry/mol_utils.py",
+      "size_bytes": 10692,
+      "sha256": "36e2df8068a3d8e439240c0f4a2751059b5d48623cce708ee69316a794654f2d"
+    },
+    {
+      "path": "src/chemistry/official_identity.py",
+      "size_bytes": 2338,
+      "sha256": "43737fa657222b9bc05ba881ac01780f238a008a94e2c6af6e13cf6c80922c7b"
+    },
+    {
+      "path": "src/data/__init__.py",
+      "size_bytes": 205,
+      "sha256": "23b0ce03047d7b16b2d61e7a9817d8ee4fb43e73b99ca98386a83a642b39d1a3"
+    },
+    {
+      "path": "src/data/parquet.py",
+      "size_bytes": 10707,
+      "sha256": "381ba32df102fd5cbd7177a0017e1cf60f9096c175beb6a6efa1f3c568f8006c"
+    },
+    {
+      "path": "src/data/spectra.py",
+      "size_bytes": 5228,
+      "sha256": "eef392de2c4d38d089af4d01a9bb6c3254013b6be1e68380e641400154bd7f8d"
+    },
+    {
+      "path": "src/evaluation/metrics.py",
+      "size_bytes": 6630,
+      "sha256": "e5e453dc789c1a2aa232c9fdde9b644368a8af235137d08b84dbc012f1d9ca8f"
+    },
+    {
+      "path": "src/inference/__init__.py",
+      "size_bytes": 187,
+      "sha256": "aef904774ef40fbc6b4d53de62becd5296d69cfa7aa80714eb05c75c513774ff"
+    },
+    {
+      "path": "src/inference/bundle.py",
+      "size_bytes": 9341,
+      "sha256": "e6077e446a0e1c811710b21f67e0748b933e162344df3e9dd38eeef55097fe63"
+    },
+    {
+      "path": "src/inference/pipeline.py",
+      "size_bytes": 4977,
+      "sha256": "8a8dda54a1ad8f4c58af53d1ba6a1e21a6320c40b87e5e5647642b40a3d229d6"
+    },
+    {
+      "path": "src/inference/submission.py",
+      "size_bytes": 4203,
+      "sha256": "5fdbfaf936bd5602e352b5d3c487c945e91b180efdc58ff51d377f76379e6b11"
+    },
+    {
+      "path": "src/inference/worker.py",
+      "size_bytes": 4484,
+      "sha256": "a2c28bf9d4080fc9474e4cd522f7dee1ab8eed801f72dfa2aa70368c163b48d1"
+    },
+    {
+      "path": "src/pipeline/__init__.py",
+      "size_bytes": 72,
+      "sha256": "db1c4413814bbdb940b89dc31745f24ee033ec0e5ecf384e49f9f08fafad0062"
+    },
+    {
+      "path": "src/pipeline/stage2.py",
+      "size_bytes": 9353,
+      "sha256": "0932c96a21a36d4c8dc5133df8bfaed22378bc9fa9a47ece13c963b267771d1d"
+    },
+    {
+      "path": "src/retrieval/__init__.py",
+      "size_bytes": 342,
+      "sha256": "0a2a81934f92ee7f3a7c2d2d8ee75ca313ebb408fc3751da45ede37074d6b9f4"
+    },
+    {
+      "path": "src/retrieval/index.py",
+      "size_bytes": 13683,
+      "sha256": "943d37086ae26c1f2371367cb8f6104eae912d43c8540257274837d97c6361b1"
+    },
+    {
+      "path": "src/retrieval/spectral_library.py",
+      "size_bytes": 27455,
+      "sha256": "38831e6f63ff827e1a1042c733bb4555e801a6404a597c38fdc6ecc94a384760"
+    },
+    {
+      "path": "wheels/llvmlite-0.50.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 59696589,
+      "sha256": "425845f415a06dc50db08db033c6b568e0d85c4937e932c605a4d49e1514b2da"
+    },
+    {
+      "path": "wheels/numba-0.68.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 3850592,
+      "sha256": "4d1b544f37fc237d16698a4266bb3d5b3c40ec8aa4c925a191ff09ec6d115310"
+    },
+    {
+      "path": "wheels/numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 15713899,
+      "sha256": "824025655df929268bfe6b47ed91a00d14209a6f760847cf150be446829e1ce4"
+    },
+    {
+      "path": "wheels/pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 7142544,
+      "sha256": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582"
+    },
+    {
+      "path": "wheels/polars-2.2.0-py3-none-any.whl",
+      "size_bytes": 1031193,
+      "sha256": "892770de126ceb0233e7dee9084c69bd49dd3c8939f90c4a53eb7b5dc735d60f"
+    },
+    {
+      "path": "wheels/polars_runtime_32-2.2.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 52143061,
+      "sha256": "4e5aea725db862ebbaf7f54511d0b2a89b40c8e8fcf6b4ba8cd61331579c9ba9"
+    },
+    {
+      "path": "wheels/pyarrow-26.0.1-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "size_bytes": 55038406,
+      "sha256": "f71221bbc7707e3fad920d0478db9350791d4714ec445299ee0d56559fbc156c"
+    },
+    {
+      "path": "wheels/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "size_bytes": 37187145,
+      "sha256": "9a21f96d92c434c32a4c0d1cc6ebde5f0e57ddbbf24cbfbfd085a3a80e1ceab3"
+    }
+  ],
+  "provenance": "Allowlisted source and precomputed reference index; fresh test inference required.",
+  "excluded": [
+    "raw competition train/test",
+    "CV truths and manifests",
+    "credentials",
+    "cached test predictions",
+    "proprietary NIST data or weights"
+  ]
+}

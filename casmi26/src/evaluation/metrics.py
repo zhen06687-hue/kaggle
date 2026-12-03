@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping
 
-from src.chemistry.mol_utils import smiles_to_tautomer_inchikey14
+from src.chemistry.official_identity import canonicalize_smiles_to_ik14
 
 
 class SubmissionValidationError(ValueError):
@@ -29,8 +29,8 @@ def deduplicate_candidates(smiles_list, max_k: int = 25) -> list[str]:
         if not isinstance(candidate, str) or not candidate.strip():
             continue
         candidate = candidate.strip()
-        key = smiles_to_tautomer_inchikey14(candidate)
-        if key is None or key in seen:
+        key = canonicalize_smiles_to_ik14(candidate)
+        if not key or key in seen:
             continue
         seen.add(key)
         result.append(candidate)
@@ -139,12 +139,13 @@ def compute_mrr_at_25(
         if not isinstance(raw, str):
             raise SubmissionValidationError(f"Invalid ground truth SMILES for {identity}")
         # Official scorer allows comma-separated accepted structures.
-        acceptable = {smiles_to_tautomer_inchikey14(s) for s in raw.split(",") if s}
+        acceptable = {canonicalize_smiles_to_ik14(s) for s in raw.split(",") if s}
         acceptable.discard(None)
+        acceptable.discard("")
         if not acceptable:
             raise SubmissionValidationError(f"Unparseable ground truth for molecule_id {identity}")
         rank = next((i for i, guess in enumerate(parsed.get(identity, []), 1)
-                     if smiles_to_tautomer_inchikey14(guess) in acceptable), None)
+                     if canonicalize_smiles_to_ik14(guess) in acceptable), None)
         details.append({
             "molecule_id": identity,
             "rank": rank,

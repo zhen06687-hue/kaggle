@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "scope": "Independent toy SQLite only; formal checkpoint untouched",
+  "checks": {
+    "initial_fresh_results_committed": true,
+    "resume_reuses_committed_results_and_fills_missing_index": true,
+    "changed_source_sha_rejected": true,
+    "changed_input_order_rejected": true,
+    "changed_cache_sha_rejected": true,
+    "fresh_results_remain_correct_when_external_cache_disagrees": true,
+    "sqlite_integrity_and_row_count_after_rejections": true
+  },
+  "external_cache_disagreement_observation": "A correctly SHA-labelled but wrong-value toy external cache is counted as one disagreement without rejecting completion; require agreement in scientific summary."
+}

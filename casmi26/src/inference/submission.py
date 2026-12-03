@@ -7,7 +7,7 @@ from pathlib import Path
 import polars as pl
 from rdkit import rdBase
 
-from src.chemistry.mol_utils import EXPECTED_RDKIT_VERSION, smiles_to_tautomer_inchikey14
+from src.chemistry.official_identity import EXPECTED_RDKIT_VERSION, canonicalize_smiles_to_ik14
 from src.evaluation.metrics import SubmissionValidationError
 
 
@@ -61,9 +61,9 @@ def validate_submission(predictions, expected_ids, *, csv_path=None):
     require(ASSERTION_NAMES[6], all(1 <= len(candidates) <= 25
         and all(candidate and candidate == candidate.strip() for candidate in candidates)
         for candidates in parsed))
-    keys = [[smiles_to_tautomer_inchikey14(candidate) for candidate in candidates]
+    keys = [[canonicalize_smiles_to_ik14(candidate) for candidate in candidates]
             for candidates in parsed]
-    require(ASSERTION_NAMES[7], all(key is not None for row in keys for key in row))
+    require(ASSERTION_NAMES[7], all(bool(key) for row in keys for key in row))
     require(ASSERTION_NAMES[8], all(len(set(row)) == len(row) for row in keys))
     schema = {"molecule_id": pl.String, "smiles": pl.String}
     reread = (pl.read_csv(csv_path, schema_overrides=schema) if csv_path is not None

@@ -1,7 +1,11 @@
+import ast
+import hashlib
 import importlib.util
 import json
 import os
 from pathlib import Path
+import re
+import shutil
 import subprocess
 import sys
 from types import ModuleType, SimpleNamespace
@@ -12,7 +16,7 @@ import polars as pl
 import pytest
 
 from src.evaluation.metrics import SubmissionValidationError
-from src.inference.bundle import verify_bundle
+from src.inference.bundle import locate_bundle, materialize_bundle, verify_bundle
 from src.inference.submission import ASSERTION_NAMES, validate_submission, write_submission
 
 
@@ -70,7 +74,8 @@ def install_fake_predictor(monkeypatch, seen):
     retrieval_package = ModuleType("src.retrieval")
     retrieval_package.__path__ = []
     spectral = ModuleType("src.retrieval.spectral_library")
-    spectral.SpectrumLibrary = lambda path: SimpleNamespace(index_path=Path(path))
+    spectral.SpectrumLibrary = lambda path: SimpleNamespace(
+        index_path=Path(path), metadata=pl.read_parquet(Path(path) / "metadata.parquet"))
     for name, value in (("src.pipeline", pipeline_package), ("src.pipeline.stage2", stage2),
                         ("src.retrieval", retrieval_package), ("src.retrieval.spectral_library", spectral)):
         monkeypatch.setitem(sys.modules, name, value)
@@ -82,12 +87,14 @@ def test_offline_runner_groups_replacement_ids_and_drops_truth_columns(tmp_path,
     install_fake_predictor(monkeypatch, seen)
     bundle = tmp_path / "bundle"
     (bundle / "index").mkdir(parents=True)
-    pl.DataFrame({"row_id": [7, 9]}).write_parquet(bundle / "index/metadata.parquet")
+    index_keys = ["LFQSCWFLJHTTHZ", "QUSNBJAOOMFDIB", "LFQSCWFLJHTTHZ"]
+    pl.DataFrame({"row_id": [7, 9, 12], "tautomer_inchikey14": index_keys}).write_parquet(bundle / "index/metadata.parquet")
     query = pl.DataFrame({"molecule_id": ["hidden-z", "hidden-q", "hidden-z"],
         "spectrum_id": ["s-a", "s-b", "s-c"], "ms2_mzs": [[10., 20.]] * 3,
         "ms2_normalized_intensities": [[1., .1]] * 3, "precursor_mz": [59., 60., 59.],
         "adduct": ["[M+H]+"] * 3, "normalized_smiles": ["PRIVATE_TRUTH"] * 3,
-        "exact_neutral_mass": [999.] * 3, "precursor_error_ppm": [0.] * 3})
+        "exact_neutral_mass": [999.] * 3, "precursor_error_ppm": [0.] * 3,
+        "tautomer_inchikey14": ["PRIVATE_TEST_KEY"] * 3})
     query_path = tmp_path / "current_test.parquet"
     query.write_parquet(query_path)
     output = tmp_path / "submission.csv"
@@ -98,8 +105,12 @@ def test_offline_runner_groups_replacement_ids_and_drops_truth_columns(tmp_path,
     assert result["smiles"].to_list() == ["CC(=O)C;CCO"] * 2
     assert [len(item[0]) for item in seen] == [2, 1]
     for spectra, references, kwargs in seen:
-        assert references == [7, 9] and kwargs["enable_analog"] is True
-        assert not ({"molecule_id", "normalized_smiles", "exact_neutral_mass", "precursor_error_ppm"} & set(spectra[0]))
+        assert references == [7, 9, 12] and kwargs["enable_analog"] is True
+        assert kwargs["candidate_keys"] == set(index_keys)
+        assert "PRIVATE_TEST_KEY" not in kwargs["candidate_keys"]
+        assert not ({"molecule_id", "normalized_smiles", "exact_neutral_mass", "precursor_error_ppm", "tautomer_inchikey14"} & set(spectra[0]))
+    assert seen[0][2]["candidate_keys"] is seen[1][2]["candidate_keys"]
+    assert report["known_training_structures"] == 2
     assert report["test_molecules"] == 2 and report["test_spectra"] == 3
     assert report["submission_validation"]["assertions_count"] == 10
     assert report["scores"] == {"cv": None, "leaderboard": None}
@@ -192,6 +203,96 @@ def test_flat_upload_archive_preserves_all_runtime_payloads(tmp_path, monkeypatc
         assert "bundle_manifest.json" in archive.namelist()
         assert "index/test.parquet" not in archive.namelist()
         assert sum(info.file_size for info in archive.infolist()) == wrapper["uncompressed_bytes"]
+
+
+def actual_autoexpanded_layout(tmp_path, monkeypatch):
+    packager, project, index, wheels, config, _ = fake_package_inputs(tmp_path, monkeypatch)
+    original, flat = tmp_path / "original-runtime", tmp_path / "flat"
+    packager.prepare_bundle(index, original, config, project=project, wheelhouse=wheels)
+    packager.prepare_upload_archive(original, flat)
+    inputs = tmp_path / "kaggle-input"
+    dataset = inputs / "private-assets"
+    expanded = dataset / "casmi26-runtime"
+    shutil.copytree(original, expanded)
+    shutil.copy2(flat / "runtime_archive.json", dataset / "runtime_archive.json")
+    # This reproduces the observed Kaggle v2 file listing exactly: wrapper at
+    # dataset root, complete runtime in archive-stem directory, ZIP absent.
+    assert not (dataset / "casmi26-runtime.zip").exists()
+    return packager, inputs, dataset, expanded
+
+
+def notebook_discovery_helpers():
+    path = Path(__file__).resolve().parents[1] / "notebooks/stage2_offline_infer.ipynb"
+    notebook = nbformat.read(path, as_version=4)
+    parsed = ast.parse(next(cell.source for cell in notebook.cells if cell.cell_type == "code"))
+    names = {"file_sha256", "_bundle_record", "_upload_wrapper", "_materialize_archive", "locate_bundle", "materialize_bundle"}
+    definitions = [node for node in parsed.body if isinstance(node, ast.FunctionDef) and node.name in names]
+    assert {node.name for node in definitions} == names
+    namespace = {"Path": Path, "hashlib": hashlib, "json": json, "re": re,
+                 "shutil": shutil, "zipfile": zipfile, "BUNDLE_FORMAT": "casmi26-stage2-offline-v1"}
+    exec(compile(ast.Module(body=definitions, type_ignores=[]), str(path), "exec"), namespace)
+    return namespace, definitions
+
+
+def test_kaggle_autoexpanded_archive_is_one_runtime_not_two(tmp_path, monkeypatch):
+    _, inputs, dataset, expanded = actual_autoexpanded_layout(tmp_path, monkeypatch)
+    assert locate_bundle(input_root=inputs) == expanded
+    assert materialize_bundle(dataset) == expanded
+    assert locate_bundle(configured_root=dataset) == expanded
+    assert verify_bundle(expanded)["verified"]
+    notebook, _ = notebook_discovery_helpers()
+    assert notebook["locate_bundle"](input_root=inputs) == expanded
+    assert notebook["materialize_bundle"](dataset) == expanded
+
+
+def test_discovery_rejects_genuinely_different_runtime_identities(tmp_path, monkeypatch):
+    packager, inputs, _, expanded = actual_autoexpanded_layout(tmp_path, monkeypatch)
+    other_source = tmp_path / "other-source"
+    shutil.copytree(expanded, other_source)
+    config = other_source / "config.json"
+    config.write_text(json.dumps({"pipeline_config": {"variant": "different-runtime"}}))
+    manifest_path = other_source / "bundle_manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    item = next(item for item in manifest["files"] if item["path"] == "config.json")
+    item.update(size_bytes=config.stat().st_size, sha256=packager.sha256(config))
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    other_flat = tmp_path / "other-flat"
+    packager.prepare_upload_archive(other_source, other_flat)
+    other_dataset = inputs / "different-assets"
+    shutil.copytree(other_source, other_dataset / "casmi26-runtime")
+    shutil.copy2(other_flat / "runtime_archive.json", other_dataset / "runtime_archive.json")
+    for resolve in (locate_bundle, notebook_discovery_helpers()[0]["locate_bundle"]):
+        with pytest.raises(ValueError, match="multiple distinct"):
+            resolve(input_root=inputs)
+
+
+def test_expanded_wrapper_with_mismatched_manifest_hash_is_rejected(tmp_path, monkeypatch):
+    _, inputs, dataset, _ = actual_autoexpanded_layout(tmp_path, monkeypatch)
+    wrapper_path = dataset / "runtime_archive.json"
+    wrapper = json.loads(wrapper_path.read_text())
+    wrapper["bundle_manifest_sha256"] = "0" * 64
+    wrapper_path.write_text(json.dumps(wrapper))
+    with pytest.raises(ValueError, match="multiple distinct"):
+        locate_bundle(input_root=inputs)
+
+
+def test_flat_archive_still_materializes_when_server_does_not_expand_it(tmp_path, monkeypatch):
+    packager, project, index, wheels, config, _ = fake_package_inputs(tmp_path, monkeypatch)
+    bundle, upload = tmp_path / "original", tmp_path / "flat"
+    packager.prepare_bundle(index, bundle, config, project=project, wheelhouse=wheels)
+    packager.prepare_upload_archive(bundle, upload)
+    result = materialize_bundle(upload, working_root=tmp_path / "working")
+    assert result.is_relative_to(tmp_path / "working")
+    assert verify_bundle(result)["verified"]
+
+
+def test_notebook_embeds_identical_safe_discovery_helpers():
+    import src.inference.bundle as bundle_module
+    _, notebook_nodes = notebook_discovery_helpers()
+    module = ast.parse(Path(bundle_module.__file__).read_text())
+    definitions = {node.name: node for node in module.body if isinstance(node, ast.FunctionDef)}
+    for node in notebook_nodes:
+        assert ast.dump(node) == ast.dump(definitions[node.name])
 
 
 def test_notebook_is_unexecuted_and_bootstraps_with_no_index():

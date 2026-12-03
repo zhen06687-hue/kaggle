@@ -1,0 +1,117 @@
+{
+  "0": {
+    "variant": "entropy_multi_analog",
+    "weights": {
+      "entropy": 0.41259537256303613,
+      "neutral_loss_entropy": 0.5663900058685257,
+      "sqrt_cosine": 0.021014621568438127,
+      "instrument_match": 0.027907550444557613,
+      "adduct_match": 0.05903586819122848,
+      "energy_match": 0.04858471589852184,
+      "max_aggregation_weight": 0.5644517122268432,
+      "top3_aggregation_weight": 0.0
+    },
+    "mass_ppm": 15.0,
+    "analog_ppm": 12.0,
+    "max_mass_hypotheses": 3,
+    "max_analog_parents": 6,
+    "max_products_per_transform": 16,
+    "max_analog_candidates": 64,
+    "max_query_spectra_analog": 2,
+    "analog_weight": 0.7,
+    "analog_parent_min_score": 0.15,
+    "top_k": 25
+  },
+  "1": {
+    "variant": "entropy_multi_analog",
+    "weights": {
+      "entropy": 0.329202084409225,
+      "neutral_loss_entropy": 0.46144241508329686,
+      "sqrt_cosine": 0.2093555005074781,
+      "instrument_match": 0.0008935535166066013,
+      "adduct_match": 0.09551462164921093,
+      "energy_match": 0.05084772920068185,
+      "max_aggregation_weight": 0.1986795445644856,
+      "top3_aggregation_weight": 0.0
+    },
+    "mass_ppm": 15.0,
+    "analog_ppm": 12.0,
+    "max_mass_hypotheses": 3,
+    "max_analog_parents": 6,
+    "max_products_per_transform": 16,
+    "max_analog_candidates": 64,
+    "max_query_spectra_analog": 2,
+    "analog_weight": 0.7,
+    "analog_parent_min_score": 0.15,
+    "top_k": 25
+  },
+  "2": {
+    "variant": "entropy_multi_analog",
+    "weights": {
+      "entropy": 0.2652543406574231,
+      "neutral_loss_entropy": 0.3510072180636309,
+      "sqrt_cosine": 0.3837384412789459,
+      "instrument_match": 0.016346025590374822,
+      "adduct_match": 0.030746892172349938,
+      "energy_match": 0.09842840333065113,
+      "max_aggregation_weight": 0.21724812296955892,
+      "top3_aggregation_weight": 0.0
+    },
+    "mass_ppm": 15.0,
+    "analog_ppm": 12.0,
+    "max_mass_hypotheses": 3,
+    "max_analog_parents": 6,
+    "max_products_per_transform": 16,
+    "max_analog_candidates": 64,
+    "max_query_spectra_analog": 2,
+    "analog_weight": 0.7,
+    "analog_parent_min_score": 0.15,
+    "top_k": 25
+  },
+  "3": {
+    "variant": "entropy_multi_analog",
+    "weights": {
+      "entropy": 0.5331323744900758,
+      "neutral_loss_entropy": 0.42561938130815563,
+      "sqrt_cosine": 0.041248244201768626,
+      "instrument_match": 0.007993708175418108,
+      "adduct_match": 0.09906359077133292,
+      "energy_match": 0.05347773471355806,
+      "max_aggregation_weight": 0.5698575876368994,
+      "top3_aggregation_weight": 0.0
+    },
+    "mass_ppm": 15.0,
+    "analog_ppm": 12.0,
+    "max_mass_hypotheses": 3,
+    "max_analog_parents": 6,
+    "max_products_per_transform": 16,
+    "max_analog_candidates": 64,
+    "max_query_spectra_analog": 2,
+    "analog_weight": 0.7,
+    "analog_parent_min_score": 0.15,
+    "top_k": 25
+  },
+  "4": {
+    "variant": "entropy_multi_analog",
+    "weights": {
+      "entropy": 0.27021758647355726,
+      "neutral_loss_entropy": 0.662857384741088,
+      "sqrt_cosine": 0.06692502878535475,
+      "instrument_match": 0.038360013571252856,
+      "adduct_match": 0.03392155289328019,
+      "energy_match": 0.019512729674487108,
+      "max_aggregation_weight": 0.08524548087224373,
+      "top3_aggregation_weight": 0.0
+    },
+    "mass_ppm": 15.0,
+    "analog_ppm": 12.0,
+    "max_mass_hypotheses": 3,
+    "max_analog_parents": 6,
+    "max_products_per_transform": 16,
+    "max_analog_candidates": 64,
+    "max_query_spectra_analog": 2,
+    "analog_weight": 0.7,
+    "analog_parent_min_score": 0.15,
+    "top_k": 25
+  }
+}

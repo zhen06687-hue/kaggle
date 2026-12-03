@@ -1,0 +1,11 @@
+{
+  "format": "casmi26-stage2-upload-v1",
+  "archive": "casmi26-runtime.zip",
+  "size_bytes": 2087556182,
+  "sha256": "d5f72ed2a457139e740fb0777873cbf9e21f03614836008b485708468aa29109",
+  "bundle_manifest_sha256": "c994b6abb5b7ebcb1b8938658dcda8ab3b6d7fc65bb9d131b9789d49fc2410f0",
+  "uncompressed_bytes": 2087549960,
+  "runtime_files": 44,
+  "compression": "ZIP_STORED",
+  "reason": "Flat files upload intact with Kaggle CLI default directory handling."
+}

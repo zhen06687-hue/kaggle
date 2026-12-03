@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "target": "CPython 3.13, Linux x86_64, glibc >= 2.28",
+  "manifest_sha256": "c994b6abb5b7ebcb1b8938658dcda8ab3b6d7fc65bb9d131b9789d49fc2410f0",
+  "wheels": [
+    {
+      "file": "llvmlite-0.50.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "distribution": "llvmlite",
+      "version": "0.50.0",
+      "cp313_linux_compatible": true
+    },
+    {
+      "file": "numba-0.68.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "distribution": "numba",
+      "version": "0.68.1",
+      "cp313_linux_compatible": true
+    },
+    {
+      "file": "numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "distribution": "numpy",
+      "version": "2.5.5",
+      "cp313_linux_compatible": true
+    },
+    {
+      "file": "pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "distribution": "pillow",
+      "version": "13.0.0",
+      "cp313_linux_compatible": true
+    },
+    {
+      "file": "polars-2.2.0-py3-none-any.whl",
+      "distribution": "polars",
+      "version": "2.2.0",
+      "cp313_linux_compatible": true
+    },
+    {
+      "file": "polars_runtime_32-2.2.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "distribution": "polars-runtime-32",
+      "version": "2.2.0",
+      "cp313_linux_compatible": true
+    },
+    {
+      "file": "pyarrow-26.0.1-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "distribution": "pyarrow",
+      "version": "26.0.1",
+      "cp313_linux_compatible": true
+    },
+    {
+      "file": "rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "distribution": "rdkit",
+      "version": "2026.3.3",
+      "cp313_linux_compatible": true
+    }
+  ],
+  "active_dependency_requirements": [
+    {
+      "distribution": "numba",
+      "requires": "llvmlite<0.51,>=0.50.0dev0",
+      "satisfied": true
+    },
+    {
+      "distribution": "numba",
+      "requires": "numpy<2.6,>=1.22",
+      "satisfied": true
+    },
+    {
+      "distribution": "polars",
+      "requires": "polars-runtime-32==2.2.0",
+      "satisfied": true
+    },
+    {
+      "distribution": "rdkit",
+      "requires": "numpy",
+      "satisfied": true
+    },
+    {
+      "distribution": "rdkit",
+      "requires": "Pillow",
+      "satisfied": true
+    }
+  ],
+  "offline_dependency_closure_verified": true,
+  "note": "Static wheel tags and METADATA dependency closure; actual CPython 3.13 execution is verified by Kaggle."
+}

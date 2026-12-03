@@ -136,6 +136,7 @@ def test_nested_cv_recomputes_exact_features_without_any_outer_molecule_referenc
         molecule_ids = [f"cv{fold}_{category}" for category in (1, 2, 3)]
         pl.DataFrame({"molecule_id": molecule_ids,
                       "novelty_class": [1, 2, 3],
+                      "normalized_smiles": ["C" * (fold * 3 + category + 2) for category in (1, 2, 3)],
                       "tautomer_inchikey14": truth_keys[fold * 3:(fold + 1) * 3]}).write_parquet(folder / "ground_truth.parquet")
         pl.DataFrame({"row_id": [fold * 10 + c for c in (1, 2, 3)],
                       "molecule_id": molecule_ids}).write_parquet(folder / "query_indices.parquet")
@@ -237,3 +238,57 @@ def test_optuna_objective_tunes_exact_fusion_and_keeps_analog_promotion_fixed(mo
     assert config["analog_weight"] == 0.7
     assert "analog_weight" not in summary["params"]
     assert calls == ["entropy_multi", "entropy_multi"]
+
+
+def test_coordinator_evaluates_actual_final_smiles_instead_of_cached_keys(monkeypatch):
+    import scripts.run_stage2 as runner
+
+    monkeypatch.setattr(runner, "rank_feature_candidates", lambda *args, **kwargs: [
+        {"smiles": "CC(=O)C", "normalized_smiles": "CCN",
+         "tautomer_inchikey14": "WRONG_CACHED_CANDIDATE_KEY"},
+    ])
+    records = [{"fold": 2, "class": 3, "truth_key": "WRONG_LEGACY_TRUTH_KEY",
+                "truth_smiles": "C=C(O)C", "features": {}}]
+    result = runner.evaluate(records, configuration(), "entropy_multi_analog")
+    assert result == [{"fold": 2, "class": 3, "rank": 1, "rr": 1.0}]
+
+
+def test_coordinator_scoring_keeps_invalid_and_duplicate_guesses_in_rank(monkeypatch):
+    import scripts.run_stage2 as runner
+
+    candidates = [{"smiles": value, "tautomer_inchikey14": "LEGACY_TRUTH_KEY"}
+                  for value in ("invalid SMILES", "CCN", "CCN", "CC(=O)C")]
+    monkeypatch.setattr(runner, "rank_feature_candidates", lambda *args, **kwargs: candidates)
+    records = [{"fold": 0, "class": 2, "truth_key": "LEGACY_TRUTH_KEY",
+                "truth_smiles": "C=C(O)C", "features": {}}]
+    result = runner.evaluate(records, configuration(), "entropy_multi")
+    assert result[0]["rank"] == 4
+    assert result[0]["rr"] == 0.25
+
+
+def test_coordinator_rejects_invalid_truth_instead_of_matching_invalid_keys(monkeypatch):
+    import scripts.run_stage2 as runner
+
+    monkeypatch.setattr(runner, "rank_feature_candidates", lambda *args, **kwargs: [
+        {"smiles": "invalid prediction", "tautomer_inchikey14": None}])
+    with pytest.raises(ValueError, match="Ground-truth SMILES"):
+        runner.evaluate([{"fold": 0, "class": 1, "truth_key": None,
+                          "truth_smiles": "invalid truth", "features": {}}], configuration(), "entropy_single")
+
+
+def test_optuna_objective_uses_literal_smiles_and_reuses_identity_lru(monkeypatch):
+    import scripts.run_stage2 as runner
+    from src.chemistry import official_identity
+
+    official_identity._canonicalize_cached.cache_clear()
+    monkeypatch.setattr(runner, "rank_feature_candidates", lambda *args, **kwargs: [
+        {"smiles": "CCN", "tautomer_inchikey14": "WRONG"},
+        {"smiles": "CC(=O)C", "tautomer_inchikey14": "WRONG"},
+    ])
+    records = [{"fold": 1, "class": 1, "truth_key": "UNRELATED_LEGACY_KEY",
+                "truth_smiles": "C=C(O)C", "features": {}}]
+    _, summary = runner.tune(records, trials=2, seed=919)
+    assert summary["tuning_mrr_at_25"] == 0.5
+    cache = official_identity._canonicalize_cached.cache_info()
+    assert cache.misses == 3
+    assert cache.hits >= 3

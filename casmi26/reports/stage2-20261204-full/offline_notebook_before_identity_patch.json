@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-12-03T20:21:59.698630+00:00",
+  "test_kind": "400 molecules read dynamically from official visible test; offline packaging/runtime validation only",
+  "notebook_code_cells_executed": 2,
+  "execution_method": "Unmodified notebook Python code cells replayed in one fresh Python process; not an IPython kernel",
+  "network_guard": "Python audit hook rejects sockets, DNS, bind and connect in parent and pip subprocess; pip also uses --no-index",
+  "network_probe_blocked": true,
+  "os_network_namespace": "unavailable: uid_map is read-only; no machine permissions changed",
+  "upload_directory_readonly": true,
+  "test_molecules": 400,
+  "test_spectra": 1213,
+  "submission_validation": {
+    "all_passed": true,
+    "assertions": {
+      "pinned_rdkit_version": true,
+      "exact_two_column_schema": true,
+      "nonempty_submission": true,
+      "nonempty_string_values": true,
+      "unique_molecule_ids": true,
+      "exact_query_id_coverage": true,
+      "one_to_twenty_five_nonempty_candidates": true,
+      "all_candidates_have_valid_identity": true,
+      "unique_canonical_candidates_per_molecule": true,
+      "csv_roundtrip_integrity": true
+    },
+    "assertions_count": 10,
+    "molecules": 400,
+    "candidates": 9944,
+    "candidate_count_min": 8,
+    "candidate_count_max": 25,
+    "expected_ids_source": "current test input molecule_id values; no hardcoded example IDs"
+  },
+  "elapsed_seconds": 1155.8700150150034,
+  "cv_score": null,
+  "leaderboard_score": null
+}

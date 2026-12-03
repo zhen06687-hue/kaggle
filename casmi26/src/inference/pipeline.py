@@ -46,9 +46,12 @@ def run_inference(bundle_root, test_path, output_path="/kaggle/working/submissio
     if queries.schema["molecule_id"] != pl.String:
         raise ValueError("Actual test molecule IDs must be strings")
     library = SpectrumLibrary(root / "index")
-    reference_ids = pl.read_parquet(root / "index/metadata.parquet", columns=["row_id"])["row_id"].to_numpy()
+    reference_ids = library.metadata["row_id"].to_numpy()
     if len(reference_ids) == 0:
         raise ValueError("Production reference index is empty")
+    # Match CV's known-structure prior using only the attached training index.
+    # This set informs membership; the fusion layer still permits new products.
+    known_keys = set(library.metadata["tautomer_inchikey14"].drop_nulls().unique().to_list())
     predictions = []
     expected_ids = queries["molecule_id"].unique(maintain_order=True).to_list()
     for ordinal, group in enumerate(queries.partition_by("molecule_id", maintain_order=True), 1):
@@ -57,7 +60,7 @@ def run_inference(bundle_root, test_path, output_path="/kaggle/working/submissio
         molecule_id = group["molecule_id"][0]
         # The group-to-predictor handoff drops the molecule ID as well as labels.
         spectra = group.drop("molecule_id").to_dicts()
-        guesses = predict_molecule(spectra, library, reference_ids, config=pipeline_config,
+        guesses = predict_molecule(spectra, library, reference_ids, candidate_keys=known_keys, config=pipeline_config,
                                    enable_analog=pipeline_config.get("variant", "entropy_multi_analog").endswith("analog"))
         guesses = deduplicate_candidates(guesses, max_k=25)
         if not guesses:
@@ -73,6 +76,7 @@ def run_inference(bundle_root, test_path, output_path="/kaggle/working/submissio
     report = {"status": "offline_submission_ready", "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "test_spectra": queries.height, "test_molecules": len(expected_ids), "elapsed_seconds": elapsed,
         "runtime_budget_seconds": time_limit, "submission_validation": validation,
+        "known_training_structures": len(known_keys),
         "scores": {"cv": None, "leaderboard": None},
         "provenance": "Fresh inference from the currently attached test spectra; no cached test predictions or dummy IDs."}
     Path(output_path).with_name("offline_inference_report.json").write_text(json.dumps(report, indent=2) + "\n")

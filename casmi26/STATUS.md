@@ -1,4 +1,14 @@
-# Stage 1 真实官方数据已完成
+# 当前状态：Stage 2 本地全量验证完成，Kaggle运行中
+
+Status: **STAGE2_RUNNING**。更新：2026-12-04（Asia/Shanghai）。Stage1完成后已按`2.md`进入Stage2；真实五折MRR@25为0.186582 / 0.189781 / 0.193222 / 0.203751，297项测试通过，400分子本地离线推理约19分钟。Kaggle私有CPU/断网Notebook第二版正在实际运行，LB暂空。详细状态、消融及运行链接见[STAGE2_STATUS.md](STAGE2_STATUS.md)。
+
+**Stage1身份统计补充：**全277,566条官方直接Canonicalize审计发现旧辅助映射有2条差异；官方唯一键为274,195，原始键变化为4,467/277,566＝1.609346966%。旧历史274,193及4,469描述Enumerate/PickCanonical辅助命名空间。全量五折/原组别名隔离及跨fold核验通过，1250分子池完全不变；本次CV最终排名均经真实官方AST核对一致。见[完整复核](reports/stage2-20261204-full/stage1_literal_official_identity_audit.json)及[修复说明](reports/stage2-20261204-full/identity_boundary_remediation.json)。
+
+以下保留Stage1当时的执行记录和产物路径。
+
+---
+
+# Stage 1 历史执行记录
 
 Status: **STAGE1_COMPLETED**。更新：2026-12-03（Asia/Shanghai）。
 

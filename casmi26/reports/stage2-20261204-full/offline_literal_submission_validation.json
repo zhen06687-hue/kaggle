@@ -1,0 +1,25 @@
+{
+  "all_passed": true,
+  "assertions": {
+    "pinned_rdkit_version": true,
+    "exact_two_column_schema": true,
+    "nonempty_submission": true,
+    "nonempty_string_values": true,
+    "unique_molecule_ids": true,
+    "exact_query_id_coverage": true,
+    "one_to_twenty_five_nonempty_candidates": true,
+    "all_candidates_have_valid_identity": true,
+    "unique_canonical_candidates_per_molecule": true,
+    "csv_roundtrip_integrity": true
+  },
+  "assertions_count": 10,
+  "molecules": 400,
+  "candidates": 9944,
+  "candidate_count_min": 8,
+  "candidate_count_max": 25,
+  "expected_ids_source": "current test input molecule_id values; no hardcoded example IDs",
+  "identity_path": "Literal official Canonicalize applied to final serialized SMILES",
+  "submission_sha256": "77bd1cec8546fe20925cca6603e6f87ca2be2efdf454f793dda93ce0a0ef4fc2",
+  "source_runtime_bundle": "Pre-identity-patch fresh inference completed; same outputs revalidated with the corrected output boundary. Final Kaggle runtime uses the new bundle.",
+  "decoder_source_sha256": "43737fa657222b9bc05ba881ac01780f238a008a94e2c6af6e13cf6c80922c7b"
+}

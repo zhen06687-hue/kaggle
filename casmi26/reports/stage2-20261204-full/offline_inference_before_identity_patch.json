@@ -1,0 +1,58 @@
+{
+  "status": "offline_submission_ready",
+  "created_at_utc": "2026-12-03T20:21:59.316409+00:00",
+  "test_spectra": 1213,
+  "test_molecules": 400,
+  "elapsed_seconds": 1142.8829550299997,
+  "runtime_budget_seconds": 30600.0,
+  "submission_validation": {
+    "all_passed": true,
+    "assertions": {
+      "pinned_rdkit_version": true,
+      "exact_two_column_schema": true,
+      "nonempty_submission": true,
+      "nonempty_string_values": true,
+      "unique_molecule_ids": true,
+      "exact_query_id_coverage": true,
+      "one_to_twenty_five_nonempty_candidates": true,
+      "all_candidates_have_valid_identity": true,
+      "unique_canonical_candidates_per_molecule": true,
+      "csv_roundtrip_integrity": true
+    },
+    "assertions_count": 10,
+    "molecules": 400,
+    "candidates": 9944,
+    "candidate_count_min": 8,
+    "candidate_count_max": 25,
+    "expected_ids_source": "current test input molecule_id values; no hardcoded example IDs"
+  },
+  "known_training_structures": 272402,
+  "scores": {
+    "cv": null,
+    "leaderboard": null
+  },
+  "provenance": "Fresh inference from the currently attached test spectra; no cached test predictions or dummy IDs.",
+  "execution_environment": {
+    "fresh_python_process": true,
+    "pinned_distributions": {
+      "llvmlite": "0.50.0",
+      "numba": "0.68.1",
+      "numpy": "2.5.5",
+      "pillow": "13.0.0",
+      "polars-runtime-32": "2.2.0",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "rdkit": "2026.3.3"
+    },
+    "module_origins_within_dependency_root": {
+      "numpy": true,
+      "polars": true,
+      "pyarrow": true,
+      "rdkit": true,
+      "numba": true,
+      "llvmlite": true,
+      "PIL": true
+    },
+    "all_dependency_checks_passed": true
+  }
+}

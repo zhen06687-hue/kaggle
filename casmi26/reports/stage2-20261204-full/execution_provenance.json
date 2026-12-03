@@ -1,0 +1,121 @@
+{
+  "status": "LOCAL_VALIDATION_AND_CATALOG_AUDIT_COMPLETED_KAGGLE_RUNNING",
+  "recorded_at_utc": "2026-12-03T20:57:53.300827+00:00",
+  "source_checkpoint_git_commit": "ad31a75120cb276ef78d84eb021a2138914cd913",
+  "uncommitted_source_changes_at_bundle_build": true,
+  "local_environment": {
+    "python": "3.12.14",
+    "platform": "Linux x86_64",
+    "cpu_quota": 4,
+    "memory_limit_gib": 16,
+    "gpu_used": false,
+    "autodl_started": false
+  },
+  "reference_index": {
+    "path": "/workspace/casmi26-artifacts/stage2/index",
+    "manifest_sha256": "8c947b24ab959963514ec83caf784d498651ff6a35e719c18a197d641f051f76",
+    "counts": {
+      "raw_rows": 2539608,
+      "considered_raw_rows": 2539608,
+      "eligible_clean_rows": 2418827,
+      "indexed_spectra": 2418827,
+      "indexed_peaks": 145467009
+    },
+    "options": {
+      "top_k": 128,
+      "intensity_floor": 0.0001,
+      "max_rows": null,
+      "peak_storage_dtype": "float32",
+      "mass_storage_dtype": "float64",
+      "entropy_log_base": "e",
+      "entropy_weighting": "S<3: p**(0.25+0.25*S), renormalized"
+    },
+    "build_elapsed_seconds": 128.2394131040055
+  },
+  "cv": {
+    "molecules": 1250,
+    "query_spectra": 7414,
+    "coordinator_elapsed_seconds": 314.4891163650027,
+    "coordinator_elapsed_scope": "This coordinator invocation, including cache loading and nested tuning; initial feature generation may have run in separate bounded-memory workers.",
+    "feature_cache_write_span_seconds": 1777.193282842636,
+    "heavy_workers_max_after_recovery": 2,
+    "initial_failure": "Five concurrent full-library workers exceeded the 16 GiB memory budget; one exited with SIGKILL. Bounded two-worker recovery reused atomic per-molecule caches; all 1250 completed.",
+    "independent_official_ast_scoring": "All 5000 final prediction rows preserve every reported rank, fold/Class/overall score; original auxiliary identity failure retained separately."
+  },
+  "tests": {
+    "full_suite": {
+      "passed": 292,
+      "skipped": 1,
+      "elapsed_seconds": 6.13,
+      "optional_skip": "Old external snapshot path; explicitly rerun with the real SHA-pinned official snapshot below."
+    },
+    "official_snapshot_targeted_rerun": {
+      "passed": 2,
+      "elapsed_seconds": 1.12,
+      "official_notebook_sha256": "bf8535f01bf73268a52819b38e7f6b205e37ec127c268e48081b780a10b609dd"
+    },
+    "offline_packaging_after_cp313_default_change": {
+      "passed": 25,
+      "elapsed_seconds": 0.98
+    },
+    "final_full_suite": {
+      "passed": 297,
+      "skipped": 0,
+      "elapsed_seconds": 5.37,
+      "real_official_snapshot_explicitly_configured": true
+    },
+    "identity_checkpoint_independent_toy_checks": {
+      "passed": 7,
+      "scope": "Resume only missing records; provenance/hash rejections; private formal checkpoint untouched"
+    }
+  },
+  "kaggle_first_attempt": {
+    "kernel_version": 1,
+    "status": "ERROR",
+    "failure": "Bootstrap rejected CPython 3.12 wheels on observed Kaggle Python 3.13. No inference or competition submission occurred.",
+    "remediation": "Rebuilt all eight offline wheels for CPython3.13; target assertion retained."
+  },
+  "kaggle_current_attempt": {
+    "ref": "/code/zgs6666/casmi26-stage-2-entropy-and-analog-baseline",
+    "url": "https://www.kaggle.com/code/zgs6666/casmi26-stage-2-entropy-and-analog-baseline",
+    "version_number": 2,
+    "error": "",
+    "invalid_tags": [],
+    "invalid_dataset_sources": [],
+    "invalid_competition_sources": [],
+    "kernel_id": 149426894,
+    "requested_at_utc": "2026-12-03T20:53:55.622884+00:00",
+    "notebook_sha256": "e196aec748d8a97e5105eeb72276b9ee8eed87e3203dd0a0fe6c10adf1744d9f",
+    "kernel_metadata_sha256": "cabd90784404c18341b30f7a78d06a6fcc8935357305f68e03ec0f4632df82ab",
+    "runtime_manifest_sha256": "c994b6abb5b7ebcb1b8938658dcda8ab3b6d7fc65bb9d131b9789d49fc2410f0",
+    "runtime_dataset_version_number_verified_before_push": 5,
+    "requested_enable_internet": false,
+    "requested_enable_gpu": false,
+    "requested_is_private": true
+  },
+  "licenses": {
+    "original_source": "MIT",
+    "competition_derived_index": "Private only; original competition terms and CC-BY-NC-4.0 dataset metadata retained",
+    "proprietary_nist_assets_or_weights": false,
+    "np_prior": "Explicit untrained chemistry heuristic"
+  },
+  "binary_storage_policy": "Raw inputs, CV labels/manifests, per-molecule caches, full identity map, index, wheels, archives and test predictions remain outside ordinary Git.",
+  "identity_catalog_audit": {
+    "report": "stage1_literal_official_identity_audit.json",
+    "source_mapping_rows": 277566,
+    "literal_difference_rows": 2,
+    "all_scopes_and_cross_fold_checks_pass": true,
+    "external_cache_crosscheck_pass": true,
+    "restored_prior_verified_prefix_rows": 190000,
+    "fresh_recomputed_suffix_rows": 87566,
+    "fresh_recompute_checkpoint_span_seconds": 833.3,
+    "note": "Final report elapsed_seconds measures checkpoint-hit postprocessing, not the previous whole canonicalization run."
+  },
+  "source_scoring_remediation": {
+    "executed_coordinator_archive": "evaluation_source_used.py",
+    "executed_coordinator_sha256": "ec88d3d6e101ad197792adce6f7c53809eef8cf31703f5e15ebe77e4a8591efd",
+    "updated_future_coordinator_sha256": "85ef2ffb15f4ecb609ca86ed8b79c54faeab8c0e4bce303e70c7b23f3c89f763",
+    "past_experiment_not_rewritten": true,
+    "independent_official_ast_check_is_evidence_for_past_experiment": true
+  }
+}

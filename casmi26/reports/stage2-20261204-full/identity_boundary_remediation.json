@@ -1,0 +1,53 @@
+{
+  "status": "IDENTITY_BOUNDARY_REMEDIATED_FROZEN_CV_ISOLATION_VERIFIED",
+  "original_audit_retained": "metric_conformance.json",
+  "original_audit_status": "FAIL for auxiliary stored-key equality; actual final ranks and all reported scores matched the official AST",
+  "ranked_candidate_occurrences_checked": 117823,
+  "ranked_auxiliary_key_discrepancies": 5,
+  "generated_candidates_checked": 8505,
+  "generated_auxiliary_key_discrepancies": 2,
+  "actual_final_output_rows_checked": 5000,
+  "actual_final_output_invalid_candidates": 0,
+  "actual_final_output_rows_with_official_duplicate_keys": 0,
+  "all_official_truth_ranks_and_fold_class_overall_scores_match": true,
+  "full_catalog": {
+    "mapping_rows": 277566,
+    "auxiliary_vs_literal_key_difference_rows": 2,
+    "unique_auxiliary_keys": 274193,
+    "unique_literal_official_keys": 274195,
+    "old_selected_pool_keys_changed": 0,
+    "all_original_group_alias_scopes_and_cross_fold_checks_pass": true,
+    "official_reference_cache_crosscheck_differences": 0,
+    "original_inchikey14_comparison": {
+      "rows": 277566,
+      "original_to_auxiliary_key_different_rows": 4469,
+      "original_to_auxiliary_key_different_fraction": 0.01610067515473797,
+      "original_to_literal_official_key_different_rows": 4467,
+      "original_to_literal_official_key_different_fraction": 0.016093469661269753,
+      "original_key_missing_rows": 0
+    }
+  },
+  "source_boundary": {
+    "module": "src/chemistry/official_identity.py",
+    "sha256": "43737fa657222b9bc05ba881ac01780f238a008a94e2c6af6e13cf6c80922c7b",
+    "operations": "Exact submitted SMILES -> MolFromSmiles -> RemoveStereochemistry -> default TautomerEnumerator.Canonicalize -> MolToInchiKey[:14]",
+    "consumers": [
+      "local metric",
+      "final output deduplication",
+      "submission validation",
+      "future coordinator reporting and Optuna objective"
+    ],
+    "rdkit_runtime": "2026.03.3",
+    "enumeration_limits_changed": false
+  },
+  "frozen_experiment_decision": "Retain the original feature/index key namespace and frozen CV for this measured experiment: all selected truth identities, selected pool, train/reference/candidate restrictions and cross-fold original-group official aliases pass. Do not treat auxiliary keys as universally official. The new full literal sidecar mapping is private and available for future regenerated artifacts.",
+  "reproducibility": {
+    "executed_coordinator_archive": "evaluation_source_used.py",
+    "executed_coordinator_sha256": "ec88d3d6e101ad197792adce6f7c53809eef8cf31703f5e15ebe77e4a8591efd",
+    "updated_future_coordinator_sha256": "85ef2ffb15f4ecb609ca86ed8b79c54faeab8c0e4bce303e70c7b23f3c89f763",
+    "past_experiment_not_rewritten": true,
+    "independent_official_ast_check_is_evidence_for_past_experiment": true
+  },
+  "local_visible_400_csv_literal_validation": "offline_literal_submission_validation.json",
+  "kaggle_updated_runtime": "Running private CPython3.13 notebook version2; final platform status recorded separately."
+}

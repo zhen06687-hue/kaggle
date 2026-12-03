@@ -1,6 +1,6 @@
-# CASMI26 Stage 1
+# CASMI26 molecule identification
 
-Status: **STAGE1_COMPLETED on full official data**. Molecular normalization, clean metadata, ppm audit, full-file EDA and the five-fold three-class proxy split are complete; Stage 2 has not started. See [STATUS.md](STATUS.md) before treating any report as a real-data result.
+Stage 1 completed on full official data. Stage 2's real five-fold ablation and 400-molecule local offline replay are complete; the full literal-identity catalog/isolation audit also passed. Kaggle execution is being closed out. See [STATUS.md](STATUS.md), [Stage 2 status](STAGE2_STATUS.md) and the [full ablation report](reports/stage2-20261204-full/ablation_report.md) for measured results and their limits.
 
 ## Setup and execution
 
@@ -52,9 +52,12 @@ from src.data.parquet import write_clean_train_meta
 from src.data.spectra import clean_spectrum
 from src.evaluation.cv import CVConfig, build_cv_splits, filter_candidate_structures
 from src.evaluation.metrics import compute_mrr_at_25, deduplicate_candidates
+from src.chemistry.official_identity import canonicalize_smiles_to_ik14
 ```
 
 Run with `casmi26/` on `sys.path`, as the scripts do. Mapping functions accept paths and return a Polars DataFrame; preprocessing returns an artifact/schema/count summary. The evaluator accepts Polars, PyArrow, pandas or records and returns overall/per-class/per-molecule MRR and recalls. Deduplicate **before constructing predictions**, never silently during scoring.
+
+For official scoring identity, call `official_identity.canonicalize_smiles_to_ik14` on the exact final SMILES. The frozen Stage 1 `normalize_smiles` / `smiles_to_tautomer_inchikey14` path is an auxiliary feature namespace using `Enumerate` + `PickCanonical`; it has rare real differences from direct official `Canonicalize`. Do not use its cached key to validate a submitted string. See [metric compatibility](docs/metric_compatibility.md) and the full catalog audit linked from Stage 2 status.
 
 Full data outputs:
 
@@ -71,4 +74,20 @@ See [metric compatibility](docs/metric_compatibility.md) and [CV protocol](docs/
 
 No proprietary NIST libraries or NIST-derived weights are used. Stage 1 uses only official competition inputs when authenticated and explicitly synthetic unit/integration fixtures.
 
-Stage 2 的当前工作见 [Stage 2 执行状态](STAGE2_STATUS.md)；原 Stage 1 的完整数据与CV产物保持不变。
+## Stage 2 reproduction
+
+Install `casmi26/requirements_stage2_lock.txt` in the local environment. First build the reference index with `src.retrieval.index.prepare_library(raw_train, clean_meta, output_dir)`; the existing run's index is at `/workspace/casmi26-artifacts/stage2/index`. Run the required 30-molecule smoke before evaluating all 1,250 frozen proxy validation molecules. Limit heavy workers to two on this 16 GiB host; completed per-molecule caches are reused.
+
+```bash
+.venv/bin/python casmi26/scripts/run_stage2.py --smoke-test --run-id my-stage2-smoke
+.venv/bin/python casmi26/scripts/run_stage2.py --run-id my-stage2-full --trials 24
+.venv/bin/python casmi26/scripts/prepare_kaggle_dataset.py \
+  --index-dir /workspace/casmi26-artifacts/stage2/index \
+  --output-dir /workspace/casmi26-artifacts/stage2/my-runtime \
+  --config casmi26/configs/stage2.json --download-wheels --python-version 3.13 \
+  --upload-dir /workspace/casmi26-artifacts/stage2/my-upload --link-assets
+```
+
+The currently observed Kaggle interpreter is Python 3.13; the wheel target must match the actual platform. Asset creation and kernel push remain explicit Kaggle CLI/API operations, using a **private** dataset and notebook. Add dataset metadata before upload; [kernel-metadata.json](notebooks/kernel-metadata.json) configures the competition source, private assets, CPU and Internet off. The notebook reads the current attached test dynamically and creates `/kaggle/working/submission.csv`; no precomputed test predictions are bundled. See [method and isolation policy](docs/stage2_protocol.md).
+
+大文件留在本地数据目录或AutoDL持久卷，Git仅保存源码、配置、汇总统计与哈希清单。原始数据、逐分子预测、CV真值、索引和wheels均不进入Git。

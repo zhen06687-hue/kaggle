@@ -11,6 +11,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -20,8 +21,10 @@ import zipfile
 
 PROJECT = Path(__file__).resolve().parents[1]
 SOURCE_ALLOWLIST = (
+    "LICENSE", "NOTICE.md",
     "src/__init__.py", "src/chemistry/__init__.py", "src/chemistry/adducts.py",
     "src/chemistry/mol_utils.py", "src/chemistry/mass_triangulation.py",
+    "src/chemistry/official_identity.py",
     "src/data/__init__.py", "src/data/spectra.py", "src/data/parquet.py",
     "src/retrieval/__init__.py", "src/retrieval/index.py", "src/retrieval/spectral_library.py",
     "src/analog/__init__.py", "src/analog/transformations.py", "src/analog/analog_propagation.py",
@@ -57,7 +60,17 @@ def runtime_requirements(project):
     return sorted(selected, key=str.lower)
 
 
-def copy_allowlisted(source_root, destination_root, paths):
+def copy_asset(source, destination, *, link=False):
+    if link:
+        try:
+            os.link(source, destination)
+            return
+        except OSError:
+            pass
+    shutil.copy2(source, destination)
+
+
+def copy_allowlisted(source_root, destination_root, paths, *, link=False):
     source_root, destination_root = Path(source_root).resolve(), Path(destination_root)
     for name in paths:
         source = source_root / name
@@ -65,12 +78,12 @@ def copy_allowlisted(source_root, destination_root, paths):
             raise ValueError("Missing or unsafe allowlisted runtime asset: " + name)
         destination = destination_root / name
         destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, destination)
+        copy_asset(source, destination, link=link)
 
 
 def prepare_bundle(index_dir, output_dir, config_path, *, project=PROJECT, wheelhouse=None,
-                   download_wheels=False, python_version="3.12", platform=None,
-                   manifest_output=None):
+                   download_wheels=False, python_version="3.13", platform=None,
+                   manifest_output=None, link_assets=False):
     project, index_dir, output_dir = Path(project).resolve(), Path(index_dir).resolve(), Path(output_dir).resolve()
     # A dataset may contain hundreds of MB; do not let it enter ordinary Git.
     repo = project.parent
@@ -82,7 +95,7 @@ def prepare_bundle(index_dir, output_dir, config_path, *, project=PROJECT, wheel
     configuration = json.loads(Path(config_path).read_text())
     output_dir.mkdir(parents=True, exist_ok=True)
     copy_allowlisted(project, output_dir, SOURCE_ALLOWLIST)
-    copy_allowlisted(index_dir, output_dir / "index", INDEX_ALLOWLIST)
+    copy_allowlisted(index_dir, output_dir / "index", INDEX_ALLOWLIST, link=link_assets)
     (output_dir / "config.json").write_text(json.dumps(configuration, indent=2) + "\n")
     (output_dir / "offline_requirements.txt").write_text("\n".join(requirements) + "\n")
     wheels = output_dir / "wheels"
@@ -91,7 +104,7 @@ def prepare_bundle(index_dir, output_dir, config_path, *, project=PROJECT, wheel
         for wheel in sorted(Path(wheelhouse).glob("*.whl")):
             if wheel.is_symlink():
                 raise ValueError("Dependency wheel must be a regular file")
-            shutil.copy2(wheel, wheels / wheel.name)
+            copy_asset(wheel, wheels / wheel.name, link=link_assets)
     if download_wheels:
         command = [sys.executable, "-m", "pip", "download", "--disable-pip-version-check",
             "--only-binary=:all:", "--python-version", python_version,
@@ -119,6 +132,7 @@ def prepare_bundle(index_dir, output_dir, config_path, *, project=PROJECT, wheel
     except (OSError, subprocess.SubprocessError):
         pass
     manifest = {"format": BUNDLE_FORMAT, "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "asset_copy_mode": "hardlink immutable index/wheels when possible; independent source copies" if link_assets else "independent copies",
         "python_target": python_version, "rdkit_runtime": "2026.03.3", "source_git_revision": revision,
         "source_git_dirty": dirty, "source_allowlist": list(SOURCE_ALLOWLIST),
         "index_allowlist": list(INDEX_ALLOWLIST), "runtime_requirements": requirements,
@@ -181,14 +195,16 @@ def main():
     parser.add_argument("--config", type=Path, default=PROJECT / "configs/stage2.json")
     parser.add_argument("--wheelhouse", type=Path)
     parser.add_argument("--download-wheels", action="store_true")
-    parser.add_argument("--python-version", default="3.12")
+    parser.add_argument("--python-version", default="3.13", help="Observed Kaggle Python target; must match its actual interpreter")
     parser.add_argument("--platform")
     parser.add_argument("--manifest-output", type=Path)
     parser.add_argument("--upload-dir", type=Path, help="Also create a flat ZIP64 Kaggle upload directory")
+    parser.add_argument("--link-assets", action="store_true", help="Hardlink immutable index/wheels when possible to save local disk; always copy source")
     args = parser.parse_args()
     result = prepare_bundle(args.index_dir, args.output_dir, args.config,
         wheelhouse=args.wheelhouse, download_wheels=args.download_wheels,
-        python_version=args.python_version, platform=args.platform, manifest_output=args.manifest_output)
+        python_version=args.python_version, platform=args.platform, manifest_output=args.manifest_output,
+        link_assets=args.link_assets)
     if args.upload_dir:
         result["upload"] = prepare_upload_archive(args.output_dir, args.upload_dir)
     print(json.dumps(result, indent=2))

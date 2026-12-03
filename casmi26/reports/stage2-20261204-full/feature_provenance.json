@@ -1,0 +1,42 @@
+{
+  "feature_source_sha256": {
+    "src/analog/__init__.py": "06e297a550d4432cf0c76d7dce1e96326e3def4bcfb0fafab2f7109a7a908754",
+    "src/analog/analog_propagation.py": "160fe8b6a725cb311739dac57666dd2ca649a313d77a6c2d0398039bbe79a174",
+    "src/analog/transformations.py": "03d3d8d19485ff6c10eb7abca1f63ec36b4e71febfb4a5064975a99d0fbeb5f9",
+    "src/chemistry/adducts.py": "e571c6ecdcdfbe072779e1a906f5a12b2877f3dfbb5d2ba05cc38b52e1e687b1",
+    "src/chemistry/mass_triangulation.py": "48219a8e4ecbb695b2b2d312d458a8b527f10c8bd379c3ef3c2b9d13187e6977",
+    "src/chemistry/mol_utils.py": "36e2df8068a3d8e439240c0f4a2751059b5d48623cce708ee69316a794654f2d",
+    "src/data/spectra.py": "eef392de2c4d38d089af4d01a9bb6c3254013b6be1e68380e641400154bd7f8d",
+    "src/pipeline/__init__.py": "db1c4413814bbdb940b89dc31745f24ee033ec0e5ecf384e49f9f08fafad0062",
+    "src/pipeline/stage2.py": "0932c96a21a36d4c8dc5133df8bfaed22378bc9fa9a47ece13c963b267771d1d",
+    "src/retrieval/__init__.py": "0a2a81934f92ee7f3a7c2d2d8ee75ca313ebb408fc3751da45ede37074d6b9f4",
+    "src/retrieval/index.py": "943d37086ae26c1f2371367cb8f6104eae912d43c8540257274837d97c6361b1",
+    "src/retrieval/spectral_library.py": "38831e6f63ff827e1a1042c733bb4555e801a6404a597c38fdc6ecc94a384760"
+  },
+  "index_manifest_sha256": "8c947b24ab959963514ec83caf784d498651ff6a35e719c18a197d641f051f76",
+  "cv_summary_sha256": "8928f0672fbb809b488e75900711666cac272a2f4a6882512c167d19f3e669f3",
+  "config": {
+    "variant": "entropy_multi_analog",
+    "weights": {
+      "entropy": 0.6,
+      "neutral_loss_entropy": 0.25,
+      "sqrt_cosine": 0.15,
+      "instrument_match": 0.05,
+      "adduct_match": 0.05,
+      "energy_match": 0.03,
+      "max_aggregation_weight": 0.35,
+      "top3_aggregation_weight": 0.15
+    },
+    "mass_ppm": 15.0,
+    "analog_ppm": 12.0,
+    "max_mass_hypotheses": 3,
+    "max_analog_parents": 6,
+    "max_products_per_transform": 16,
+    "max_analog_candidates": 64,
+    "max_query_spectra_analog": 2,
+    "analog_weight": 0.7,
+    "analog_parent_min_score": 0.15,
+    "top_k": 25
+  },
+  "smoke": false
+}

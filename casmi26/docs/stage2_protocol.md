@@ -20,10 +20,10 @@
 
 每个外层报告fold的权重仅在其他fold的Class1上优化。内层参考取外/内参考mask交集，并额外剔除外层全部验证分子（包括其独立Class1参考）；候选池同样交集并移除外层结构。内层仅计算exact检索，不生成analog，Analog权重固定0.7。外层实际评测仍按Stage1政策保留允许的独立Class1参考。Optuna调参目标不当作验证分数，另报告固定默认权重对照。生产配置在全部OOF Class1上单独调参，未用其目标值冒充独立成绩。
 
-快速key评分以Stage1官方规范化产物为依据；30分子预检已逐个用实际SMILES和官方语义重评分。Class2/3是受控新颖性代理，真实隐藏类别比例未知。文档中的LB目标和外部0.339基线不作为本项目已测量事实。
+冻结特征的辅助key来自Stage1的Enumerate/PickCanonical映射；它不保证对所有输入等价于官方直接Canonicalize。最终输出、去重与正式本地评分已改为对实际提交SMILES直接调用官方路径。全量1,250分子的四组最终输出还由SHA固定的真实官方Notebook AST独立重评分，全部总体、类别、fold及排名一致；原始辅助key边界FAIL报告保留，详见[评分兼容性](metric_compatibility.md)。Class2/3是受控新颖性代理，真实隐藏类别比例未知。文档中的LB目标和外部0.339基线不作为本项目已测量事实。
 
 ## 离线提交
 
-prepare脚本只打包白名单源码、索引、配置和固定版本本地wheels，排除原始文件、CV真值、凭据与预先算好的测试预测。平铺ZIP64包装避免CLI跳过子目录；Notebook逐文件SHA校验、安全解包并`pip --no-index`安装。在fresh Python子进程检查实际依赖版本及路径，避免Notebook预加载旧NumPy的ABI冲突；测试分子ID只从实际附加test动态读取。执行预算与超时小于9小时，CSV通过10项断言。
+prepare脚本只打包白名单源码、索引、配置和固定版本本地wheels，排除原始文件、CV真值、凭据与预先算好的测试预测。平铺ZIP64包装避免CLI跳过子目录；同时支持Kaggle自动展开ZIP并移除原ZIP的实际布局，按manifest SHA辨识同一运行包。Notebook逐文件SHA校验、安全解包并`pip --no-index`安装。在fresh Python子进程检查实际依赖版本及路径，避免Notebook预加载旧NumPy的ABI冲突；测试分子ID只从实际附加test动态读取。执行预算与超时小于9小时，CSV通过10项断言。构建时显式指定实际平台Python版本；首次平台运行观测到Python3.13，因此当前Kaggle包使用cp313轮子，本地cp312离线验证另行记录。
 
 当前使用CPU Cloud。AutoDL守护只在明确识别的AutoDL GPU主机生效，本轮没有开机或宣称实际关机测试。全量CV按内存预算最多两工作进程，逐分子缓存原子落盘；已记录首次过高并发的OOM及恢复，不将失败任务标为完成。

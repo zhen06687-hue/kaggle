@@ -1,0 +1,17 @@
+{
+  "id": "zgs6666/casmi26-stage-2-entropy-and-analog-baseline",
+  "title": "CASMI26 Stage 2 Entropy and Analog Baseline",
+  "code_file": "stage2_offline_infer.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "zgs6666/casmi26-stage2-private-assets"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": []
+}

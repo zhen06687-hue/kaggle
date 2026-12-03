@@ -49,5 +49,10 @@
     "independent_official_ast_check_is_evidence_for_past_experiment": true
   },
   "local_visible_400_csv_literal_validation": "offline_literal_submission_validation.json",
-  "kaggle_updated_runtime": "Running private CPython3.13 notebook version2; final platform status recorded separately."
+  "kaggle_updated_runtime": "Private CPython3.13 CPU/Internet-off notebook version2 COMPLETE; all10 assertions passed; exact visible CSV SHA matches independent local replay. Competition submission59318980 scoring pending.",
+  "fixed_default_control_official_validation": {
+    "report": "fixed_control_official_conformance.json",
+    "molecules": 1250,
+    "rank_mismatches": 0
+  }
 }

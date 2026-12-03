@@ -1,0 +1,258 @@
+{
+  "status": "PASS",
+  "control": "fixed_default_weights_control",
+  "molecules": 1250,
+  "configuration": {
+    "variant": "entropy_multi_analog",
+    "weights": {
+      "entropy": 0.6,
+      "neutral_loss_entropy": 0.25,
+      "sqrt_cosine": 0.15,
+      "instrument_match": 0.05,
+      "adduct_match": 0.05,
+      "energy_match": 0.03,
+      "max_aggregation_weight": 0.35,
+      "top3_aggregation_weight": 0.15
+    },
+    "mass_ppm": 15.0,
+    "analog_ppm": 12.0,
+    "max_mass_hypotheses": 3,
+    "max_analog_parents": 6,
+    "max_products_per_transform": 16,
+    "max_analog_candidates": 64,
+    "max_query_spectra_analog": 2,
+    "analog_weight": 0.7,
+    "analog_parent_min_score": 0.15,
+    "top_k": 25
+  },
+  "official_notebook_sha256": "bf8535f01bf73268a52819b38e7f6b205e37ec127c268e48081b780a10b609dd",
+  "rdkit_version": "2026.03.3",
+  "method": "Frozen feature reranking only; actual official AST function, cached identity lookup and fresh calls only for previously unseen serialized candidates. No index search, fitting or changes to historical results.",
+  "historical_main_report_sha256": "907ad1431d6e2c9ccb122c2dcd5e9898ae505a5b5df51261329aa355da3e89dc",
+  "feature_cache_content_sha256_ordered_by_fold_and_private_filename": "c660a137e111e8bed6b8b11d272edca660285aae639962cbc0c64e372c95c8f1",
+  "historical_fixed_control": {
+    "overall": {
+      "n_molecules": 1250,
+      "mrr_at_25": 0.20294767266549874,
+      "recall_at_1": 0.1912,
+      "recall_at_25": 0.2336
+    },
+    "by_class": {
+      "class_1": {
+        "n_molecules": 263,
+        "mrr_at_25": 0.9144949790387052,
+        "recall_at_1": 0.8783269961977186,
+        "recall_at_25": 0.9885931558935361
+      },
+      "class_2": {
+        "n_molecules": 495,
+        "mrr_at_25": 0.01574915824915825,
+        "recall_at_1": 0.010101010101010102,
+        "recall_at_25": 0.030303030303030304
+      },
+      "class_3": {
+        "n_molecules": 492,
+        "mrr_at_25": 0.010928004088131342,
+        "recall_at_1": 0.006097560975609756,
+        "recall_at_25": 0.034552845528455285
+      }
+    }
+  },
+  "actual_official_fixed_control": {
+    "overall": {
+      "n_molecules": 1250,
+      "mrr_at_25": 0.20294767266549874,
+      "recall_at_1": 0.1912,
+      "recall_at_5": 0.2168,
+      "recall_at_10": 0.2256,
+      "recall_at_25": 0.2336
+    },
+    "by_class": {
+      "class_1": {
+        "n_molecules": 263,
+        "mrr_at_25": 0.9144949790387052,
+        "recall_at_1": 0.8783269961977186,
+        "recall_at_5": 0.9581749049429658,
+        "recall_at_10": 0.9771863117870723,
+        "recall_at_25": 0.9885931558935361
+      },
+      "class_2": {
+        "n_molecules": 495,
+        "mrr_at_25": 0.01574915824915825,
+        "recall_at_1": 0.010101010101010102,
+        "recall_at_5": 0.022222222222222223,
+        "recall_at_10": 0.026262626262626262,
+        "recall_at_25": 0.030303030303030304
+      },
+      "class_3": {
+        "n_molecules": 492,
+        "mrr_at_25": 0.010928004088131342,
+        "recall_at_1": 0.006097560975609756,
+        "recall_at_5": 0.016260162601626018,
+        "recall_at_10": 0.024390243902439025,
+        "recall_at_25": 0.034552845528455285
+      }
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "actual_official": {
+          "n_molecules": 250,
+          "mrr_at_25": 0.2023,
+          "recall_at_1": 0.188,
+          "recall_at_5": 0.216,
+          "recall_at_10": 0.236,
+          "recall_at_25": 0.236
+        },
+        "reconstructed_fast_key": {
+          "n_molecules": 250,
+          "mrr_at_25": 0.2023,
+          "recall_at_1": 0.188,
+          "recall_at_5": 0.216,
+          "recall_at_10": 0.236,
+          "recall_at_25": 0.236
+        },
+        "all_metrics_match": true
+      },
+      {
+        "fold": 1,
+        "actual_official": {
+          "n_molecules": 250,
+          "mrr_at_25": 0.1996888888888889,
+          "recall_at_1": 0.196,
+          "recall_at_5": 0.204,
+          "recall_at_10": 0.208,
+          "recall_at_25": 0.212
+        },
+        "reconstructed_fast_key": {
+          "n_molecules": 250,
+          "mrr_at_25": 0.1996888888888889,
+          "recall_at_1": 0.196,
+          "recall_at_5": 0.204,
+          "recall_at_10": 0.208,
+          "recall_at_25": 0.212
+        },
+        "all_metrics_match": true
+      },
+      {
+        "fold": 2,
+        "actual_official": {
+          "n_molecules": 250,
+          "mrr_at_25": 0.19422673992673992,
+          "recall_at_1": 0.176,
+          "recall_at_5": 0.22,
+          "recall_at_10": 0.224,
+          "recall_at_25": 0.236
+        },
+        "reconstructed_fast_key": {
+          "n_molecules": 250,
+          "mrr_at_25": 0.19422673992673992,
+          "recall_at_1": 0.176,
+          "recall_at_5": 0.22,
+          "recall_at_10": 0.224,
+          "recall_at_25": 0.236
+        },
+        "all_metrics_match": true
+      },
+      {
+        "fold": 3,
+        "actual_official": {
+          "n_molecules": 250,
+          "mrr_at_25": 0.21732739289695813,
+          "recall_at_1": 0.204,
+          "recall_at_5": 0.228,
+          "recall_at_10": 0.24,
+          "recall_at_25": 0.252
+        },
+        "reconstructed_fast_key": {
+          "n_molecules": 250,
+          "mrr_at_25": 0.21732739289695813,
+          "recall_at_1": 0.204,
+          "recall_at_5": 0.228,
+          "recall_at_10": 0.24,
+          "recall_at_25": 0.252
+        },
+        "all_metrics_match": true
+      },
+      {
+        "fold": 4,
+        "actual_official": {
+          "n_molecules": 250,
+          "mrr_at_25": 0.20119534161490682,
+          "recall_at_1": 0.192,
+          "recall_at_5": 0.216,
+          "recall_at_10": 0.22,
+          "recall_at_25": 0.232
+        },
+        "reconstructed_fast_key": {
+          "n_molecules": 250,
+          "mrr_at_25": 0.20119534161490682,
+          "recall_at_1": 0.192,
+          "recall_at_5": 0.216,
+          "recall_at_10": 0.22,
+          "recall_at_25": 0.232
+        },
+        "all_metrics_match": true
+      }
+    ]
+  },
+  "reconstructed_fast_key_control": {
+    "overall": {
+      "n_molecules": 1250,
+      "mrr_at_25": 0.20294767266549874,
+      "recall_at_1": 0.1912,
+      "recall_at_5": 0.2168,
+      "recall_at_10": 0.2256,
+      "recall_at_25": 0.2336
+    },
+    "by_class": {
+      "class_1": {
+        "n_molecules": 263,
+        "mrr_at_25": 0.9144949790387052,
+        "recall_at_1": 0.8783269961977186,
+        "recall_at_5": 0.9581749049429658,
+        "recall_at_10": 0.9771863117870723,
+        "recall_at_25": 0.9885931558935361
+      },
+      "class_2": {
+        "n_molecules": 495,
+        "mrr_at_25": 0.01574915824915825,
+        "recall_at_1": 0.010101010101010102,
+        "recall_at_5": 0.022222222222222223,
+        "recall_at_10": 0.026262626262626262,
+        "recall_at_25": 0.030303030303030304
+      },
+      "class_3": {
+        "n_molecules": 492,
+        "mrr_at_25": 0.010928004088131342,
+        "recall_at_1": 0.006097560975609756,
+        "recall_at_5": 0.016260162601626018,
+        "recall_at_10": 0.024390243902439025,
+        "recall_at_25": 0.034552845528455285
+      }
+    }
+  },
+  "actual_official_matches_historical_overall_and_classes": true,
+  "reconstructed_fast_matches_historical_overall_and_classes": true,
+  "actual_vs_reconstructed_fast_perfold_all_match": true,
+  "historical_fixed_perfold_metrics_available": false,
+  "historical_fixed_perfold_note": "The historical report stores only overall/classes for this control. Fold metrics and all1250 individual rank checks are compared against fast-key reranking of the same frozen candidates.",
+  "checks": {
+    "known_identity_unique_inputs": 28854,
+    "molecules": 1250,
+    "rank_mismatches": 0,
+    "invalid_candidate_occurrences": 0,
+    "rows_with_duplicate_official_keys": 0,
+    "stored_candidate_key_mismatch_occurrences": 2,
+    "fresh_actual_ast_unique_inputs": 41
+  },
+  "generated_boundary_key_truth_overlap": {
+    "generated_unique_cases": 2,
+    "old_artifact_keys_intersect_1250_truth_count": 0,
+    "new_actual_official_keys_intersect_1250_truth_count": 0,
+    "any_old_or_new_generated_boundary_key_in_truth": false
+  },
+  "previous_audit_covered_fixed_control": false,
+  "elapsed_seconds": 15.265109993997612,
+  "historical_report_and_main_four_variants_modified": false
+}

@@ -1,6 +1,6 @@
-# 当前状态：Stage 2 本地全量验证完成，Kaggle运行中
+# 当前状态：Stage 2 已正式提交，等待评分
 
-Status: **STAGE2_RUNNING**。更新：2026-12-04（Asia/Shanghai）。Stage1完成后已按`2.md`进入Stage2；真实五折MRR@25为0.186582 / 0.189781 / 0.193222 / 0.203751，297项测试通过，400分子本地离线推理约19分钟。Kaggle私有CPU/断网Notebook第二版正在实际运行，LB暂空。详细状态、消融及运行链接见[STAGE2_STATUS.md](STAGE2_STATUS.md)。
+Status: **STAGE2_SUBMITTED_SCORING_PENDING**。更新：2026-12-04（Asia/Shanghai）。Stage1完成后已按`2.md`进入Stage2；真实五折MRR@25为0.186582 / 0.189781 / 0.193222 / 0.203751，297项测试通过，400分子本地离线推理约19分钟。Kaggle私有CPU/断网Notebook第二版已成功完成（44.54分钟，全部10项断言通过），正式提交59318980等待隐藏评分，LB暂空。详细状态、消融及运行链接见[STAGE2_STATUS.md](STAGE2_STATUS.md)。
 
 **Stage1身份统计补充：**全277,566条官方直接Canonicalize审计发现旧辅助映射有2条差异；官方唯一键为274,195，原始键变化为4,467/277,566＝1.609346966%。旧历史274,193及4,469描述Enumerate/PickCanonical辅助命名空间。全量五折/原组别名隔离及跨fold核验通过，1250分子池完全不变；本次CV最终排名均经真实官方AST核对一致。见[完整复核](reports/stage2-20261204-full/stage1_literal_official_identity_audit.json)及[修复说明](reports/stage2-20261204-full/identity_boundary_remediation.json)。
 
@@ -38,7 +38,7 @@ ppm 算术核验覆盖全部元数据，其中 2,523,628 条可比较，15,980 �
 - [全量 EDA](reports/stage1_eda_report.md)、[规范化审计](reports/stage1-official-full-20261203/molecule_normalization_audit.json)、[ppm 核验](reports/stage1-official-full-20261203/adduct_ppm_crosscheck.json)。
 - [五折协议摘要](experiments/cv_protocol_summary.json)、[独立验证](reports/stage1-official-full-20261203/independent_validation.json)、[完整运行记录](experiments/stage1-official-full-20261203.json)、[源码与运行环境](reports/stage1-official-full-20261203/execution_provenance.json)。
 - [大文件清单及哈希](artifacts_manifest.json)。原始文件位于 `/workspace/kaggle/enveda-casmi-2026/data/`；映射与清洗索引位于 `/workspace/casmi26-artifacts/processed/`；五折的 30 个私有 Parquet 位于 `/workspace/casmi26-artifacts/cv_splits/`，均未入 Git。
-- 可见测试是官方占位数据，不能据此报告泛化成绩。CV/LB 模型分数保持空值；Stage 2 未启动。
+- 可见测试是官方占位数据，不能据此报告泛化成绩。在该Stage1运行结束时，CV/LB模型分数为空且Stage2尚未启动；之后进度以页首当前状态为准。
 - 当前未连接 AutoDL，GPU 自动关机守护仅做 mock 验证，未宣称实际平台停机或计费验证。CPU Cloud 不触发该守护。
 
 后续读取查询谱时只用观察字段，继续屏蔽结构标签和标签派生质量，新增外部候选后仍需应用各折 Class 3 黑名单。调用接口见 [README.md](README.md) 与 [CV 协议](docs/cv_protocol.md)。

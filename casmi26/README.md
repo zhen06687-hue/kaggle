@@ -1,6 +1,6 @@
 # CASMI26 molecule identification
 
-Stage 1 completed on full official data. Stage 2's real five-fold ablation and 400-molecule local offline replay are complete; the full literal-identity catalog/isolation audit also passed. Kaggle execution is being closed out. See [STATUS.md](STATUS.md), [Stage 2 status](STAGE2_STATUS.md) and the [full ablation report](reports/stage2-20261204-full/ablation_report.md) for measured results and their limits.
+Stage 1 completed on full official data. Stage 2's real five-fold ablation and 400-molecule local offline replay are complete; the full literal-identity catalog/isolation audit also passed. Kaggle CPU/Internet-off execution passed in 44.54 minutes; competition submission 59318980 is awaiting scoring. See [STATUS.md](STATUS.md), [Stage 2 status](STAGE2_STATUS.md) and the [full ablation report](reports/stage2-20261204-full/ablation_report.md) for measured results and their limits.
 
 ## Setup and execution
 

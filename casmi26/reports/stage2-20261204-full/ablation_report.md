@@ -15,7 +15,7 @@
 
 ## 协议与产物
 
-每个报告fold的参数只用其他fold Class 1调优，调参参考为outer/inner交集再剔除整个outer验证分子集合。Analog权重固定0.7。外层实际检索保留Stage 1政策允许的独立Class 1参考。另有固定默认权重控制结果，见JSON。
+每个报告fold的参数只用其他fold Class 1调优，调参参考为outer/inner交集再剔除整个outer验证分子集合。Analog权重固定0.7。外层实际检索保留Stage 1政策允许的独立Class 1参考。另有固定默认权重控制结果（MRR 0.202947673），其1,250逐分子排名及总体/Class/fold也已由真实官方AST独立核对，全部一致，见`fixed_control_official_conformance.json`。
 
 在1,022个分子生成了8,505个候选；18个Class 3真值被反应生成，16个进入Top25。已命中的20个Class 3产物实例均从允许父体成功重放；这些Class是人为留出的代理，不宣称真实世界PubChem中不存在该结构。NP先验是明确标注的未训练化学启发分。
 
@@ -23,6 +23,6 @@
 
 本地400分子推理已在进程级禁止网络、只读输入包、固定本地wheels及fresh Python环境下完成，约19分钟。原推理包生成时尚未切换最终identity模块；同一9944个候选已用新literal decoder重新通过10项断言。最终Kaggle运行将使用修补后的包。
 
-Kaggle资产与Notebook当前私有，Python3.13第二版CPU/断网运行正在进行。比赛提交尚未确认完成；`leaderboard_log.csv`的LB列保持空值。
+Kaggle资产与Notebook当前私有，Python3.13第二版CPU/断网运行已COMPLETE（Notebook 44.54分钟，10项断言通过）。比赛代码提交59318980已接受，待隐藏重跑评分；`leaderboard_log.csv`的LB列保持空值。
 
 详见`stage2_cv_results.json`、`metric_conformance.json`、`offline_literal_submission_validation.json`及生产`configs/stage2.json`。

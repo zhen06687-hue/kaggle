@@ -1,0 +1,11 @@
+{
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "kernel": "zgs6666/casmi26-stage-2-entropy-and-analog-baseline",
+  "kernel_version": 2,
+  "requested_at_utc": "2026-12-03T21:40:14.866364+00:00",
+  "ref": 59318980,
+  "message": "",
+  "description": "Stage2 entropy multi plus analog; literal identity; private offline CP313 v2",
+  "visible_output_sha256": "77bd1cec8546fe20925cca6603e6f87ca2be2efdf454f793dda93ce0a0ef4fc2",
+  "hidden_rerun_public_score": null
+}

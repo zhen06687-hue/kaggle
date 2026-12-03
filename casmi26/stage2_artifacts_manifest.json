@@ -89,5 +89,14 @@
     ]
   },
   "raw_inputs_and_stage1_cv": "See artifacts_manifest.json; existing raw inputs, processed artifacts and 30 private fold files remain unchanged.",
-  "test_predictions": "Private local output directories and private Kaggle notebook only; no cached predictions are included in the runtime bundle."
+  "test_predictions": "Private local output directories and private Kaggle notebook only; no cached predictions are included in the runtime bundle.",
+  "private_kaggle_visible_output": {
+    "path": "/workspace/scratch/casmi-kaggle-v2-fast-output/submission.csv",
+    "size_bytes": 398099,
+    "sha256": "77bd1cec8546fe20925cca6603e6f87ca2be2efdf454f793dda93ce0a0ef4fc2",
+    "molecules": 400,
+    "candidates": 9944,
+    "runtime_notebook_version": 2,
+    "scope": "Visible current test only; competition hidden replacement inference is separate."
+  }
 }

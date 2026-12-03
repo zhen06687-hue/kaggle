@@ -1,5 +1,5 @@
 {
-  "status": "LOCAL_VALIDATION_AND_CATALOG_AUDIT_COMPLETED_KAGGLE_RUNNING",
+  "status": "KAGGLE_NOTEBOOK_COMPLETED_COMPETITION_SUBMISSION_SCORING_PENDING",
   "recorded_at_utc": "2026-12-03T20:57:53.300827+00:00",
   "source_checkpoint_git_commit": "ad31a75120cb276ef78d84eb021a2138914cd913",
   "uncommitted_source_changes_at_bundle_build": true,
@@ -40,7 +40,13 @@
     "feature_cache_write_span_seconds": 1777.193282842636,
     "heavy_workers_max_after_recovery": 2,
     "initial_failure": "Five concurrent full-library workers exceeded the 16 GiB memory budget; one exited with SIGKILL. Bounded two-worker recovery reused atomic per-molecule caches; all 1250 completed.",
-    "independent_official_ast_scoring": "All 5000 final prediction rows preserve every reported rank, fold/Class/overall score; original auxiliary identity failure retained separately."
+    "independent_official_ast_scoring": "All 5000 final prediction rows preserve every reported rank, fold/Class/overall score; original auxiliary identity failure retained separately.",
+    "fixed_default_control_official_validation": {
+      "report": "fixed_control_official_conformance.json",
+      "molecules": 1250,
+      "rank_mismatches": 0,
+      "actual_official_mrr_at_25": 0.20294767266549874
+    }
   },
   "tests": {
     "full_suite": {
@@ -91,7 +97,13 @@
     "runtime_dataset_version_number_verified_before_push": 5,
     "requested_enable_internet": false,
     "requested_enable_gpu": false,
-    "requested_is_private": true
+    "requested_is_private": true,
+    "actual_status": "COMPLETE",
+    "actual_notebook_elapsed_seconds": 2672.4968738019998,
+    "actual_inference_elapsed_seconds": 2607.823299193,
+    "all_10_submission_assertions_passed": true,
+    "actual_visible_csv_sha256": "77bd1cec8546fe20925cca6603e6f87ca2be2efdf454f793dda93ce0a0ef4fc2",
+    "visible_csv_exactly_matches_independent_local_replay": true
   },
   "licenses": {
     "original_source": "MIT",
@@ -121,5 +133,13 @@
     "updated_future_coordinator_sha256": "85ef2ffb15f4ecb609ca86ed8b79c54faeab8c0e4bce303e70c7b23f3c89f763",
     "past_experiment_not_rewritten": true,
     "independent_official_ast_check_is_evidence_for_past_experiment": true
+  },
+  "actual_competition_submission": {
+    "ref": 59318980,
+    "kernel_version": 2,
+    "status": "PENDING",
+    "public_score": null,
+    "record": "kaggle_competition_submission.json",
+    "result": "kaggle_competition_result.json"
   }
 }

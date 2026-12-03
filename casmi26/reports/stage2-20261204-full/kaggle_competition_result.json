@@ -1,0 +1,16 @@
+{
+  "ref": 59318980,
+  "status": "PENDING",
+  "public_score": "",
+  "private_score": "",
+  "error_description": "",
+  "date": "2026-12-03 21:40:13.820000",
+  "description": "Stage2 entropy multi plus analog; literal identity; private offline CP313 v2",
+  "file_name": "submission.csv",
+  "url": "/code/zgs6666/casmi26-stage-2-entropy-and-analog-baseline?scriptVersionId=377814485",
+  "phase": "submission",
+  "kernel": "zgs6666/casmi26-stage-2-entropy-and-analog-baseline/2",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "source": "Actual authenticated Kaggle competition submissions API",
+  "observed_at_utc": "2026-12-03T21:42:16.139317+00:00"
+}

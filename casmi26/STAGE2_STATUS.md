@@ -1,6 +1,6 @@
 # Stage 2 执行状态
 
-Status: **STAGE2_RUNNING**。更新：2026-12-04（Asia/Shanghai）。本地实现、真实全量CV、完整结构身份审计与400分子离线验证已完成；正在等待Kaggle第二版实际运行，随后提交比赛。
+Status: **STAGE2_SUBMITTED_SCORING_PENDING**。更新：2026-12-04（Asia/Shanghai）。真实全量CV、完整身份审计、本地及Kaggle断网运行均完成；正式代码提交已获接受，等待隐藏重跑与评分。
 
 已实现多谱质量三角定位、加权谱图熵/中性丢失/sqrt cosine、平移检索、68条真实SMARTS规则、候选融合和离线Notebook。最终全套 **297 passed，0 skipped**，包含SHA固定的真实官方评分Notebook对照；另有7项独立SQLite断点恢复检查。
 
@@ -33,6 +33,6 @@ Stage1冻结的`Enumerate/PickCanonical`辅助键不保证等价于直接`Canoni
 
 400分子/1,213谱的本地Notebook离线重放实际完成约19分钟，Python进程级网络阻断、只读输入包、本地wheels和fresh解释器依赖检查均通过。该次推理包生成于最终identity修补之前，同一9,944候选随后用literal decoder通过全部10项断言，详见[验证报告](reports/stage2-20261204-full/offline_literal_submission_validation.json)。未把本地进程级网络限制冒充OS网络隔离。
 
-Kaggle私有Notebook为[CASMI26 Stage 2 Entropy and Analog Baseline](https://www.kaggle.com/code/zgs6666/casmi26-stage-2-entropy-and-analog-baseline)。首版被Python版本断言正确阻止：平台为3.13、本地轮子为3.12。已上传匹配3.13的8个固定依赖轮子，第二版CPU/Internet off运行中；实际比赛提交和LB尚未确认，`leaderboard_log.csv`对应列保持空值。参见[运行与测试溯源](reports/stage2-20261204-full/execution_provenance.json)。
+Kaggle私有Notebook为[CASMI26 Stage 2 Entropy and Analog Baseline](https://www.kaggle.com/code/zgs6666/casmi26-stage-2-entropy-and-analog-baseline)。首版被Python版本断言正确阻止：平台为3.13、本地轮子为3.12。已上传匹配3.13的8个固定依赖轮子，第二版CPU/Internet off实际运行已COMPLETE：400分子、1,213谱、9,944候选，推理2,607.82秒、Notebook 2,672.50秒（44.54分钟），10项断言及fresh依赖检查全部通过，CSV SHA与本地独立运行一致。比赛提交 **59318980** 已接受，当前PENDING；LB待平台实际返回，`leaderboard_log.csv`对应列保持空值。参见[运行与测试溯源](reports/stage2-20261204-full/execution_provenance.json)。
 
 本轮只用CPU，未启动AutoDL GPU，也没有声称实际AutoDL停机/停费验证。未使用专有NIST库或衍生权重；NP先验明确为未训练化学启发分。

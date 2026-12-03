@@ -1,0 +1,407 @@
+{
+  "status": "STAGE2_SMOKE_COMPLETED",
+  "run_id": "stage2-20261204-smoke-final",
+  "date_asia_shanghai": "2026-12-04",
+  "synthetic": false,
+  "smoke": true,
+  "molecules": 30,
+  "query_spectra": 175,
+  "elapsed_seconds": 20.913683020000462,
+  "protocol": "Nested reference isolation: outer and inner reference masks/candidate sets intersect for every tuning query, then all outer validation molecules (including Class 1 references) are removed. Only other-fold Class 1 labels tune exact fusion. Outer scoring still permits its independent Class 1 references under Stage 1 policy.",
+  "nested_protocol_version": 2,
+  "generated_candidates_policy": "All parents/reference/database candidates follow the Stage 1 masks. Fixed-rule products are de novo predictions; no held-out label/blocklist is consulted to generate or remove predictions.",
+  "np_prior": "Explicit untrained structure-only chemistry heuristic; no proprietary model.",
+  "cv_assertions_from_stage1": true,
+  "stage1_summary_sha256": "8928f0672fbb809b488e75900711666cac272a2f4a6882512c167d19f3e669f3",
+  "tuning": {
+    "0": {
+      "class1_molecules": 8,
+      "trials": 8,
+      "tuning_mrr_at_25": 0.8888888888888888,
+      "params": {
+        "entropy": 0.49963209507789,
+        "loss": 0.760571445127933,
+        "cosine": 0.58827521403101,
+        "instrument": 0.08979877262955549,
+        "adduct": 0.031203728088487304,
+        "energy": 0.015599452033620266,
+        "max_aggregation": 0.04646688973455957
+      },
+      "note": "Tuning objective only; never report as a held-out validation score.",
+      "excluded_reporting_fold": 0,
+      "outer_and_inner_reference_and_candidate_intersections": true,
+      "all_outer_validation_molecules_absent_from_tuning_references": true
+    },
+    "1": {
+      "class1_molecules": 8,
+      "trials": 8,
+      "tuning_mrr_at_25": 0.8875,
+      "params": {
+        "entropy": 0.6329297698267231,
+        "loss": 0.02321105953948832,
+        "cosine": 0.5896611540614235,
+        "instrument": 0.05924250276465087,
+        "adduct": 0.1604094237257333,
+        "energy": 0.02544211258598793,
+        "max_aggregation": 0.04550794932092144
+      },
+      "note": "Tuning objective only; never report as a held-out validation score.",
+      "excluded_reporting_fold": 1,
+      "outer_and_inner_reference_and_candidate_intersections": true,
+      "all_outer_validation_molecules_absent_from_tuning_references": true
+    },
+    "2": {
+      "class1_molecules": 8,
+      "trials": 8,
+      "tuning_mrr_at_25": 0.8888888888888888,
+      "params": {
+        "entropy": 0.9926581447846254,
+        "loss": 0.6440137604643619,
+        "cosine": 0.3081581705159737,
+        "instrument": 0.07736061384327592,
+        "adduct": 0.011779784274415485,
+        "energy": 0.07110956862030286,
+        "max_aggregation": 0.0580062507181089
+      },
+      "note": "Tuning objective only; never report as a held-out validation score.",
+      "excluded_reporting_fold": 2,
+      "outer_and_inner_reference_and_candidate_intersections": true,
+      "all_outer_validation_molecules_absent_from_tuning_references": true
+    },
+    "3": {
+      "class1_molecules": 8,
+      "trials": 8,
+      "tuning_mrr_at_25": 0.890625,
+      "params": {
+        "entropy": 0.9912092107804802,
+        "loss": 0.43963578147578036,
+        "cosine": 0.23234336854449966,
+        "instrument": 0.011593434911875904,
+        "adduct": 0.08889389919436062,
+        "energy": 0.04728079697554854,
+        "max_aggregation": 0.0388176007251567
+      },
+      "note": "Tuning objective only; never report as a held-out validation score.",
+      "excluded_reporting_fold": 3,
+      "outer_and_inner_reference_and_candidate_intersections": true,
+      "all_outer_validation_molecules_absent_from_tuning_references": true
+    },
+    "4": {
+      "class1_molecules": 8,
+      "trials": 8,
+      "tuning_mrr_at_25": 1.0,
+      "params": {
+        "entropy": 0.8270658806446005,
+        "loss": 0.5078669648421842,
+        "cosine": 0.20674404229744164,
+        "instrument": 0.11371137969747265,
+        "adduct": 0.06261538712633596,
+        "energy": 0.09372373574883976,
+        "max_aggregation": 0.03429235868181113
+      },
+      "note": "Tuning objective only; never report as a held-out validation score.",
+      "excluded_reporting_fold": 4,
+      "outer_and_inner_reference_and_candidate_intersections": true,
+      "all_outer_validation_molecules_absent_from_tuning_references": true
+    }
+  },
+  "optuna_trials_per_fold": 8,
+  "ablations": {
+    "cosine_single": {
+      "overall": {
+        "n_molecules": 30,
+        "mrr_at_25": 0.3333333333333333,
+        "recall_at_1": 0.3333333333333333,
+        "recall_at_25": 0.3333333333333333
+      },
+      "by_class": {
+        "class_1": {
+          "n_molecules": 10,
+          "mrr_at_25": 1.0,
+          "recall_at_1": 1.0,
+          "recall_at_25": 1.0
+        },
+        "class_2": {
+          "n_molecules": 10,
+          "mrr_at_25": 0.0,
+          "recall_at_1": 0.0,
+          "recall_at_25": 0.0
+        },
+        "class_3": {
+          "n_molecules": 10,
+          "mrr_at_25": 0.0,
+          "recall_at_1": 0.0,
+          "recall_at_25": 0.0
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 1,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 2,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 3,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 4,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        }
+      ]
+    },
+    "entropy_single": {
+      "overall": {
+        "n_molecules": 30,
+        "mrr_at_25": 0.3333333333333333,
+        "recall_at_1": 0.3333333333333333,
+        "recall_at_25": 0.3333333333333333
+      },
+      "by_class": {
+        "class_1": {
+          "n_molecules": 10,
+          "mrr_at_25": 1.0,
+          "recall_at_1": 1.0,
+          "recall_at_25": 1.0
+        },
+        "class_2": {
+          "n_molecules": 10,
+          "mrr_at_25": 0.0,
+          "recall_at_1": 0.0,
+          "recall_at_25": 0.0
+        },
+        "class_3": {
+          "n_molecules": 10,
+          "mrr_at_25": 0.0,
+          "recall_at_1": 0.0,
+          "recall_at_25": 0.0
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 1,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 2,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 3,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 4,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        }
+      ]
+    },
+    "entropy_multi": {
+      "overall": {
+        "n_molecules": 30,
+        "mrr_at_25": 0.3037037037037037,
+        "recall_at_1": 0.3,
+        "recall_at_25": 0.3333333333333333
+      },
+      "by_class": {
+        "class_1": {
+          "n_molecules": 10,
+          "mrr_at_25": 0.9111111111111111,
+          "recall_at_1": 0.9,
+          "recall_at_25": 1.0
+        },
+        "class_2": {
+          "n_molecules": 10,
+          "mrr_at_25": 0.0,
+          "recall_at_1": 0.0,
+          "recall_at_25": 0.0
+        },
+        "class_3": {
+          "n_molecules": 10,
+          "mrr_at_25": 0.0,
+          "recall_at_1": 0.0,
+          "recall_at_25": 0.0
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 1,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 2,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 3,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 4,
+          "n_molecules": 6,
+          "mrr_at_25": 0.1851851851851852,
+          "recall_at_1": 0.16666666666666666,
+          "recall_at_25": 0.3333333333333333
+        }
+      ]
+    },
+    "entropy_multi_analog": {
+      "overall": {
+        "n_molecules": 30,
+        "mrr_at_25": 0.27037037037037037,
+        "recall_at_1": 0.26666666666666666,
+        "recall_at_25": 0.3
+      },
+      "by_class": {
+        "class_1": {
+          "n_molecules": 10,
+          "mrr_at_25": 0.8111111111111111,
+          "recall_at_1": 0.8,
+          "recall_at_25": 0.9
+        },
+        "class_2": {
+          "n_molecules": 10,
+          "mrr_at_25": 0.0,
+          "recall_at_1": 0.0,
+          "recall_at_25": 0.0
+        },
+        "class_3": {
+          "n_molecules": 10,
+          "mrr_at_25": 0.0,
+          "recall_at_1": 0.0,
+          "recall_at_25": 0.0
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 1,
+          "n_molecules": 6,
+          "mrr_at_25": 0.16666666666666666,
+          "recall_at_1": 0.16666666666666666,
+          "recall_at_25": 0.16666666666666666
+        },
+        {
+          "fold": 2,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 3,
+          "n_molecules": 6,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        {
+          "fold": 4,
+          "n_molecules": 6,
+          "mrr_at_25": 0.1851851851851852,
+          "recall_at_1": 0.16666666666666666,
+          "recall_at_25": 0.3333333333333333
+        }
+      ]
+    }
+  },
+  "leaderboard_score": null,
+  "evaluation_source_sha256": "3b5c0043614b08d29db4a897dfc9a472b1d3f984016350a030fce9ad7c2c5ea4",
+  "notes": "Local novelty proxy scores do not establish a public LB target or hidden-set performance. No external NIST assets used.",
+  "fixed_default_weights_control": {
+    "overall": {
+      "n_molecules": 30,
+      "mrr_at_25": 0.2688888888888889,
+      "recall_at_1": 0.26666666666666666,
+      "recall_at_25": 0.3
+    },
+    "by_class": {
+      "class_1": {
+        "n_molecules": 10,
+        "mrr_at_25": 0.8066666666666666,
+        "recall_at_1": 0.8,
+        "recall_at_25": 0.9
+      },
+      "class_2": {
+        "n_molecules": 10,
+        "mrr_at_25": 0.0,
+        "recall_at_1": 0.0,
+        "recall_at_25": 0.0
+      },
+      "class_3": {
+        "n_molecules": 10,
+        "mrr_at_25": 0.0,
+        "recall_at_1": 0.0,
+        "recall_at_25": 0.0
+      }
+    }
+  },
+  "candidate_diagnostics": {
+    "molecules_with_generated_candidates": 24,
+    "generated_candidates_total": 259,
+    "constant_fallback_molecules": 0
+  }
+}

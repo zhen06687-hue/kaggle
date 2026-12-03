@@ -1,0 +1,198 @@
+{
+  "status": "PASS",
+  "run_id": "stage2-20261204-smoke-final",
+  "molecules": 30,
+  "variants": {
+    "cosine_single": {
+      "official_smiles_scoring": {
+        "overall": {
+          "n_molecules": 30,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_5": 0.3333333333333333,
+          "recall_at_10": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        "by_class": {
+          "class_1": {
+            "n_molecules": 10,
+            "mrr_at_25": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_25": 1.0
+          },
+          "class_2": {
+            "n_molecules": 10,
+            "mrr_at_25": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_25": 0.0
+          },
+          "class_3": {
+            "n_molecules": 10,
+            "mrr_at_25": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_25": 0.0
+          }
+        }
+      },
+      "key_based_vs_smiles_rank_mismatches": 0,
+      "reported_metric_comparisons": 36,
+      "all_reported_overall_class_and_fold_metrics_match": true
+    },
+    "entropy_single": {
+      "official_smiles_scoring": {
+        "overall": {
+          "n_molecules": 30,
+          "mrr_at_25": 0.3333333333333333,
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_5": 0.3333333333333333,
+          "recall_at_10": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        "by_class": {
+          "class_1": {
+            "n_molecules": 10,
+            "mrr_at_25": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_25": 1.0
+          },
+          "class_2": {
+            "n_molecules": 10,
+            "mrr_at_25": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_25": 0.0
+          },
+          "class_3": {
+            "n_molecules": 10,
+            "mrr_at_25": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_25": 0.0
+          }
+        }
+      },
+      "key_based_vs_smiles_rank_mismatches": 0,
+      "reported_metric_comparisons": 36,
+      "all_reported_overall_class_and_fold_metrics_match": true
+    },
+    "entropy_multi": {
+      "official_smiles_scoring": {
+        "overall": {
+          "n_molecules": 30,
+          "mrr_at_25": 0.3037037037037037,
+          "recall_at_1": 0.3,
+          "recall_at_5": 0.3,
+          "recall_at_10": 0.3333333333333333,
+          "recall_at_25": 0.3333333333333333
+        },
+        "by_class": {
+          "class_1": {
+            "n_molecules": 10,
+            "mrr_at_25": 0.9111111111111111,
+            "recall_at_1": 0.9,
+            "recall_at_5": 0.9,
+            "recall_at_10": 1.0,
+            "recall_at_25": 1.0
+          },
+          "class_2": {
+            "n_molecules": 10,
+            "mrr_at_25": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_25": 0.0
+          },
+          "class_3": {
+            "n_molecules": 10,
+            "mrr_at_25": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_25": 0.0
+          }
+        }
+      },
+      "key_based_vs_smiles_rank_mismatches": 0,
+      "reported_metric_comparisons": 36,
+      "all_reported_overall_class_and_fold_metrics_match": true
+    },
+    "entropy_multi_analog": {
+      "official_smiles_scoring": {
+        "overall": {
+          "n_molecules": 30,
+          "mrr_at_25": 0.27037037037037037,
+          "recall_at_1": 0.26666666666666666,
+          "recall_at_5": 0.26666666666666666,
+          "recall_at_10": 0.3,
+          "recall_at_25": 0.3
+        },
+        "by_class": {
+          "class_1": {
+            "n_molecules": 10,
+            "mrr_at_25": 0.8111111111111111,
+            "recall_at_1": 0.8,
+            "recall_at_5": 0.8,
+            "recall_at_10": 0.9,
+            "recall_at_25": 0.9
+          },
+          "class_2": {
+            "n_molecules": 10,
+            "mrr_at_25": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_25": 0.0
+          },
+          "class_3": {
+            "n_molecules": 10,
+            "mrr_at_25": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_25": 0.0
+          }
+        }
+      },
+      "key_based_vs_smiles_rank_mismatches": 0,
+      "reported_metric_comparisons": 36,
+      "all_reported_overall_class_and_fold_metrics_match": true
+    }
+  },
+  "evaluation": "rank_feature_candidates actual SMILES rescored through src.evaluation.metrics.compute_mrr_at_25; stereo removed before official-default tautomer canonicalization under pinned RDKit.",
+  "source_result_sha256": "c5f664880fc3efe54cd8a0a28ef45ffb52fc6710773fd8debb43434f82a0a92b",
+  "fold_config_sha256": "66f8865d88c2e9683ca37871b3002b67b984e20c4ecf49b4f5fbd911499a90e9",
+  "feature_cache_content_sha256_ordered_by_fold_and_private_filename": "c61a68f42ca8979dcbbb96f5ea0c903116d04e214bee20f70897b16a89ff4b33",
+  "contains_query_identifiers_or_structures": false,
+  "identity_checks": {
+    "ground_truth_rows": 30,
+    "ground_truth_stored_key_mismatches": 0,
+    "ranked_candidate_occurrences": 2637,
+    "ranked_candidate_invalid_smiles": 0,
+    "ranked_candidate_stored_key_mismatches": 0,
+    "key_vs_smiles_rank_mismatches": 0,
+    "generated_candidate_occurrences": 259,
+    "generated_parents_without_any_allowed_reference_row": 0,
+    "generated_parent_identity_equals_class3_truth": 0
+  },
+  "class3_generated_prediction_audit": {
+    "molecules_checked": 10,
+    "truth_present_in_candidate_database": 0,
+    "truth_has_allowed_reference_spectrum": 0,
+    "molecules_with_truth_among_all_generated_products": 0,
+    "molecules_with_truth_in_final_top25": 0,
+    "truth_product_occurrences_checked": 0,
+    "truth_product_occurrences_reproduced_from_allowed_parent": 0,
+    "replay_status": "NOT_EXERCISED_NO_CLASS3_HITS"
+  },
+  "class3_interpretation": "A fixed-rule product may equal a held-out Class 3 identity without database leakage: only allowed reference parents and predeclared reaction rules generate it. This audit checks parent reference membership, absence of Class 3 truth from reference/database, and replays successful generated products without passing query labels or truth mass to enumeration. Presence among all generated candidates and presence in final top25 are reported separately; no success is inferred if the observed count is zero."
+}

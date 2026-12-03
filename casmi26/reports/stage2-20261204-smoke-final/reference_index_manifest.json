@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "created_at_utc": "2026-12-03T19:14:37.027500+00:00",
+  "inputs": {
+    "raw_train": {
+      "path": "/workspace/kaggle/enveda-casmi-2026/data/train.parquet",
+      "size_bytes": 3033286496,
+      "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+    },
+    "clean_meta": {
+      "path": "/workspace/casmi26-artifacts/processed/clean_train_meta.parquet",
+      "size_bytes": 164026175,
+      "sha256": "d8f6fc105a7159f4bd956e9852d2ad4d6d8cd495dfa13543e5d785d37fd46c40"
+    }
+  },
+  "options": {
+    "top_k": 128,
+    "intensity_floor": 0.0001,
+    "max_rows": null,
+    "peak_storage_dtype": "float32",
+    "mass_storage_dtype": "float64",
+    "entropy_log_base": "e",
+    "entropy_weighting": "S<3: p**(0.25+0.25*S), renormalized"
+  },
+  "counts": {
+    "raw_rows": 2539608,
+    "considered_raw_rows": 2539608,
+    "eligible_clean_rows": 2418827,
+    "indexed_spectra": 2418827,
+    "indexed_peaks": 145467009
+  },
+  "arrays": {
+    "mz.npy": {
+      "dtype": "float32",
+      "shape": [
+        145467009
+      ]
+    },
+    "intensity.npy": {
+      "dtype": "float32",
+      "shape": [
+        145467009
+      ]
+    },
+    "entropy_intensity.npy": {
+      "dtype": "float32",
+      "shape": [
+        145467009
+      ]
+    },
+    "offsets.npy": {
+      "dtype": "int64",
+      "shape": [
+        2418828
+      ]
+    },
+    "row_id_to_index.npy": {
+      "dtype": "int64",
+      "shape": [
+        2539608
+      ]
+    },
+    "mass_order.npy": {
+      "dtype": "int64",
+      "shape": [
+        2418827
+      ]
+    },
+    "sorted_masses.npy": {
+      "dtype": "float64",
+      "shape": [
+        2418827
+      ]
+    }
+  },
+  "metadata_columns": {
+    "row_id": "int64",
+    "tautomer_inchikey14": "string",
+    "normalized_smiles": "string",
+    "exact_neutral_mass": "double",
+    "ingest_lib": "string",
+    "instrument_type": "string",
+    "adduct": "string",
+    "collision_energy_ev": "list<element: double>",
+    "precursor_mz": "double",
+    "ionization_mode": "string",
+    "base_peak_intensity": "double"
+  },
+  "reference_policy": "Runtime searches must apply permitted reference row IDs before scoring; labels in this index are reference-only.",
+  "elapsed_seconds": 128.2394131040055,
+  "files": [
+    {
+      "name": "entropy_intensity.npy",
+      "size_bytes": 581868164,
+      "sha256": "0a68af6679f282c8956757ca3c7f65c541d510dca0172d7646a3983302c73724"
+    },
+    {
+      "name": "intensity.npy",
+      "size_bytes": 581868164,
+      "sha256": "853326c68c3e59da49f1123125ce6ca9c4bcc26f5f3585bec8a97cb4ad0ffdc8"
+    },
+    {
+      "name": "mass_order.npy",
+      "size_bytes": 19350744,
+      "sha256": "1212af54c0a512ce358f2c4dc6a9270315ee6f0797a975eba5b50c3c53ce7c8d"
+    },
+    {
+      "name": "metadata.parquet",
+      "size_bytes": 31600158,
+      "sha256": "7211507182e842ff8bb80c29fc08eab90b3b5e6cb4e47b615a573de6bf5d3b15"
+    },
+    {
+      "name": "mz.npy",
+      "size_bytes": 581868164,
+      "sha256": "63f55c610fcd0798a149ca4adf146058451b41bef950a29b2a2000fb1932b696"
+    },
+    {
+      "name": "offsets.npy",
+      "size_bytes": 19350752,
+      "sha256": "141f8bbb04d6cd2e40a72a68ac16b82ef463b106a99d0a362b5e9bd24e58b34f"
+    },
+    {
+      "name": "row_id_to_index.npy",
+      "size_bytes": 20316992,
+      "sha256": "527928ea097115fc1bc8c934036c1f1e03360da896b71bd01097ca98c7efc3a4"
+    },
+    {
+      "name": "sorted_masses.npy",
+      "size_bytes": 19350744,
+      "sha256": "1aaf005a29d3a372fdc005b5c23829a12ea72515588f0fdf9e26560285d13936"
+    }
+  ]
+}

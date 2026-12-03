@@ -70,3 +70,5 @@ Full data outputs:
 See [metric compatibility](docs/metric_compatibility.md) and [CV protocol](docs/cv_protocol.md). The input specification [stage1_request.md](docs/stage1_request.md) is archived as the user's requested plan; its claimed credentials, fixed row count, 1.82% mismatch and "12 plus 8" training columns were not accepted as measured facts. The actual schema determines ingestion. Local Classes 2/3 are controlled holdouts, not proof of actual PubChem membership/novelty.
 
 No proprietary NIST libraries or NIST-derived weights are used. Stage 1 uses only official competition inputs when authenticated and explicitly synthetic unit/integration fixtures.
+
+Stage 2 的当前工作见 [Stage 2 执行状态](STAGE2_STATUS.md)；原 Stage 1 的完整数据与CV产物保持不变。

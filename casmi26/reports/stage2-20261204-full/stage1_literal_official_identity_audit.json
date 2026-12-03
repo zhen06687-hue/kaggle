@@ -1026,5 +1026,61 @@
     "audit_script": "368814ee9b7ee6f7faa8dc437612f809cdcc127ea290ccce34d16a5a18e596f0"
   },
   "external_cache_crosscheck_pass": true,
-  "elapsed_seconds": 15.707813588996942
+  "elapsed_seconds": 15.707813588996942,
+  "future_migration_impact": {
+    "original_mapping_rows": 2,
+    "clean_metadata_rows_with_affected_original_smiles": 41,
+    "eligible_clean_rows_with_affected_original_smiles": 41,
+    "frozen_index_metadata_rows_with_affected_original_smiles": 41,
+    "affected_metadata_row_counts_by_source": {
+      "gnps": 4,
+      "massbank": 23,
+      "mona": 1,
+      "riken": 13
+    },
+    "affected_clean_metadata_row_counts_by_source": {
+      "gnps": 4,
+      "massbank": 23,
+      "mona": 1,
+      "riken": 13
+    },
+    "old_candidate_representatives_direct_row_impact": [
+      {
+        "fold": 0,
+        "directly_affected_candidate_representative_rows": 1
+      },
+      {
+        "fold": 1,
+        "directly_affected_candidate_representative_rows": 1
+      },
+      {
+        "fold": 2,
+        "directly_affected_candidate_representative_rows": 1
+      },
+      {
+        "fold": 3,
+        "directly_affected_candidate_representative_rows": 1
+      },
+      {
+        "fold": 4,
+        "directly_affected_candidate_representative_rows": 1
+      }
+    ],
+    "migration_join_policy": "Join the literal identity map by each original normalized_smiles. Do not globally replace an old key: each affected old group splits, and unchanged aliases must retain their own literal identity.",
+    "candidate_pool_migration_caveat": "Rebuild unique candidate structures from eligible metadata after rekeying, rather than merely patching old representative rows; a split may create an additional candidate identity even when the previously chosen representative string is unchanged.",
+    "frozen_index_metadata_sha256": "7211507182e842ff8bb80c29fc08eab90b3b5e6cb4e47b615a573de6bf5d3b15"
+  },
+  "timing_provenance": {
+    "completed_resumable_key_acquisition_elapsed_seconds": 833.3,
+    "completed_resumable_run_including_initial_postprocessing_elapsed_seconds": 842.9863717300032,
+    "completed_resumable_run_elapsed_source": "Observed terminal completion of session67680, tool output chunk0fd386.",
+    "final_strict_postprocessing_replay_elapsed_seconds": 15.707813588996942,
+    "final_strict_replay_key_checkpoint_elapsed_seconds": 1.2,
+    "new_canonicalizations_in_final_strict_replay": 0,
+    "prior_recovered_zero_difference_prefix_actual_elapsed_seconds": 204.3,
+    "prior_interrupted_run_last_observed_elapsed_seconds": 481.8,
+    "prior_interrupted_run_full_elapsed_seconds": null,
+    "caveat": "The resumed 842.99-second run restores 190000 previously executed prefix results and freshly computes87566. The final15.71-second strict pass performs zero new canonicalizations. Do not report1.2seconds checkpoint replay as total277566-molecule computation time; the interrupted process full wallclock is unknown.",
+    "resumable_audit_script_sha256": "368814ee9b7ee6f7faa8dc437612f809cdcc127ea290ccce34d16a5a18e596f0"
+  }
 }

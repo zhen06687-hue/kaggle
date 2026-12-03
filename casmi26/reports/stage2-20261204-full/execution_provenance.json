@@ -109,7 +109,11 @@
     "restored_prior_verified_prefix_rows": 190000,
     "fresh_recomputed_suffix_rows": 87566,
     "fresh_recompute_checkpoint_span_seconds": 833.3,
-    "note": "Final report elapsed_seconds measures checkpoint-hit postprocessing, not the previous whole canonicalization run."
+    "note": "Final report elapsed_seconds measures checkpoint-hit postprocessing, not the previous whole canonicalization run.",
+    "main_resumable_run_seconds": 842.986,
+    "final_strict_checkpoint_postprocessing_seconds": 15.708,
+    "original_verified_prefix_execution_seconds": 204.3,
+    "affected_clean_index_rows": 41
   },
   "source_scoring_remediation": {
     "executed_coordinator_archive": "evaluation_source_used.py",

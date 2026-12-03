@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "run_id": "stage2-20261204-full",
+  "storage_root": "/workspace/casmi26-artifacts",
+  "autodl_persistent_disk": false,
+  "gpu_used": false,
+  "public_git_contains_binary_assets": false,
+  "reference_index": {
+    "path": "/workspace/casmi26-artifacts/stage2/index",
+    "manifest_sha256": "8c947b24ab959963514ec83caf784d498651ff6a35e719c18a197d641f051f76",
+    "counts": {
+      "raw_rows": 2539608,
+      "considered_raw_rows": 2539608,
+      "eligible_clean_rows": 2418827,
+      "indexed_spectra": 2418827,
+      "indexed_peaks": 145467009
+    },
+    "files": [
+      {
+        "name": "entropy_intensity.npy",
+        "size_bytes": 581868164,
+        "sha256": "0a68af6679f282c8956757ca3c7f65c541d510dca0172d7646a3983302c73724"
+      },
+      {
+        "name": "intensity.npy",
+        "size_bytes": 581868164,
+        "sha256": "853326c68c3e59da49f1123125ce6ca9c4bcc26f5f3585bec8a97cb4ad0ffdc8"
+      },
+      {
+        "name": "mass_order.npy",
+        "size_bytes": 19350744,
+        "sha256": "1212af54c0a512ce358f2c4dc6a9270315ee6f0797a975eba5b50c3c53ce7c8d"
+      },
+      {
+        "name": "metadata.parquet",
+        "size_bytes": 31600158,
+        "sha256": "7211507182e842ff8bb80c29fc08eab90b3b5e6cb4e47b615a573de6bf5d3b15"
+      },
+      {
+        "name": "mz.npy",
+        "size_bytes": 581868164,
+        "sha256": "63f55c610fcd0798a149ca4adf146058451b41bef950a29b2a2000fb1932b696"
+      },
+      {
+        "name": "offsets.npy",
+        "size_bytes": 19350752,
+        "sha256": "141f8bbb04d6cd2e40a72a68ac16b82ef463b106a99d0a362b5e9bd24e58b34f"
+      },
+      {
+        "name": "row_id_to_index.npy",
+        "size_bytes": 20316992,
+        "sha256": "527928ea097115fc1bc8c934036c1f1e03360da896b71bd01097ca98c7efc3a4"
+      },
+      {
+        "name": "sorted_masses.npy",
+        "size_bytes": 19350744,
+        "sha256": "1aaf005a29d3a372fdc005b5c23829a12ea72515588f0fdf9e26560285d13936"
+      }
+    ]
+  },
+  "private_official_identity_files": [
+    {
+      "path": "/workspace/casmi26-artifacts/official_identity_audit/unique_molecules_literal_official_keys.parquet",
+      "size_bytes": 8845365,
+      "sha256": "71471a999cfee1679ea2a93227cddf36e399ddbf48da1765d101f54c9bd8d0e6",
+      "private": true
+    },
+    {
+      "path": "/workspace/casmi26-artifacts/official_identity_audit/literal_official_key_differences.parquet",
+      "size_bytes": 2289,
+      "sha256": "62367bb68c56f4483397c8b8b2646bb8b7d0fa4d38c4423d71bb0e9a8f826b42",
+      "private": true
+    }
+  ],
+  "private_feature_cache": {
+    "path": "/workspace/casmi26-artifacts/stage2/stage2-20261204-full",
+    "molecules": 1250,
+    "content_sha256_ordered_by_fold_and_private_filename": "c660a137e111e8bed6b8b11d272edca660285aae639962cbc0c64e372c95c8f1"
+  },
+  "private_production_runtime": {
+    "dataset": "zgs6666/casmi26-stage2-private-assets",
+    "dataset_version": 5,
+    "python_target": "3.13",
+    "bundle_manifest_sha256": "c994b6abb5b7ebcb1b8938658dcda8ab3b6d7fc65bb9d131b9789d49fc2410f0",
+    "file_count": 44,
+    "public_manifests": [
+      "reports/stage2-20261204-full/production_bundle_manifest.json",
+      "reports/stage2-20261204-full/production_upload_manifest.json"
+    ]
+  },
+  "raw_inputs_and_stage1_cv": "See artifacts_manifest.json; existing raw inputs, processed artifacts and 30 private fold files remain unchanged.",
+  "test_predictions": "Private local output directories and private Kaggle notebook only; no cached predictions are included in the runtime bundle."
+}

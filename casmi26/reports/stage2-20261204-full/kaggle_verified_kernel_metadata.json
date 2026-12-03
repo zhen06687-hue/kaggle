@@ -1,0 +1,20 @@
+{
+  "id": "zgs6666/casmi26-stage-2-entropy-and-analog-baseline",
+  "id_no": 149426894,
+  "title": "CASMI26 Stage 2 Entropy and Analog Baseline",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "zgs6666/casmi26-stage2-private-assets"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "machine_shape": "None",
+  "kernel_version": 2,
+  "actual_remote_code_cells_equal_current_repository_notebook": true,
+  "normalized_code_cells_sha256": "e4b1dd2415415c6c1d0f74e5b36d12808dd57a78630c40add3ec7a39067447c9"
+}

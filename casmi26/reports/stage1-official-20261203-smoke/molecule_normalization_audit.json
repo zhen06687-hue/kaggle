@@ -1,0 +1,28 @@
+{
+  "unique_smiles": 998,
+  "normalization_status_counts": [
+    {
+      "normalization_status": "ok",
+      "len": 998
+    }
+  ],
+  "enumeration_status_counts": [
+    {
+      "enumeration_status": "MaxTautomersReached",
+      "len": 4
+    },
+    {
+      "enumeration_status": "MaxTransformsReached",
+      "len": 19
+    },
+    {
+      "enumeration_status": "Completed",
+      "len": 975
+    }
+  ],
+  "shipped_key_comparable_unique_smiles": 998,
+  "shipped_key_changed_unique_smiles": 78,
+  "shipped_key_changed_fraction": 0.0781563126252505,
+  "denominator": "Unique normalized_smiles with nonnull shipped and recomputed keys",
+  "prompt_1_82_percent_claim": "not assumed; measure from this exact input version"
+}

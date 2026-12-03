@@ -1,0 +1,5 @@
+{
+  "purpose": "Internal evaluator self-match sanity only; not a CV or leaderboard score",
+  "n_molecules": 10,
+  "passed": true
+}

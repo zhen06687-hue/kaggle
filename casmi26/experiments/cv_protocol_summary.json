@@ -1,9 +1,471 @@
 {
   "schema_version": 1,
-  "status": "blocked_on_official_data_authentication",
-  "dataset_kind": "official_data_not_downloaded",
-  "all_required_checks_verified": false,
-  "folds": [],
-  "synthetic_integration_summary": "../reports/stage1-integration-smoke/cv_protocol_summary.json",
-  "note": "No official folds or model scores are claimed. The synthetic five-fold test is separately labelled."
+  "protocol": "molecule_grouped_three_novelty_class_proxy",
+  "novelty_class_caveat": "Class 2/3 are controlled local holdouts; no claim of actual PubChem membership or absence is made.",
+  "supervised_training_policy": "Exclude every validation canonical molecule; Class 1 is retained only in the independent cross-library reference set.",
+  "query_source_policy": "Only timsTOF spectra from enveda-np-examples or enveda-180 may form queries; no other-library fallback is allowed.",
+  "query_input_policy": "Load only observed spectrum fields through query row IDs. Never expose normalized_smiles, canonical keys, molecular_formula, exact_neutral_mass or precursor_error_ppm to a model as query features.",
+  "external_candidate_policy": "Canonicalize every external candidate with the same RDKit protocol, then reapply forbidden_candidate_keys for each fold.",
+  "config": {
+    "n_folds": 5,
+    "seed": 42,
+    "enveda_sample_size": 1000,
+    "mass_min": 157.0,
+    "mass_max": 1159.0,
+    "max_query_spectra": 16,
+    "class_fractions": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "mass_bin_edges": [
+      157,
+      200,
+      250,
+      300,
+      350,
+      400,
+      500,
+      650,
+      850,
+      1159
+    ],
+    "reference_libraries": [
+      "gnps",
+      "riken",
+      "mona",
+      "massbank",
+      "pluskal_ms2"
+    ],
+    "require_spectrum_fingerprints": true
+  },
+  "input_rows": 2539608,
+  "eligible_clean_rows": 2418827,
+  "excluded_unclean_or_invalid_rows": 120781,
+  "validation_pool_molecules": 1250,
+  "validation_pool_sha256": "8b9137f96605f756f6b643e40367c81940e35159e37cabfbc2343de8d2275665",
+  "selection": {
+    "natural_product_molecules_available": 250,
+    "natural_product_molecules_selected": 250,
+    "enveda_180_molecules_available_in_mass_range": 182941,
+    "enveda_180_molecules_requested": 1000,
+    "enveda_180_molecules_selected": 1000
+  },
+  "fingerprint_checks_verified": true,
+  "fold_validation_keys_disjoint": true,
+  "folds": [
+    {
+      "fold": 0,
+      "validation_molecules": 250,
+      "natural_product_molecules": 50,
+      "validation_keys_sha256": "598ac4638da2696c305ebe0c853983cf4ebfd96605f29182d2d9292a0484743c",
+      "class1_eligible_molecules": 53,
+      "requested_class_counts": {
+        "class_1": 84,
+        "class_2": 83,
+        "class_3": 83
+      },
+      "class_counts": {
+        "class_1": 53,
+        "class_2": 99,
+        "class_3": 98
+      },
+      "class1_shortfall_reallocated_to_class2_and_class3": 31,
+      "query_spectra": 1438,
+      "query_spectra_per_molecule": {
+        "min": 1,
+        "median": 5.0,
+        "max": 16
+      },
+      "supervised_train_spectra": 2405933,
+      "reference_spectra": 2416704,
+      "candidate_structures": 272304,
+      "excluded_query_duplicate_training_spectra": 0,
+      "checks": {
+        "all_queries_timsTOF": true,
+        "all_queries_from_enveda_libraries": true,
+        "query_row_ids_absent_from_train": true,
+        "query_row_ids_absent_from_reference": true,
+        "all_validation_molecules_absent_from_supervised_train": true,
+        "class2_and_class3_molecules_absent_from_reference": true,
+        "all_validation_timsTOF_spectra_absent_from_reference": true,
+        "class1_has_independent_cross_library_reference": true,
+        "class2_structures_retained_in_candidates": true,
+        "class3_structures_absent_from_candidates": true,
+        "query_fingerprints_absent_from_train": true,
+        "query_fingerprints_absent_from_reference": true,
+        "query_spectrum_count_between_1_and_16": true
+      },
+      "all_required_checks_verified": true,
+      "query_row_ids_sha256": "80fed0ad6b25775547242a23abaf67579137e04914b98565908c20179b6954e2",
+      "train_row_ids_sha256": "06f325b36da7afa50ffbf7296b0ce94263a9884fb8da46b646e9a9acbbb00711",
+      "reference_row_ids_sha256": "2848edba082f5a81b73ae32c990f6d5b458d2d5876e452e1792dbaaea35de13e",
+      "schemas": {
+        "train_indices": {
+          "row_id": "Int64"
+        },
+        "reference_indices": {
+          "row_id": "Int64"
+        },
+        "candidate_structures": {
+          "tautomer_inchikey14": "String",
+          "exact_neutral_mass": "Float64",
+          "normalized_smiles": "String"
+        },
+        "forbidden_candidate_keys": {
+          "tautomer_inchikey14": "String"
+        },
+        "query_indices": {
+          "row_id": "Int64",
+          "molecule_id": "String"
+        },
+        "ground_truth": {
+          "tautomer_inchikey14": "String",
+          "exact_neutral_mass": "Float64",
+          "normalized_smiles": "String",
+          "molecule_id": "String",
+          "novelty_class": "Int64"
+        }
+      },
+      "artifacts": {
+        "train_indices": "/workspace/casmi26-artifacts/cv_splits/fold_0/train_indices.parquet",
+        "reference_indices": "/workspace/casmi26-artifacts/cv_splits/fold_0/reference_indices.parquet",
+        "candidate_structures": "/workspace/casmi26-artifacts/cv_splits/fold_0/candidate_structures.parquet",
+        "forbidden_candidate_keys": "/workspace/casmi26-artifacts/cv_splits/fold_0/forbidden_candidate_keys.parquet",
+        "query_indices": "/workspace/casmi26-artifacts/cv_splits/fold_0/query_indices.parquet",
+        "ground_truth": "/workspace/casmi26-artifacts/cv_splits/fold_0/ground_truth.parquet"
+      }
+    },
+    {
+      "fold": 1,
+      "validation_molecules": 250,
+      "natural_product_molecules": 50,
+      "validation_keys_sha256": "e71455ed4ef7f2cf5da520e69de87da3bc1ae41981719e8452d1711b432bfe4c",
+      "class1_eligible_molecules": 52,
+      "requested_class_counts": {
+        "class_1": 84,
+        "class_2": 83,
+        "class_3": 83
+      },
+      "class_counts": {
+        "class_1": 52,
+        "class_2": 99,
+        "class_3": 99
+      },
+      "class1_shortfall_reallocated_to_class2_and_class3": 32,
+      "query_spectra": 1512,
+      "query_spectra_per_molecule": {
+        "min": 1,
+        "median": 5.0,
+        "max": 16
+      },
+      "supervised_train_spectra": 2406313,
+      "reference_spectra": 2416606,
+      "candidate_structures": 272303,
+      "excluded_query_duplicate_training_spectra": 0,
+      "checks": {
+        "all_queries_timsTOF": true,
+        "all_queries_from_enveda_libraries": true,
+        "query_row_ids_absent_from_train": true,
+        "query_row_ids_absent_from_reference": true,
+        "all_validation_molecules_absent_from_supervised_train": true,
+        "class2_and_class3_molecules_absent_from_reference": true,
+        "all_validation_timsTOF_spectra_absent_from_reference": true,
+        "class1_has_independent_cross_library_reference": true,
+        "class2_structures_retained_in_candidates": true,
+        "class3_structures_absent_from_candidates": true,
+        "query_fingerprints_absent_from_train": true,
+        "query_fingerprints_absent_from_reference": true,
+        "query_spectrum_count_between_1_and_16": true
+      },
+      "all_required_checks_verified": true,
+      "query_row_ids_sha256": "c4f7f4b1b41d885905671a2fcbb4b73c0e95150d67ea7bbaba62fee12ae39101",
+      "train_row_ids_sha256": "5229f11fd05c57c67acce4601061487d7d3d7f2a06e4ab4ce9da3ed8cb824e8f",
+      "reference_row_ids_sha256": "eb305bdb0a1beea003e1651a1f40df64e639e0bb4e55770edc0070a5006c898d",
+      "schemas": {
+        "train_indices": {
+          "row_id": "Int64"
+        },
+        "reference_indices": {
+          "row_id": "Int64"
+        },
+        "candidate_structures": {
+          "tautomer_inchikey14": "String",
+          "exact_neutral_mass": "Float64",
+          "normalized_smiles": "String"
+        },
+        "forbidden_candidate_keys": {
+          "tautomer_inchikey14": "String"
+        },
+        "query_indices": {
+          "row_id": "Int64",
+          "molecule_id": "String"
+        },
+        "ground_truth": {
+          "tautomer_inchikey14": "String",
+          "exact_neutral_mass": "Float64",
+          "normalized_smiles": "String",
+          "molecule_id": "String",
+          "novelty_class": "Int64"
+        }
+      },
+      "artifacts": {
+        "train_indices": "/workspace/casmi26-artifacts/cv_splits/fold_1/train_indices.parquet",
+        "reference_indices": "/workspace/casmi26-artifacts/cv_splits/fold_1/reference_indices.parquet",
+        "candidate_structures": "/workspace/casmi26-artifacts/cv_splits/fold_1/candidate_structures.parquet",
+        "forbidden_candidate_keys": "/workspace/casmi26-artifacts/cv_splits/fold_1/forbidden_candidate_keys.parquet",
+        "query_indices": "/workspace/casmi26-artifacts/cv_splits/fold_1/query_indices.parquet",
+        "ground_truth": "/workspace/casmi26-artifacts/cv_splits/fold_1/ground_truth.parquet"
+      }
+    },
+    {
+      "fold": 2,
+      "validation_molecules": 250,
+      "natural_product_molecules": 50,
+      "validation_keys_sha256": "be9f137c9dab90979d0ee2acc80b7f61b45d74e0696fdf0d792b97f3573b87fb",
+      "class1_eligible_molecules": 53,
+      "requested_class_counts": {
+        "class_1": 84,
+        "class_2": 83,
+        "class_3": 83
+      },
+      "class_counts": {
+        "class_1": 53,
+        "class_2": 99,
+        "class_3": 98
+      },
+      "class1_shortfall_reallocated_to_class2_and_class3": 31,
+      "query_spectra": 1499,
+      "query_spectra_per_molecule": {
+        "min": 1,
+        "median": 5.0,
+        "max": 16
+      },
+      "supervised_train_spectra": 2409111,
+      "reference_spectra": 2416823,
+      "candidate_structures": 272304,
+      "excluded_query_duplicate_training_spectra": 0,
+      "checks": {
+        "all_queries_timsTOF": true,
+        "all_queries_from_enveda_libraries": true,
+        "query_row_ids_absent_from_train": true,
+        "query_row_ids_absent_from_reference": true,
+        "all_validation_molecules_absent_from_supervised_train": true,
+        "class2_and_class3_molecules_absent_from_reference": true,
+        "all_validation_timsTOF_spectra_absent_from_reference": true,
+        "class1_has_independent_cross_library_reference": true,
+        "class2_structures_retained_in_candidates": true,
+        "class3_structures_absent_from_candidates": true,
+        "query_fingerprints_absent_from_train": true,
+        "query_fingerprints_absent_from_reference": true,
+        "query_spectrum_count_between_1_and_16": true
+      },
+      "all_required_checks_verified": true,
+      "query_row_ids_sha256": "44281f2a364a44e03398991bec30ed6cb8bebf7d13c7378683543feb9011c389",
+      "train_row_ids_sha256": "9e011838fe084b894f7d3da9581f9140e4cc1d27cf56bc9a8ac727fc00881dd1",
+      "reference_row_ids_sha256": "ac4915f7f6502cf85a94531bfe5b7514eec6e9d1771abd5cef1c445ba8c35a7b",
+      "schemas": {
+        "train_indices": {
+          "row_id": "Int64"
+        },
+        "reference_indices": {
+          "row_id": "Int64"
+        },
+        "candidate_structures": {
+          "tautomer_inchikey14": "String",
+          "exact_neutral_mass": "Float64",
+          "normalized_smiles": "String"
+        },
+        "forbidden_candidate_keys": {
+          "tautomer_inchikey14": "String"
+        },
+        "query_indices": {
+          "row_id": "Int64",
+          "molecule_id": "String"
+        },
+        "ground_truth": {
+          "tautomer_inchikey14": "String",
+          "exact_neutral_mass": "Float64",
+          "normalized_smiles": "String",
+          "molecule_id": "String",
+          "novelty_class": "Int64"
+        }
+      },
+      "artifacts": {
+        "train_indices": "/workspace/casmi26-artifacts/cv_splits/fold_2/train_indices.parquet",
+        "reference_indices": "/workspace/casmi26-artifacts/cv_splits/fold_2/reference_indices.parquet",
+        "candidate_structures": "/workspace/casmi26-artifacts/cv_splits/fold_2/candidate_structures.parquet",
+        "forbidden_candidate_keys": "/workspace/casmi26-artifacts/cv_splits/fold_2/forbidden_candidate_keys.parquet",
+        "query_indices": "/workspace/casmi26-artifacts/cv_splits/fold_2/query_indices.parquet",
+        "ground_truth": "/workspace/casmi26-artifacts/cv_splits/fold_2/ground_truth.parquet"
+      }
+    },
+    {
+      "fold": 3,
+      "validation_molecules": 250,
+      "natural_product_molecules": 50,
+      "validation_keys_sha256": "915ffe56e6b03b95984d184cf1cc1441bc648af0fca78d5ea43c5dc024461af1",
+      "class1_eligible_molecules": 52,
+      "requested_class_counts": {
+        "class_1": 84,
+        "class_2": 83,
+        "class_3": 83
+      },
+      "class_counts": {
+        "class_1": 52,
+        "class_2": 99,
+        "class_3": 99
+      },
+      "class1_shortfall_reallocated_to_class2_and_class3": 32,
+      "query_spectra": 1457,
+      "query_spectra_per_molecule": {
+        "min": 1,
+        "median": 5.0,
+        "max": 13
+      },
+      "supervised_train_spectra": 2405489,
+      "reference_spectra": 2416627,
+      "candidate_structures": 272303,
+      "excluded_query_duplicate_training_spectra": 0,
+      "checks": {
+        "all_queries_timsTOF": true,
+        "all_queries_from_enveda_libraries": true,
+        "query_row_ids_absent_from_train": true,
+        "query_row_ids_absent_from_reference": true,
+        "all_validation_molecules_absent_from_supervised_train": true,
+        "class2_and_class3_molecules_absent_from_reference": true,
+        "all_validation_timsTOF_spectra_absent_from_reference": true,
+        "class1_has_independent_cross_library_reference": true,
+        "class2_structures_retained_in_candidates": true,
+        "class3_structures_absent_from_candidates": true,
+        "query_fingerprints_absent_from_train": true,
+        "query_fingerprints_absent_from_reference": true,
+        "query_spectrum_count_between_1_and_16": true
+      },
+      "all_required_checks_verified": true,
+      "query_row_ids_sha256": "41463dbdd90e3595b7191f9cf7986508595118e5e4bfa75ec94d5b2f60473fdb",
+      "train_row_ids_sha256": "141ac78df78bb34efe29542e33c94c6c4ff36c7746765be4d101a712ebc81339",
+      "reference_row_ids_sha256": "274b427c57decbd01f6f5a13037978eee2376714d069d75f7f91e83ab26978ee",
+      "schemas": {
+        "train_indices": {
+          "row_id": "Int64"
+        },
+        "reference_indices": {
+          "row_id": "Int64"
+        },
+        "candidate_structures": {
+          "tautomer_inchikey14": "String",
+          "exact_neutral_mass": "Float64",
+          "normalized_smiles": "String"
+        },
+        "forbidden_candidate_keys": {
+          "tautomer_inchikey14": "String"
+        },
+        "query_indices": {
+          "row_id": "Int64",
+          "molecule_id": "String"
+        },
+        "ground_truth": {
+          "tautomer_inchikey14": "String",
+          "exact_neutral_mass": "Float64",
+          "normalized_smiles": "String",
+          "molecule_id": "String",
+          "novelty_class": "Int64"
+        }
+      },
+      "artifacts": {
+        "train_indices": "/workspace/casmi26-artifacts/cv_splits/fold_3/train_indices.parquet",
+        "reference_indices": "/workspace/casmi26-artifacts/cv_splits/fold_3/reference_indices.parquet",
+        "candidate_structures": "/workspace/casmi26-artifacts/cv_splits/fold_3/candidate_structures.parquet",
+        "forbidden_candidate_keys": "/workspace/casmi26-artifacts/cv_splits/fold_3/forbidden_candidate_keys.parquet",
+        "query_indices": "/workspace/casmi26-artifacts/cv_splits/fold_3/query_indices.parquet",
+        "ground_truth": "/workspace/casmi26-artifacts/cv_splits/fold_3/ground_truth.parquet"
+      }
+    },
+    {
+      "fold": 4,
+      "validation_molecules": 250,
+      "natural_product_molecules": 50,
+      "validation_keys_sha256": "3f6d01ff49628b42dbdedb21faec8b68364e9322e942ac46fee7cf180550ae93",
+      "class1_eligible_molecules": 53,
+      "requested_class_counts": {
+        "class_1": 84,
+        "class_2": 83,
+        "class_3": 83
+      },
+      "class_counts": {
+        "class_1": 53,
+        "class_2": 99,
+        "class_3": 98
+      },
+      "class1_shortfall_reallocated_to_class2_and_class3": 31,
+      "query_spectra": 1508,
+      "query_spectra_per_molecule": {
+        "min": 1,
+        "median": 5.0,
+        "max": 16
+      },
+      "supervised_train_spectra": 2408621,
+      "reference_spectra": 2416884,
+      "candidate_structures": 272304,
+      "excluded_query_duplicate_training_spectra": 0,
+      "checks": {
+        "all_queries_timsTOF": true,
+        "all_queries_from_enveda_libraries": true,
+        "query_row_ids_absent_from_train": true,
+        "query_row_ids_absent_from_reference": true,
+        "all_validation_molecules_absent_from_supervised_train": true,
+        "class2_and_class3_molecules_absent_from_reference": true,
+        "all_validation_timsTOF_spectra_absent_from_reference": true,
+        "class1_has_independent_cross_library_reference": true,
+        "class2_structures_retained_in_candidates": true,
+        "class3_structures_absent_from_candidates": true,
+        "query_fingerprints_absent_from_train": true,
+        "query_fingerprints_absent_from_reference": true,
+        "query_spectrum_count_between_1_and_16": true
+      },
+      "all_required_checks_verified": true,
+      "query_row_ids_sha256": "919e82f72bc9b543405c0a62ccdacb38d9db64bee75c0cc0b40703c26e7761c3",
+      "train_row_ids_sha256": "be9f4059e74250410fc75264ea4595ec33c473874d85cb1c12c6d75d4ee5d7e7",
+      "reference_row_ids_sha256": "ac926de4b7d131d30ee92f88112e0acef097d704f10879200eca6fd1f255f552",
+      "schemas": {
+        "train_indices": {
+          "row_id": "Int64"
+        },
+        "reference_indices": {
+          "row_id": "Int64"
+        },
+        "candidate_structures": {
+          "tautomer_inchikey14": "String",
+          "exact_neutral_mass": "Float64",
+          "normalized_smiles": "String"
+        },
+        "forbidden_candidate_keys": {
+          "tautomer_inchikey14": "String"
+        },
+        "query_indices": {
+          "row_id": "Int64",
+          "molecule_id": "String"
+        },
+        "ground_truth": {
+          "tautomer_inchikey14": "String",
+          "exact_neutral_mass": "Float64",
+          "normalized_smiles": "String",
+          "molecule_id": "String",
+          "novelty_class": "Int64"
+        }
+      },
+      "artifacts": {
+        "train_indices": "/workspace/casmi26-artifacts/cv_splits/fold_4/train_indices.parquet",
+        "reference_indices": "/workspace/casmi26-artifacts/cv_splits/fold_4/reference_indices.parquet",
+        "candidate_structures": "/workspace/casmi26-artifacts/cv_splits/fold_4/candidate_structures.parquet",
+        "forbidden_candidate_keys": "/workspace/casmi26-artifacts/cv_splits/fold_4/forbidden_candidate_keys.parquet",
+        "query_indices": "/workspace/casmi26-artifacts/cv_splits/fold_4/query_indices.parquet",
+        "ground_truth": "/workspace/casmi26-artifacts/cv_splits/fold_4/ground_truth.parquet"
+      }
+    }
+  ],
+  "all_required_checks_verified": true,
+  "dataset_kind": "official_download",
+  "synthetic": false
 }

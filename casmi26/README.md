@@ -1,6 +1,6 @@
 # CASMI26 Stage 1
 
-Status: **implementation tested; full competition-data execution blocked on cloud Kaggle authentication**. See [STATUS.md](STATUS.md) before treating any report as a real-data result.
+Status: **STAGE1_COMPLETED on full official data**. Molecular normalization, clean metadata, ppm audit, full-file EDA and the five-fold three-class proxy split are complete; Stage 2 has not started. See [STATUS.md](STATUS.md) before treating any report as a real-data result.
 
 ## Setup and execution
 

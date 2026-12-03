@@ -92,6 +92,30 @@ def _finite(value):
         return False
 
 
+def _iter_peak_arrays(array: pa.Array):
+    """Yield NumPy views of Arrow lists without boxing every peak as a float.
+
+    Keep null lists distinct from empty lists, and respect list-array offsets.
+    Nullable elements become NaN on conversion, as they do when the existing
+    spectrum helpers convert a Python list containing None to float64.
+    """
+    if pa.types.is_null(array.type):
+        yield from (None for _ in range(len(array)))
+        return
+    values = array.values.to_numpy(zero_copy_only=False)
+    valid = array.is_valid().to_numpy(zero_copy_only=False) if array.null_count else None
+    if pa.types.is_fixed_size_list(array.type):
+        size = array.type.list_size
+        for index in range(len(array)):
+            start = (array.offset + index) * size
+            yield None if valid is not None and not valid[index] else values[start:start + size]
+    else:
+        offsets = array.offsets.to_numpy(zero_copy_only=False)
+        for index in range(len(array)):
+            yield (None if valid is not None and not valid[index]
+                   else values[offsets[index]:offsets[index + 1]])
+
+
 def write_clean_train_meta(
     train_path: str | Path,
     molecule_map_path: str | Path,
@@ -130,11 +154,15 @@ def write_clean_train_meta(
     rows_seen = 0
     with pq.ParquetWriter(output, schema, compression="zstd") as writer:
         for batch in iter_parquet_batches(train_path, batch_size=batch_size):
-            rows = batch.to_pylist()
             if max_rows is not None:
-                rows = rows[:max_rows - rows_seen]
+                batch = batch.slice(0, max_rows - rows_seen)
+            # Spectra dominate the input size. Only box the small metadata
+            # columns; both spectrum helpers accept the underlying NumPy views.
+            rows = batch.select([field.name for field in meta_fields]).to_pylist()
+            mz_arrays = _iter_peak_arrays(batch.column("ms2_mzs"))
+            intensity_arrays = _iter_peak_arrays(batch.column("ms2_normalized_intensities"))
             out_rows = []
-            for source in rows:
+            for source, mzs, intensities in zip(rows, mz_arrays, intensity_arrays):
                 molecule = molecules.get(source.get("normalized_smiles"), {})
                 key = molecule.get("tautomer_inchikey14")
                 mass = molecule.get("exact_neutral_mass")
@@ -151,8 +179,7 @@ def write_clean_train_meta(
                 if source.get("num_peaks") == 0:
                     reasons.append("reported_num_peaks_zero")
                 try:
-                    cleaned = clean_spectrum(source.get("ms2_mzs"),
-                                             source.get("ms2_normalized_intensities"),
+                    cleaned = clean_spectrum(mzs, intensities,
                                              source.get("precursor_mz"),
                                              relative_intensity_floor=relative_intensity_floor,
                                              top_k=top_k)
@@ -162,8 +189,7 @@ def write_clean_train_meta(
                 except (ValueError, TypeError):
                     cleaned_count = 0
                     reasons.append("invalid_precursor_or_peak_arrays")
-                fingerprint = spectrum_fingerprint(source.get("ms2_mzs"),
-                                                    source.get("ms2_normalized_intensities"))
+                fingerprint = spectrum_fingerprint(mzs, intensities)
                 if fingerprint is None:
                     reasons.append("invalid_exact_spectrum_fingerprint")
                 row = {field.name: source.get(field.name) for field in meta_fields}

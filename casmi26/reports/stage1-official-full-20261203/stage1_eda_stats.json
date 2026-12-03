@@ -1,0 +1,5204 @@
+{
+  "status": "measured_from_supplied_files",
+  "seed": 42,
+  "batch_size": 65536,
+  "method": {
+    "exact": "schema, rows, source/category counts, canonical unique keys, ppm threshold counts, range and means",
+    "quantiles": "uniform scalar reservoir, at most 100000 values per field per library; exact below limit",
+    "peak_diagnostics": "uniform reservoir up to 2000 spectra per library",
+    "memory": "bounded Parquet batches; stores molecule keys and bounded reservoirs; never explodes all peak arrays"
+  },
+  "molecule_mapping": {
+    "path": "/workspace/casmi26-artifacts/processed/unique_molecules.parquet",
+    "unique_input_smiles": 277566,
+    "normalization_status_counts": {
+      "ok": 277566
+    }
+  },
+  "train": {
+    "file": {
+      "path": "/workspace/kaggle/enveda-casmi-2026/data/train.parquet",
+      "size_bytes": 3033286496,
+      "rows": 2539608,
+      "row_groups": 21,
+      "columns": {
+        "ingest_lib": "string",
+        "normalized_smiles": "string",
+        "inchikey": "string",
+        "inchikey14": "string",
+        "molecular_formula": "string",
+        "ionization_mode": "string",
+        "instrument_type": "string",
+        "adduct": "string",
+        "adduct_orig": "string",
+        "precursor_mz": "double",
+        "precursor_error_ppm": "double",
+        "ms2_mzs": "list<element: double>",
+        "ms2_normalized_intensities": "list<element: double>",
+        "num_peaks": "int64",
+        "base_peak_intensity": "double",
+        "collision_energy_ev": "list<element: double>",
+        "collision_energy_orig": "string",
+        "collision_energy_orig_units": "string"
+      }
+    },
+    "schema_check": {
+      "kind": "train",
+      "missing_columns": [],
+      "type_errors": [],
+      "schema_valid": true
+    },
+    "libraries": {
+      "drug_plus": {
+        "spectra": 2545,
+        "unique_tautomer_inchikey14": 2534,
+        "canonical_mapping_failed_rows": 0,
+        "instrument_type": {
+          "<null>": 2544,
+          "nan": 1
+        },
+        "adduct": {
+          "[M+2H]2+": 8,
+          "[M+H]+": 2012,
+          "[M+K]+": 164,
+          "[M+NH4]+": 71,
+          "[M+Na]+": 225,
+          "[M]+": 65
+        },
+        "ionization_mode": {
+          "positive": 2545
+        },
+        "num_peaks": {
+          "finite_count": 2545,
+          "missing_or_nonfinite_count": 0,
+          "min": 3.0,
+          "max": 200.0,
+          "mean": 112.33909626719057,
+          "quantiles": {
+            "0": 3.0,
+            "0.01": 4.0,
+            "0.25": 38.0,
+            "0.5": 108.0,
+            "0.75": 200.0,
+            "0.95": 200.0,
+            "0.99": 200.0,
+            "1": 200.0
+          },
+          "quantile_sample_size": 2545,
+          "quantiles_exact": true
+        },
+        "precursor_error_ppm": {
+          "finite_count": 2545,
+          "missing_or_nonfinite_count": 0,
+          "min": 0.36226832717275315,
+          "max": 499999.61339854955,
+          "mean": 3645.453010815683,
+          "quantiles": {
+            "0": 0.36226832717275315,
+            "0.01": 0.6344444889906581,
+            "0.25": 1.314897727464478,
+            "0.5": 1.7335908801976219,
+            "0.75": 2.503052673076297,
+            "0.95": 5.591043362329194,
+            "0.99": 76305.77158055993,
+            "1": 499999.61339854955
+          },
+          "quantile_sample_size": 2545,
+          "quantiles_exact": true
+        },
+        "collision_energy_list_length": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 2545,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "collision_energy_ev": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "base_peak_intensity": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 2545,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "abs_precursor_ppm_over_20": 89,
+        "abs_precursor_ppm_over_50": 89,
+        "abs_precursor_ppm_over_20_fraction_of_finite": 0.034970530451866405,
+        "abs_precursor_ppm_over_50_fraction_of_finite": 0.034970530451866405,
+        "malformed_energy_rows": 0,
+        "spectrum_sample": {
+          "sampled_spectra": 2000,
+          "sampling": "uniform reservoir per source library, fixed seed",
+          "malformed_sampled_spectra": 0,
+          "weak_peak_fraction_below_1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "quantiles": {
+              "0": 0.0,
+              "0.01": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "0.95": 0.0,
+              "0.99": 0.0,
+              "1": 0.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "minimum_positive_relative_intensity": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.000100019752837152,
+            "max": 0.73839,
+            "mean": 0.007786027235399121,
+            "quantiles": {
+              "0": 0.000100019752837152,
+              "0.01": 0.00010032839260760129,
+              "0.25": 0.00019125642307114425,
+              "0.5": 0.0006585123722650285,
+              "0.75": 0.003887924221898095,
+              "0.95": 0.03496678321678325,
+              "0.99": 0.10261746451851184,
+              "1": 0.73839
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "cleaned_peak_count_top256_floor1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 3.0,
+            "max": 200.0,
+            "mean": 112.1695,
+            "quantiles": {
+              "0": 3.0,
+              "0.01": 4.0,
+              "0.25": 37.0,
+              "0.5": 107.5,
+              "0.75": 200.0,
+              "0.95": 200.0,
+              "0.99": 200.0,
+              "1": 200.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "common_fragment_bins": [
+            {
+              "nominal_da_bin": 105,
+              "spectra_with_bin": 1001,
+              "fraction_of_sample": 0.5005
+            },
+            {
+              "nominal_da_bin": 91,
+              "spectra_with_bin": 996,
+              "fraction_of_sample": 0.498
+            },
+            {
+              "nominal_da_bin": 95,
+              "spectra_with_bin": 990,
+              "fraction_of_sample": 0.495
+            },
+            {
+              "nominal_da_bin": 133,
+              "spectra_with_bin": 944,
+              "fraction_of_sample": 0.472
+            },
+            {
+              "nominal_da_bin": 121,
+              "spectra_with_bin": 928,
+              "fraction_of_sample": 0.464
+            },
+            {
+              "nominal_da_bin": 117,
+              "spectra_with_bin": 904,
+              "fraction_of_sample": 0.452
+            },
+            {
+              "nominal_da_bin": 119,
+              "spectra_with_bin": 900,
+              "fraction_of_sample": 0.45
+            },
+            {
+              "nominal_da_bin": 109,
+              "spectra_with_bin": 895,
+              "fraction_of_sample": 0.4475
+            },
+            {
+              "nominal_da_bin": 81,
+              "spectra_with_bin": 893,
+              "fraction_of_sample": 0.4465
+            },
+            {
+              "nominal_da_bin": 107,
+              "spectra_with_bin": 890,
+              "fraction_of_sample": 0.445
+            },
+            {
+              "nominal_da_bin": 115,
+              "spectra_with_bin": 871,
+              "fraction_of_sample": 0.4355
+            },
+            {
+              "nominal_da_bin": 93,
+              "spectra_with_bin": 846,
+              "fraction_of_sample": 0.423
+            },
+            {
+              "nominal_da_bin": 131,
+              "spectra_with_bin": 839,
+              "fraction_of_sample": 0.4195
+            },
+            {
+              "nominal_da_bin": 135,
+              "spectra_with_bin": 838,
+              "fraction_of_sample": 0.419
+            },
+            {
+              "nominal_da_bin": 145,
+              "spectra_with_bin": 812,
+              "fraction_of_sample": 0.406
+            },
+            {
+              "nominal_da_bin": 147,
+              "spectra_with_bin": 794,
+              "fraction_of_sample": 0.397
+            },
+            {
+              "nominal_da_bin": 129,
+              "spectra_with_bin": 776,
+              "fraction_of_sample": 0.388
+            },
+            {
+              "nominal_da_bin": 79,
+              "spectra_with_bin": 774,
+              "fraction_of_sample": 0.387
+            },
+            {
+              "nominal_da_bin": 123,
+              "spectra_with_bin": 773,
+              "fraction_of_sample": 0.3865
+            },
+            {
+              "nominal_da_bin": 149,
+              "spectra_with_bin": 772,
+              "fraction_of_sample": 0.386
+            }
+          ],
+          "common_neutral_loss_bins": [
+            {
+              "nominal_da_bin": 0,
+              "spectra_with_bin": 1045,
+              "fraction_of_sample": 0.5225
+            },
+            {
+              "nominal_da_bin": 18,
+              "spectra_with_bin": 922,
+              "fraction_of_sample": 0.461
+            },
+            {
+              "nominal_da_bin": 17,
+              "spectra_with_bin": 793,
+              "fraction_of_sample": 0.3965
+            },
+            {
+              "nominal_da_bin": 1,
+              "spectra_with_bin": 734,
+              "fraction_of_sample": 0.367
+            },
+            {
+              "nominal_da_bin": 60,
+              "spectra_with_bin": 712,
+              "fraction_of_sample": 0.356
+            },
+            {
+              "nominal_da_bin": 46,
+              "spectra_with_bin": 670,
+              "fraction_of_sample": 0.335
+            },
+            {
+              "nominal_da_bin": 74,
+              "spectra_with_bin": 621,
+              "fraction_of_sample": 0.3105
+            },
+            {
+              "nominal_da_bin": 102,
+              "spectra_with_bin": 608,
+              "fraction_of_sample": 0.304
+            },
+            {
+              "nominal_da_bin": 88,
+              "spectra_with_bin": 606,
+              "fraction_of_sample": 0.303
+            },
+            {
+              "nominal_da_bin": 45,
+              "spectra_with_bin": 604,
+              "fraction_of_sample": 0.302
+            },
+            {
+              "nominal_da_bin": 59,
+              "spectra_with_bin": 603,
+              "fraction_of_sample": 0.3015
+            },
+            {
+              "nominal_da_bin": 100,
+              "spectra_with_bin": 597,
+              "fraction_of_sample": 0.2985
+            },
+            {
+              "nominal_da_bin": 72,
+              "spectra_with_bin": 596,
+              "fraction_of_sample": 0.298
+            },
+            {
+              "nominal_da_bin": 114,
+              "spectra_with_bin": 594,
+              "fraction_of_sample": 0.297
+            },
+            {
+              "nominal_da_bin": 73,
+              "spectra_with_bin": 594,
+              "fraction_of_sample": 0.297
+            },
+            {
+              "nominal_da_bin": 116,
+              "spectra_with_bin": 589,
+              "fraction_of_sample": 0.2945
+            },
+            {
+              "nominal_da_bin": 136,
+              "spectra_with_bin": 585,
+              "fraction_of_sample": 0.2925
+            },
+            {
+              "nominal_da_bin": 130,
+              "spectra_with_bin": 583,
+              "fraction_of_sample": 0.2915
+            },
+            {
+              "nominal_da_bin": 120,
+              "spectra_with_bin": 581,
+              "fraction_of_sample": 0.2905
+            },
+            {
+              "nominal_da_bin": 44,
+              "spectra_with_bin": 580,
+              "fraction_of_sample": 0.29
+            }
+          ],
+          "binning": "nearest nominal Da, each bin counted at most once per sampled spectrum"
+        }
+      },
+      "enveda-180": {
+        "spectra": 1153785,
+        "unique_tautomer_inchikey14": 182941,
+        "canonical_mapping_failed_rows": 0,
+        "instrument_type": {
+          "timsTOF": 1153785
+        },
+        "adduct": {
+          "[2M+C2H4O2-H]-": 187,
+          "[2M+CH2O2-H]-": 659,
+          "[2M+H]+": 89487,
+          "[2M+Na]+": 188158,
+          "[2M-H]-": 52933,
+          "[M+Br]-": 25,
+          "[M+C2H4O2-H]-": 376,
+          "[M+CH2O2-H]-": 24556,
+          "[M+Cl]-": 2407,
+          "[M+H]+": 588507,
+          "[M+K]+": 1084,
+          "[M+NH4]+": 4702,
+          "[M+Na]+": 15957,
+          "[M-H]-": 184747
+        },
+        "ionization_mode": {
+          "negative": 265890,
+          "positive": 887895
+        },
+        "num_peaks": {
+          "finite_count": 1153785,
+          "missing_or_nonfinite_count": 0,
+          "min": 4.0,
+          "max": 10620.0,
+          "mean": 246.5049441620406,
+          "quantiles": {
+            "0": 4.0,
+            "0.01": 5.0,
+            "0.25": 40.0,
+            "0.5": 137.0,
+            "0.75": 327.0,
+            "0.95": 829.0,
+            "0.99": 1582.0199999999895,
+            "1": 8532.0
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "precursor_error_ppm": {
+          "finite_count": 1153785,
+          "missing_or_nonfinite_count": 0,
+          "min": 7.393010261101558e-07,
+          "max": 7.091744250412806,
+          "mean": 1.2533201368096656,
+          "quantiles": {
+            "0": 3.5286317563521765e-05,
+            "0.01": 0.018209072339450787,
+            "0.25": 0.4482027831547633,
+            "0.5": 0.9869311194272139,
+            "0.75": 1.8111444538413297,
+            "0.95": 3.3494564136654184,
+            "0.99": 4.447306323866067,
+            "1": 6.726917930585915
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "collision_energy_list_length": {
+          "finite_count": 1153785,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.0,
+          "max": 3.0,
+          "mean": 1.5299964898139602,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 1.0,
+            "0.25": 1.0,
+            "0.5": 1.0,
+            "0.75": 3.0,
+            "0.95": 3.0,
+            "0.99": 3.0,
+            "1": 3.0
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "collision_energy_ev": {
+          "finite_count": 1765287,
+          "missing_or_nonfinite_count": 0,
+          "min": 20.0,
+          "max": 60.0,
+          "mean": 40.87927912005243,
+          "quantiles": {
+            "0": 20.0,
+            "0.01": 20.0,
+            "0.25": 20.0,
+            "0.5": 40.0,
+            "0.75": 60.0,
+            "0.95": 60.0,
+            "0.99": 60.0,
+            "1": 60.0
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "base_peak_intensity": {
+          "finite_count": 1153785,
+          "missing_or_nonfinite_count": 0,
+          "min": 1001.0,
+          "max": 456061396.0,
+          "mean": 2799801.5181771303,
+          "quantiles": {
+            "0": 1001.0,
+            "0.01": 1243.0,
+            "0.25": 28815.0,
+            "0.5": 199752.0,
+            "0.75": 1231638.0,
+            "0.95": 14352504.999999996,
+            "0.99": 44838441.76999997,
+            "1": 294510410.0
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "abs_precursor_ppm_over_20": 0,
+        "abs_precursor_ppm_over_50": 0,
+        "abs_precursor_ppm_over_20_fraction_of_finite": 0.0,
+        "abs_precursor_ppm_over_50_fraction_of_finite": 0.0,
+        "malformed_energy_rows": 0,
+        "spectrum_sample": {
+          "sampled_spectra": 2000,
+          "sampling": "uniform reservoir per source library, fixed seed",
+          "malformed_sampled_spectra": 0,
+          "weak_peak_fraction_below_1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0,
+            "max": 0.958005249343832,
+            "mean": 0.18031636989930802,
+            "quantiles": {
+              "0": 0.0,
+              "0.01": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.32969955576338555,
+              "0.95": 0.7642515542802487,
+              "0.99": 0.8962634670140607,
+              "1": 0.958005249343832
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "minimum_positive_relative_intensity": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 1.7251147028765942e-07,
+            "max": 0.2973708068902992,
+            "mean": 0.0035361710030664484,
+            "quantiles": {
+              "0": 1.7251147028765942e-07,
+              "0.01": 7.525326197805071e-07,
+              "0.25": 2.463250728788244e-05,
+              "0.5": 0.00012556582952284918,
+              "0.75": 0.0009578051856302206,
+              "0.95": 0.015925974923328163,
+              "0.99": 0.06461240986073781,
+              "1": 0.2973708068902992
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "cleaned_peak_count_top256_floor1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 4.0,
+            "max": 256.0,
+            "mean": 121.048,
+            "quantiles": {
+              "0": 4.0,
+              "0.01": 5.0,
+              "0.25": 37.0,
+              "0.5": 101.5,
+              "0.75": 205.25,
+              "0.95": 256.0,
+              "0.99": 256.0,
+              "1": 256.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "common_fragment_bins": [
+            {
+              "nominal_da_bin": 91,
+              "spectra_with_bin": 851,
+              "fraction_of_sample": 0.4255
+            },
+            {
+              "nominal_da_bin": 93,
+              "spectra_with_bin": 831,
+              "fraction_of_sample": 0.4155
+            },
+            {
+              "nominal_da_bin": 77,
+              "spectra_with_bin": 820,
+              "fraction_of_sample": 0.41
+            },
+            {
+              "nominal_da_bin": 109,
+              "spectra_with_bin": 807,
+              "fraction_of_sample": 0.4035
+            },
+            {
+              "nominal_da_bin": 80,
+              "spectra_with_bin": 806,
+              "fraction_of_sample": 0.403
+            },
+            {
+              "nominal_da_bin": 107,
+              "spectra_with_bin": 792,
+              "fraction_of_sample": 0.396
+            },
+            {
+              "nominal_da_bin": 79,
+              "spectra_with_bin": 788,
+              "fraction_of_sample": 0.394
+            },
+            {
+              "nominal_da_bin": 92,
+              "spectra_with_bin": 786,
+              "fraction_of_sample": 0.393
+            },
+            {
+              "nominal_da_bin": 121,
+              "spectra_with_bin": 784,
+              "fraction_of_sample": 0.392
+            },
+            {
+              "nominal_da_bin": 95,
+              "spectra_with_bin": 783,
+              "fraction_of_sample": 0.3915
+            },
+            {
+              "nominal_da_bin": 82,
+              "spectra_with_bin": 779,
+              "fraction_of_sample": 0.3895
+            },
+            {
+              "nominal_da_bin": 81,
+              "spectra_with_bin": 778,
+              "fraction_of_sample": 0.389
+            },
+            {
+              "nominal_da_bin": 134,
+              "spectra_with_bin": 772,
+              "fraction_of_sample": 0.386
+            },
+            {
+              "nominal_da_bin": 133,
+              "spectra_with_bin": 771,
+              "fraction_of_sample": 0.3855
+            },
+            {
+              "nominal_da_bin": 119,
+              "spectra_with_bin": 769,
+              "fraction_of_sample": 0.3845
+            },
+            {
+              "nominal_da_bin": 135,
+              "spectra_with_bin": 765,
+              "fraction_of_sample": 0.3825
+            },
+            {
+              "nominal_da_bin": 108,
+              "spectra_with_bin": 763,
+              "fraction_of_sample": 0.3815
+            },
+            {
+              "nominal_da_bin": 117,
+              "spectra_with_bin": 761,
+              "fraction_of_sample": 0.3805
+            },
+            {
+              "nominal_da_bin": 94,
+              "spectra_with_bin": 757,
+              "fraction_of_sample": 0.3785
+            },
+            {
+              "nominal_da_bin": 118,
+              "spectra_with_bin": 757,
+              "fraction_of_sample": 0.3785
+            }
+          ],
+          "common_neutral_loss_bins": [
+            {
+              "nominal_da_bin": 0,
+              "spectra_with_bin": 759,
+              "fraction_of_sample": 0.3795
+            },
+            {
+              "nominal_da_bin": 197,
+              "spectra_with_bin": 649,
+              "fraction_of_sample": 0.3245
+            },
+            {
+              "nominal_da_bin": 207,
+              "spectra_with_bin": 635,
+              "fraction_of_sample": 0.3175
+            },
+            {
+              "nominal_da_bin": 198,
+              "spectra_with_bin": 631,
+              "fraction_of_sample": 0.3155
+            },
+            {
+              "nominal_da_bin": 206,
+              "spectra_with_bin": 628,
+              "fraction_of_sample": 0.314
+            },
+            {
+              "nominal_da_bin": 196,
+              "spectra_with_bin": 627,
+              "fraction_of_sample": 0.3135
+            },
+            {
+              "nominal_da_bin": 184,
+              "spectra_with_bin": 626,
+              "fraction_of_sample": 0.313
+            },
+            {
+              "nominal_da_bin": 209,
+              "spectra_with_bin": 617,
+              "fraction_of_sample": 0.3085
+            },
+            {
+              "nominal_da_bin": 194,
+              "spectra_with_bin": 617,
+              "fraction_of_sample": 0.3085
+            },
+            {
+              "nominal_da_bin": 193,
+              "spectra_with_bin": 611,
+              "fraction_of_sample": 0.3055
+            },
+            {
+              "nominal_da_bin": 181,
+              "spectra_with_bin": 609,
+              "fraction_of_sample": 0.3045
+            },
+            {
+              "nominal_da_bin": 208,
+              "spectra_with_bin": 609,
+              "fraction_of_sample": 0.3045
+            },
+            {
+              "nominal_da_bin": 195,
+              "spectra_with_bin": 608,
+              "fraction_of_sample": 0.304
+            },
+            {
+              "nominal_da_bin": 185,
+              "spectra_with_bin": 606,
+              "fraction_of_sample": 0.303
+            },
+            {
+              "nominal_da_bin": 205,
+              "spectra_with_bin": 605,
+              "fraction_of_sample": 0.3025
+            },
+            {
+              "nominal_da_bin": 210,
+              "spectra_with_bin": 603,
+              "fraction_of_sample": 0.3015
+            },
+            {
+              "nominal_da_bin": 223,
+              "spectra_with_bin": 601,
+              "fraction_of_sample": 0.3005
+            },
+            {
+              "nominal_da_bin": 169,
+              "spectra_with_bin": 601,
+              "fraction_of_sample": 0.3005
+            },
+            {
+              "nominal_da_bin": 183,
+              "spectra_with_bin": 600,
+              "fraction_of_sample": 0.3
+            },
+            {
+              "nominal_da_bin": 221,
+              "spectra_with_bin": 600,
+              "fraction_of_sample": 0.3
+            }
+          ],
+          "binning": "nearest nominal Da, each bin counted at most once per sampled spectrum"
+        }
+      },
+      "enveda-np-examples": {
+        "spectra": 1184,
+        "unique_tautomer_inchikey14": 250,
+        "canonical_mapping_failed_rows": 0,
+        "instrument_type": {
+          "timsTOF": 1184
+        },
+        "adduct": {
+          "[M+CH2O2-H]-": 105,
+          "[M+Cl]-": 7,
+          "[M+H]+": 569,
+          "[M+K]+": 16,
+          "[M+NH4]+": 98,
+          "[M+Na]+": 80,
+          "[M-2H2O+H]+": 8,
+          "[M-H2O+H]+": 24,
+          "[M-H2O-H]-": 1,
+          "[M-H]-": 276
+        },
+        "ionization_mode": {
+          "negative": 389,
+          "positive": 795
+        },
+        "num_peaks": {
+          "finite_count": 1184,
+          "missing_or_nonfinite_count": 0,
+          "min": 4.0,
+          "max": 3121.0,
+          "mean": 256.56672297297297,
+          "quantiles": {
+            "0": 4.0,
+            "0.01": 5.0,
+            "0.25": 50.0,
+            "0.5": 141.5,
+            "0.75": 347.0,
+            "0.95": 846.5499999999997,
+            "0.99": 1448.210000000001,
+            "1": 3121.0
+          },
+          "quantile_sample_size": 1184,
+          "quantiles_exact": true
+        },
+        "precursor_error_ppm": {
+          "finite_count": 1184,
+          "missing_or_nonfinite_count": 0,
+          "min": -21.061485526283647,
+          "max": 11.509579451311298,
+          "mean": 1.3410352748419925,
+          "quantiles": {
+            "0": -21.061485526283647,
+            "0.01": -3.7454066235540977,
+            "0.25": 0.4929031969109184,
+            "0.5": 1.5405987902065088,
+            "0.75": 2.1961047151388673,
+            "0.95": 3.6375835109192836,
+            "0.99": 5.974501920907332,
+            "1": 11.509579451311298
+          },
+          "quantile_sample_size": 1184,
+          "quantiles_exact": true
+        },
+        "collision_energy_list_length": {
+          "finite_count": 1184,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.0,
+          "max": 5.0,
+          "mean": 1.625,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 1.0,
+            "0.25": 1.0,
+            "0.5": 1.0,
+            "0.75": 2.0,
+            "0.95": 4.0,
+            "0.99": 5.0,
+            "1": 5.0
+          },
+          "quantile_sample_size": 1184,
+          "quantiles_exact": true
+        },
+        "collision_energy_ev": {
+          "finite_count": 1924,
+          "missing_or_nonfinite_count": 0,
+          "min": 0.0,
+          "max": 80.0,
+          "mean": 43.853950103950105,
+          "quantiles": {
+            "0": 0.0,
+            "0.01": 20.0,
+            "0.25": 20.0,
+            "0.5": 40.0,
+            "0.75": 60.0,
+            "0.95": 80.0,
+            "0.99": 80.0,
+            "1": 80.0
+          },
+          "quantile_sample_size": 1924,
+          "quantiles_exact": true
+        },
+        "base_peak_intensity": {
+          "finite_count": 1184,
+          "missing_or_nonfinite_count": 0,
+          "min": 1016.0,
+          "max": 149330765.0,
+          "mean": 1090502.3302364864,
+          "quantiles": {
+            "0": 1016.0,
+            "0.01": 1126.6,
+            "0.25": 14912.25,
+            "0.5": 115060.5,
+            "0.75": 481400.75,
+            "0.95": 4173367.2999999984,
+            "0.99": 14880888.440000052,
+            "1": 149330765.0
+          },
+          "quantile_sample_size": 1184,
+          "quantiles_exact": true
+        },
+        "abs_precursor_ppm_over_20": 1,
+        "abs_precursor_ppm_over_50": 0,
+        "abs_precursor_ppm_over_20_fraction_of_finite": 0.0008445945945945946,
+        "abs_precursor_ppm_over_50_fraction_of_finite": 0.0,
+        "malformed_energy_rows": 0,
+        "spectrum_sample": {
+          "sampled_spectra": 1184,
+          "sampling": "uniform reservoir per source library, fixed seed",
+          "malformed_sampled_spectra": 0,
+          "weak_peak_fraction_below_1e-4": {
+            "finite_count": 1184,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0,
+            "max": 0.8170731707317073,
+            "mean": 0.05930710520852699,
+            "quantiles": {
+              "0": 0.0,
+              "0.01": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.027317343803345853,
+              "0.95": 0.37854166666666655,
+              "0.99": 0.5959029635727529,
+              "1": 0.8170731707317073
+            },
+            "quantile_sample_size": 1184,
+            "quantiles_exact": true
+          },
+          "minimum_positive_relative_intensity": {
+            "finite_count": 1184,
+            "missing_or_nonfinite_count": 0,
+            "min": 8.208266709568541e-07,
+            "max": 0.31689272503082616,
+            "mean": 0.006166095884872167,
+            "quantiles": {
+              "0": 8.208266709568541e-07,
+              "0.01": 2.6735846557169444e-06,
+              "0.25": 6.175716783221747e-05,
+              "0.5": 0.00040671844285853156,
+              "0.75": 0.0022014614535804263,
+              "0.95": 0.030901233811646937,
+              "0.99": 0.1039994603418434,
+              "1": 0.31689272503082616
+            },
+            "quantile_sample_size": 1184,
+            "quantiles_exact": true
+          },
+          "cleaned_peak_count_top256_floor1e-4": {
+            "finite_count": 1184,
+            "missing_or_nonfinite_count": 0,
+            "min": 4.0,
+            "max": 256.0,
+            "mean": 140.69763513513513,
+            "quantiles": {
+              "0": 4.0,
+              "0.01": 5.0,
+              "0.25": 49.0,
+              "0.5": 131.0,
+              "0.75": 256.0,
+              "0.95": 256.0,
+              "0.99": 256.0,
+              "1": 256.0
+            },
+            "quantile_sample_size": 1184,
+            "quantiles_exact": true
+          },
+          "common_fragment_bins": [
+            {
+              "nominal_da_bin": 91,
+              "spectra_with_bin": 625,
+              "fraction_of_sample": 0.5278716216216216
+            },
+            {
+              "nominal_da_bin": 107,
+              "spectra_with_bin": 623,
+              "fraction_of_sample": 0.5261824324324325
+            },
+            {
+              "nominal_da_bin": 121,
+              "spectra_with_bin": 622,
+              "fraction_of_sample": 0.5253378378378378
+            },
+            {
+              "nominal_da_bin": 119,
+              "spectra_with_bin": 621,
+              "fraction_of_sample": 0.5244932432432432
+            },
+            {
+              "nominal_da_bin": 135,
+              "spectra_with_bin": 600,
+              "fraction_of_sample": 0.5067567567567568
+            },
+            {
+              "nominal_da_bin": 145,
+              "spectra_with_bin": 595,
+              "fraction_of_sample": 0.5025337837837838
+            },
+            {
+              "nominal_da_bin": 93,
+              "spectra_with_bin": 588,
+              "fraction_of_sample": 0.4966216216216216
+            },
+            {
+              "nominal_da_bin": 105,
+              "spectra_with_bin": 577,
+              "fraction_of_sample": 0.4873310810810811
+            },
+            {
+              "nominal_da_bin": 133,
+              "spectra_with_bin": 570,
+              "fraction_of_sample": 0.4814189189189189
+            },
+            {
+              "nominal_da_bin": 131,
+              "spectra_with_bin": 568,
+              "fraction_of_sample": 0.4797297297297297
+            },
+            {
+              "nominal_da_bin": 161,
+              "spectra_with_bin": 564,
+              "fraction_of_sample": 0.47635135135135137
+            },
+            {
+              "nominal_da_bin": 147,
+              "spectra_with_bin": 563,
+              "fraction_of_sample": 0.47550675675675674
+            },
+            {
+              "nominal_da_bin": 79,
+              "spectra_with_bin": 559,
+              "fraction_of_sample": 0.4721283783783784
+            },
+            {
+              "nominal_da_bin": 117,
+              "spectra_with_bin": 558,
+              "fraction_of_sample": 0.47128378378378377
+            },
+            {
+              "nominal_da_bin": 77,
+              "spectra_with_bin": 554,
+              "fraction_of_sample": 0.46790540540540543
+            },
+            {
+              "nominal_da_bin": 109,
+              "spectra_with_bin": 549,
+              "fraction_of_sample": 0.46368243243243246
+            },
+            {
+              "nominal_da_bin": 95,
+              "spectra_with_bin": 549,
+              "fraction_of_sample": 0.46368243243243246
+            },
+            {
+              "nominal_da_bin": 163,
+              "spectra_with_bin": 538,
+              "fraction_of_sample": 0.4543918918918919
+            },
+            {
+              "nominal_da_bin": 81,
+              "spectra_with_bin": 536,
+              "fraction_of_sample": 0.4527027027027027
+            },
+            {
+              "nominal_da_bin": 123,
+              "spectra_with_bin": 536,
+              "fraction_of_sample": 0.4527027027027027
+            }
+          ],
+          "common_neutral_loss_bins": [
+            {
+              "nominal_da_bin": 0,
+              "spectra_with_bin": 539,
+              "fraction_of_sample": 0.4552364864864865
+            },
+            {
+              "nominal_da_bin": 162,
+              "spectra_with_bin": 393,
+              "fraction_of_sample": 0.33192567567567566
+            },
+            {
+              "nominal_da_bin": 18,
+              "spectra_with_bin": 357,
+              "fraction_of_sample": 0.3015202702702703
+            },
+            {
+              "nominal_da_bin": 180,
+              "spectra_with_bin": 355,
+              "fraction_of_sample": 0.2998310810810811
+            },
+            {
+              "nominal_da_bin": 148,
+              "spectra_with_bin": 349,
+              "fraction_of_sample": 0.2947635135135135
+            },
+            {
+              "nominal_da_bin": 144,
+              "spectra_with_bin": 341,
+              "fraction_of_sample": 0.28800675675675674
+            },
+            {
+              "nominal_da_bin": 178,
+              "spectra_with_bin": 338,
+              "fraction_of_sample": 0.28547297297297297
+            },
+            {
+              "nominal_da_bin": 160,
+              "spectra_with_bin": 337,
+              "fraction_of_sample": 0.2846283783783784
+            },
+            {
+              "nominal_da_bin": 134,
+              "spectra_with_bin": 336,
+              "fraction_of_sample": 0.28378378378378377
+            },
+            {
+              "nominal_da_bin": 136,
+              "spectra_with_bin": 334,
+              "fraction_of_sample": 0.28209459459459457
+            },
+            {
+              "nominal_da_bin": 208,
+              "spectra_with_bin": 326,
+              "fraction_of_sample": 0.27533783783783783
+            },
+            {
+              "nominal_da_bin": 46,
+              "spectra_with_bin": 323,
+              "fraction_of_sample": 0.27280405405405406
+            },
+            {
+              "nominal_da_bin": 17,
+              "spectra_with_bin": 320,
+              "fraction_of_sample": 0.2702702702702703
+            },
+            {
+              "nominal_da_bin": 120,
+              "spectra_with_bin": 319,
+              "fraction_of_sample": 0.26942567567567566
+            },
+            {
+              "nominal_da_bin": 164,
+              "spectra_with_bin": 315,
+              "fraction_of_sample": 0.2660472972972973
+            },
+            {
+              "nominal_da_bin": 192,
+              "spectra_with_bin": 315,
+              "fraction_of_sample": 0.2660472972972973
+            },
+            {
+              "nominal_da_bin": 138,
+              "spectra_with_bin": 314,
+              "fraction_of_sample": 0.2652027027027027
+            },
+            {
+              "nominal_da_bin": 128,
+              "spectra_with_bin": 313,
+              "fraction_of_sample": 0.2643581081081081
+            },
+            {
+              "nominal_da_bin": 206,
+              "spectra_with_bin": 312,
+              "fraction_of_sample": 0.2635135135135135
+            },
+            {
+              "nominal_da_bin": 116,
+              "spectra_with_bin": 311,
+              "fraction_of_sample": 0.2626689189189189
+            }
+          ],
+          "binning": "nearest nominal Da, each bin counted at most once per sampled spectrum"
+        }
+      },
+      "gnps": {
+        "spectra": 220849,
+        "unique_tautomer_inchikey14": 45646,
+        "canonical_mapping_failed_rows": 0,
+        "instrument_type": {
+          "DIRECT INFUSION NANOESI-ION TRAP": 1,
+          "ESI-QFT": 21164,
+          "ESI-QTOF": 2062,
+          "FAB-EBEB": 165,
+          "Flow-injection QqQ/MS": 3165,
+          "Hybrid FT": 9038,
+          "Ion Trap": 1773,
+          "LC-ESI-ITFT": 630,
+          "LC-ESI-ITTOF": 2,
+          "LC-ESI-QFT": 305,
+          "LC-ESI-QQ": 22,
+          "LC-ESI-QTOF": 259,
+          "LC-Q-TOF/MS": 807,
+          "LIT": 1,
+          "Linear Ion Trap": 105,
+          "Maxis HD qTOF": 128,
+          "Maxis II HD Q-TOF Bruker": 6,
+          "N/A": 376,
+          "Orbitrap": 118223,
+          "Q-Exactive": 1,
+          "Q-Exactive Plus": 49,
+          "Q-Exactive Plus Orbitrap Res 14k": 116,
+          "Q-Exactive Plus Orbitrap Res 70k": 154,
+          "Q-TOF": 13,
+          "QIT": 2,
+          "QQQ": 1270,
+          "QqQ": 2,
+          "Qtof": 10,
+          "Quattro_QQQ:10eV": 728,
+          "Quattro_QQQ:25eV": 722,
+          "Quattro_QQQ:40eV": 715,
+          "ToF": 26534,
+          "impact HD": 284,
+          "qTOF": 18,
+          "qToF": 2671,
+          "qTof": 29328
+        },
+        "adduct": {
+          "[2M+H]+": 1664,
+          "[2M+K]+": 79,
+          "[2M+NH4]+": 19,
+          "[2M+Na-2H]-": 667,
+          "[2M+Na]+": 866,
+          "[2M-HO]+": 2,
+          "[2M-H]-": 2339,
+          "[3M+Na]+": 1,
+          "[M+2H]2+": 616,
+          "[M+2Na-H]+": 76,
+          "[M+3H]3+": 27,
+          "[M+Br]-": 20,
+          "[M+C2H4N]+": 8,
+          "[M+C2H4O2-H]-": 232,
+          "[M+CH2O2-H]-": 3321,
+          "[M+CH5O]+": 2,
+          "[M+Ca]2+": 1,
+          "[M+Cl]-": 1416,
+          "[M+HNa]2+": 41,
+          "[M+H]+": 134815,
+          "[M+K]+": 6334,
+          "[M+Li-H]+": 2,
+          "[M+Li]+": 3,
+          "[M+N-O2]+": 1,
+          "[M+NH4]+": 6898,
+          "[M+Na-H2]-": 1,
+          "[M+Na-H]+": 2,
+          "[M+Na2]2+": 11,
+          "[M+Na]+": 20039,
+          "[M-2H2O+H]+": 1468,
+          "[M-C12H19O9]+": 2,
+          "[M-H2O+H]+": 6105,
+          "[M-H2O-H]-": 39,
+          "[M-H2O]+": 16,
+          "[M-H2]2-": 58,
+          "[M-H5O3]+": 215,
+          "[M-H7O4]+": 1,
+          "[M-H]-": 32385,
+          "[M]+": 1025,
+          "[M]-": 32
+        },
+        "ionization_mode": {
+          "negative": 40887,
+          "positive": 179962
+        },
+        "num_peaks": {
+          "finite_count": 220849,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.0,
+          "max": 73318.0,
+          "mean": 218.5045211886855,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 2.0,
+            "0.25": 20.0,
+            "0.5": 46.0,
+            "0.75": 125.0,
+            "0.95": 686.0,
+            "0.99": 2215.0,
+            "1": 73318.0
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "precursor_error_ppm": {
+          "finite_count": 220758,
+          "missing_or_nonfinite_count": 91,
+          "min": 8.404294668344723e-05,
+          "max": 469771545.79948753,
+          "mean": 10818.999410681934,
+          "quantiles": {
+            "0": 8.404294668344723e-05,
+            "0.01": 0.05431922382053102,
+            "0.25": 0.8255006911348683,
+            "0.5": 1.673418356335706,
+            "0.75": 3.0025078299072803,
+            "0.95": 1712.5055322013784,
+            "0.99": 77585.40454599894,
+            "1": 9048302.3334692
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "collision_energy_list_length": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 220849,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "collision_energy_ev": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "base_peak_intensity": {
+          "finite_count": 220849,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.0,
+          "max": 8925277184.0,
+          "mean": 18928509.931476913,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 81.80168467000001,
+            "0.25": 100.0,
+            "0.5": 33156.746094,
+            "0.75": 1465009.78125,
+            "0.95": 64976581.99999976,
+            "0.99": 429024772.47999674,
+            "1": 8572428800.0
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "abs_precursor_ppm_over_20": 16147,
+        "abs_precursor_ppm_over_50": 15393,
+        "abs_precursor_ppm_over_20_fraction_of_finite": 0.0731434421402622,
+        "abs_precursor_ppm_over_50_fraction_of_finite": 0.06972793737939281,
+        "malformed_energy_rows": 0,
+        "spectrum_sample": {
+          "sampled_spectra": 2000,
+          "sampling": "uniform reservoir per source library, fixed seed",
+          "malformed_sampled_spectra": 0,
+          "weak_peak_fraction_below_1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0,
+            "max": 0.9398280802292264,
+            "mean": 0.01984431181750476,
+            "quantiles": {
+              "0": 0.0,
+              "0.01": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "0.95": 0.08338353413654613,
+              "0.99": 0.5780781983973473,
+              "1": 0.9398280802292264
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "minimum_positive_relative_intensity": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 3.260216104511226e-07,
+            "max": 1.0,
+            "mean": 0.030440481326999263,
+            "quantiles": {
+              "0": 3.260216104511226e-07,
+              "0.01": 1.5337159465086842e-05,
+              "0.25": 0.0006344617976032911,
+              "0.5": 0.002196656695964021,
+              "0.75": 0.010995602384566372,
+              "0.95": 0.11455142199108456,
+              "0.99": 0.7220177002999997,
+              "1": 1.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "cleaned_peak_count_top256_floor1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 1.0,
+            "max": 256.0,
+            "mean": 79.761,
+            "quantiles": {
+              "0": 1.0,
+              "0.01": 2.0,
+              "0.25": 18.0,
+              "0.5": 41.0,
+              "0.75": 115.0,
+              "0.95": 256.0,
+              "0.99": 256.0,
+              "1": 256.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "common_fragment_bins": [
+            {
+              "nominal_da_bin": 91,
+              "spectra_with_bin": 804,
+              "fraction_of_sample": 0.402
+            },
+            {
+              "nominal_da_bin": 95,
+              "spectra_with_bin": 778,
+              "fraction_of_sample": 0.389
+            },
+            {
+              "nominal_da_bin": 93,
+              "spectra_with_bin": 768,
+              "fraction_of_sample": 0.384
+            },
+            {
+              "nominal_da_bin": 107,
+              "spectra_with_bin": 722,
+              "fraction_of_sample": 0.361
+            },
+            {
+              "nominal_da_bin": 119,
+              "spectra_with_bin": 719,
+              "fraction_of_sample": 0.3595
+            },
+            {
+              "nominal_da_bin": 121,
+              "spectra_with_bin": 719,
+              "fraction_of_sample": 0.3595
+            },
+            {
+              "nominal_da_bin": 109,
+              "spectra_with_bin": 712,
+              "fraction_of_sample": 0.356
+            },
+            {
+              "nominal_da_bin": 79,
+              "spectra_with_bin": 701,
+              "fraction_of_sample": 0.3505
+            },
+            {
+              "nominal_da_bin": 105,
+              "spectra_with_bin": 691,
+              "fraction_of_sample": 0.3455
+            },
+            {
+              "nominal_da_bin": 135,
+              "spectra_with_bin": 687,
+              "fraction_of_sample": 0.3435
+            },
+            {
+              "nominal_da_bin": 81,
+              "spectra_with_bin": 686,
+              "fraction_of_sample": 0.343
+            },
+            {
+              "nominal_da_bin": 133,
+              "spectra_with_bin": 663,
+              "fraction_of_sample": 0.3315
+            },
+            {
+              "nominal_da_bin": 145,
+              "spectra_with_bin": 660,
+              "fraction_of_sample": 0.33
+            },
+            {
+              "nominal_da_bin": 131,
+              "spectra_with_bin": 646,
+              "fraction_of_sample": 0.323
+            },
+            {
+              "nominal_da_bin": 97,
+              "spectra_with_bin": 631,
+              "fraction_of_sample": 0.3155
+            },
+            {
+              "nominal_da_bin": 117,
+              "spectra_with_bin": 616,
+              "fraction_of_sample": 0.308
+            },
+            {
+              "nominal_da_bin": 69,
+              "spectra_with_bin": 616,
+              "fraction_of_sample": 0.308
+            },
+            {
+              "nominal_da_bin": 123,
+              "spectra_with_bin": 614,
+              "fraction_of_sample": 0.307
+            },
+            {
+              "nominal_da_bin": 85,
+              "spectra_with_bin": 603,
+              "fraction_of_sample": 0.3015
+            },
+            {
+              "nominal_da_bin": 137,
+              "spectra_with_bin": 602,
+              "fraction_of_sample": 0.301
+            }
+          ],
+          "common_neutral_loss_bins": [
+            {
+              "nominal_da_bin": 0,
+              "spectra_with_bin": 905,
+              "fraction_of_sample": 0.4525
+            },
+            {
+              "nominal_da_bin": 18,
+              "spectra_with_bin": 602,
+              "fraction_of_sample": 0.301
+            },
+            {
+              "nominal_da_bin": 46,
+              "spectra_with_bin": 489,
+              "fraction_of_sample": 0.2445
+            },
+            {
+              "nominal_da_bin": 44,
+              "spectra_with_bin": 422,
+              "fraction_of_sample": 0.211
+            },
+            {
+              "nominal_da_bin": 60,
+              "spectra_with_bin": 403,
+              "fraction_of_sample": 0.2015
+            },
+            {
+              "nominal_da_bin": 17,
+              "spectra_with_bin": 368,
+              "fraction_of_sample": 0.184
+            },
+            {
+              "nominal_da_bin": 74,
+              "spectra_with_bin": 366,
+              "fraction_of_sample": 0.183
+            },
+            {
+              "nominal_da_bin": 120,
+              "spectra_with_bin": 366,
+              "fraction_of_sample": 0.183
+            },
+            {
+              "nominal_da_bin": 88,
+              "spectra_with_bin": 364,
+              "fraction_of_sample": 0.182
+            },
+            {
+              "nominal_da_bin": 162,
+              "spectra_with_bin": 363,
+              "fraction_of_sample": 0.1815
+            },
+            {
+              "nominal_da_bin": 59,
+              "spectra_with_bin": 347,
+              "fraction_of_sample": 0.1735
+            },
+            {
+              "nominal_da_bin": 158,
+              "spectra_with_bin": 345,
+              "fraction_of_sample": 0.1725
+            },
+            {
+              "nominal_da_bin": 102,
+              "spectra_with_bin": 341,
+              "fraction_of_sample": 0.1705
+            },
+            {
+              "nominal_da_bin": 150,
+              "spectra_with_bin": 339,
+              "fraction_of_sample": 0.1695
+            },
+            {
+              "nominal_da_bin": 164,
+              "spectra_with_bin": 339,
+              "fraction_of_sample": 0.1695
+            },
+            {
+              "nominal_da_bin": 132,
+              "spectra_with_bin": 336,
+              "fraction_of_sample": 0.168
+            },
+            {
+              "nominal_da_bin": 136,
+              "spectra_with_bin": 334,
+              "fraction_of_sample": 0.167
+            },
+            {
+              "nominal_da_bin": 116,
+              "spectra_with_bin": 333,
+              "fraction_of_sample": 0.1665
+            },
+            {
+              "nominal_da_bin": 190,
+              "spectra_with_bin": 333,
+              "fraction_of_sample": 0.1665
+            },
+            {
+              "nominal_da_bin": 180,
+              "spectra_with_bin": 332,
+              "fraction_of_sample": 0.166
+            }
+          ],
+          "binning": "nearest nominal Da, each bin counted at most once per sampled spectrum"
+        }
+      },
+      "masaryk": {
+        "spectra": 652,
+        "unique_tautomer_inchikey14": 415,
+        "canonical_mapping_failed_rows": 0,
+        "instrument_type": {
+          "": 297,
+          "LC-Orbitrap MS": 347,
+          "LC-Orbitrap MSLC-Orbitrap MS": 8
+        },
+        "adduct": {
+          "[M+H]+": 652
+        },
+        "ionization_mode": {
+          "positive": 652
+        },
+        "num_peaks": {
+          "finite_count": 652,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.0,
+          "max": 51.0,
+          "mean": 11.056748466257668,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 2.0,
+            "0.25": 6.0,
+            "0.5": 9.0,
+            "0.75": 14.0,
+            "0.95": 28.0,
+            "0.99": 42.0,
+            "1": 51.0
+          },
+          "quantile_sample_size": 652,
+          "quantiles_exact": true
+        },
+        "precursor_error_ppm": {
+          "finite_count": 652,
+          "missing_or_nonfinite_count": 0,
+          "min": 0.0013398447131737355,
+          "max": 15.0157233754354,
+          "mean": 1.5752356593910646,
+          "quantiles": {
+            "0": 0.0013398447131737355,
+            "0.01": 0.04103675304789885,
+            "0.25": 0.8534960092702406,
+            "0.5": 1.4794368748083873,
+            "0.75": 2.1364880731179223,
+            "0.95": 3.242693011002018,
+            "0.99": 3.9714023234700746,
+            "1": 15.0157233754354
+          },
+          "quantile_sample_size": 652,
+          "quantiles_exact": true
+        },
+        "collision_energy_list_length": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 652,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "collision_energy_ev": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "base_peak_intensity": {
+          "finite_count": 652,
+          "missing_or_nonfinite_count": 0,
+          "min": 850.0,
+          "max": 685449920.0,
+          "mean": 15434299.128834356,
+          "quantiles": {
+            "0": 850.0,
+            "0.01": 2013.3,
+            "0.25": 211450.75,
+            "0.5": 2504838.5,
+            "0.75": 13027192.75,
+            "0.95": 73289607.99999997,
+            "0.99": 159276735.68000007,
+            "1": 685449920.0
+          },
+          "quantile_sample_size": 652,
+          "quantiles_exact": true
+        },
+        "abs_precursor_ppm_over_20": 0,
+        "abs_precursor_ppm_over_50": 0,
+        "abs_precursor_ppm_over_20_fraction_of_finite": 0.0,
+        "abs_precursor_ppm_over_50_fraction_of_finite": 0.0,
+        "malformed_energy_rows": 0,
+        "spectrum_sample": {
+          "sampled_spectra": 652,
+          "sampling": "uniform reservoir per source library, fixed seed",
+          "malformed_sampled_spectra": 0,
+          "weak_peak_fraction_below_1e-4": {
+            "finite_count": 652,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "quantiles": {
+              "0": 0.0,
+              "0.01": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "0.95": 0.0,
+              "0.99": 0.0,
+              "1": 0.0
+            },
+            "quantile_sample_size": 652,
+            "quantiles_exact": true
+          },
+          "minimum_positive_relative_intensity": {
+            "finite_count": 652,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0010014219950098462,
+            "max": 1.0,
+            "mean": 0.035244395227567754,
+            "quantiles": {
+              "0": 0.0010014219950098462,
+              "0.01": 0.0010160748291808406,
+              "0.25": 0.0014103960367434771,
+              "0.5": 0.002870168577297585,
+              "0.75": 0.011440084125940735,
+              "0.95": 0.18612312422841237,
+              "0.99": 0.9432348429637349,
+              "1": 1.0
+            },
+            "quantile_sample_size": 652,
+            "quantiles_exact": true
+          },
+          "cleaned_peak_count_top256_floor1e-4": {
+            "finite_count": 652,
+            "missing_or_nonfinite_count": 0,
+            "min": 1.0,
+            "max": 51.0,
+            "mean": 11.056748466257668,
+            "quantiles": {
+              "0": 1.0,
+              "0.01": 2.0,
+              "0.25": 6.0,
+              "0.5": 9.0,
+              "0.75": 14.0,
+              "0.95": 28.0,
+              "0.99": 42.0,
+              "1": 51.0
+            },
+            "quantile_sample_size": 652,
+            "quantiles_exact": true
+          },
+          "common_fragment_bins": [
+            {
+              "nominal_da_bin": 91,
+              "spectra_with_bin": 98,
+              "fraction_of_sample": 0.15030674846625766
+            },
+            {
+              "nominal_da_bin": 174,
+              "spectra_with_bin": 88,
+              "fraction_of_sample": 0.13496932515337423
+            },
+            {
+              "nominal_da_bin": 105,
+              "spectra_with_bin": 87,
+              "fraction_of_sample": 0.1334355828220859
+            },
+            {
+              "nominal_da_bin": 79,
+              "spectra_with_bin": 75,
+              "fraction_of_sample": 0.11503067484662577
+            },
+            {
+              "nominal_da_bin": 95,
+              "spectra_with_bin": 70,
+              "fraction_of_sample": 0.10736196319018405
+            },
+            {
+              "nominal_da_bin": 81,
+              "spectra_with_bin": 66,
+              "fraction_of_sample": 0.10122699386503067
+            },
+            {
+              "nominal_da_bin": 148,
+              "spectra_with_bin": 59,
+              "fraction_of_sample": 0.09049079754601227
+            },
+            {
+              "nominal_da_bin": 69,
+              "spectra_with_bin": 59,
+              "fraction_of_sample": 0.09049079754601227
+            },
+            {
+              "nominal_da_bin": 107,
+              "spectra_with_bin": 58,
+              "fraction_of_sample": 0.08895705521472393
+            },
+            {
+              "nominal_da_bin": 119,
+              "spectra_with_bin": 58,
+              "fraction_of_sample": 0.08895705521472393
+            },
+            {
+              "nominal_da_bin": 159,
+              "spectra_with_bin": 54,
+              "fraction_of_sample": 0.08282208588957055
+            },
+            {
+              "nominal_da_bin": 147,
+              "spectra_with_bin": 53,
+              "fraction_of_sample": 0.08128834355828221
+            },
+            {
+              "nominal_da_bin": 149,
+              "spectra_with_bin": 53,
+              "fraction_of_sample": 0.08128834355828221
+            },
+            {
+              "nominal_da_bin": 93,
+              "spectra_with_bin": 52,
+              "fraction_of_sample": 0.07975460122699386
+            },
+            {
+              "nominal_da_bin": 133,
+              "spectra_with_bin": 51,
+              "fraction_of_sample": 0.07822085889570553
+            },
+            {
+              "nominal_da_bin": 131,
+              "spectra_with_bin": 51,
+              "fraction_of_sample": 0.07822085889570553
+            },
+            {
+              "nominal_da_bin": 121,
+              "spectra_with_bin": 51,
+              "fraction_of_sample": 0.07822085889570553
+            },
+            {
+              "nominal_da_bin": 67,
+              "spectra_with_bin": 49,
+              "fraction_of_sample": 0.07515337423312883
+            },
+            {
+              "nominal_da_bin": 70,
+              "spectra_with_bin": 49,
+              "fraction_of_sample": 0.07515337423312883
+            },
+            {
+              "nominal_da_bin": 117,
+              "spectra_with_bin": 49,
+              "fraction_of_sample": 0.07515337423312883
+            }
+          ],
+          "common_neutral_loss_bins": [
+            {
+              "nominal_da_bin": 0,
+              "spectra_with_bin": 109,
+              "fraction_of_sample": 0.16717791411042945
+            },
+            {
+              "nominal_da_bin": 18,
+              "spectra_with_bin": 77,
+              "fraction_of_sample": 0.11809815950920245
+            },
+            {
+              "nominal_da_bin": 28,
+              "spectra_with_bin": 66,
+              "fraction_of_sample": 0.10122699386503067
+            },
+            {
+              "nominal_da_bin": 46,
+              "spectra_with_bin": 56,
+              "fraction_of_sample": 0.08588957055214724
+            },
+            {
+              "nominal_da_bin": 60,
+              "spectra_with_bin": 55,
+              "fraction_of_sample": 0.0843558282208589
+            },
+            {
+              "nominal_da_bin": 42,
+              "spectra_with_bin": 53,
+              "fraction_of_sample": 0.08128834355828221
+            },
+            {
+              "nominal_da_bin": 17,
+              "spectra_with_bin": 50,
+              "fraction_of_sample": 0.07668711656441718
+            },
+            {
+              "nominal_da_bin": 44,
+              "spectra_with_bin": 50,
+              "fraction_of_sample": 0.07668711656441718
+            },
+            {
+              "nominal_da_bin": 56,
+              "spectra_with_bin": 49,
+              "fraction_of_sample": 0.07515337423312883
+            },
+            {
+              "nominal_da_bin": 82,
+              "spectra_with_bin": 43,
+              "fraction_of_sample": 0.06595092024539877
+            },
+            {
+              "nominal_da_bin": 45,
+              "spectra_with_bin": 43,
+              "fraction_of_sample": 0.06595092024539877
+            },
+            {
+              "nominal_da_bin": 74,
+              "spectra_with_bin": 43,
+              "fraction_of_sample": 0.06595092024539877
+            },
+            {
+              "nominal_da_bin": 59,
+              "spectra_with_bin": 42,
+              "fraction_of_sample": 0.06441717791411043
+            },
+            {
+              "nominal_da_bin": 72,
+              "spectra_with_bin": 41,
+              "fraction_of_sample": 0.06288343558282208
+            },
+            {
+              "nominal_da_bin": 73,
+              "spectra_with_bin": 41,
+              "fraction_of_sample": 0.06288343558282208
+            },
+            {
+              "nominal_da_bin": 32,
+              "spectra_with_bin": 40,
+              "fraction_of_sample": 0.06134969325153374
+            },
+            {
+              "nominal_da_bin": 1,
+              "spectra_with_bin": 39,
+              "fraction_of_sample": 0.0598159509202454
+            },
+            {
+              "nominal_da_bin": 151,
+              "spectra_with_bin": 37,
+              "fraction_of_sample": 0.05674846625766871
+            },
+            {
+              "nominal_da_bin": 126,
+              "spectra_with_bin": 37,
+              "fraction_of_sample": 0.05674846625766871
+            },
+            {
+              "nominal_da_bin": 102,
+              "spectra_with_bin": 36,
+              "fraction_of_sample": 0.05521472392638037
+            }
+          ],
+          "binning": "nearest nominal Da, each bin counted at most once per sampled spectrum"
+        }
+      },
+      "massbank": {
+        "spectra": 101727,
+        "unique_tautomer_inchikey14": 9151,
+        "canonical_mapping_failed_rows": 0,
+        "instrument_type": {
+          "APCI-ITFT": 179,
+          "APCI-ITTOF": 1,
+          "ESI-ITFT": 51,
+          "ESI-ITTOF": 5,
+          "ESI-QQ": 6,
+          "ESI-QTOF": 3423,
+          "ESI-TOF": 1149,
+          "LC-APCI-ITFT": 50,
+          "LC-APCI-QFT": 130,
+          "LC-APPI-QQ": 246,
+          "LC-ESI-FT": 152,
+          "LC-ESI-IT": 664,
+          "LC-ESI-ITFT": 20080,
+          "LC-ESI-ITTOF": 21,
+          "LC-ESI-Q": 18,
+          "LC-ESI-QFT": 21066,
+          "LC-ESI-QIT": 35,
+          "LC-ESI-QQ": 7879,
+          "LC-ESI-QTOF": 46569,
+          "LC-ESI-TOF": 3
+        },
+        "adduct": {
+          "[2M+CH2O2-H]-": 2,
+          "[2M+H-O2]+": 2,
+          "[2M+H]+": 49,
+          "[2M+K]+": 3,
+          "[2M+NH4]+": 6,
+          "[2M+Na-2H]-": 1,
+          "[2M+Na-H2O]+": 1,
+          "[2M+Na-H5N]-": 1,
+          "[2M+Na-O2]+": 1,
+          "[2M+Na-O3]+": 1,
+          "[2M+Na2-H3]+": 1,
+          "[2M+Na3-H4]-": 1,
+          "[2M+Na]+": 20,
+          "[2M-H3O2]+": 4,
+          "[2M-H3]-": 1,
+          "[2M-HO]+": 6,
+          "[2M-H]+": 4,
+          "[2M-H]-": 51,
+          "[3M+Na-H4O2]+": 1,
+          "[3M-H]-": 6,
+          "[Cat]2+": 8,
+          "[M+2H]2+": 54,
+          "[M+2Na-H]+": 4,
+          "[M+C2F3O2]-": 25,
+          "[M+C2H3NNa]+": 5,
+          "[M+C2H4N]+": 3,
+          "[M+C2H4O2-H]-": 992,
+          "[M+C2H5N]2+": 2,
+          "[M+C2HO]-": 1,
+          "[M+C4H8N2]+": 1,
+          "[M+C6H11N3]+": 4,
+          "[M+CH2O2-H]-": 1095,
+          "[M+CH3]+": 6,
+          "[M+Cl]-": 42,
+          "[M+H-CO2]+": 2,
+          "[M+H-CO]+": 3,
+          "[M+H-O3S]+": 11,
+          "[M+H-O]+": 1,
+          "[M+H3O]+": 4,
+          "[M+H3]+": 1,
+          "[M+HO]-": 1,
+          "[M+H]+": 64370,
+          "[M+K-H2]-": 4,
+          "[M+K]+": 19,
+          "[M+NH4]+": 317,
+          "[M+Na-H2O]+": 1,
+          "[M+Na]+": 876,
+          "[M-2H2O+H]+": 70,
+          "[M-2H]-": 314,
+          "[M-C12H19O9]+": 4,
+          "[M-C18H29O14]+": 1,
+          "[M-C2H3O]-": 1,
+          "[M-C3H5]+": 1,
+          "[M-C3H6NO2]-": 16,
+          "[M-C3H7O2]-": 2,
+          "[M-C4H11O2]+": 1,
+          "[M-C4H7]+": 1,
+          "[M-C5H7O3]+": 1,
+          "[M-C5H9N2O]+": 1,
+          "[M-C6H11O5]-": 8,
+          "[M-C6H11O6]+": 3,
+          "[M-C6H13O2]+": 1,
+          "[M-C6H9O4]+": 1,
+          "[M-C6H9O5]+": 7,
+          "[M-C6H9O8S]+": 6,
+          "[M-C7H11O6]+": 1,
+          "[M-C7H5O]+": 1,
+          "[M-C8H9O]+": 1,
+          "[M-C9H9O5]+": 2,
+          "[M-CH3F2O2]-": 6,
+          "[M-CH3]-": 186,
+          "[M-CH4]-": 1,
+          "[M-CO2-H]-": 6,
+          "[M-H2N]+": 40,
+          "[M-H2O+H]+": 332,
+          "[M-H2O-H]-": 8,
+          "[M-H2]2-": 32,
+          "[M-H]-": 30231,
+          "[M-O3P]+": 2,
+          "[M-O]+": 1,
+          "[M]+": 2378,
+          "[M]-": 46
+        },
+        "ionization_mode": {
+          "negative": 33273,
+          "positive": 68454
+        },
+        "num_peaks": {
+          "finite_count": 101727,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.0,
+          "max": 1418.0,
+          "mean": 25.95564599368899,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 1.0,
+            "0.25": 5.0,
+            "0.5": 11.0,
+            "0.75": 28.0,
+            "0.95": 92.0,
+            "0.99": 233.0,
+            "1": 1418.0
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "precursor_error_ppm": {
+          "finite_count": 98557,
+          "missing_or_nonfinite_count": 3170,
+          "min": 5.632519116990059e-06,
+          "max": 2380470.45382,
+          "mean": 3198.996328699783,
+          "quantiles": {
+            "0": 5.632519116990059e-06,
+            "0.01": 0.1515725479217518,
+            "0.25": 1.4428159562898348,
+            "0.5": 1.9485101454298748,
+            "0.75": 2.8124543776087205,
+            "0.95": 264.42119922155183,
+            "0.99": 11269.143933081668,
+            "1": 2380470.45382
+          },
+          "quantile_sample_size": 98557,
+          "quantiles_exact": true
+        },
+        "collision_energy_list_length": {
+          "finite_count": 99815,
+          "missing_or_nonfinite_count": 1912,
+          "min": 1.0,
+          "max": 3.0,
+          "mean": 1.0511045434053,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 1.0,
+            "0.25": 1.0,
+            "0.5": 1.0,
+            "0.75": 1.0,
+            "0.95": 1.0,
+            "0.99": 2.0,
+            "1": 3.0
+          },
+          "quantile_sample_size": 99815,
+          "quantiles_exact": true
+        },
+        "collision_energy_ev": {
+          "finite_count": 104916,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.0,
+          "max": 376.4,
+          "mean": 37.7225809218805,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 5.0,
+            "0.25": 12.3,
+            "0.5": 30.0,
+            "0.75": 50.0,
+            "0.95": 110.0,
+            "0.99": 150.0,
+            "1": 376.4
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "base_peak_intensity": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 101727,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "abs_precursor_ppm_over_20": 6990,
+        "abs_precursor_ppm_over_50": 6601,
+        "abs_precursor_ppm_over_20_fraction_of_finite": 0.07092342502308309,
+        "abs_precursor_ppm_over_50_fraction_of_finite": 0.06697647046886573,
+        "malformed_energy_rows": 0,
+        "spectrum_sample": {
+          "sampled_spectra": 2000,
+          "sampling": "uniform reservoir per source library, fixed seed",
+          "malformed_sampled_spectra": 0,
+          "weak_peak_fraction_below_1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "quantiles": {
+              "0": 0.0,
+              "0.01": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "0.95": 0.0,
+              "0.99": 0.0,
+              "1": 0.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "minimum_positive_relative_intensity": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.001001001001001001,
+            "max": 1.0,
+            "mean": 0.08821077791218146,
+            "quantiles": {
+              "0": 0.001001001001001001,
+              "0.01": 0.001001001001001001,
+              "0.25": 0.003003003003003003,
+              "0.5": 0.011011011011011011,
+              "0.75": 0.05105105105105105,
+              "0.95": 0.6528528528528509,
+              "0.99": 1.0,
+              "1": 1.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "cleaned_peak_count_top256_floor1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 1.0,
+            "max": 256.0,
+            "mean": 24.7605,
+            "quantiles": {
+              "0": 1.0,
+              "0.01": 1.0,
+              "0.25": 5.0,
+              "0.5": 11.0,
+              "0.75": 28.0,
+              "0.95": 92.04999999999995,
+              "0.99": 227.15999999999985,
+              "1": 256.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "common_fragment_bins": [
+            {
+              "nominal_da_bin": 91,
+              "spectra_with_bin": 385,
+              "fraction_of_sample": 0.1925
+            },
+            {
+              "nominal_da_bin": 79,
+              "spectra_with_bin": 332,
+              "fraction_of_sample": 0.166
+            },
+            {
+              "nominal_da_bin": 77,
+              "spectra_with_bin": 319,
+              "fraction_of_sample": 0.1595
+            },
+            {
+              "nominal_da_bin": 93,
+              "spectra_with_bin": 313,
+              "fraction_of_sample": 0.1565
+            },
+            {
+              "nominal_da_bin": 65,
+              "spectra_with_bin": 310,
+              "fraction_of_sample": 0.155
+            },
+            {
+              "nominal_da_bin": 105,
+              "spectra_with_bin": 306,
+              "fraction_of_sample": 0.153
+            },
+            {
+              "nominal_da_bin": 107,
+              "spectra_with_bin": 298,
+              "fraction_of_sample": 0.149
+            },
+            {
+              "nominal_da_bin": 117,
+              "spectra_with_bin": 292,
+              "fraction_of_sample": 0.146
+            },
+            {
+              "nominal_da_bin": 121,
+              "spectra_with_bin": 291,
+              "fraction_of_sample": 0.1455
+            },
+            {
+              "nominal_da_bin": 119,
+              "spectra_with_bin": 288,
+              "fraction_of_sample": 0.144
+            },
+            {
+              "nominal_da_bin": 109,
+              "spectra_with_bin": 285,
+              "fraction_of_sample": 0.1425
+            },
+            {
+              "nominal_da_bin": 95,
+              "spectra_with_bin": 282,
+              "fraction_of_sample": 0.141
+            },
+            {
+              "nominal_da_bin": 133,
+              "spectra_with_bin": 281,
+              "fraction_of_sample": 0.1405
+            },
+            {
+              "nominal_da_bin": 81,
+              "spectra_with_bin": 273,
+              "fraction_of_sample": 0.1365
+            },
+            {
+              "nominal_da_bin": 115,
+              "spectra_with_bin": 273,
+              "fraction_of_sample": 0.1365
+            },
+            {
+              "nominal_da_bin": 69,
+              "spectra_with_bin": 267,
+              "fraction_of_sample": 0.1335
+            },
+            {
+              "nominal_da_bin": 145,
+              "spectra_with_bin": 255,
+              "fraction_of_sample": 0.1275
+            },
+            {
+              "nominal_da_bin": 131,
+              "spectra_with_bin": 253,
+              "fraction_of_sample": 0.1265
+            },
+            {
+              "nominal_da_bin": 151,
+              "spectra_with_bin": 242,
+              "fraction_of_sample": 0.121
+            },
+            {
+              "nominal_da_bin": 123,
+              "spectra_with_bin": 242,
+              "fraction_of_sample": 0.121
+            }
+          ],
+          "common_neutral_loss_bins": [
+            {
+              "nominal_da_bin": 0,
+              "spectra_with_bin": 595,
+              "fraction_of_sample": 0.2975
+            },
+            {
+              "nominal_da_bin": 18,
+              "spectra_with_bin": 339,
+              "fraction_of_sample": 0.1695
+            },
+            {
+              "nominal_da_bin": 46,
+              "spectra_with_bin": 255,
+              "fraction_of_sample": 0.1275
+            },
+            {
+              "nominal_da_bin": 44,
+              "spectra_with_bin": 246,
+              "fraction_of_sample": 0.123
+            },
+            {
+              "nominal_da_bin": 60,
+              "spectra_with_bin": 229,
+              "fraction_of_sample": 0.1145
+            },
+            {
+              "nominal_da_bin": 74,
+              "spectra_with_bin": 218,
+              "fraction_of_sample": 0.109
+            },
+            {
+              "nominal_da_bin": 162,
+              "spectra_with_bin": 216,
+              "fraction_of_sample": 0.108
+            },
+            {
+              "nominal_da_bin": 88,
+              "spectra_with_bin": 210,
+              "fraction_of_sample": 0.105
+            },
+            {
+              "nominal_da_bin": 17,
+              "spectra_with_bin": 202,
+              "fraction_of_sample": 0.101
+            },
+            {
+              "nominal_da_bin": 59,
+              "spectra_with_bin": 198,
+              "fraction_of_sample": 0.099
+            },
+            {
+              "nominal_da_bin": 73,
+              "spectra_with_bin": 195,
+              "fraction_of_sample": 0.0975
+            },
+            {
+              "nominal_da_bin": 87,
+              "spectra_with_bin": 195,
+              "fraction_of_sample": 0.0975
+            },
+            {
+              "nominal_da_bin": 72,
+              "spectra_with_bin": 191,
+              "fraction_of_sample": 0.0955
+            },
+            {
+              "nominal_da_bin": 132,
+              "spectra_with_bin": 189,
+              "fraction_of_sample": 0.0945
+            },
+            {
+              "nominal_da_bin": 130,
+              "spectra_with_bin": 187,
+              "fraction_of_sample": 0.0935
+            },
+            {
+              "nominal_da_bin": 180,
+              "spectra_with_bin": 183,
+              "fraction_of_sample": 0.0915
+            },
+            {
+              "nominal_da_bin": 116,
+              "spectra_with_bin": 180,
+              "fraction_of_sample": 0.09
+            },
+            {
+              "nominal_da_bin": 144,
+              "spectra_with_bin": 180,
+              "fraction_of_sample": 0.09
+            },
+            {
+              "nominal_da_bin": 62,
+              "spectra_with_bin": 179,
+              "fraction_of_sample": 0.0895
+            },
+            {
+              "nominal_da_bin": 150,
+              "spectra_with_bin": 179,
+              "fraction_of_sample": 0.0895
+            }
+          ],
+          "binning": "nearest nominal Da, each bin counted at most once per sampled spectrum"
+        }
+      },
+      "mona": {
+        "spectra": 92416,
+        "unique_tautomer_inchikey14": 11620,
+        "canonical_mapping_failed_rows": 0,
+        "instrument_type": {
+          "<null>": 578,
+          "APCI-ITFT": 37,
+          "ESI-FT": 122,
+          "ESI-ITFT": 33,
+          "ESI-QFT": 27555,
+          "ESI-QTOF": 18,
+          "Hybrid FT": 41,
+          "Hybrid Ft": 4,
+          "Ion Trap": 166,
+          "LC-APCI-ITFT": 28,
+          "LC-APPI-QQ": 246,
+          "LC-ESI-HRMS": 1,
+          "LC-ESI-HRMS-FT": 3,
+          "LC-ESI-IT": 150,
+          "LC-ESI-ITFT": 8458,
+          "LC-ESI-ITTOF": 30,
+          "LC-ESI-Orbitrap": 531,
+          "LC-ESI-Q-Orbitrap": 111,
+          "LC-ESI-QEHF": 238,
+          "LC-ESI-QFT": 15327,
+          "LC-ESI-QIT": 207,
+          "LC-ESI-QQ": 2293,
+          "LC-ESI-QQQ": 1340,
+          "LC-ESI-QTOF": 22407,
+          "LC-Q-TOF/MS": 171,
+          "Linear Ion Trap": 660,
+          "MALDI-QITTOF": 10,
+          "Maxis HD qTOF": 104,
+          "Maxis II HD Q-TOF Bruker": 6022,
+          "Orbitrap": 1559,
+          "Q Exactive Focus Hybrid Quadrupole Orbitrap Mass Spectrometer (Thermo Fisher Scientific)": 2,
+          "Q Exactive HF": 7,
+          "Q-Exactive Plus": 338,
+          "Q-Exactive Plus Orbitrap Res 14k": 81,
+          "Q-Exactive Plus Orbitrap Res 70k": 119,
+          "Q-TOF": 9,
+          "QIT": 4,
+          "QQQ": 11,
+          "SYNAPT QTOF, Waters": 8,
+          "Thermo LTQ": 1,
+          "Waters SYNAPT": 1,
+          "orbitrap": 5,
+          "qTOF": 136,
+          "qToF": 138,
+          "qTof": 3092,
+          "qtof": 14
+        },
+        "adduct": {
+          "[2M+C2H4N]+": 1,
+          "[2M+CH2O2-H]-": 2,
+          "[2M+Ca-H]+": 2,
+          "[2M+Ca]2+": 3,
+          "[2M+H]+": 128,
+          "[2M+K]+": 3,
+          "[2M+NH4]+": 125,
+          "[2M+Na-2H]-": 84,
+          "[2M+Na]+": 158,
+          "[2M-H3O2]+": 5,
+          "[2M-HO]+": 5,
+          "[2M-H]-": 91,
+          "[3M+Ca-H]+": 1,
+          "[3M+Ca]2+": 2,
+          "[3M+H4N]+": 1,
+          "[3M+Na]+": 7,
+          "[4M+Ca]2+": 5,
+          "[5M+Ca]2+": 2,
+          "[Cat]2+": 2,
+          "[M+2H]2+": 138,
+          "[M+2Na-H]+": 5,
+          "[M+C2H2NaO2]-": 15,
+          "[M+C2H3NNa]+": 9,
+          "[M+C2H4N]+": 48,
+          "[M+C2H4O2-H]-": 367,
+          "[M+C2H7N2]+": 1,
+          "[M+CH2O2-H]-": 700,
+          "[M+CH3O2]+": 4,
+          "[M+CH3]+": 6,
+          "[M+CH5O]+": 29,
+          "[M+Ca-H]+": 1,
+          "[M+Ca]2+": 15,
+          "[M+Cl]-": 102,
+          "[M+H-O3S]+": 6,
+          "[M+HNa]2+": 1,
+          "[M+H]+": 46268,
+          "[M+K-H2]-": 6,
+          "[M+K]+": 4976,
+          "[M+N-O2]+": 1,
+          "[M+NH4]+": 6576,
+          "[M+Na-H2]-": 10,
+          "[M+Na]+": 8922,
+          "[M-2H2O+H]+": 87,
+          "[M-2H]-": 13,
+          "[M-CH3]-": 19,
+          "[M-H21]-": 1,
+          "[M-H2N]+": 21,
+          "[M-H2O+H]+": 1007,
+          "[M-H2O-H]-": 41,
+          "[M-H2]2-": 5,
+          "[M-H4O3]2+": 1,
+          "[M-H5O3]+": 2,
+          "[M-H7O4]+": 2,
+          "[M-H9O5]+": 1,
+          "[M-H]-": 22192,
+          "[M]+": 185,
+          "[M]-": 6
+        },
+        "ionization_mode": {
+          "negative": 23418,
+          "positive": 68998
+        },
+        "num_peaks": {
+          "finite_count": 92416,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.0,
+          "max": 56400.0,
+          "mean": 293.5535729743767,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 2.0,
+            "0.25": 16.0,
+            "0.5": 57.0,
+            "0.75": 325.0,
+            "0.95": 878.0,
+            "0.99": 4063.350000000064,
+            "1": 56400.0
+          },
+          "quantile_sample_size": 92416,
+          "quantiles_exact": true
+        },
+        "precursor_error_ppm": {
+          "finite_count": 91670,
+          "missing_or_nonfinite_count": 746,
+          "min": 6.429536173436114e-06,
+          "max": 2152332.811610048,
+          "mean": 2367.580369531223,
+          "quantiles": {
+            "0": 6.429536173436114e-06,
+            "0.01": 0.1272275303839637,
+            "0.25": 1.203875670620864,
+            "0.5": 1.7994431637385777,
+            "0.75": 2.8539375668990155,
+            "0.95": 125.43294475269849,
+            "0.99": 54361.90384723412,
+            "1": 2152332.811610048
+          },
+          "quantile_sample_size": 91670,
+          "quantiles_exact": true
+        },
+        "collision_energy_list_length": {
+          "finite_count": 76671,
+          "missing_or_nonfinite_count": 15745,
+          "min": 1.0,
+          "max": 3.0,
+          "mean": 1.100116080395456,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 1.0,
+            "0.25": 1.0,
+            "0.5": 1.0,
+            "0.75": 1.0,
+            "0.95": 2.0,
+            "0.99": 3.0,
+            "1": 3.0
+          },
+          "quantile_sample_size": 76671,
+          "quantiles_exact": true
+        },
+        "collision_energy_ev": {
+          "finite_count": 84347,
+          "missing_or_nonfinite_count": 0,
+          "min": 2.1,
+          "max": 376.4,
+          "mean": 32.6189787425751,
+          "quantiles": {
+            "0": 2.1,
+            "0.01": 5.3,
+            "0.25": 17.6,
+            "0.5": 29.2,
+            "0.75": 40.0,
+            "0.95": 73.7,
+            "0.99": 121.6,
+            "1": 376.4
+          },
+          "quantile_sample_size": 84347,
+          "quantiles_exact": true
+        },
+        "base_peak_intensity": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 92416,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "abs_precursor_ppm_over_20": 5345,
+        "abs_precursor_ppm_over_50": 4968,
+        "abs_precursor_ppm_over_20_fraction_of_finite": 0.05830697065561252,
+        "abs_precursor_ppm_over_50_fraction_of_finite": 0.05419439293116614,
+        "malformed_energy_rows": 0,
+        "spectrum_sample": {
+          "sampled_spectra": 2000,
+          "sampling": "uniform reservoir per source library, fixed seed",
+          "malformed_sampled_spectra": 0,
+          "weak_peak_fraction_below_1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0,
+            "max": 0.9824328803447133,
+            "mean": 0.03881903134687019,
+            "quantiles": {
+              "0": 0.0,
+              "0.01": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "0.95": 0.2998664923928671,
+              "0.99": 0.822426882343875,
+              "1": 0.9824328803447133
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "minimum_positive_relative_intensity": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 4e-08,
+            "max": 1.0,
+            "mean": 0.008786572691864917,
+            "quantiles": {
+              "0": 4e-08,
+              "0.01": 1.41978e-05,
+              "0.25": 0.0003233175,
+              "0.5": 0.0015740700000000001,
+              "0.75": 0.006,
+              "0.95": 0.03163819249999998,
+              "0.99": 0.12215078423405744,
+              "1": 1.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "cleaned_peak_count_top256_floor1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 1.0,
+            "max": 256.0,
+            "mean": 109.147,
+            "quantiles": {
+              "0": 1.0,
+              "0.01": 2.0,
+              "0.25": 16.75,
+              "0.5": 50.5,
+              "0.75": 256.0,
+              "0.95": 256.0,
+              "0.99": 256.0,
+              "1": 256.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "common_fragment_bins": [
+            {
+              "nominal_da_bin": 95,
+              "spectra_with_bin": 887,
+              "fraction_of_sample": 0.4435
+            },
+            {
+              "nominal_da_bin": 119,
+              "spectra_with_bin": 842,
+              "fraction_of_sample": 0.421
+            },
+            {
+              "nominal_da_bin": 107,
+              "spectra_with_bin": 841,
+              "fraction_of_sample": 0.4205
+            },
+            {
+              "nominal_da_bin": 121,
+              "spectra_with_bin": 839,
+              "fraction_of_sample": 0.4195
+            },
+            {
+              "nominal_da_bin": 91,
+              "spectra_with_bin": 837,
+              "fraction_of_sample": 0.4185
+            },
+            {
+              "nominal_da_bin": 109,
+              "spectra_with_bin": 826,
+              "fraction_of_sample": 0.413
+            },
+            {
+              "nominal_da_bin": 133,
+              "spectra_with_bin": 823,
+              "fraction_of_sample": 0.4115
+            },
+            {
+              "nominal_da_bin": 81,
+              "spectra_with_bin": 820,
+              "fraction_of_sample": 0.41
+            },
+            {
+              "nominal_da_bin": 135,
+              "spectra_with_bin": 814,
+              "fraction_of_sample": 0.407
+            },
+            {
+              "nominal_da_bin": 79,
+              "spectra_with_bin": 806,
+              "fraction_of_sample": 0.403
+            },
+            {
+              "nominal_da_bin": 93,
+              "spectra_with_bin": 795,
+              "fraction_of_sample": 0.3975
+            },
+            {
+              "nominal_da_bin": 149,
+              "spectra_with_bin": 795,
+              "fraction_of_sample": 0.3975
+            },
+            {
+              "nominal_da_bin": 147,
+              "spectra_with_bin": 785,
+              "fraction_of_sample": 0.3925
+            },
+            {
+              "nominal_da_bin": 97,
+              "spectra_with_bin": 784,
+              "fraction_of_sample": 0.392
+            },
+            {
+              "nominal_da_bin": 145,
+              "spectra_with_bin": 779,
+              "fraction_of_sample": 0.3895
+            },
+            {
+              "nominal_da_bin": 117,
+              "spectra_with_bin": 771,
+              "fraction_of_sample": 0.3855
+            },
+            {
+              "nominal_da_bin": 131,
+              "spectra_with_bin": 770,
+              "fraction_of_sample": 0.385
+            },
+            {
+              "nominal_da_bin": 105,
+              "spectra_with_bin": 766,
+              "fraction_of_sample": 0.383
+            },
+            {
+              "nominal_da_bin": 137,
+              "spectra_with_bin": 755,
+              "fraction_of_sample": 0.3775
+            },
+            {
+              "nominal_da_bin": 123,
+              "spectra_with_bin": 753,
+              "fraction_of_sample": 0.3765
+            }
+          ],
+          "common_neutral_loss_bins": [
+            {
+              "nominal_da_bin": 0,
+              "spectra_with_bin": 782,
+              "fraction_of_sample": 0.391
+            },
+            {
+              "nominal_da_bin": 18,
+              "spectra_with_bin": 595,
+              "fraction_of_sample": 0.2975
+            },
+            {
+              "nominal_da_bin": 60,
+              "spectra_with_bin": 528,
+              "fraction_of_sample": 0.264
+            },
+            {
+              "nominal_da_bin": 162,
+              "spectra_with_bin": 504,
+              "fraction_of_sample": 0.252
+            },
+            {
+              "nominal_da_bin": 46,
+              "spectra_with_bin": 504,
+              "fraction_of_sample": 0.252
+            },
+            {
+              "nominal_da_bin": 120,
+              "spectra_with_bin": 497,
+              "fraction_of_sample": 0.2485
+            },
+            {
+              "nominal_da_bin": 44,
+              "spectra_with_bin": 479,
+              "fraction_of_sample": 0.2395
+            },
+            {
+              "nominal_da_bin": 1,
+              "spectra_with_bin": 472,
+              "fraction_of_sample": 0.236
+            },
+            {
+              "nominal_da_bin": 74,
+              "spectra_with_bin": 466,
+              "fraction_of_sample": 0.233
+            },
+            {
+              "nominal_da_bin": 180,
+              "spectra_with_bin": 464,
+              "fraction_of_sample": 0.232
+            },
+            {
+              "nominal_da_bin": 118,
+              "spectra_with_bin": 464,
+              "fraction_of_sample": 0.232
+            },
+            {
+              "nominal_da_bin": 88,
+              "spectra_with_bin": 461,
+              "fraction_of_sample": 0.2305
+            },
+            {
+              "nominal_da_bin": 146,
+              "spectra_with_bin": 460,
+              "fraction_of_sample": 0.23
+            },
+            {
+              "nominal_da_bin": 160,
+              "spectra_with_bin": 459,
+              "fraction_of_sample": 0.2295
+            },
+            {
+              "nominal_da_bin": 102,
+              "spectra_with_bin": 451,
+              "fraction_of_sample": 0.2255
+            },
+            {
+              "nominal_da_bin": 156,
+              "spectra_with_bin": 444,
+              "fraction_of_sample": 0.222
+            },
+            {
+              "nominal_da_bin": 138,
+              "spectra_with_bin": 441,
+              "fraction_of_sample": 0.2205
+            },
+            {
+              "nominal_da_bin": 17,
+              "spectra_with_bin": 440,
+              "fraction_of_sample": 0.22
+            },
+            {
+              "nominal_da_bin": 132,
+              "spectra_with_bin": 439,
+              "fraction_of_sample": 0.2195
+            },
+            {
+              "nominal_da_bin": 194,
+              "spectra_with_bin": 437,
+              "fraction_of_sample": 0.2185
+            }
+          ],
+          "binning": "nearest nominal Da, each bin counted at most once per sampled spectrum"
+        }
+      },
+      "msdial": {
+        "spectra": 40765,
+        "unique_tautomer_inchikey14": 9101,
+        "canonical_mapping_failed_rows": 0,
+        "instrument_type": {
+          "<null>": 13448,
+          "APCI-ITFT": 6,
+          "APCI-ITTOF": 1,
+          "ESI-ITFT": 9,
+          "ESI-ITTOF": 2,
+          "ESI-QFT": 369,
+          "ESI-QTOF": 2,
+          "ESI-TOF": 49,
+          "FAB-EBEB": 3,
+          "Flow-injection QqQ/MS": 3479,
+          "GC-APCI-QTOF": 6,
+          "LC-APCI-ITFT": 26,
+          "LC-APPI-QQ": 241,
+          "LC-ESI-IT": 286,
+          "LC-ESI-ITFT": 2892,
+          "LC-ESI-ITTOF": 41,
+          "LC-ESI-QFT": 2140,
+          "LC-ESI-QQ": 4635,
+          "LC-ESI-QQQ": 5,
+          "LC-ESI-QTOF": 7890,
+          "LC-ESI-TOF": 643,
+          "LC-Q-TOF/MS": 9,
+          "LC-QTOF": 2,
+          "LIT": 5,
+          "Linear Ion Trap": 3122,
+          "MALDI-QIT": 1,
+          "MALDI-TOFTOF": 1,
+          "Orbitrap": 375,
+          "Q-TOF": 73,
+          "QIT": 604,
+          "QqQ": 388,
+          "ToF": 1,
+          "in source CID": 9,
+          "qTof": 1,
+          "qtof": 1
+        },
+        "adduct": {
+          "[2M+H]+": 230,
+          "[2M+K]+": 6,
+          "[2M+NH4]+": 97,
+          "[2M+Na-2H]-": 535,
+          "[2M+Na]+": 240,
+          "[2M-H]-": 620,
+          "[M+2H]2+": 716,
+          "[M+3H]3+": 111,
+          "[M+C2H4N]+": 9,
+          "[M+C2H4O2-H]-": 861,
+          "[M+CH2O2-H]-": 257,
+          "[M+CH5O]+": 2,
+          "[M+Cl]-": 169,
+          "[M+H]+": 15335,
+          "[M+K-H2]-": 6,
+          "[M+K]+": 194,
+          "[M+NH4]+": 2052,
+          "[M+Na-H2]-": 6,
+          "[M+Na]+": 3401,
+          "[M-2H2O+H]+": 62,
+          "[M-H2O+H]+": 1115,
+          "[M-H2O-H]-": 110,
+          "[M-H2]2-": 2,
+          "[M-H]-": 14494,
+          "[M]+": 135
+        },
+        "ionization_mode": {
+          "negative": 17060,
+          "positive": 23705
+        },
+        "num_peaks": {
+          "finite_count": 40765,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.0,
+          "max": 8554.0,
+          "mean": 42.96658898564945,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 1.0,
+            "0.25": 5.0,
+            "0.5": 11.0,
+            "0.75": 31.0,
+            "0.95": 135.0,
+            "0.99": 360.0,
+            "1": 8554.0
+          },
+          "quantile_sample_size": 40765,
+          "quantiles_exact": true
+        },
+        "precursor_error_ppm": {
+          "finite_count": 40765,
+          "missing_or_nonfinite_count": 0,
+          "min": 0.20476069365879698,
+          "max": 571576.5093341046,
+          "mean": 209.53588671061266,
+          "quantiles": {
+            "0": 0.20476069365879698,
+            "0.01": 0.42398425343024515,
+            "0.25": 0.9909665498152678,
+            "0.5": 1.4702261728768053,
+            "0.75": 2.183947190213891,
+            "0.95": 4.183915502405143,
+            "0.99": 5.958664769339064,
+            "1": 571576.5093341046
+          },
+          "quantile_sample_size": 40765,
+          "quantiles_exact": true
+        },
+        "collision_energy_list_length": {
+          "finite_count": 23780,
+          "missing_or_nonfinite_count": 16985,
+          "min": 1.0,
+          "max": 3.0,
+          "mean": 1.0872582001682085,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 1.0,
+            "0.25": 1.0,
+            "0.5": 1.0,
+            "0.75": 1.0,
+            "0.95": 2.0,
+            "0.99": 3.0,
+            "1": 3.0
+          },
+          "quantile_sample_size": 23780,
+          "quantiles_exact": true
+        },
+        "collision_energy_ev": {
+          "finite_count": 25855,
+          "missing_or_nonfinite_count": 0,
+          "min": 2.5,
+          "max": 249.3,
+          "mean": 29.093838715915755,
+          "quantiles": {
+            "0": 2.5,
+            "0.01": 5.0,
+            "0.25": 13.6,
+            "0.5": 30.0,
+            "0.75": 40.0,
+            "0.95": 60.0,
+            "0.99": 74.78399999999965,
+            "1": 249.3
+          },
+          "quantile_sample_size": 25855,
+          "quantiles_exact": true
+        },
+        "base_peak_intensity": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 40765,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "abs_precursor_ppm_over_20": 87,
+        "abs_precursor_ppm_over_50": 87,
+        "abs_precursor_ppm_over_20_fraction_of_finite": 0.0021341837360480806,
+        "abs_precursor_ppm_over_50_fraction_of_finite": 0.0021341837360480806,
+        "malformed_energy_rows": 0,
+        "spectrum_sample": {
+          "sampled_spectra": 2000,
+          "sampling": "uniform reservoir per source library, fixed seed",
+          "malformed_sampled_spectra": 0,
+          "weak_peak_fraction_below_1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "quantiles": {
+              "0": 0.0,
+              "0.01": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "0.95": 0.0,
+              "0.99": 0.0,
+              "1": 0.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "minimum_positive_relative_intensity": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.01,
+            "max": 1.0,
+            "mean": 0.11095800550550447,
+            "quantiles": {
+              "0": 0.01,
+              "0.01": 0.01,
+              "0.25": 0.01,
+              "0.5": 0.016,
+              "0.75": 0.06,
+              "0.95": 1.0,
+              "0.99": 1.0,
+              "1": 1.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "cleaned_peak_count_top256_floor1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 1.0,
+            "max": 256.0,
+            "mean": 29.244,
+            "quantiles": {
+              "0": 1.0,
+              "0.01": 1.0,
+              "0.25": 4.0,
+              "0.5": 11.0,
+              "0.75": 29.0,
+              "0.95": 133.0,
+              "0.99": 256.0,
+              "1": 256.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "common_fragment_bins": [
+            {
+              "nominal_da_bin": 147,
+              "spectra_with_bin": 294,
+              "fraction_of_sample": 0.147
+            },
+            {
+              "nominal_da_bin": 119,
+              "spectra_with_bin": 293,
+              "fraction_of_sample": 0.1465
+            },
+            {
+              "nominal_da_bin": 135,
+              "spectra_with_bin": 277,
+              "fraction_of_sample": 0.1385
+            },
+            {
+              "nominal_da_bin": 121,
+              "spectra_with_bin": 275,
+              "fraction_of_sample": 0.1375
+            },
+            {
+              "nominal_da_bin": 133,
+              "spectra_with_bin": 275,
+              "fraction_of_sample": 0.1375
+            },
+            {
+              "nominal_da_bin": 161,
+              "spectra_with_bin": 272,
+              "fraction_of_sample": 0.136
+            },
+            {
+              "nominal_da_bin": 163,
+              "spectra_with_bin": 265,
+              "fraction_of_sample": 0.1325
+            },
+            {
+              "nominal_da_bin": 129,
+              "spectra_with_bin": 263,
+              "fraction_of_sample": 0.1315
+            },
+            {
+              "nominal_da_bin": 145,
+              "spectra_with_bin": 262,
+              "fraction_of_sample": 0.131
+            },
+            {
+              "nominal_da_bin": 131,
+              "spectra_with_bin": 260,
+              "fraction_of_sample": 0.13
+            },
+            {
+              "nominal_da_bin": 109,
+              "spectra_with_bin": 258,
+              "fraction_of_sample": 0.129
+            },
+            {
+              "nominal_da_bin": 175,
+              "spectra_with_bin": 258,
+              "fraction_of_sample": 0.129
+            },
+            {
+              "nominal_da_bin": 165,
+              "spectra_with_bin": 256,
+              "fraction_of_sample": 0.128
+            },
+            {
+              "nominal_da_bin": 107,
+              "spectra_with_bin": 254,
+              "fraction_of_sample": 0.127
+            },
+            {
+              "nominal_da_bin": 105,
+              "spectra_with_bin": 251,
+              "fraction_of_sample": 0.1255
+            },
+            {
+              "nominal_da_bin": 149,
+              "spectra_with_bin": 251,
+              "fraction_of_sample": 0.1255
+            },
+            {
+              "nominal_da_bin": 159,
+              "spectra_with_bin": 251,
+              "fraction_of_sample": 0.1255
+            },
+            {
+              "nominal_da_bin": 199,
+              "spectra_with_bin": 251,
+              "fraction_of_sample": 0.1255
+            },
+            {
+              "nominal_da_bin": 173,
+              "spectra_with_bin": 247,
+              "fraction_of_sample": 0.1235
+            },
+            {
+              "nominal_da_bin": 137,
+              "spectra_with_bin": 240,
+              "fraction_of_sample": 0.12
+            }
+          ],
+          "common_neutral_loss_bins": [
+            {
+              "nominal_da_bin": 0,
+              "spectra_with_bin": 552,
+              "fraction_of_sample": 0.276
+            },
+            {
+              "nominal_da_bin": 18,
+              "spectra_with_bin": 391,
+              "fraction_of_sample": 0.1955
+            },
+            {
+              "nominal_da_bin": 44,
+              "spectra_with_bin": 305,
+              "fraction_of_sample": 0.1525
+            },
+            {
+              "nominal_da_bin": 162,
+              "spectra_with_bin": 261,
+              "fraction_of_sample": 0.1305
+            },
+            {
+              "nominal_da_bin": 46,
+              "spectra_with_bin": 257,
+              "fraction_of_sample": 0.1285
+            },
+            {
+              "nominal_da_bin": 60,
+              "spectra_with_bin": 249,
+              "fraction_of_sample": 0.1245
+            },
+            {
+              "nominal_da_bin": 17,
+              "spectra_with_bin": 220,
+              "fraction_of_sample": 0.11
+            },
+            {
+              "nominal_da_bin": 74,
+              "spectra_with_bin": 209,
+              "fraction_of_sample": 0.1045
+            },
+            {
+              "nominal_da_bin": 88,
+              "spectra_with_bin": 199,
+              "fraction_of_sample": 0.0995
+            },
+            {
+              "nominal_da_bin": 180,
+              "spectra_with_bin": 196,
+              "fraction_of_sample": 0.098
+            },
+            {
+              "nominal_da_bin": 120,
+              "spectra_with_bin": 190,
+              "fraction_of_sample": 0.095
+            },
+            {
+              "nominal_da_bin": 62,
+              "spectra_with_bin": 180,
+              "fraction_of_sample": 0.09
+            },
+            {
+              "nominal_da_bin": 59,
+              "spectra_with_bin": 180,
+              "fraction_of_sample": 0.09
+            },
+            {
+              "nominal_da_bin": 90,
+              "spectra_with_bin": 176,
+              "fraction_of_sample": 0.088
+            },
+            {
+              "nominal_da_bin": 104,
+              "spectra_with_bin": 175,
+              "fraction_of_sample": 0.0875
+            },
+            {
+              "nominal_da_bin": 132,
+              "spectra_with_bin": 174,
+              "fraction_of_sample": 0.087
+            },
+            {
+              "nominal_da_bin": 1,
+              "spectra_with_bin": 174,
+              "fraction_of_sample": 0.087
+            },
+            {
+              "nominal_da_bin": 164,
+              "spectra_with_bin": 173,
+              "fraction_of_sample": 0.0865
+            },
+            {
+              "nominal_da_bin": 78,
+              "spectra_with_bin": 169,
+              "fraction_of_sample": 0.0845
+            },
+            {
+              "nominal_da_bin": 36,
+              "spectra_with_bin": 169,
+              "fraction_of_sample": 0.0845
+            }
+          ],
+          "binning": "nearest nominal Da, each bin counted at most once per sampled spectrum"
+        }
+      },
+      "pluskal_ms2": {
+        "spectra": 527581,
+        "unique_tautomer_inchikey14": 46810,
+        "canonical_mapping_failed_rows": 0,
+        "instrument_type": {
+          "Orbitrap": 527581
+        },
+        "adduct": {
+          "[M+CH2O2-H]-": 50785,
+          "[M+Cl]-": 23021,
+          "[M+H]+": 288671,
+          "[M+NH4]+": 8645,
+          "[M+Na]+": 5332,
+          "[M-2H2O+H]+": 1367,
+          "[M-H2O+H]+": 11406,
+          "[M-H2O]+": 608,
+          "[M-H]-": 133911,
+          "[M]+": 3598,
+          "[M]-": 237
+        },
+        "ionization_mode": {
+          "negative": 207954,
+          "positive": 319627
+        },
+        "num_peaks": {
+          "finite_count": 527581,
+          "missing_or_nonfinite_count": 0,
+          "min": 2.0,
+          "max": 733.0,
+          "mean": 35.06922538908717,
+          "quantiles": {
+            "0": 2.0,
+            "0.01": 2.0,
+            "0.25": 10.0,
+            "0.5": 21.0,
+            "0.75": 44.0,
+            "0.95": 118.0,
+            "0.99": 197.0,
+            "1": 668.0
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "precursor_error_ppm": {
+          "finite_count": 527366,
+          "missing_or_nonfinite_count": 215,
+          "min": 8.301285254769935e-05,
+          "max": 5563.51999758282,
+          "mean": 229.06890227737486,
+          "quantiles": {
+            "0": 0.00012226137836381776,
+            "0.01": 0.6338341173466272,
+            "0.25": 1.41167479365738,
+            "0.5": 1.6638124575291697,
+            "0.75": 1.9185017794628942,
+            "0.95": 2403.3722883852774,
+            "0.99": 2869.2775728885854,
+            "1": 5563.51999758282
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "collision_energy_list_length": {
+          "finite_count": 527581,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.0,
+          "max": 6.0,
+          "mean": 1.831627750051651,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 1.0,
+            "0.25": 1.0,
+            "0.5": 1.0,
+            "0.75": 3.0,
+            "0.95": 4.0,
+            "0.99": 4.0,
+            "1": 6.0
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "collision_energy_ev": {
+          "finite_count": 966332,
+          "missing_or_nonfinite_count": 0,
+          "min": 3.5,
+          "max": 216.9,
+          "mean": 27.119249802343802,
+          "quantiles": {
+            "0": 3.5,
+            "0.01": 6.7,
+            "0.25": 13.9,
+            "0.5": 22.6,
+            "0.75": 37.8,
+            "0.95": 55.0,
+            "0.99": 81.0,
+            "1": 198.1
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "base_peak_intensity": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 527581,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "abs_precursor_ppm_over_20": 50790,
+        "abs_precursor_ppm_over_50": 50790,
+        "abs_precursor_ppm_over_20_fraction_of_finite": 0.09630882536985699,
+        "abs_precursor_ppm_over_50_fraction_of_finite": 0.09630882536985699,
+        "malformed_energy_rows": 0,
+        "spectrum_sample": {
+          "sampled_spectra": 2000,
+          "sampling": "uniform reservoir per source library, fixed seed",
+          "malformed_sampled_spectra": 0,
+          "weak_peak_fraction_below_1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "quantiles": {
+              "0": 0.0,
+              "0.01": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "0.95": 0.0,
+              "0.99": 0.0,
+              "1": 0.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "minimum_positive_relative_intensity": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.00013,
+            "max": 0.97958,
+            "mean": 0.033334736925000025,
+            "quantiles": {
+              "0": 0.00013,
+              "0.01": 0.0003199834,
+              "0.25": 0.00214,
+              "0.5": 0.005555000000000001,
+              "0.75": 0.018695,
+              "0.95": 0.1760154334999999,
+              "0.99": 0.48899519999999996,
+              "1": 0.97958
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "cleaned_peak_count_top256_floor1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 2.0,
+            "max": 256.0,
+            "mean": 34.2505,
+            "quantiles": {
+              "0": 2.0,
+              "0.01": 2.0,
+              "0.25": 10.0,
+              "0.5": 20.0,
+              "0.75": 42.0,
+              "0.95": 119.04999999999995,
+              "0.99": 189.01,
+              "1": 256.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "common_fragment_bins": [
+            {
+              "nominal_da_bin": 174,
+              "spectra_with_bin": 592,
+              "fraction_of_sample": 0.296
+            },
+            {
+              "nominal_da_bin": 42,
+              "spectra_with_bin": 554,
+              "fraction_of_sample": 0.277
+            },
+            {
+              "nominal_da_bin": 95,
+              "spectra_with_bin": 526,
+              "fraction_of_sample": 0.263
+            },
+            {
+              "nominal_da_bin": 91,
+              "spectra_with_bin": 507,
+              "fraction_of_sample": 0.2535
+            },
+            {
+              "nominal_da_bin": 79,
+              "spectra_with_bin": 502,
+              "fraction_of_sample": 0.251
+            },
+            {
+              "nominal_da_bin": 105,
+              "spectra_with_bin": 428,
+              "fraction_of_sample": 0.214
+            },
+            {
+              "nominal_da_bin": 65,
+              "spectra_with_bin": 405,
+              "fraction_of_sample": 0.2025
+            },
+            {
+              "nominal_da_bin": 119,
+              "spectra_with_bin": 394,
+              "fraction_of_sample": 0.197
+            },
+            {
+              "nominal_da_bin": 41,
+              "spectra_with_bin": 391,
+              "fraction_of_sample": 0.1955
+            },
+            {
+              "nominal_da_bin": 93,
+              "spectra_with_bin": 376,
+              "fraction_of_sample": 0.188
+            },
+            {
+              "nominal_da_bin": 109,
+              "spectra_with_bin": 375,
+              "fraction_of_sample": 0.1875
+            },
+            {
+              "nominal_da_bin": 55,
+              "spectra_with_bin": 375,
+              "fraction_of_sample": 0.1875
+            },
+            {
+              "nominal_da_bin": 81,
+              "spectra_with_bin": 374,
+              "fraction_of_sample": 0.187
+            },
+            {
+              "nominal_da_bin": 135,
+              "spectra_with_bin": 371,
+              "fraction_of_sample": 0.1855
+            },
+            {
+              "nominal_da_bin": 69,
+              "spectra_with_bin": 361,
+              "fraction_of_sample": 0.1805
+            },
+            {
+              "nominal_da_bin": 45,
+              "spectra_with_bin": 356,
+              "fraction_of_sample": 0.178
+            },
+            {
+              "nominal_da_bin": 121,
+              "spectra_with_bin": 354,
+              "fraction_of_sample": 0.177
+            },
+            {
+              "nominal_da_bin": 67,
+              "spectra_with_bin": 349,
+              "fraction_of_sample": 0.1745
+            },
+            {
+              "nominal_da_bin": 107,
+              "spectra_with_bin": 337,
+              "fraction_of_sample": 0.1685
+            },
+            {
+              "nominal_da_bin": 117,
+              "spectra_with_bin": 335,
+              "fraction_of_sample": 0.1675
+            }
+          ],
+          "common_neutral_loss_bins": [
+            {
+              "nominal_da_bin": 0,
+              "spectra_with_bin": 959,
+              "fraction_of_sample": 0.4795
+            },
+            {
+              "nominal_da_bin": 46,
+              "spectra_with_bin": 311,
+              "fraction_of_sample": 0.1555
+            },
+            {
+              "nominal_da_bin": 18,
+              "spectra_with_bin": 276,
+              "fraction_of_sample": 0.138
+            },
+            {
+              "nominal_da_bin": 234,
+              "spectra_with_bin": 247,
+              "fraction_of_sample": 0.1235
+            },
+            {
+              "nominal_da_bin": 232,
+              "spectra_with_bin": 237,
+              "fraction_of_sample": 0.1185
+            },
+            {
+              "nominal_da_bin": 220,
+              "spectra_with_bin": 233,
+              "fraction_of_sample": 0.1165
+            },
+            {
+              "nominal_da_bin": 206,
+              "spectra_with_bin": 232,
+              "fraction_of_sample": 0.116
+            },
+            {
+              "nominal_da_bin": 233,
+              "spectra_with_bin": 232,
+              "fraction_of_sample": 0.116
+            },
+            {
+              "nominal_da_bin": 205,
+              "spectra_with_bin": 231,
+              "fraction_of_sample": 0.1155
+            },
+            {
+              "nominal_da_bin": 207,
+              "spectra_with_bin": 229,
+              "fraction_of_sample": 0.1145
+            },
+            {
+              "nominal_da_bin": 246,
+              "spectra_with_bin": 229,
+              "fraction_of_sample": 0.1145
+            },
+            {
+              "nominal_da_bin": 219,
+              "spectra_with_bin": 227,
+              "fraction_of_sample": 0.1135
+            },
+            {
+              "nominal_da_bin": 192,
+              "spectra_with_bin": 227,
+              "fraction_of_sample": 0.1135
+            },
+            {
+              "nominal_da_bin": 204,
+              "spectra_with_bin": 226,
+              "fraction_of_sample": 0.113
+            },
+            {
+              "nominal_da_bin": 230,
+              "spectra_with_bin": 226,
+              "fraction_of_sample": 0.113
+            },
+            {
+              "nominal_da_bin": 177,
+              "spectra_with_bin": 225,
+              "fraction_of_sample": 0.1125
+            },
+            {
+              "nominal_da_bin": 211,
+              "spectra_with_bin": 223,
+              "fraction_of_sample": 0.1115
+            },
+            {
+              "nominal_da_bin": 221,
+              "spectra_with_bin": 221,
+              "fraction_of_sample": 0.1105
+            },
+            {
+              "nominal_da_bin": 194,
+              "spectra_with_bin": 220,
+              "fraction_of_sample": 0.11
+            },
+            {
+              "nominal_da_bin": 208,
+              "spectra_with_bin": 219,
+              "fraction_of_sample": 0.1095
+            }
+          ],
+          "binning": "nearest nominal Da, each bin counted at most once per sampled spectrum"
+        }
+      },
+      "riken": {
+        "spectra": 347171,
+        "unique_tautomer_inchikey14": 15845,
+        "canonical_mapping_failed_rows": 0,
+        "instrument_type": {
+          "<null>": 16483,
+          "APCI-ITFT": 54,
+          "APCI-ITTOF": 1,
+          "ESI-ITFT": 47,
+          "ESI-ITTOF": 2,
+          "ESI-QFT": 28254,
+          "ESI-QTOF": 203,
+          "ESI-TOF": 21,
+          "FAB-BE": 1,
+          "FAB-EBEB": 172,
+          "Flow-injection QqQ/MS": 2077,
+          "GC-APCI-QTOF": 72,
+          "GC-EI-Q": 35,
+          "Hybrid FT": 58,
+          "Hybrid Ft": 1,
+          "Ion Trap": 19,
+          "LC-APCI-ITFT": 49,
+          "LC-APPI-QQ": 253,
+          "LC-ESI-IT": 614,
+          "LC-ESI-ITFT": 13049,
+          "LC-ESI-ITTOF": 52,
+          "LC-ESI-Q": 39,
+          "LC-ESI-QFT": 16186,
+          "LC-ESI-QIT": 378,
+          "LC-ESI-QQ": 4454,
+          "LC-ESI-QQQ": 1752,
+          "LC-ESI-QTOF": 27357,
+          "LC-ESI-TOF": 675,
+          "LC-Q-TOF/MS": 19,
+          "LC-QTOF": 386,
+          "LIT": 5,
+          "Linear Ion Trap": 6354,
+          "MALDI-QIT": 1,
+          "MALDI-QITTOF": 12,
+          "MALDI-TOFTOF": 45,
+          "Maxis HD qTOF": 20,
+          "Maxis II HD Q-TOF Bruker": 1561,
+          "Orbitrap": 97824,
+          "Q-Exactive Plus": 14,
+          "Q-Exactive Plus Orbitrap Res 14k": 3,
+          "Q-Exactive Plus Orbitrap Res 70k": 4,
+          "Q-TOF": 108,
+          "QIT": 651,
+          "QIT-FT": 1,
+          "QTOF": 125936,
+          "QqQ": 343,
+          "SI-BE": 1,
+          "in source CID": 33,
+          "orbitrap": 19,
+          "qTOF": 7,
+          "qToF": 44,
+          "qTof": 1356,
+          "qtof": 66
+        },
+        "adduct": {
+          "[2M+C2H4N]+": 1,
+          "[2M+CH2O2-H]-": 2,
+          "[2M+Ca-H]+": 3,
+          "[2M+Ca]2+": 30,
+          "[2M+H]+": 483,
+          "[2M+K]+": 18,
+          "[2M+NH4]+": 131,
+          "[2M+Na-2H]-": 144,
+          "[2M+Na2-H]+": 2,
+          "[2M+Na]+": 591,
+          "[2M-H3O2]+": 5,
+          "[2M-H5O3]+": 1,
+          "[2M-HO]+": 6,
+          "[2M-H]-": 138,
+          "[3M+Ca-H]+": 1,
+          "[3M+Ca]2+": 7,
+          "[3M+H4N]+": 1,
+          "[3M+K]+": 1,
+          "[3M+Na]+": 7,
+          "[4M+Ca]2+": 5,
+          "[5M+Ca]2+": 2,
+          "[Cat]2+": 5,
+          "[M+2H]2+": 185,
+          "[M+2Na-H]+": 25,
+          "[M+C2H3NNa]+": 10,
+          "[M+C2H4N]+": 90,
+          "[M+C2H4O2-H]-": 830,
+          "[M+C2H7N2]+": 1,
+          "[M+C2H7OS]+": 1,
+          "[M+C4H8N2]+": 2,
+          "[M+C6H11N3]+": 3,
+          "[M+CH2O2-H]-": 1556,
+          "[M+CH3O2]+": 5,
+          "[M+CH3]+": 6,
+          "[M+CH5O]+": 34,
+          "[M+Ca-H]+": 11,
+          "[M+Ca]2+": 69,
+          "[M+Cl]-": 221,
+          "[M+HNa]2+": 2,
+          "[M+HO]+": 1,
+          "[M+H]+": 169287,
+          "[M+K-H2]-": 16,
+          "[M+K]+": 5439,
+          "[M+Li-H]+": 2,
+          "[M+Li]+": 3,
+          "[M+N-O2]+": 1,
+          "[M+NH4]+": 7283,
+          "[M+Na-H2]-": 15,
+          "[M+Na-H]+": 2,
+          "[M+Na2]2+": 3,
+          "[M+Na3]3+": 1,
+          "[M+Na]+": 121677,
+          "[M-2H2O+H]+": 377,
+          "[M-2H]-": 127,
+          "[M-C2H3O]-": 1,
+          "[M-C3H6NO2]-": 56,
+          "[M-C3H7O2]-": 2,
+          "[M-C6H9O5]+": 1,
+          "[M-C9H9O5]+": 1,
+          "[M-CH3F2O2]-": 5,
+          "[M-CH3O]+": 1,
+          "[M-CH3]-": 414,
+          "[M-CO2-H]-": 1,
+          "[M-H2O+H]+": 1693,
+          "[M-H2O-H]-": 86,
+          "[M-H2O2]2+": 1,
+          "[M-H2]2-": 6,
+          "[M-H4O3]2+": 1,
+          "[M-H5O3]+": 13,
+          "[M-H7O4]+": 4,
+          "[M-H9O5]+": 2,
+          "[M-H]-": 34755,
+          "[M]+": 1134,
+          "[M]-": 125
+        },
+        "ionization_mode": {
+          "negative": 33683,
+          "positive": 313488
+        },
+        "num_peaks": {
+          "finite_count": 347171,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.0,
+          "max": 22439.0,
+          "mean": 36.669453957847864,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 1.0,
+            "0.25": 3.0,
+            "0.5": 9.0,
+            "0.75": 22.0,
+            "0.95": 119.0,
+            "0.99": 279.0,
+            "1": 22439.0
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "precursor_error_ppm": {
+          "finite_count": 347107,
+          "missing_or_nonfinite_count": 64,
+          "min": 3.2033412010356005e-05,
+          "max": 2590672.216551273,
+          "mean": 4663.348287849367,
+          "quantiles": {
+            "0": 0.00016114009187478812,
+            "0.01": 0.07696130225434088,
+            "0.25": 1.549443477048385,
+            "0.5": 3.76904987370614,
+            "0.75": 10.418883802483668,
+            "0.95": 362.6085778970096,
+            "0.99": 119793.7771042378,
+            "1": 2152332.6850163774
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "collision_energy_list_length": {
+          "finite_count": 315491,
+          "missing_or_nonfinite_count": 31680,
+          "min": 1.0,
+          "max": 3.0,
+          "mean": 1.0176962258828302,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 1.0,
+            "0.25": 1.0,
+            "0.5": 1.0,
+            "0.75": 1.0,
+            "0.95": 1.0,
+            "0.99": 2.0,
+            "1": 3.0
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "collision_energy_ev": {
+          "finite_count": 321074,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.5,
+          "max": 376.4,
+          "mean": 36.22818976310799,
+          "quantiles": {
+            "0": 1.5,
+            "0.01": 4.7,
+            "0.25": 15.8,
+            "0.5": 30.0,
+            "0.75": 50.0,
+            "0.95": 80.0,
+            "0.99": 131.7,
+            "1": 376.4
+          },
+          "quantile_sample_size": 100000,
+          "quantiles_exact": false
+        },
+        "base_peak_intensity": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 347171,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "abs_precursor_ppm_over_20": 40060,
+        "abs_precursor_ppm_over_50": 23304,
+        "abs_precursor_ppm_over_20_fraction_of_finite": 0.11541109801876655,
+        "abs_precursor_ppm_over_50_fraction_of_finite": 0.06713779900722255,
+        "malformed_energy_rows": 0,
+        "spectrum_sample": {
+          "sampled_spectra": 2000,
+          "sampling": "uniform reservoir per source library, fixed seed",
+          "malformed_sampled_spectra": 0,
+          "weak_peak_fraction_below_1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "quantiles": {
+              "0": 0.0,
+              "0.01": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "0.95": 0.0,
+              "0.99": 0.0,
+              "1": 0.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "minimum_positive_relative_intensity": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.005,
+            "max": 1.0,
+            "mean": 0.17809783333333143,
+            "quantiles": {
+              "0": 0.005,
+              "0.01": 0.005,
+              "0.25": 0.01,
+              "0.5": 0.014,
+              "0.75": 0.13,
+              "0.95": 1.0,
+              "0.99": 1.0,
+              "1": 1.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "cleaned_peak_count_top256_floor1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0,
+            "max": 256.0,
+            "mean": 23.825,
+            "quantiles": {
+              "0": 0.0,
+              "0.01": 0.0,
+              "0.25": 3.0,
+              "0.5": 8.0,
+              "0.75": 21.0,
+              "0.95": 123.0,
+              "0.99": 256.0,
+              "1": 256.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "common_fragment_bins": [
+            {
+              "nominal_da_bin": 121,
+              "spectra_with_bin": 288,
+              "fraction_of_sample": 0.144
+            },
+            {
+              "nominal_da_bin": 91,
+              "spectra_with_bin": 281,
+              "fraction_of_sample": 0.1405
+            },
+            {
+              "nominal_da_bin": 105,
+              "spectra_with_bin": 280,
+              "fraction_of_sample": 0.14
+            },
+            {
+              "nominal_da_bin": 95,
+              "spectra_with_bin": 266,
+              "fraction_of_sample": 0.133
+            },
+            {
+              "nominal_da_bin": 145,
+              "spectra_with_bin": 262,
+              "fraction_of_sample": 0.131
+            },
+            {
+              "nominal_da_bin": 119,
+              "spectra_with_bin": 258,
+              "fraction_of_sample": 0.129
+            },
+            {
+              "nominal_da_bin": 147,
+              "spectra_with_bin": 256,
+              "fraction_of_sample": 0.128
+            },
+            {
+              "nominal_da_bin": 107,
+              "spectra_with_bin": 256,
+              "fraction_of_sample": 0.128
+            },
+            {
+              "nominal_da_bin": 135,
+              "spectra_with_bin": 244,
+              "fraction_of_sample": 0.122
+            },
+            {
+              "nominal_da_bin": 131,
+              "spectra_with_bin": 241,
+              "fraction_of_sample": 0.1205
+            },
+            {
+              "nominal_da_bin": 133,
+              "spectra_with_bin": 238,
+              "fraction_of_sample": 0.119
+            },
+            {
+              "nominal_da_bin": 149,
+              "spectra_with_bin": 238,
+              "fraction_of_sample": 0.119
+            },
+            {
+              "nominal_da_bin": 117,
+              "spectra_with_bin": 234,
+              "fraction_of_sample": 0.117
+            },
+            {
+              "nominal_da_bin": 79,
+              "spectra_with_bin": 230,
+              "fraction_of_sample": 0.115
+            },
+            {
+              "nominal_da_bin": 163,
+              "spectra_with_bin": 229,
+              "fraction_of_sample": 0.1145
+            },
+            {
+              "nominal_da_bin": 165,
+              "spectra_with_bin": 226,
+              "fraction_of_sample": 0.113
+            },
+            {
+              "nominal_da_bin": 159,
+              "spectra_with_bin": 225,
+              "fraction_of_sample": 0.1125
+            },
+            {
+              "nominal_da_bin": 123,
+              "spectra_with_bin": 220,
+              "fraction_of_sample": 0.11
+            },
+            {
+              "nominal_da_bin": 81,
+              "spectra_with_bin": 216,
+              "fraction_of_sample": 0.108
+            },
+            {
+              "nominal_da_bin": 109,
+              "spectra_with_bin": 210,
+              "fraction_of_sample": 0.105
+            }
+          ],
+          "common_neutral_loss_bins": [
+            {
+              "nominal_da_bin": 0,
+              "spectra_with_bin": 591,
+              "fraction_of_sample": 0.2955
+            },
+            {
+              "nominal_da_bin": 18,
+              "spectra_with_bin": 234,
+              "fraction_of_sample": 0.117
+            },
+            {
+              "nominal_da_bin": 1,
+              "spectra_with_bin": 195,
+              "fraction_of_sample": 0.0975
+            },
+            {
+              "nominal_da_bin": 44,
+              "spectra_with_bin": 182,
+              "fraction_of_sample": 0.091
+            },
+            {
+              "nominal_da_bin": 46,
+              "spectra_with_bin": 168,
+              "fraction_of_sample": 0.084
+            },
+            {
+              "nominal_da_bin": 162,
+              "spectra_with_bin": 167,
+              "fraction_of_sample": 0.0835
+            },
+            {
+              "nominal_da_bin": 74,
+              "spectra_with_bin": 156,
+              "fraction_of_sample": 0.078
+            },
+            {
+              "nominal_da_bin": 60,
+              "spectra_with_bin": 156,
+              "fraction_of_sample": 0.078
+            },
+            {
+              "nominal_da_bin": 28,
+              "spectra_with_bin": 150,
+              "fraction_of_sample": 0.075
+            },
+            {
+              "nominal_da_bin": 120,
+              "spectra_with_bin": 149,
+              "fraction_of_sample": 0.0745
+            },
+            {
+              "nominal_da_bin": 88,
+              "spectra_with_bin": 138,
+              "fraction_of_sample": 0.069
+            },
+            {
+              "nominal_da_bin": 132,
+              "spectra_with_bin": 136,
+              "fraction_of_sample": 0.068
+            },
+            {
+              "nominal_da_bin": 138,
+              "spectra_with_bin": 134,
+              "fraction_of_sample": 0.067
+            },
+            {
+              "nominal_da_bin": 58,
+              "spectra_with_bin": 134,
+              "fraction_of_sample": 0.067
+            },
+            {
+              "nominal_da_bin": 59,
+              "spectra_with_bin": 131,
+              "fraction_of_sample": 0.0655
+            },
+            {
+              "nominal_da_bin": 102,
+              "spectra_with_bin": 130,
+              "fraction_of_sample": 0.065
+            },
+            {
+              "nominal_da_bin": 152,
+              "spectra_with_bin": 130,
+              "fraction_of_sample": 0.065
+            },
+            {
+              "nominal_da_bin": 56,
+              "spectra_with_bin": 129,
+              "fraction_of_sample": 0.0645
+            },
+            {
+              "nominal_da_bin": 72,
+              "spectra_with_bin": 128,
+              "fraction_of_sample": 0.064
+            },
+            {
+              "nominal_da_bin": 180,
+              "spectra_with_bin": 127,
+              "fraction_of_sample": 0.0635
+            }
+          ],
+          "binning": "nearest nominal Da, each bin counted at most once per sampled spectrum"
+        }
+      },
+      "spectraverse": {
+        "spectra": 50933,
+        "unique_tautomer_inchikey14": 9631,
+        "canonical_mapping_failed_rows": 0,
+        "instrument_type": {
+          "iontrap": 8595,
+          "nan": 971,
+          "orbitrap": 15337,
+          "qtof": 26030
+        },
+        "adduct": {
+          "[M+C2H4O2-H]-": 3778,
+          "[M+CH2O2-H]-": 813,
+          "[M+Cl]-": 126,
+          "[M+H]+": 14099,
+          "[M+K]+": 729,
+          "[M+NH4]+": 16810,
+          "[M+Na]+": 1583,
+          "[M-H]-": 12697,
+          "[M]+": 298
+        },
+        "ionization_mode": {
+          "negative": 17414,
+          "positive": 33519
+        },
+        "num_peaks": {
+          "finite_count": 50933,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.0,
+          "max": 4096.0,
+          "mean": 113.59503661673179,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 3.0,
+            "0.25": 20.0,
+            "0.5": 47.0,
+            "0.75": 100.0,
+            "0.95": 402.0,
+            "0.99": 1379.7200000000012,
+            "1": 4096.0
+          },
+          "quantile_sample_size": 50933,
+          "quantiles_exact": true
+        },
+        "precursor_error_ppm": {
+          "finite_count": 50933,
+          "missing_or_nonfinite_count": 0,
+          "min": 7.21687851712698e-05,
+          "max": 7344.606711817287,
+          "mean": 1.1504435721745931,
+          "quantiles": {
+            "0": 7.21687851712698e-05,
+            "0.01": 0.011024242274113406,
+            "0.25": 0.42917682599109463,
+            "0.5": 0.650374775497215,
+            "0.75": 0.870958588313435,
+            "0.95": 2.3074591880819533,
+            "0.99": 4.88175028046257,
+            "1": 7344.606711817287
+          },
+          "quantile_sample_size": 50933,
+          "quantiles_exact": true
+        },
+        "collision_energy_list_length": {
+          "finite_count": 3858,
+          "missing_or_nonfinite_count": 47075,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 1.0,
+            "0.25": 1.0,
+            "0.5": 1.0,
+            "0.75": 1.0,
+            "0.95": 1.0,
+            "0.99": 1.0,
+            "1": 1.0
+          },
+          "quantile_sample_size": 3858,
+          "quantiles_exact": true
+        },
+        "collision_energy_ev": {
+          "finite_count": 3858,
+          "missing_or_nonfinite_count": 0,
+          "min": 0.6,
+          "max": 466.0,
+          "mean": 33.02630896837748,
+          "quantiles": {
+            "0": 0.6,
+            "0.01": 2.0,
+            "0.25": 15.7,
+            "0.5": 24.65,
+            "0.75": 40.0,
+            "0.95": 83.7,
+            "0.99": 163.87399999999644,
+            "1": 466.0
+          },
+          "quantile_sample_size": 3858,
+          "quantiles_exact": true
+        },
+        "base_peak_intensity": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 50933,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "abs_precursor_ppm_over_20": 5,
+        "abs_precursor_ppm_over_50": 5,
+        "abs_precursor_ppm_over_20_fraction_of_finite": 9.816818172893802e-05,
+        "abs_precursor_ppm_over_50_fraction_of_finite": 9.816818172893802e-05,
+        "malformed_energy_rows": 0,
+        "spectrum_sample": {
+          "sampled_spectra": 2000,
+          "sampling": "uniform reservoir per source library, fixed seed",
+          "malformed_sampled_spectra": 0,
+          "weak_peak_fraction_below_1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "quantiles": {
+              "0": 0.0,
+              "0.01": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "0.95": 0.0,
+              "0.99": 0.0,
+              "1": 0.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "minimum_positive_relative_intensity": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.001,
+            "max": 1.0,
+            "mean": 0.04002210055997409,
+            "quantiles": {
+              "0": 0.001,
+              "0.01": 0.0010004453865933795,
+              "0.25": 0.0010584081846736564,
+              "0.5": 0.005010150494147784,
+              "0.75": 0.030015573691327024,
+              "0.95": 0.16421190749548956,
+              "0.99": 0.7502777777777775,
+              "1": 1.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "cleaned_peak_count_top256_floor1e-4": {
+            "finite_count": 2000,
+            "missing_or_nonfinite_count": 0,
+            "min": 1.0,
+            "max": 256.0,
+            "mean": 73.981,
+            "quantiles": {
+              "0": 1.0,
+              "0.01": 2.0,
+              "0.25": 20.0,
+              "0.5": 46.0,
+              "0.75": 97.0,
+              "0.95": 256.0,
+              "0.99": 256.0,
+              "1": 256.0
+            },
+            "quantile_sample_size": 2000,
+            "quantiles_exact": true
+          },
+          "common_fragment_bins": [
+            {
+              "nominal_da_bin": 149,
+              "spectra_with_bin": 541,
+              "fraction_of_sample": 0.2705
+            },
+            {
+              "nominal_da_bin": 121,
+              "spectra_with_bin": 540,
+              "fraction_of_sample": 0.27
+            },
+            {
+              "nominal_da_bin": 109,
+              "spectra_with_bin": 538,
+              "fraction_of_sample": 0.269
+            },
+            {
+              "nominal_da_bin": 95,
+              "spectra_with_bin": 536,
+              "fraction_of_sample": 0.268
+            },
+            {
+              "nominal_da_bin": 135,
+              "spectra_with_bin": 533,
+              "fraction_of_sample": 0.2665
+            },
+            {
+              "nominal_da_bin": 123,
+              "spectra_with_bin": 487,
+              "fraction_of_sample": 0.2435
+            },
+            {
+              "nominal_da_bin": 265,
+              "spectra_with_bin": 484,
+              "fraction_of_sample": 0.242
+            },
+            {
+              "nominal_da_bin": 339,
+              "spectra_with_bin": 472,
+              "fraction_of_sample": 0.236
+            },
+            {
+              "nominal_da_bin": 163,
+              "spectra_with_bin": 467,
+              "fraction_of_sample": 0.2335
+            },
+            {
+              "nominal_da_bin": 107,
+              "spectra_with_bin": 454,
+              "fraction_of_sample": 0.227
+            },
+            {
+              "nominal_da_bin": 147,
+              "spectra_with_bin": 452,
+              "fraction_of_sample": 0.226
+            },
+            {
+              "nominal_da_bin": 185,
+              "spectra_with_bin": 451,
+              "fraction_of_sample": 0.2255
+            },
+            {
+              "nominal_da_bin": 119,
+              "spectra_with_bin": 449,
+              "fraction_of_sample": 0.2245
+            },
+            {
+              "nominal_da_bin": 313,
+              "spectra_with_bin": 445,
+              "fraction_of_sample": 0.2225
+            },
+            {
+              "nominal_da_bin": 137,
+              "spectra_with_bin": 442,
+              "fraction_of_sample": 0.221
+            },
+            {
+              "nominal_da_bin": 161,
+              "spectra_with_bin": 440,
+              "fraction_of_sample": 0.22
+            },
+            {
+              "nominal_da_bin": 97,
+              "spectra_with_bin": 436,
+              "fraction_of_sample": 0.218
+            },
+            {
+              "nominal_da_bin": 125,
+              "spectra_with_bin": 435,
+              "fraction_of_sample": 0.2175
+            },
+            {
+              "nominal_da_bin": 283,
+              "spectra_with_bin": 430,
+              "fraction_of_sample": 0.215
+            },
+            {
+              "nominal_da_bin": 175,
+              "spectra_with_bin": 426,
+              "fraction_of_sample": 0.213
+            }
+          ],
+          "common_neutral_loss_bins": [
+            {
+              "nominal_da_bin": 0,
+              "spectra_with_bin": 978,
+              "fraction_of_sample": 0.489
+            },
+            {
+              "nominal_da_bin": 17,
+              "spectra_with_bin": 609,
+              "fraction_of_sample": 0.3045
+            },
+            {
+              "nominal_da_bin": 1,
+              "spectra_with_bin": 553,
+              "fraction_of_sample": 0.2765
+            },
+            {
+              "nominal_da_bin": 18,
+              "spectra_with_bin": 524,
+              "fraction_of_sample": 0.262
+            },
+            {
+              "nominal_da_bin": 299,
+              "spectra_with_bin": 503,
+              "fraction_of_sample": 0.2515
+            },
+            {
+              "nominal_da_bin": 273,
+              "spectra_with_bin": 487,
+              "fraction_of_sample": 0.2435
+            },
+            {
+              "nominal_da_bin": 60,
+              "spectra_with_bin": 473,
+              "fraction_of_sample": 0.2365
+            },
+            {
+              "nominal_da_bin": 35,
+              "spectra_with_bin": 444,
+              "fraction_of_sample": 0.222
+            },
+            {
+              "nominal_da_bin": 297,
+              "spectra_with_bin": 432,
+              "fraction_of_sample": 0.216
+            },
+            {
+              "nominal_da_bin": 271,
+              "spectra_with_bin": 410,
+              "fraction_of_sample": 0.205
+            },
+            {
+              "nominal_da_bin": 301,
+              "spectra_with_bin": 399,
+              "fraction_of_sample": 0.1995
+            },
+            {
+              "nominal_da_bin": 59,
+              "spectra_with_bin": 387,
+              "fraction_of_sample": 0.1935
+            },
+            {
+              "nominal_da_bin": 74,
+              "spectra_with_bin": 350,
+              "fraction_of_sample": 0.175
+            },
+            {
+              "nominal_da_bin": 285,
+              "spectra_with_bin": 336,
+              "fraction_of_sample": 0.168
+            },
+            {
+              "nominal_da_bin": 327,
+              "spectra_with_bin": 321,
+              "fraction_of_sample": 0.1605
+            },
+            {
+              "nominal_da_bin": 183,
+              "spectra_with_bin": 316,
+              "fraction_of_sample": 0.158
+            },
+            {
+              "nominal_da_bin": 284,
+              "spectra_with_bin": 315,
+              "fraction_of_sample": 0.1575
+            },
+            {
+              "nominal_da_bin": 141,
+              "spectra_with_bin": 313,
+              "fraction_of_sample": 0.1565
+            },
+            {
+              "nominal_da_bin": 245,
+              "spectra_with_bin": 311,
+              "fraction_of_sample": 0.1555
+            },
+            {
+              "nominal_da_bin": 87,
+              "spectra_with_bin": 310,
+              "fraction_of_sample": 0.155
+            }
+          ],
+          "binning": "nearest nominal Da, each bin counted at most once per sampled spectrum"
+        }
+      }
+    },
+    "unique_tautomer_inchikey14": 274193,
+    "canonicalization_change": {
+      "unit": "unique normalized_smiles with valid canonical key and nonnull original inchikey14",
+      "comparable_unique_smiles": 277566,
+      "changed_unique_smiles": 4469,
+      "changed_fraction": 0.01610067515473797,
+      "note": "A SMILES counts changed if any observed original key differs; no prompt percentage assumed."
+    }
+  },
+  "test": {
+    "file": {
+      "path": "/workspace/kaggle/enveda-casmi-2026/data/test.parquet",
+      "size_bytes": 4848729,
+      "rows": 1213,
+      "row_groups": 1,
+      "columns": {
+        "molecule_id": "large_string",
+        "spectrum_id": "large_string",
+        "ms2_mzs": "list<element: double>",
+        "ms2_normalized_intensities": "list<element: double>",
+        "base_peak_intensity": "double",
+        "adduct": "large_string",
+        "ionization_mode": "large_string",
+        "instrument_type": "large_string",
+        "precursor_mz": "double",
+        "collision_energy_orig": "large_string",
+        "collision_energy_ev": "list<element: double>",
+        "collision_energy_orig_units": "large_string"
+      }
+    },
+    "schema_check": {
+      "kind": "test",
+      "missing_columns": [],
+      "type_errors": [],
+      "schema_valid": true
+    },
+    "libraries": {
+      "<test>": {
+        "spectra": 1213,
+        "unique_tautomer_inchikey14": 0,
+        "canonical_mapping_failed_rows": 0,
+        "instrument_type": {
+          "timsTOF": 1213
+        },
+        "adduct": {
+          "[M+CH2O2-H]-": 31,
+          "[M+Cl]-": 2,
+          "[M+H]+": 959,
+          "[M+K]+": 2,
+          "[M+NH4]+": 4,
+          "[M+Na]+": 22,
+          "[M-H]-": 193
+        },
+        "ionization_mode": {
+          "negative": 226,
+          "positive": 987
+        },
+        "num_peaks": {
+          "finite_count": 1213,
+          "missing_or_nonfinite_count": 0,
+          "min": 4.0,
+          "max": 3259.0,
+          "mean": 330.34377576257214,
+          "quantiles": {
+            "0": 4.0,
+            "0.01": 6.120000000000001,
+            "0.25": 101.0,
+            "0.5": 230.0,
+            "0.75": 443.0,
+            "0.95": 976.7999999999997,
+            "0.99": 1609.7999999999988,
+            "1": 3259.0
+          },
+          "quantile_sample_size": 1213,
+          "quantiles_exact": true
+        },
+        "precursor_error_ppm": {
+          "finite_count": 0,
+          "missing_or_nonfinite_count": 1213,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "quantiles": {
+            "0": null,
+            "0.01": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null,
+            "0.99": null,
+            "1": null
+          },
+          "quantile_sample_size": 0,
+          "quantiles_exact": true
+        },
+        "collision_energy_list_length": {
+          "finite_count": 1213,
+          "missing_or_nonfinite_count": 0,
+          "min": 1.0,
+          "max": 3.0,
+          "mean": 1.491343775762572,
+          "quantiles": {
+            "0": 1.0,
+            "0.01": 1.0,
+            "0.25": 1.0,
+            "0.5": 1.0,
+            "0.75": 1.0,
+            "0.95": 3.0,
+            "0.99": 3.0,
+            "1": 3.0
+          },
+          "quantile_sample_size": 1213,
+          "quantiles_exact": true
+        },
+        "collision_energy_ev": {
+          "finite_count": 1809,
+          "missing_or_nonfinite_count": 0,
+          "min": 20.0,
+          "max": 60.0,
+          "mean": 41.9126589275843,
+          "quantiles": {
+            "0": 20.0,
+            "0.01": 20.0,
+            "0.25": 20.0,
+            "0.5": 40.0,
+            "0.75": 60.0,
+            "0.95": 60.0,
+            "0.99": 60.0,
+            "1": 60.0
+          },
+          "quantile_sample_size": 1809,
+          "quantiles_exact": true
+        },
+        "base_peak_intensity": {
+          "finite_count": 1213,
+          "missing_or_nonfinite_count": 0,
+          "min": 1018.0,
+          "max": 112380979.0,
+          "mean": 3509204.657873042,
+          "quantiles": {
+            "0": 1018.0,
+            "0.01": 1476.96,
+            "0.25": 86896.0,
+            "0.5": 474227.0,
+            "0.75": 2768804.0,
+            "0.95": 17594104.39999993,
+            "0.99": 39050564.999999955,
+            "1": 112380979.0
+          },
+          "quantile_sample_size": 1213,
+          "quantiles_exact": true
+        },
+        "abs_precursor_ppm_over_20": 0,
+        "abs_precursor_ppm_over_50": 0,
+        "abs_precursor_ppm_over_20_fraction_of_finite": null,
+        "abs_precursor_ppm_over_50_fraction_of_finite": null,
+        "malformed_energy_rows": 0,
+        "spectrum_sample": {
+          "sampled_spectra": 1213,
+          "sampling": "uniform reservoir per source library, fixed seed",
+          "malformed_sampled_spectra": 0,
+          "weak_peak_fraction_below_1e-4": {
+            "finite_count": 1213,
+            "missing_or_nonfinite_count": 0,
+            "min": 0.0,
+            "max": 0.9378980891719745,
+            "mean": 0.22931943911636213,
+            "quantiles": {
+              "0": 0.0,
+              "0.01": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.07777777777777778,
+              "0.75": 0.43267326732673267,
+              "0.95": 0.7949544088431562,
+              "0.99": 0.9017454900048757,
+              "1": 0.9378980891719745
+            },
+            "quantile_sample_size": 1213,
+            "quantiles_exact": true
+          },
+          "minimum_positive_relative_intensity": {
+            "finite_count": 1213,
+            "missing_or_nonfinite_count": 0,
+            "min": 2.3021616300102423e-07,
+            "max": 0.09946442234123948,
+            "mean": 0.0015650518435205987,
+            "quantiles": {
+              "0": 2.3021616300102423e-07,
+              "0.01": 5.892290836012755e-07,
+              "0.25": 1.3992725968859625e-05,
+              "0.5": 5.957214657256358e-05,
+              "0.75": 0.00027035145689396217,
+              "0.95": 0.005684708666075103,
+              "0.99": 0.03069139966273187,
+              "1": 0.09946442234123948
+            },
+            "quantile_sample_size": 1213,
+            "quantiles_exact": true
+          },
+          "cleaned_peak_count_top256_floor1e-4": {
+            "finite_count": 1213,
+            "missing_or_nonfinite_count": 0,
+            "min": 4.0,
+            "max": 256.0,
+            "mean": 153.1154163231657,
+            "quantiles": {
+              "0": 4.0,
+              "0.01": 6.120000000000001,
+              "0.25": 78.0,
+              "0.5": 148.0,
+              "0.75": 256.0,
+              "0.95": 256.0,
+              "0.99": 256.0,
+              "1": 256.0
+            },
+            "quantile_sample_size": 1213,
+            "quantiles_exact": true
+          },
+          "common_fragment_bins": [
+            {
+              "nominal_da_bin": 77,
+              "spectra_with_bin": 743,
+              "fraction_of_sample": 0.6125309150865622
+            },
+            {
+              "nominal_da_bin": 79,
+              "spectra_with_bin": 743,
+              "fraction_of_sample": 0.6125309150865622
+            },
+            {
+              "nominal_da_bin": 93,
+              "spectra_with_bin": 721,
+              "fraction_of_sample": 0.59439406430338
+            },
+            {
+              "nominal_da_bin": 91,
+              "spectra_with_bin": 707,
+              "fraction_of_sample": 0.5828524319868096
+            },
+            {
+              "nominal_da_bin": 107,
+              "spectra_with_bin": 707,
+              "fraction_of_sample": 0.5828524319868096
+            },
+            {
+              "nominal_da_bin": 95,
+              "spectra_with_bin": 706,
+              "fraction_of_sample": 0.5820280296784831
+            },
+            {
+              "nominal_da_bin": 81,
+              "spectra_with_bin": 705,
+              "fraction_of_sample": 0.5812036273701566
+            },
+            {
+              "nominal_da_bin": 108,
+              "spectra_with_bin": 702,
+              "fraction_of_sample": 0.5787304204451772
+            },
+            {
+              "nominal_da_bin": 80,
+              "spectra_with_bin": 697,
+              "fraction_of_sample": 0.5746084089035449
+            },
+            {
+              "nominal_da_bin": 106,
+              "spectra_with_bin": 693,
+              "fraction_of_sample": 0.5713107996702391
+            },
+            {
+              "nominal_da_bin": 109,
+              "spectra_with_bin": 690,
+              "fraction_of_sample": 0.5688375927452597
+            },
+            {
+              "nominal_da_bin": 82,
+              "spectra_with_bin": 687,
+              "fraction_of_sample": 0.5663643858202803
+            },
+            {
+              "nominal_da_bin": 121,
+              "spectra_with_bin": 680,
+              "fraction_of_sample": 0.560593569661995
+            },
+            {
+              "nominal_da_bin": 94,
+              "spectra_with_bin": 673,
+              "fraction_of_sample": 0.5548227535037098
+            },
+            {
+              "nominal_da_bin": 119,
+              "spectra_with_bin": 672,
+              "fraction_of_sample": 0.5539983511953833
+            },
+            {
+              "nominal_da_bin": 96,
+              "spectra_with_bin": 671,
+              "fraction_of_sample": 0.5531739488870568
+            },
+            {
+              "nominal_da_bin": 105,
+              "spectra_with_bin": 665,
+              "fraction_of_sample": 0.5482275350370981
+            },
+            {
+              "nominal_da_bin": 92,
+              "spectra_with_bin": 658,
+              "fraction_of_sample": 0.5424567188788129
+            },
+            {
+              "nominal_da_bin": 120,
+              "spectra_with_bin": 656,
+              "fraction_of_sample": 0.5408079142621599
+            },
+            {
+              "nominal_da_bin": 134,
+              "spectra_with_bin": 641,
+              "fraction_of_sample": 0.528441879637263
+            }
+          ],
+          "common_neutral_loss_bins": [
+            {
+              "nominal_da_bin": 0,
+              "spectra_with_bin": 586,
+              "fraction_of_sample": 0.4830997526793075
+            },
+            {
+              "nominal_da_bin": 196,
+              "spectra_with_bin": 586,
+              "fraction_of_sample": 0.4830997526793075
+            },
+            {
+              "nominal_da_bin": 197,
+              "spectra_with_bin": 585,
+              "fraction_of_sample": 0.482275350370981
+            },
+            {
+              "nominal_da_bin": 195,
+              "spectra_with_bin": 572,
+              "fraction_of_sample": 0.47155812036273703
+            },
+            {
+              "nominal_da_bin": 194,
+              "spectra_with_bin": 568,
+              "fraction_of_sample": 0.4682605111294312
+            },
+            {
+              "nominal_da_bin": 208,
+              "spectra_with_bin": 568,
+              "fraction_of_sample": 0.4682605111294312
+            },
+            {
+              "nominal_da_bin": 181,
+              "spectra_with_bin": 558,
+              "fraction_of_sample": 0.4600164880461665
+            },
+            {
+              "nominal_da_bin": 210,
+              "spectra_with_bin": 552,
+              "fraction_of_sample": 0.45507007419620776
+            },
+            {
+              "nominal_da_bin": 207,
+              "spectra_with_bin": 547,
+              "fraction_of_sample": 0.45094806265457543
+            },
+            {
+              "nominal_da_bin": 209,
+              "spectra_with_bin": 547,
+              "fraction_of_sample": 0.45094806265457543
+            },
+            {
+              "nominal_da_bin": 183,
+              "spectra_with_bin": 545,
+              "fraction_of_sample": 0.44929925803792253
+            },
+            {
+              "nominal_da_bin": 206,
+              "spectra_with_bin": 542,
+              "fraction_of_sample": 0.4468260511129431
+            },
+            {
+              "nominal_da_bin": 180,
+              "spectra_with_bin": 542,
+              "fraction_of_sample": 0.4468260511129431
+            },
+            {
+              "nominal_da_bin": 182,
+              "spectra_with_bin": 538,
+              "fraction_of_sample": 0.44352844187963725
+            },
+            {
+              "nominal_da_bin": 179,
+              "spectra_with_bin": 536,
+              "fraction_of_sample": 0.44187963726298435
+            },
+            {
+              "nominal_da_bin": 205,
+              "spectra_with_bin": 534,
+              "fraction_of_sample": 0.4402308326463314
+            },
+            {
+              "nominal_da_bin": 184,
+              "spectra_with_bin": 533,
+              "fraction_of_sample": 0.43940643033800497
+            },
+            {
+              "nominal_da_bin": 204,
+              "spectra_with_bin": 532,
+              "fraction_of_sample": 0.4385820280296785
+            },
+            {
+              "nominal_da_bin": 193,
+              "spectra_with_bin": 523,
+              "fraction_of_sample": 0.4311624072547403
+            },
+            {
+              "nominal_da_bin": 198,
+              "spectra_with_bin": 523,
+              "fraction_of_sample": 0.4311624072547403
+            }
+          ],
+          "binning": "nearest nominal Da, each bin counted at most once per sampled spectrum"
+        }
+      }
+    },
+    "unique_tautomer_inchikey14": 0,
+    "canonicalization_change": {
+      "unit": "unique normalized_smiles with valid canonical key and nonnull original inchikey14",
+      "comparable_unique_smiles": 0,
+      "changed_unique_smiles": 0,
+      "changed_fraction": null,
+      "note": "A SMILES counts changed if any observed original key differs; no prompt percentage assumed."
+    },
+    "unique_molecule_ids": 400,
+    "unique_spectrum_ids": 1213,
+    "spectra_per_molecule": {
+      "min": 1,
+      "max": 9,
+      "median": 3.0
+    }
+  }
+}

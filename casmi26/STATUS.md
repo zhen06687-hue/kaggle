@@ -1,49 +1,34 @@
-# Stage 1 status
+# Stage 1 真实官方数据已完成
 
-Updated: 2026-12-03, Asia/Shanghai.
+Status: **STAGE1_COMPLETED**。更新：2026-12-03（Asia/Shanghai）。
 
-**Overall: BLOCKED_ON_OFFICIAL_DATA_AUTHENTICATION. Code and fixture validation are ready; the full official-data stage is not complete.**
+本次运行 `stage1-official-full-20261203` 在当前 CPU Cloud 完成，耗时 16.86 分钟；没有启动 AutoDL GPU、训练模型、进入 Stage 2 或提交排行榜。
 
-## Completed and verified
+| 实测项目 | 结果 |
+| --- | ---: |
+| 训练谱图 / 可见测试谱图 / 测试分子 | 2,539,608 / 1,213 / 400 |
+| 原始唯一 SMILES / 原始 inchikey14 | 277,566 / 275,810 |
+| 规范化二维结构 | 274,193 |
+| 原始键变化（按唯一 SMILES） | 4,469 / 277,566 = 1.6100675% |
+| 规范化失败 / 超时 | 0 / 0 |
+| 清洗后可用谱图 | 2,418,827 |
+| 验证分子 / 五折每折 | 1,250 / 250 |
+| 验证查询谱图 | 7,414，100% 来自两库 Enveda timsTOF |
+| 单元及集成测试 | 120 passed，含官方 v14 规范化一致性 |
+| 独立产物检查 / SHA-256 文件 | 596 项通过 / 35 个全部一致 |
 
-- Cloned `https://github.com/zhen06687-hue/kaggle` into `/workspace/kaggle-stage1`; preserved the earlier `competitions/enveda-casmi26/` research directory.
-- Created modular chemistry, spectrum cleaning, streaming EDA, metrics, five-fold three-class proxy CV, artifact inventory and guarded execution code under `casmi26/`.
-- Installed and locked RDKit runtime `2026.03.3`, PyArrow/Polars, scientific dependencies and test tools in `.venv`.
-- Inspected the actual official metric notebook v14 and recorded its source SHA-256. Canonicalization removes stereochemistry before tautomer enumeration, uses official default limits, and scores candidates without implicit deduplication.
-- Unit tests: **111 passed**. This includes comparison with the downloaded official canonicalizer, multiprocessing timeout behavior, mass constants, submission validation, spectrum alignment, CV isolation, and mock-only shutdown/sync tests.
-- Ran the entire pipeline on **1,000 explicitly synthetic spectra / 80 artificial structures**. Five folds were generated; all required molecule and exact-spectrum leakage checks passed. Each fixture fold has 16 molecules (6 Class 1, 5 Class 2, 5 Class 3). These are test-fixture counts, not competition statistics.
-- `git push --dry-run origin HEAD` succeeded during the smoke test. No GPU was started; this machine has no `nvidia-smi` and no AutoDL data mount. No shutdown command was executed on this Cloud computer.
+规范化固定 RDKit `2026.03.3`，移除立体信息后使用官方默认枚举器。274,533 个 SMILES 枚举完成，1,116 个达到 MaxTautomers，1,917 个达到 MaxTransforms；后两类按官方默认上限产生有效结果，但不表示穷尽枚举。626 个带净电荷的唯一 SMILES 有有效结构键，但不定义中性质量；对应 11,748 条谱图因此不进入需要中性质量的清洗/CV池，不是规范化失败。
 
-## Current blocking evidence
+验证池为全部 250 个天然产物样例与 1,000 个质量分层 Enveda-180 分子。五折的 Class 1/2/3 分别为 53/99/98、52/99/99、53/99/98、52/99/99、53/99/98。独立跨库参考不足时按协议调整实际比例，未伪造等比例类别。分子、谱图指纹、候选黑名单、查询无标签和来源限制全部验证通过。Class 2/3 只是受控的本地新颖性代理，不宣称真实 PubChem 收录情况。
 
-The actual `--download` command was attempted and exited with code 1: **Authentication required to call the Kaggle API**. Current cloud environment variables `KAGGLE_API_TOKEN`, `KAGGLE_USERNAME`, `KAGGLE_KEY` are absent and no default Kaggle credential file was found. A writable fallback config directory fixes this Cloud machine's read-only home, but does not create credentials.
+ppm 算术核验覆盖全部元数据，其中 2,523,628 条可比较，15,980 条缺少有效中性质量/m/z/记录ppm，0 条不支持的加合物。重算的有符号 ppm 与源记录的残差并非普遍为零：绝对残差 <0.01 ppm 比例为 0.1383%。不同上游误差定义、电子质量约定和 m/z 舍入需要区分，详见[误差定义诊断](reports/stage1-official-full-20261203/ppm_definition_diagnostics.md)；没有据此改写原数据或放宽核验结果。
 
-The user reports Kaggle logged in in the right-side in-app browser. Current control tools expose only the separate Cloud browser, so that account session cannot currently be read or transferred into the CLI. Permission to work does not supply the missing machine-local credential. No cookies were extracted, no API token was created, and no competition agreement was accepted by the agent.
+## 产物与接续边界
 
-## Not completed; do not claim otherwise
+- [全量 EDA](reports/stage1_eda_report.md)、[规范化审计](reports/stage1-official-full-20261203/molecule_normalization_audit.json)、[ppm 核验](reports/stage1-official-full-20261203/adduct_ppm_crosscheck.json)。
+- [五折协议摘要](experiments/cv_protocol_summary.json)、[独立验证](reports/stage1-official-full-20261203/independent_validation.json)、[完整运行记录](experiments/stage1-official-full-20261203.json)、[源码与运行环境](reports/stage1-official-full-20261203/execution_provenance.json)。
+- [大文件清单及哈希](artifacts_manifest.json)。原始文件位于 `/workspace/kaggle/enveda-casmi-2026/data/`；映射与清洗索引位于 `/workspace/casmi26-artifacts/processed/`；五折的 30 个私有 Parquet 位于 `/workspace/casmi26-artifacts/cv_splits/`，均未入 Git。
+- 可见测试是官方占位数据，不能据此报告泛化成绩。CV/LB 模型分数保持空值；Stage 2 未启动。
+- 当前未连接 AutoDL，GPU 自动关机守护仅做 mock 验证，未宣称实际平台停机或计费验证。CPU Cloud 不触发该守护。
 
-- Official files, precise file checksums/schema/row counts and canonicalization mismatch percentage.
-- Full-data EDA, actual NP-example coverage, real five-fold split indices and assertions.
-- Precursor ppm comparison against the official file's recorded values.
-- Any trained baseline, genuine CV scores, leaderboard submission or score.
-- Actual AutoDL persistence, SSH execution, platform shutdown or billing verification.
-
-`experiments/leaderboard_log.csv` has its requested header and no invented score rows. `experiments/cv_protocol_summary.json` records the blocked real-data status; fixture protocol statistics are in a separate report directory.
-
-## Available local artifacts and Stage 2 contract
-
-- Source project: `/workspace/kaggle-stage1/casmi26/`.
-- Synthetic raw fixture: `/workspace/casmi26-integration-fixture/` (not in Git).
-- Synthetic processed mapping: `/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/processed/unique_molecules.parquet`.
-- Synthetic cleaned metadata: `/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/processed/clean_train_meta.parquet`.
-- Synthetic five-fold files: `/workspace/casmi26-integration-artifacts/smoke/stage1-integration-smoke/cv_splits/`.
-- Each synthetic artifact's size/SHA-256 and each fold's exact schema are in `reports/stage1-integration-smoke/artifacts_manifest.json` and `cv_protocol_summary.json`.
-- Requested future AutoDL root: `/root/autodl-tmp/casmi26/`; **not mounted or populated here**. The local Cloud fallback is `/workspace/casmi26-artifacts/`.
-
-Stage 2 must consume only a completed **official-data** mapping and CV summary. Query files contain row IDs and opaque molecule IDs, no structure labels. Apply each fold's Class 3 canonical-key blocklist again after adding external candidate libraries. Do not use fixture validation counts or the public dummy test as real validation evidence.
-
-## Resume
-
-Make Kaggle CLI authentication available securely on this cloud machine, with the account's competition rules already accepted. Then run the official smoke and full commands in [README.md](README.md). The script will generate actual reports, manifests and five-fold files, and `--sync-git` will archive the small outputs. On an actual AutoDL GPU host the finally guard automatically syncs and then shuts down, even on failure; verify the platform's stopped state when used.
-
-Current best genuine CV score: **not available**.
+后续读取查询谱时只用观察字段，继续屏蔽结构标签和标签派生质量，新增外部候选后仍需应用各折 Class 3 黑名单。调用接口见 [README.md](README.md) 与 [CV 协议](docs/cv_protocol.md)。

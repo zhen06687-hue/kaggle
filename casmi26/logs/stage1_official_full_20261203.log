@@ -1,0 +1,41 @@
+Stage 1 [0.0s]: input schemas and submission coverage verified
+Stage 1 [0.0s]: normalizing unique molecules
+Molecule normalization: 10000/277566
+Molecule normalization: 20000/277566
+Molecule normalization: 30000/277566
+Molecule normalization: 40000/277566
+Molecule normalization: 50000/277566
+Molecule normalization: 60000/277566
+Molecule normalization: 70000/277566
+Molecule normalization: 80000/277566
+Molecule normalization: 90000/277566
+Molecule normalization: 100000/277566
+Molecule normalization: 110000/277566
+Molecule normalization: 120000/277566
+Molecule normalization: 130000/277566
+Molecule normalization: 140000/277566
+Molecule normalization: 150000/277566
+Molecule normalization: 160000/277566
+Molecule normalization: 170000/277566
+Molecule normalization: 180000/277566
+Molecule normalization: 190000/277566
+Molecule normalization: 200000/277566
+Molecule normalization: 210000/277566
+Molecule normalization: 220000/277566
+Molecule normalization: 230000/277566
+Molecule normalization: 240000/277566
+Molecule normalization: 250000/277566
+Molecule normalization: 260000/277566
+Molecule normalization: 270000/277566
+Molecule normalization: 277566/277566
+Stage 1 [759.6s]: molecule normalization complete
+Stage 1 [759.7s]: building clean metadata
+Stage 1 [946.8s]: clean metadata complete; checking adduct ppm
+Stage 1 [963.1s]: adduct ppm audit complete; scanning full EDA
+Stage 1 [1003.6s]: full EDA complete; building five-fold CV
+Stage 1 [1008.9s]: CV verified; hashing artifact inventory
+{
+  "status": "STAGE1_COMPLETED",
+  "run_id": "stage1-official-full-20261203",
+  "report_dir": "/workspace/kaggle/casmi26/reports/stage1-official-full-20261203"
+}

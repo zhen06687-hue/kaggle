@@ -140,6 +140,63 @@ def test_query_cap_acquisition_diversity_and_no_query_labels(tmp_path):
         assert "exact_neutral_mass" not in manifest.columns
 
 
+def test_queries_exclude_other_library_tims_and_enveda_other_instruments(tmp_path):
+    frame = metadata(queries=1)
+    # All of these rows share validation molecule keys and would be eligible
+    # under a key-only filter. Distinct acquisition settings and fingerprints
+    # prevent deduplication from concealing an incorrect query source.
+    extras = []
+    for index, row in enumerate(frame.filter(pl.col("ingest_lib") != "gnps").iter_rows(named=True)):
+        for offset, (source, instrument) in enumerate((
+            ("gnps", "timsTOF"),
+            ("mona", "Bruker timsTOF Pro"),
+            ("enveda-other", "timsTOF"),
+            (row["ingest_lib"], "Orbitrap"),
+        )):
+            extra = dict(row)
+            extra.update(
+                row_id=100000 + index * 4 + offset,
+                ingest_lib=source,
+                instrument_type=instrument,
+                spectrum_fingerprint=f"other_acquisition_{index}_{offset}",
+                collision_energy_ev=[99.0 + offset],
+            )
+            extras.append(extra)
+    frame = pl.concat([frame, pl.DataFrame(extras, schema=frame.schema)])
+    result = build_cv_splits(frame, tmp_path, config=config())
+    assert result["all_required_checks_verified"]
+    for fold in result["folds"]:
+        manifest = pl.read_parquet(fold["artifacts"]["query_indices"])
+        query = manifest.join(frame, on="row_id")
+        assert set(query["ingest_lib"]) <= {"enveda-np-examples", "enveda-180"}
+        assert query["instrument_type"].to_list() == ["Bruker timsTOF Pro"] * query.height
+        assert query.group_by("molecule_id").len()["len"].to_list() == [1] * fold["validation_molecules"]
+        assert fold["checks"]["all_queries_from_enveda_libraries"]
+
+
+def test_other_library_tims_cannot_replace_missing_enveda_tims(tmp_path):
+    frame = metadata(n=10, queries=1, reference_mode=None)
+    np_rows = frame.filter(pl.col("ingest_lib") == "enveda-np-examples")
+    public_tims = np_rows.with_columns(
+        (pl.col("row_id") + 100000).alias("row_id"),
+        pl.lit("gnps").alias("ingest_lib"),
+        (pl.col("spectrum_fingerprint") + "_public").alias("spectrum_fingerprint"),
+    )
+    frame = frame.with_columns(
+        pl.when(pl.col("ingest_lib") == "enveda-np-examples")
+        .then(pl.lit("Orbitrap")).otherwise(pl.col("instrument_type")).alias("instrument_type")
+    )
+    frame = pl.concat([frame, public_tims])
+    result = build_cv_splits(frame, tmp_path, config=config(enveda_sample_size=5))
+    assert result["selection"]["natural_product_molecules_selected"] == 0
+    assert result["validation_pool_molecules"] == 5
+    for fold in result["folds"]:
+        truth = pl.read_parquet(fold["artifacts"]["ground_truth"])
+        assert set(truth[KEY]).isdisjoint(set(np_rows[KEY]))
+        query = pl.read_parquet(fold["artifacts"]["query_indices"]).join(frame, on="row_id")
+        assert query["ingest_lib"].to_list() == ["enveda-180"]
+
+
 def test_class3_external_pool_filter_and_raw_key_rejected():
     candidates = pl.DataFrame({KEY: ["allowed", "blocked", None], "smiles": ["CCO", "CC", "O"]})
     filtered = filter_candidate_structures(candidates, ["blocked"])

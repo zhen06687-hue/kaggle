@@ -7,6 +7,7 @@ import pyarrow.parquet as pq
 import pytest
 
 from src.data.audit import NumericSummary, run_eda
+import src.data.parquet as parquet_data
 from src.data.parquet import inspect_parquet, iter_unique_smiles, validate_schema, write_clean_train_meta
 
 
@@ -94,6 +95,44 @@ def test_smoke_index_limits_rows_explicitly(tmp_path):
     result = write_clean_train_meta(train, mapping, output, batch_size=2, max_rows=3)
     assert result["rows_limited"]
     assert pl.read_parquet(output).height == 3
+
+
+@pytest.mark.parametrize("peak_type", [
+    pa.list_(pa.float64()), pa.large_list(pa.float64()),
+    pa.list_(pa.float64(), 2), pa.null(),
+])
+def test_clean_index_arrow_views_match_boxed_peaks(tmp_path, monkeypatch, peak_type):
+    train, _, mapping = make_inputs(tmp_path)
+    table = pq.read_table(train)
+    mzs = [[10., 30.], None, [10., None], [np.nan, np.inf], [30., 10.]]
+    intensities = [[.1, 1.], None, [1., 1.], [1., 0.], [1., .1]]
+    if pa.types.is_null(peak_type):
+        mzs = intensities = [None] * 5
+    for name, values in (("ms2_mzs", mzs), ("ms2_normalized_intensities", intensities)):
+        table = table.set_column(table.schema.get_field_index(name), name,
+                                 pa.array(values, type=peak_type))
+    pq.write_table(table, train)
+    viewed = tmp_path / "views.parquet"
+    first = write_clean_train_meta(train, mapping, viewed, batch_size=2)
+    # Preserve the former Python-list conversion as an independent reference
+    # for null lists/elements, nonfinite peaks and supported Arrow list types.
+    monkeypatch.setattr(parquet_data, "_iter_peak_arrays", lambda array: iter(array.to_pylist()))
+    boxed = tmp_path / "boxed.parquet"
+    second = write_clean_train_meta(train, mapping, boxed, batch_size=3)
+    assert pq.read_table(viewed).equals(pq.read_table(boxed))
+    assert first["counts"] == second["counts"]
+    assert first["schema"] == second["schema"]
+
+
+@pytest.mark.parametrize("peak_type", [
+    pa.list_(pa.float64()), pa.large_list(pa.float64()), pa.list_(pa.float64(), 2),
+])
+def test_peak_array_views_respect_slices_and_null_lists(peak_type):
+    array = pa.array([[1., 2.], [20., 10.], None, [None, 30.]], type=peak_type).slice(1, 3)
+    actual = list(parquet_data._iter_peak_arrays(array))
+    np.testing.assert_array_equal(actual[0], [20., 10.])
+    assert actual[1] is None
+    np.testing.assert_array_equal(actual[2], [np.nan, 30.])
 
 
 def test_eda_measures_real_counts_and_safe_aggregates(tmp_path):

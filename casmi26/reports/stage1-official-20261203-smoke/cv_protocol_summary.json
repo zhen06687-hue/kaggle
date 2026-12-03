@@ -1,0 +1,7 @@
+{
+  "status": "not_evaluated_insufficient_smoke_pool",
+  "reason": "Validation pool has 0 molecules, fewer than 5 folds",
+  "note": "Full-data CV remains mandatory; separate synthetic integration tests cover the five-fold protocol.",
+  "dataset_kind": "official_download_1000_row_smoke",
+  "synthetic": false
+}

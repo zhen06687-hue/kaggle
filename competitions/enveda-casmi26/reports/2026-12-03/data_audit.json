@@ -1,0 +1,683 @@
+{
+  "audit_time_utc": "2026-12-03T08:47:10.525656+00:00",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "method": "All-row batch scan, molecule grouping by supplied inchikey14; no RDKit canonicalization.",
+  "packages": {
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "numpy": "2.5.5"
+  },
+  "files": {
+    "test": {
+      "filename": "test.parquet",
+      "bytes": 4848729,
+      "sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+      "rows": 1213,
+      "row_groups": 1,
+      "schema": [
+        {
+          "name": "molecule_id",
+          "type": "large_string"
+        },
+        {
+          "name": "spectrum_id",
+          "type": "large_string"
+        },
+        {
+          "name": "ms2_mzs",
+          "type": "list<element: double>"
+        },
+        {
+          "name": "ms2_normalized_intensities",
+          "type": "list<element: double>"
+        },
+        {
+          "name": "base_peak_intensity",
+          "type": "double"
+        },
+        {
+          "name": "adduct",
+          "type": "large_string"
+        },
+        {
+          "name": "ionization_mode",
+          "type": "large_string"
+        },
+        {
+          "name": "instrument_type",
+          "type": "large_string"
+        },
+        {
+          "name": "precursor_mz",
+          "type": "double"
+        },
+        {
+          "name": "collision_energy_orig",
+          "type": "large_string"
+        },
+        {
+          "name": "collision_energy_ev",
+          "type": "list<element: double>"
+        },
+        {
+          "name": "collision_energy_orig_units",
+          "type": "large_string"
+        }
+      ]
+    },
+    "sample_submission": {
+      "filename": "sample_submission.csv",
+      "bytes": 43619,
+      "sha256": "34c45718efeb03b9d130c7f1ed5a1a72f92c8818479a49d5feef08b5a9f18e04",
+      "rows": 400,
+      "columns": [
+        "molecule_id",
+        "smiles"
+      ]
+    },
+    "train": {
+      "filename": "train.parquet",
+      "bytes": 3033286496,
+      "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+      "rows": 2539608,
+      "row_groups": 21,
+      "schema": [
+        {
+          "name": "ingest_lib",
+          "type": "string"
+        },
+        {
+          "name": "normalized_smiles",
+          "type": "string"
+        },
+        {
+          "name": "inchikey",
+          "type": "string"
+        },
+        {
+          "name": "inchikey14",
+          "type": "string"
+        },
+        {
+          "name": "molecular_formula",
+          "type": "string"
+        },
+        {
+          "name": "ionization_mode",
+          "type": "string"
+        },
+        {
+          "name": "instrument_type",
+          "type": "string"
+        },
+        {
+          "name": "adduct",
+          "type": "string"
+        },
+        {
+          "name": "adduct_orig",
+          "type": "string"
+        },
+        {
+          "name": "precursor_mz",
+          "type": "double"
+        },
+        {
+          "name": "precursor_error_ppm",
+          "type": "double"
+        },
+        {
+          "name": "ms2_mzs",
+          "type": "list<element: double>"
+        },
+        {
+          "name": "ms2_normalized_intensities",
+          "type": "list<element: double>"
+        },
+        {
+          "name": "num_peaks",
+          "type": "int64"
+        },
+        {
+          "name": "base_peak_intensity",
+          "type": "double"
+        },
+        {
+          "name": "collision_energy_ev",
+          "type": "list<element: double>"
+        },
+        {
+          "name": "collision_energy_orig",
+          "type": "string"
+        },
+        {
+          "name": "collision_energy_orig_units",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "train": {
+    "ingest_lib_counts": {
+      "enveda-180": 1153785,
+      "pluskal_ms2": 527581,
+      "riken": 347171,
+      "gnps": 220849,
+      "massbank": 101727,
+      "mona": 92416,
+      "spectraverse": 50933,
+      "msdial": 40765,
+      "drug_plus": 2545,
+      "enveda-np-examples": 1184,
+      "masaryk": 652
+    },
+    "ionization_mode_counts": {
+      "positive": 1899640,
+      "negative": 639968
+    },
+    "instrument_type_counts": {
+      "timsTOF": 1154969,
+      "Orbitrap": 745562,
+      "QTOF": 125936,
+      "LC-ESI-QTOF": 104482,
+      "ESI-QFT": 77342,
+      "LC-ESI-QFT": 55024,
+      "LC-ESI-ITFT": 45109,
+      "qTof": 33777,
+      "<null>": 33053,
+      "ToF": 26535,
+      "qtof": 26111,
+      "LC-ESI-QQ": 19283,
+      "orbitrap": 15361,
+      "Linear Ion Trap": 10241,
+      "Hybrid FT": 9137,
+      "Flow-injection QqQ/MS": 8721,
+      "iontrap": 8595,
+      "Maxis II HD Q-TOF Bruker": 7589,
+      "ESI-QTOF": 5708,
+      "LC-ESI-QQQ": 3097,
+      "qToF": 2853,
+      "Ion Trap": 1958,
+      "LC-ESI-IT": 1714,
+      "LC-ESI-TOF": 1321,
+      "QQQ": 1281,
+      "QIT": 1261,
+      "ESI-TOF": 1219,
+      "LC-Q-TOF/MS": 1006,
+      "LC-APPI-QQ": 986,
+      "nan": 972,
+      "QqQ": 733,
+      "Quattro_QQQ:10eV": 728,
+      "Quattro_QQQ:25eV": 722,
+      "Quattro_QQQ:40eV": 715,
+      "LC-ESI-QIT": 620,
+      "LC-ESI-Orbitrap": 531,
+      "Q-Exactive Plus": 401,
+      "LC-QTOF": 388,
+      "N/A": 376,
+      "LC-Orbitrap MS": 347,
+      "FAB-EBEB": 340,
+      "": 297,
+      "impact HD": 284,
+      "Q-Exactive Plus Orbitrap Res 70k": 277,
+      "APCI-ITFT": 276,
+      "Maxis HD qTOF": 252,
+      "LC-ESI-QEHF": 238,
+      "Q-TOF": 203,
+      "Q-Exactive Plus Orbitrap Res 14k": 200,
+      "qTOF": 161,
+      "LC-APCI-ITFT": 153,
+      "LC-ESI-FT": 152,
+      "LC-ESI-ITTOF": 146,
+      "ESI-ITFT": 140,
+      "LC-APCI-QFT": 130,
+      "ESI-FT": 122,
+      "LC-ESI-Q-Orbitrap": 111,
+      "GC-APCI-QTOF": 78,
+      "LC-ESI-Q": 57,
+      "MALDI-TOFTOF": 46,
+      "in source CID": 42,
+      "GC-EI-Q": 35,
+      "MALDI-QITTOF": 22,
+      "LIT": 11,
+      "Qtof": 10,
+      "ESI-ITTOF": 9,
+      "LC-Orbitrap MSLC-Orbitrap MS": 8,
+      "SYNAPT QTOF, Waters": 8,
+      "Q Exactive HF": 7,
+      "ESI-QQ": 6,
+      "Hybrid Ft": 5,
+      "APCI-ITTOF": 3,
+      "LC-ESI-HRMS-FT": 3,
+      "Q Exactive Focus Hybrid Quadrupole Orbitrap Mass Spectrometer (Thermo Fisher Scientific)": 2,
+      "MALDI-QIT": 2,
+      "Q-Exactive": 1,
+      "DIRECT INFUSION NANOESI-ION TRAP": 1,
+      "Waters SYNAPT": 1,
+      "Thermo LTQ": 1,
+      "LC-ESI-HRMS": 1,
+      "QIT-FT": 1,
+      "SI-BE": 1,
+      "FAB-BE": 1
+    },
+    "adduct_counts": {
+      "[M+H]+": 1324585,
+      "[M-H]-": 465688,
+      "[2M+Na]+": 190033,
+      "[M+Na]+": 178092,
+      "[2M+H]+": 92041,
+      "[M+CH2O2-H]-": 83188,
+      "[2M-H]-": 56172,
+      "[M+NH4]+": 53452,
+      "[M+Cl]-": 27511,
+      "[M-H2O+H]+": 21682,
+      "[M+K]+": 18955,
+      "[M]+": 8818,
+      "[M+C2H4O2-H]-": 7436,
+      "[M-2H2O+H]+": 3439,
+      "[M+2H]2+": 1717,
+      "[2M+Na-2H]-": 1431,
+      "[2M+CH2O2-H]-": 665,
+      "[M-H2O]+": 624,
+      "[M-CH3]-": 619,
+      "[M-2H]-": 454,
+      "[M]-": 446,
+      "[2M+NH4]+": 378,
+      "[M-H2O-H]-": 285,
+      "[M-H5O3]+": 230,
+      "[2M+C2H4O2-H]-": 187,
+      "[M+C2H4N]+": 158,
+      "[M+3H]3+": 138,
+      "[M+2Na-H]+": 110,
+      "[2M+K]+": 109,
+      "[M-H2]2-": 103,
+      "[M+Ca]2+": 85,
+      "[M-C3H6NO2]-": 72,
+      "[M+CH5O]+": 67,
+      "[M-H2N]+": 61,
+      "[M+Br]-": 45,
+      "[M+HNa]2+": 44,
+      "[2M+Ca]2+": 33,
+      "[M+Na-H2]-": 32,
+      "[M+K-H2]-": 32,
+      "[M+C2F3O2]-": 25,
+      "[M+C2H3NNa]+": 24,
+      "[2M-HO]+": 19,
+      "[M+CH3]+": 18,
+      "[M+H-O3S]+": 17,
+      "[3M+Na]+": 15,
+      "[Cat]2+": 15,
+      "[M+C2H2NaO2]-": 15,
+      "[M+Na2]2+": 14,
+      "[2M-H3O2]+": 14,
+      "[M+Ca-H]+": 12,
+      "[M-CH3F2O2]-": 11,
+      "[4M+Ca]2+": 10,
+      "[M+CH3O2]+": 9,
+      "[3M+Ca]2+": 9,
+      "[M-C6H9O5]+": 8,
+      "[M-C6H11O5]-": 8,
+      "[M-H7O4]+": 7,
+      "[M-CO2-H]-": 7,
+      "[M+C6H11N3]+": 7,
+      "[M+Li]+": 6,
+      "[M-C12H19O9]+": 6,
+      "[3M-H]-": 6,
+      "[M-C6H9O8S]+": 6,
+      "[2M+Ca-H]+": 5,
+      "[M+Li-H]+": 4,
+      "[M+Na-H]+": 4,
+      "[M+H3O]+": 4,
+      "[2M-H]+": 4,
+      "[M-C3H7O2]-": 4,
+      "[5M+Ca]2+": 4,
+      "[M+N-O2]+": 3,
+      "[M-C9H9O5]+": 3,
+      "[M+H-CO]+": 3,
+      "[M-C6H11O6]+": 3,
+      "[M+C4H8N2]+": 3,
+      "[M-H9O5]+": 3,
+      "[M+H-CO2]+": 2,
+      "[M-O3P]+": 2,
+      "[M-C2H3O]-": 2,
+      "[M+C2H5N]2+": 2,
+      "[2M+H-O2]+": 2,
+      "[3M+H4N]+": 2,
+      "[3M+Ca-H]+": 2,
+      "[2M+C2H4N]+": 2,
+      "[M-H4O3]2+": 2,
+      "[M+C2H7N2]+": 2,
+      "[2M+Na2-H]+": 2,
+      "[M+HO]-": 1,
+      "[2M+Na-H2O]+": 1,
+      "[3M+Na-H4O2]+": 1,
+      "[M+H-O]+": 1,
+      "[2M+Na2-H3]+": 1,
+      "[2M+Na3-H4]-": 1,
+      "[M-C7H11O6]+": 1,
+      "[2M+Na-O3]+": 1,
+      "[M-C8H9O]+": 1,
+      "[M-C5H7O3]+": 1,
+      "[M+Na-H2O]+": 1,
+      "[M+C2HO]-": 1,
+      "[M-CH4]-": 1,
+      "[M+H3]+": 1,
+      "[M-C4H7]+": 1,
+      "[M-C5H9N2O]+": 1,
+      "[M-C6H9O4]+": 1,
+      "[M-C3H5]+": 1,
+      "[M-O]+": 1,
+      "[M-C7H5O]+": 1,
+      "[2M+Na-O2]+": 1,
+      "[2M-H3]-": 1,
+      "[M-C4H11O2]+": 1,
+      "[M-C6H13O2]+": 1,
+      "[2M+Na-H5N]-": 1,
+      "[M-C18H29O14]+": 1,
+      "[M-H21]-": 1,
+      "[M+Na3]3+": 1,
+      "[M-H2O2]2+": 1,
+      "[M-CH3O]+": 1,
+      "[2M-H5O3]+": 1,
+      "[M+C2H7OS]+": 1,
+      "[M+HO]+": 1,
+      "[3M+K]+": 1
+    },
+    "adduct_orig_counts": {
+      "[M+H]+": 1324585,
+      "[M-H]-": 465688,
+      "[2M+Na]+": 190033,
+      "[M+Na]+": 178092,
+      "[2M+H]+": 92041,
+      "[2M-H]-": 56172,
+      "[M+H4N]+": 53452,
+      "[M+CH2O2]-": 52460,
+      "[M+CHO2]-": 30728,
+      "[M+Cl]-": 27511,
+      "[M-HO]+": 21682,
+      "[M+K]+": 18955,
+      "[Cat]+": 8770,
+      "[M+C2H3O2]-": 7436,
+      "[M-H3O2]+": 3439,
+      "[M+H2]2+": 1717,
+      "[2M+Na-H2]-": 1431,
+      "[2M+CHO2]-": 665,
+      "[M-H2O]+": 624,
+      "[M-CH3]-": 619,
+      "[M-H2]-": 454,
+      "[Anion]-": 446,
+      "[2M+H4N]+": 378,
+      "[M-H3O]-": 285,
+      "[M-H5O3]+": 230,
+      "[2M+C2H3O2]-": 187,
+      "[M+C2H4N]+": 158,
+      "[M+H3]3+": 138,
+      "[M+Na2-H]+": 110,
+      "[2M+K]+": 109,
+      "[M-H2]2-": 103,
+      "[M+Ca]2+": 85,
+      "[M-C3H6NO2]-": 72,
+      "[M+CH5O]+": 67,
+      "[M-H2N]+": 61,
+      "[M]+": 48,
+      "[M+Br]-": 45,
+      "[M+HNa]2+": 44,
+      "[2M+Ca]2+": 33,
+      "[M+Na-H2]-": 32,
+      "[M+K-H2]-": 32,
+      "[M+C2F3O2]-": 25,
+      "[M+C2H3NNa]+": 24,
+      "[2M-HO]+": 19,
+      "[M+CH3]+": 18,
+      "[M+H-O3S]+": 17,
+      "[3M+Na]+": 15,
+      "[Cat]2+": 15,
+      "[M+C2H2NaO2]-": 15,
+      "[M+Na2]2+": 14,
+      "[2M-H3O2]+": 14,
+      "[M+Ca-H]+": 12,
+      "[M-CH3F2O2]-": 11,
+      "[4M+Ca]2+": 10,
+      "[M+CH3O2]+": 9,
+      "[3M+Ca]2+": 9,
+      "[M-C6H9O5]+": 8,
+      "[M-C6H11O5]-": 8,
+      "[M-H7O4]+": 7,
+      "[M-CHO2]-": 7,
+      "[M+C6H11N3]+": 7,
+      "[M+Li]+": 6,
+      "[M-C12H19O9]+": 6,
+      "[3M-H]-": 6,
+      "[M-C6H9O8S]+": 6,
+      "[2M+Ca-H]+": 5,
+      "[M+Li-H]+": 4,
+      "[M+Na-H]+": 4,
+      "[M+H3O]+": 4,
+      "[2M-H]+": 4,
+      "[M-C3H7O2]-": 4,
+      "[5M+Ca]2+": 4,
+      "[M+N-O2]+": 3,
+      "[M-C9H9O5]+": 3,
+      "[M+H-CO]+": 3,
+      "[M-C6H11O6]+": 3,
+      "[M+C4H8N2]+": 3,
+      "[M-H9O5]+": 3,
+      "[M+H-CO2]+": 2,
+      "[M-O3P]+": 2,
+      "[M-C2H3O]-": 2,
+      "[M+C2H5N]2+": 2,
+      "[2M+H-O2]+": 2,
+      "[3M+H4N]+": 2,
+      "[3M+Ca-H]+": 2,
+      "[2M+C2H4N]+": 2,
+      "[M-H4O3]2+": 2,
+      "[M+C2H7N2]+": 2,
+      "[2M+Na2-H]+": 2,
+      "[M+HO]-": 1,
+      "[2M+Na-H2O]+": 1,
+      "[3M+Na-H4O2]+": 1,
+      "[M+H-O]+": 1,
+      "[2M+Na2-H3]+": 1,
+      "[2M+Na3-H4]-": 1,
+      "[M-C7H11O6]+": 1,
+      "[2M+Na-O3]+": 1,
+      "[M-C8H9O]+": 1,
+      "[M-C5H7O3]+": 1,
+      "[M+Na-H2O]+": 1,
+      "[M+C2HO]-": 1,
+      "[M-CH4]-": 1,
+      "[M+H3]+": 1,
+      "[M-C4H7]+": 1,
+      "[M-C5H9N2O]+": 1,
+      "[M-C6H9O4]+": 1,
+      "[M-C3H5]+": 1,
+      "[M-O]+": 1,
+      "[M-C7H5O]+": 1,
+      "[2M+Na-O2]+": 1,
+      "[2M-H3]-": 1,
+      "[M-C4H11O2]+": 1,
+      "[M-C6H13O2]+": 1,
+      "[2M+Na-H5N]-": 1,
+      "[M-C18H29O14]+": 1,
+      "[M-H21]-": 1,
+      "[M+Na3]3+": 1,
+      "[M-H2O2]2+": 1,
+      "[M-CH3O]+": 1,
+      "[2M-H5O3]+": 1,
+      "[M+C2H7OS]+": 1,
+      "[M+HO]+": 1,
+      "[3M+K]+": 1
+    },
+    "collision_energy_orig_units_counts": {
+      "eV": 1368908,
+      "NCE": 789066,
+      "unknown": 325078,
+      "V": 56556
+    },
+    "null_counts": {
+      "ingest_lib": 0,
+      "normalized_smiles": 0,
+      "inchikey": 0,
+      "inchikey14": 0,
+      "molecular_formula": 0,
+      "ionization_mode": 0,
+      "instrument_type": 33053,
+      "adduct": 0,
+      "adduct_orig": 0,
+      "precursor_mz": 0,
+      "precursor_error_ppm": 4286,
+      "ms2_mzs": 0,
+      "ms2_normalized_intensities": 0,
+      "num_peaks": 0,
+      "base_peak_intensity": 1163138,
+      "collision_energy_ev": 337443,
+      "collision_energy_orig": 320464,
+      "collision_energy_orig_units": 0
+    },
+    "unique_inchikey14": 275810,
+    "unique_inchikey": 275950,
+    "unique_normalized_smiles": 277566,
+    "missing_inchikey14_rows": 0,
+    "spectra_per_molecule": {
+      "min": 1,
+      "max": 1468,
+      "median": 6.0
+    },
+    "precursor_mz_range": [
+      2.0,
+      2430333.0
+    ],
+    "precursor_mz_nan_rows": 0,
+    "precursor_mz_outlier_counts": {
+      "below_50": 52,
+      "above_2000": 25,
+      "above_10000": 1
+    },
+    "scalar_ieee_nan_counts": {
+      "precursor_mz": 0,
+      "precursor_error_ppm": 0,
+      "base_peak_intensity": 0
+    },
+    "peak_counts": {
+      "min": 1,
+      "median": 42,
+      "max": 73318
+    },
+    "peak_intensity_length_mismatches": 0,
+    "num_peaks_length_mismatches": 0,
+    "intensity_quality": {
+      "negative_values": 0,
+      "above_one_values": 0,
+      "nonfinite_values": 0
+    },
+    "mz_quality": {
+      "nonpositive_values": 0,
+      "nonfinite_values": 0
+    },
+    "collision_energy_list_length_counts": {
+      "None": 337443,
+      "1": 1706663,
+      "3": 394599,
+      "2": 12562,
+      "4": 83712,
+      "5": 4613,
+      "6": 16
+    }
+  },
+  "test": {
+    "null_counts": {
+      "molecule_id": 0,
+      "spectrum_id": 0,
+      "ms2_mzs": 0,
+      "ms2_normalized_intensities": 0,
+      "base_peak_intensity": 0,
+      "adduct": 0,
+      "ionization_mode": 0,
+      "instrument_type": 0,
+      "precursor_mz": 0,
+      "collision_energy_orig": 0,
+      "collision_energy_ev": 0,
+      "collision_energy_orig_units": 0
+    },
+    "unique_molecules": 400,
+    "unique_spectrum_ids": 1213,
+    "spectra_per_molecule": {
+      "1": 55,
+      "2": 97,
+      "3": 99,
+      "4": 106,
+      "5": 24,
+      "6": 14,
+      "7": 2,
+      "8": 2,
+      "9": 1
+    },
+    "spectra_per_molecule_median": 3.0,
+    "ionization_mode_counts": {
+      "positive": 987,
+      "negative": 226
+    },
+    "instrument_type_counts": {
+      "timsTOF": 1213
+    },
+    "adduct_counts": {
+      "[M+H]+": 959,
+      "[M-H]-": 193,
+      "[M+CH2O2-H]-": 31,
+      "[M+Na]+": 22,
+      "[M+NH4]+": 4,
+      "[M+K]+": 2,
+      "[M+Cl]-": 2
+    },
+    "collision_energy_orig_units_counts": {
+      "eV": 1213
+    },
+    "precursor_mz_range": [
+      245.0931,
+      460.1554
+    ],
+    "peak_counts": {
+      "min": 4,
+      "median": 230.0,
+      "max": 3259
+    },
+    "peak_intensity_length_mismatches": 0
+  },
+  "submission": {
+    "rows": 400,
+    "unique_molecule_ids": 400,
+    "null_counts": {
+      "molecule_id": 0,
+      "smiles": 0
+    },
+    "molecule_ids_equal_test": true,
+    "candidate_count_distribution": {
+      "25": 400
+    },
+    "unique_placeholder_smiles": 1
+  },
+  "visible_test_train_overlap": {
+    "comparison_fields": [
+      "precursor_mz",
+      "adduct",
+      "ionization_mode",
+      "ms2_mzs",
+      "ms2_normalized_intensities"
+    ],
+    "method": "Exact JSON serialization of numeric values and listed fields, SHA256; matches checked within exact precursor m/z prefilter.",
+    "unique_test_spectral_fingerprints": 1213,
+    "matched_unique_test_spectral_fingerprints": 1213,
+    "matched_test_rows": 1213,
+    "train_occurrences_per_test_fingerprint_distribution": {
+      "1": 1213
+    },
+    "matched_training_source_counts": {
+      "enveda-180": 1213
+    },
+    "matched_test_molecules": 400,
+    "distinct_training_labels_per_matched_test_molecule_distribution": {
+      "1": 400
+    },
+    "interpretation": "Visible test is a schema/runtime fixture, not an unbiased validation set. Verify official dummy-test guidance; no labels or raw test rows are included in this report."
+  }
+}

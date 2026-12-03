@@ -19,6 +19,7 @@ import polars as pl
 
 
 KEY = "tautomer_inchikey14"
+QUERY_LIBRARIES = ("enveda-np-examples", "enveda-180")
 PUBLIC_REFERENCE_LIBRARIES = ("gnps", "riken", "mona", "massbank", "pluskal_ms2")
 REQUIRED_COLUMNS = {
     "row_id", KEY, "exact_neutral_mass", "ingest_lib", "instrument_type", "is_clean"
@@ -114,7 +115,9 @@ def _prepare_metadata(frame: pl.DataFrame, config: CVConfig) -> tuple[pl.DataFra
 
 
 def _select_pool(valid: pl.DataFrame, config: CVConfig) -> tuple[list[str], dict[str, dict[str, Any]], dict[str, int]]:
-    tims = valid.filter(pl.col("_is_tims"))
+    # Define the validation domain from Enveda acquisitions only. A molecule
+    # occurring in another timsTOF library must never supply query spectra.
+    tims = valid.filter(pl.col("_is_tims") & pl.col("ingest_lib").is_in(QUERY_LIBRARIES))
     info = tims.group_by(KEY).agg(
         pl.col("exact_neutral_mass").min(),
         (pl.col("ingest_lib") == "enveda-np-examples").any().alias("is_natural_product_example"),
@@ -265,7 +268,11 @@ def build_cv_splits(
     if "normalized_smiles" in valid.columns:
         candidates_cols.append("normalized_smiles")
     base_candidates = valid.sort("row_id").select(candidates_cols).unique(subset=[KEY], keep="first", maintain_order=True).sort(KEY)
-    query_candidates = valid.filter(pl.col("_is_tims") & pl.col(KEY).is_in(pool))
+    query_candidates = valid.filter(
+        pl.col("_is_tims")
+        & pl.col("ingest_lib").is_in(QUERY_LIBRARIES)
+        & pl.col(KEY).is_in(pool)
+    )
     query_rows_by_key = {
         key[0]: group for key, group in query_candidates.partition_by(KEY, as_dict=True).items()
     }
@@ -277,6 +284,7 @@ def build_cv_splits(
         "protocol": "molecule_grouped_three_novelty_class_proxy",
         "novelty_class_caveat": "Class 2/3 are controlled local holdouts; no claim of actual PubChem membership or absence is made.",
         "supervised_training_policy": "Exclude every validation canonical molecule; Class 1 is retained only in the independent cross-library reference set.",
+        "query_source_policy": "Only timsTOF spectra from enveda-np-examples or enveda-180 may form queries; no other-library fallback is allowed.",
         "query_input_policy": "Load only observed spectrum fields through query row IDs. Never expose normalized_smiles, canonical keys, molecular_formula, exact_neutral_mass or precursor_error_ppm to a model as query features.",
         "external_candidate_policy": "Canonicalize every external candidate with the same RDKit protocol, then reapply forbidden_candidate_keys for each fold.",
         "config": asdict(config),
@@ -322,6 +330,7 @@ def build_cv_splits(
         # Assertions operate on full metadata, not merely row ID overlap.
         checks: dict[str, bool | None] = {
             "all_queries_timsTOF": query_full["_is_tims"].all(),
+            "all_queries_from_enveda_libraries": query_full["ingest_lib"].is_in(QUERY_LIBRARIES).all(),
             "query_row_ids_absent_from_train": train.filter(pl.col("row_id").is_in(selected_ids)).is_empty(),
             "query_row_ids_absent_from_reference": reference.filter(pl.col("row_id").is_in(selected_ids)).is_empty(),
             "all_validation_molecules_absent_from_supervised_train": train.filter(pl.col(KEY).is_in(fold_keys)).is_empty(),

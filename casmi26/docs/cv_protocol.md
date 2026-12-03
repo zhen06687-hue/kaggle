@@ -18,6 +18,10 @@ fewer qualifying groups than the requested counts.
 
 Queries contain at most 16 distinct spectral fingerprints per molecule. The
 selection visits adduct/mode/collision-energy strata before adding replicates.
+Both the validation pool and query candidates are restricted to timsTOF
+acquisitions from `enveda-np-examples` or `enveda-180`. No other library may
+provide a fallback query, even if it contains the same canonical molecule on
+a timsTOF instrument. Each fold records and verifies this source restriction.
 Every validation molecule is absent from supervised training. Class 1 may remain
 only in a separate reference library, using clean non-timsTOF spectra from the
 configured public libraries. Identical query fingerprints are removed from

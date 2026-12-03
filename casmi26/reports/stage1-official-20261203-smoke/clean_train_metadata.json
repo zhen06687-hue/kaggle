@@ -1,0 +1,42 @@
+{
+  "output_path": "/workspace/casmi26-artifacts/smoke/stage1-official-20261203-smoke/processed/clean_train_meta.parquet",
+  "counts": {
+    "rows": 1000,
+    "clean_rows": 954,
+    "ppm_missing_rows": 0,
+    "precursor_error_ppm_exceeds_limit": 35,
+    "canonicalization_failed_or_unmapped": 11
+  },
+  "schema": {
+    "ingest_lib": "string",
+    "normalized_smiles": "string",
+    "inchikey": "string",
+    "inchikey14": "string",
+    "molecular_formula": "string",
+    "ionization_mode": "string",
+    "instrument_type": "string",
+    "adduct": "string",
+    "adduct_orig": "string",
+    "precursor_mz": "double",
+    "precursor_error_ppm": "double",
+    "num_peaks": "int64",
+    "base_peak_intensity": "double",
+    "collision_energy_ev": "list<element: double>",
+    "collision_energy_orig": "string",
+    "collision_energy_orig_units": "string",
+    "row_id": "int64",
+    "tautomer_inchikey14": "string",
+    "exact_neutral_mass": "double",
+    "is_clean": "bool",
+    "clean_exclusion_reasons": "list<item: string>",
+    "cleaned_num_peaks": "int64",
+    "spectrum_fingerprint": "string",
+    "precursor_ppm_missing": "bool",
+    "canonicalization_valid": "bool"
+  },
+  "max_abs_ppm": 50.0,
+  "relative_intensity_floor": 0.0001,
+  "top_k": 256,
+  "rows_limited": false,
+  "fingerprint_method": "sha256 exact sorted float64 m/z-intensity pairs; no near-duplicate rounding"
+}

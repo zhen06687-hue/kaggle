@@ -32,3 +32,8 @@ casmi26/.runtime/
 casmi26/raw/
 casmi26/processed/
 casmi26/cv_splits/
+
+# Downloaded competition files include CSV templates as well as Parquet.
+enveda-casmi-2026/data/
+# Local audit implementation and private operational material.
+competitions/enveda-casmi26/local/

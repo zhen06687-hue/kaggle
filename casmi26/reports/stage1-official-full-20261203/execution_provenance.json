@@ -1,0 +1,50 @@
+{
+  "base_commit": "3918f2ecfc61d3f06eb5c92c313f11499c73dfa1",
+  "source_state": "Modified source recorded below; final commit will contain these exact files.",
+  "source_sha256": {
+    "casmi26/src/__init__.py": "56ff4ebdf36ddab4a4c283851bdcc7253d5514709a11fc47385a6f6172ff859f",
+    "casmi26/src/chemistry/__init__.py": "f61daedb003ab1de0e55aa9ce477f4a773fe52a0503857ede7534a6a4f19860a",
+    "casmi26/src/chemistry/adducts.py": "e571c6ecdcdfbe072779e1a906f5a12b2877f3dfbb5d2ba05cc38b52e1e687b1",
+    "casmi26/src/chemistry/mol_utils.py": "36e2df8068a3d8e439240c0f4a2751059b5d48623cce708ee69316a794654f2d",
+    "casmi26/src/chemistry/ppm_audit.py": "166ee78d9faaf08378bcc1b8f4eab5b2b38117f7451346ddd4058a25b6c07a60",
+    "casmi26/src/data/__init__.py": "23b0ce03047d7b16b2d61e7a9817d8ee4fb43e73b99ca98386a83a642b39d1a3",
+    "casmi26/src/data/audit.py": "425036d16185989465b0db150330f05bd33facc433f6289e893626bb3172aafe",
+    "casmi26/src/data/parquet.py": "381ba32df102fd5cbd7177a0017e1cf60f9096c175beb6a6efa1f3c568f8006c",
+    "casmi26/src/data/spectra.py": "eef392de2c4d38d089af4d01a9bb6c3254013b6be1e68380e641400154bd7f8d",
+    "casmi26/src/evaluation/cv.py": "68f980e84660fd89f82f22e7460d1059be264609c0dc213026eaff885ec32bdc",
+    "casmi26/src/evaluation/metrics.py": "d74bb634dcc0d69dc1cc07d811b07051f2f408ac735e2ec78019de2cd1691702",
+    "casmi26/src/utils/__init__.py": "5c6a62b7a8f23dbf51492e2b0b5ad68c27a9d42ba478ffa1fb2c6a61908babb2",
+    "casmi26/src/utils/artifacts.py": "c9bf814f452887160b8dbde5adf10cb87694927795d60bb75c9f73bd11da0693",
+    "casmi26/src/utils/runtime.py": "5178eca7e5b28611b2f7df240deff607aeddd129733c9a1f084159c97f8054b0",
+    "casmi26/scripts/run_stage1.py": "7169806cffc41ac78a75a35e97051ce8bc174c17321d009d20b3629789de2f5e",
+    "casmi26/configs/stage1.json": "4301301c50d7bf09e89ad08e12ae29b6a1856407f344a137de1f88118cd30f6f",
+    "casmi26/requirements_lock.txt": "68a428c13bd4f5af216b49c494fb83e8befc2dd4af26f51f05a3b931320f34d1"
+  },
+  "python": "3.12.14",
+  "rdkit": "2026.03.3",
+  "cpu_quota": 4,
+  "memory_limit_gib": 16,
+  "environment": {
+    "POLARS_MAX_THREADS": 4,
+    "OPENBLAS_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1
+  },
+  "command": ".venv/bin/python -u casmi26/scripts/run_stage1.py --raw-dir /workspace/kaggle/enveda-casmi-2026/data --storage-root /workspace/casmi26-artifacts --download --workers 4 --run-id stage1-official-full-20261203",
+  "gpu_used": false,
+  "autodl_instance_started": false,
+  "stage2_started": false,
+  "unit_validation": {
+    "passed": 120,
+    "seconds": 2.38,
+    "official_metric_snapshot_conformance": "passed",
+    "official_metric_snapshot_sha256": "bf8535f01bf73268a52819b38e7f6b205e37ec127c268e48081b780a10b609dd"
+  },
+  "metadata_performance_check": {
+    "dataset": "First 16384 official train spectra",
+    "baseline_seconds": 2.887,
+    "arrow_views_seconds": 1.752,
+    "speedup": 1.6478310502283104,
+    "all_output_fields_schema_and_counts_equal": true,
+    "multiprocessing_added": false
+  }
+}

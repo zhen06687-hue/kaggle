@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "run_id": "stage1-official-20261203-smoke",
+  "dataset_kind": "official_download_1000_row_smoke",
+  "created_at": "2026-12-03T08:59:07.114146+00:00",
+  "storage_root": "/workspace/casmi26-artifacts",
+  "autodl_persistent_disk": false,
+  "files": [
+    {
+      "path": "/workspace/casmi26-artifacts/smoke/stage1-official-20261203-smoke/processed/clean_train_meta.parquet",
+      "size_bytes": 125426,
+      "sha256": "6fbc0fba5b84c9d41175082d897fdc6a0316e7a2d18bf3b35690ac341bbc6a31"
+    },
+    {
+      "path": "/workspace/casmi26-artifacts/smoke/stage1-official-20261203-smoke/processed/unique_molecules.parquet",
+      "size_bytes": 60051,
+      "sha256": "a3e4dcf9e7bd135a5e82daba71dbdcab372f951136fd60342faea81ea677f8fc"
+    },
+    {
+      "path": "/workspace/casmi26-artifacts/smoke/stage1-official-20261203-smoke/train.parquet",
+      "size_bytes": 1876896,
+      "sha256": "0c0fff49843854d762aaef09c4fae7f58c3ca550a85c19222e55536f572b75a9"
+    },
+    {
+      "path": "/workspace/kaggle/enveda-casmi-2026/data/sample_submission.csv",
+      "size_bytes": 43619,
+      "sha256": "34c45718efeb03b9d130c7f1ed5a1a72f92c8818479a49d5feef08b5a9f18e04"
+    },
+    {
+      "path": "/workspace/kaggle/enveda-casmi-2026/data/test.parquet",
+      "size_bytes": 4848729,
+      "sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0"
+    }
+  ]
+}

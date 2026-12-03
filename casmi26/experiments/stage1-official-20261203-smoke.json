@@ -1,0 +1,255 @@
+{
+  "status": "smoke_passed",
+  "run_id": "stage1-official-20261203-smoke",
+  "dataset_kind": "official_download_1000_row_smoke",
+  "synthetic": false,
+  "full_official_eda_completed": false,
+  "rdkit_version": "2026.03.3",
+  "molecule_audit": {
+    "unique_smiles": 998,
+    "normalization_status_counts": [
+      {
+        "normalization_status": "ok",
+        "len": 998
+      }
+    ],
+    "enumeration_status_counts": [
+      {
+        "enumeration_status": "MaxTautomersReached",
+        "len": 4
+      },
+      {
+        "enumeration_status": "MaxTransformsReached",
+        "len": 19
+      },
+      {
+        "enumeration_status": "Completed",
+        "len": 975
+      }
+    ],
+    "shipped_key_comparable_unique_smiles": 998,
+    "shipped_key_changed_unique_smiles": 78,
+    "shipped_key_changed_fraction": 0.0781563126252505,
+    "denominator": "Unique normalized_smiles with nonnull shipped and recomputed keys",
+    "prompt_1_82_percent_claim": "not assumed; measure from this exact input version"
+  },
+  "clean_metadata": {
+    "output_path": "/workspace/casmi26-artifacts/smoke/stage1-official-20261203-smoke/processed/clean_train_meta.parquet",
+    "counts": {
+      "rows": 1000,
+      "clean_rows": 954,
+      "ppm_missing_rows": 0,
+      "precursor_error_ppm_exceeds_limit": 35,
+      "canonicalization_failed_or_unmapped": 11
+    },
+    "schema": {
+      "ingest_lib": "string",
+      "normalized_smiles": "string",
+      "inchikey": "string",
+      "inchikey14": "string",
+      "molecular_formula": "string",
+      "ionization_mode": "string",
+      "instrument_type": "string",
+      "adduct": "string",
+      "adduct_orig": "string",
+      "precursor_mz": "double",
+      "precursor_error_ppm": "double",
+      "num_peaks": "int64",
+      "base_peak_intensity": "double",
+      "collision_energy_ev": "list<element: double>",
+      "collision_energy_orig": "string",
+      "collision_energy_orig_units": "string",
+      "row_id": "int64",
+      "tautomer_inchikey14": "string",
+      "exact_neutral_mass": "double",
+      "is_clean": "bool",
+      "clean_exclusion_reasons": "list<item: string>",
+      "cleaned_num_peaks": "int64",
+      "spectrum_fingerprint": "string",
+      "precursor_ppm_missing": "bool",
+      "canonicalization_valid": "bool"
+    },
+    "max_abs_ppm": 50.0,
+    "relative_intensity_floor": 0.0001,
+    "top_k": 256,
+    "rows_limited": false,
+    "fingerprint_method": "sha256 exact sorted float64 m/z-intensity pairs; no near-duplicate rounding"
+  },
+  "cv": {
+    "status": "not_evaluated_insufficient_smoke_pool",
+    "reason": "Validation pool has 0 molecules, fewer than 5 folds",
+    "note": "Full-data CV remains mandatory; separate synthetic integration tests cover the five-fold protocol.",
+    "dataset_kind": "official_download_1000_row_smoke",
+    "synthetic": false
+  },
+  "adduct_ppm_crosscheck": {
+    "counts": {
+      "rows": 1000,
+      "missing_or_invalid_mass_mz_or_recorded_ppm": 11,
+      "comparable_rows": 989
+    },
+    "unsupported_adduct_counts": {},
+    "formula": "(measured_mz - theoretical_mz) / theoretical_mz * 1e6 minus recorded_ppm",
+    "metadata_residual_ppm": {
+      "finite_count": 989,
+      "missing_or_nonfinite_count": 0,
+      "min": -307028.3824713427,
+      "max": 500003.0862608146,
+      "mean": -883.1461487969,
+      "quantiles": {
+        "0": -307028.3824713427,
+        "0.01": -135567.56115358733,
+        "0.25": -2.53796683978304,
+        "0.5": -1.7019981443152965,
+        "0.75": -1.2914787590470458,
+        "0.95": -0.8472881373065938,
+        "0.99": -0.5424362844905365,
+        "1": 500003.0862608146
+      },
+      "quantile_sample_size": 989,
+      "quantiles_exact": true
+    },
+    "fraction_abs_residual_below_0_01_ppm": 0.0,
+    "by_adduct": {
+      "[M+2H]2+": {
+        "residual_ppm": {
+          "finite_count": 4,
+          "missing_or_nonfinite_count": 0,
+          "min": 500002.1789182288,
+          "max": 500003.0862608146,
+          "mean": 500002.6518617845,
+          "quantiles": {
+            "0": 500002.1789182288,
+            "0.01": 500002.184664846,
+            "0.25": 500002.32258365885,
+            "0.5": 500002.6711340473,
+            "0.75": 500003.000412173,
+            "0.95": 500003.0690910863,
+            "0.99": 500003.082826869,
+            "1": 500003.0862608146
+          },
+          "quantile_sample_size": 4,
+          "quantiles_exact": true
+        },
+        "fraction_abs_residual_below_0_01_ppm": 0.0
+      },
+      "[M+H]+": {
+        "residual_ppm": {
+          "finite_count": 777,
+          "missing_or_nonfinite_count": 0,
+          "min": -35386.62628588473,
+          "max": -0.3913548413431793,
+          "mean": -47.738968080720284,
+          "quantiles": {
+            "0": -35386.62628588473,
+            "0.01": -7.289804812556546,
+            "0.25": -2.637977317515591,
+            "0.5": -1.86817904839374,
+            "0.75": -1.4185901148538176,
+            "0.95": -0.9188644298490678,
+            "0.99": -0.6111125642384717,
+            "1": -0.3913548413431793
+          },
+          "quantile_sample_size": 777,
+          "quantiles_exact": true
+        },
+        "fraction_abs_residual_below_0_01_ppm": 0.0
+      },
+      "[M+K]+": {
+        "residual_ppm": {
+          "finite_count": 69,
+          "missing_or_nonfinite_count": 0,
+          "min": -141717.56970003233,
+          "max": -0.7411935196195006,
+          "mean": -3382.145585161656,
+          "quantiles": {
+            "0": -141717.56970003233,
+            "0.01": -107617.88599697119,
+            "0.25": -1.3477630052886662,
+            "0.5": -1.1440410865639314,
+            "0.75": -0.9470566998671517,
+            "0.95": -0.7883252700164879,
+            "0.99": -0.7619659258199153,
+            "1": -0.7411935196195006
+          },
+          "quantile_sample_size": 69,
+          "quantiles_exact": true
+        },
+        "fraction_abs_residual_below_0_01_ppm": 0.0
+      },
+      "[M+NH4]+": {
+        "residual_ppm": {
+          "finite_count": 29,
+          "missing_or_nonfinite_count": 0,
+          "min": -307028.3824713427,
+          "max": 459150.44804270135,
+          "mean": -20858.241422871353,
+          "quantiles": {
+            "0": -307028.3824713427,
+            "0.01": -267974.7554145632,
+            "0.25": -39046.89049899472,
+            "0.5": -1.6011478658158416,
+            "0.75": -1.1015484675739013,
+            "0.95": -0.5986523794420057,
+            "0.99": 330588.16995193233,
+            "1": 459150.44804270135
+          },
+          "quantile_sample_size": 29,
+          "quantiles_exact": true
+        },
+        "fraction_abs_residual_below_0_01_ppm": 0.0
+      },
+      "[M+Na]+": {
+        "residual_ppm": {
+          "finite_count": 89,
+          "missing_or_nonfinite_count": 0,
+          "min": -213948.43412404708,
+          "max": -0.8385252912286014,
+          "mean": -22450.13188372968,
+          "quantiles": {
+            "0": -213948.43412404708,
+            "0.01": -196468.73322102884,
+            "0.25": -1.9821238725293087,
+            "0.5": -1.4962924751831443,
+            "0.75": -1.101409483480459,
+            "0.95": -0.9237662747196761,
+            "0.99": -0.8488425553134556,
+            "1": -0.8385252912286014
+          },
+          "quantile_sample_size": 89,
+          "quantiles_exact": true
+        },
+        "fraction_abs_residual_below_0_01_ppm": 0.0
+      },
+      "[M]+": {
+        "residual_ppm": {
+          "finite_count": 21,
+          "missing_or_nonfinite_count": 0,
+          "min": -2.627424447247556,
+          "max": -0.5083155732494081,
+          "mean": -1.4374341518193898,
+          "quantiles": {
+            "0": -2.627424447247556,
+            "0.01": -2.5316200941886082,
+            "0.25": -1.6340927901435964,
+            "0.5": -1.382408355737972,
+            "0.75": -1.1879007775761787,
+            "0.95": -1.000892081070284,
+            "0.99": -0.6068308748135829,
+            "1": -0.5083155732494081
+          },
+          "quantile_sample_size": 21,
+          "quantiles_exact": true
+        },
+        "fraction_abs_residual_below_0_01_ppm": 0.0
+      }
+    },
+    "interpretation": "Metadata disagreement requires investigation of curation, adducts, rounding and calibration; it is not proof of zero acquisition error."
+  },
+  "artifact_count": 5,
+  "report_dir": "/workspace/kaggle/casmi26/reports/stage1-official-20261203-smoke",
+  "storage_root": "/workspace/casmi26-artifacts",
+  "cv_scores": null,
+  "elapsed_seconds": 6.759970153999916,
+  "notes": "No trained model or leaderboard performance is claimed by Stage 1."
+}

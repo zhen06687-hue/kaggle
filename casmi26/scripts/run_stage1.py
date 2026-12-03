@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
@@ -72,6 +73,10 @@ def mapping_audit(train_path, mapping_path):
 
 
 def run(args):
+    started = time.monotonic()
+    def progress(stage):
+        print(f"Stage 1 [{time.monotonic() - started:.1f}s]: {stage}", flush=True)
+
     if rdBase.rdkitVersion != "2026.03.3":
         raise RuntimeError(f"Official metric requires RDKit 2026.03.3; found {rdBase.rdkitVersion}")
     config = json.loads(args.config.read_text())
@@ -124,6 +129,7 @@ def run(args):
         raise ValueError("Sample submission coverage differs from visible test IDs")
     inputs["sample_submission.csv"] = {"rows": submission.height, "columns": submission.columns}
     write_json(report_dir / "input_schema.json", inputs)
+    progress("input schemas and submission coverage verified")
     train = raw / "train.parquet"
     if args.smoke_test:
         train = args.storage_root / "smoke" / run_id / "train.parquet"
@@ -134,10 +140,12 @@ def run(args):
     processed = run_storage / "processed"
     processed.mkdir(parents=True, exist_ok=True)
     mapping_path = processed / "unique_molecules.parquet"
+    progress("normalizing unique molecules")
     normalize_unique_molecules(train, mapping_path, workers=args.workers,
                                timeout_seconds=config["normalization_timeout_seconds"])
     molecule_audit = mapping_audit(train, mapping_path)
     write_json(report_dir / "molecule_normalization_audit.json", molecule_audit)
+    progress("molecule normalization complete")
     sane = pl.read_parquet(mapping_path).filter(pl.col("normalization_status") == "ok").head(10)
     if sane.is_empty():
         raise ValueError("No valid molecules available for metric smoke validation")
@@ -151,6 +159,7 @@ def run(args):
         "n_molecules": len(truth), "passed": True,
     })
     meta_path = processed / "clean_train_meta.parquet"
+    progress("building clean metadata")
     meta_stats = write_clean_train_meta(
         train, mapping_path, meta_path,
         batch_size=min(config["batch_size"], 8192),
@@ -158,11 +167,14 @@ def run(args):
         relative_intensity_floor=config["intensity_floor"], top_k=config["top_k"],
     )
     write_json(report_dir / "clean_train_metadata.json", meta_stats)
+    progress("clean metadata complete; checking adduct ppm")
     ppm_stats = audit_precursor_ppm(meta_path, report_dir / "adduct_ppm_crosscheck.json")
+    progress("adduct ppm audit complete; scanning full EDA")
     eda = run_eda(train, raw / "test.parquet", mapping_path, report_dir,
                   batch_size=config["batch_size"],
                   sample_spectra_per_library=config["sample_spectra_per_library"],
                   seed=config["seed"])
+    progress("full EDA complete; building five-fold CV")
     if args.synthetic_fixture or args.smoke_test:
         eda_report = report_dir / "stage1_eda_report.md"
         banner = (f"> **Dataset kind: {kind}. This is an integration/smoke report, "
@@ -187,6 +199,9 @@ def run(args):
     cv["dataset_kind"] = kind
     cv["synthetic"] = args.synthetic_fixture
     write_json(cv_summary_path, cv)
+    if not args.smoke_test and not cv.get("all_required_checks_verified"):
+        raise AssertionError("Full Stage 1 requires all five-fold checks to pass")
+    progress("CV verified; hashing artifact inventory")
     artifact_paths = list(processed.glob("*.parquet")) + list((run_storage / "cv_splits").rglob("*.parquet"))
     artifact_paths += [train, raw / "test.parquet", raw / "sample_submission.csv"]
     manifest_path = (report_dir / "artifacts_manifest.json" if args.smoke_test
@@ -194,24 +209,28 @@ def run(args):
     manifest = write_artifact_manifest(artifact_paths, manifest_path,
                                        storage_root=args.storage_root, run_id=run_id, dataset_kind=kind)
     result = {
-        "status": "smoke_passed" if args.smoke_test else "completed",
+        "status": "smoke_passed" if args.smoke_test else "STAGE1_COMPLETED",
         "run_id": run_id, "dataset_kind": kind, "synthetic": args.synthetic_fixture,
         "full_official_eda_completed": not args.smoke_test and not args.synthetic_fixture,
         "rdkit_version": rdBase.rdkitVersion, "molecule_audit": molecule_audit,
         "clean_metadata": meta_stats, "cv": cv, "adduct_ppm_crosscheck": ppm_stats,
         "artifact_count": len(manifest["files"]), "report_dir": str(report_dir),
         "storage_root": str(args.storage_root), "cv_scores": None,
+        "elapsed_seconds": time.monotonic() - started,
         "notes": "No trained model or leaderboard performance is claimed by Stage 1.",
     }
     write_json(PROJECT / "experiments" / f"{run_id}.json", result)
     if not args.smoke_test:
         (PROJECT / "reports" / "stage1_eda_report.md").write_text(
-            f"# Stage 1 EDA\n\nDataset kind: `{kind}`.\n\n"
-            f"Full report: [{run_id}/stage1_eda_report.md]({run_id}/stage1_eda_report.md).\n\n"
-            f"Canonicalization audit: `{run_id}/molecule_normalization_audit.json`.\n")
+            (report_dir / "stage1_eda_report.md").read_text()
+            + f"\n本次运行：`{run_id}`，数据来源：`{kind}`。\n\n"
+            f"[完整产物目录]({run_id}/stage1_eda_report.md)；"
+            f"[规范化审计]({run_id}/molecule_normalization_audit.json)；"
+            f"[ppm 核验]({run_id}/adduct_ppm_crosscheck.json)。\n")
         if not args.synthetic_fixture:
             (PROJECT / "STATUS.md").write_text(
                 f"# Stage 1 completed on supplied competition files\n\n"
+                f"Status: **STAGE1_COMPLETED**.\n\n"
                 f"Run: `{run_id}`. RDKit: `{rdBase.rdkitVersion}`.\n\n"
                 f"Input file provenance and hashes: [artifacts_manifest.json](artifacts_manifest.json).\n\n"
                 f"Reports: [reports/{run_id}/stage1_eda_report.md](reports/{run_id}/stage1_eda_report.md).\n\n"

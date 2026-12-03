@@ -144,6 +144,13 @@ def _parallel_records(smiles: list, workers: int, timeout_seconds: float) -> lis
     records: list[dict | None] = [None] * len(smiles)
     active = {}
     next_index = 0
+    completed = 0
+
+    def report_progress():
+        nonlocal completed
+        completed += 1
+        if completed % 10000 == 0 or completed == len(smiles):
+            print(f"Molecule normalization: {completed}/{len(smiles)}", flush=True)
 
     def start_worker():
         parent, child = context.Pipe()
@@ -188,8 +195,10 @@ def _parallel_records(smiles: list, workers: int, timeout_seconds: float) -> lis
                     if returned_index != index:
                         raise RuntimeError("Molecular worker returned a mismatched task ID")
                     records[index] = record
+                    report_progress()
                 except (EOFError, OSError):
                     records[index] = asdict(_invalid(smiles[index], "worker_error", "worker exited"))
+                    report_progress()
                     stop(connection)
                     if next_index < len(smiles):
                         submit(start_worker())
@@ -203,6 +212,7 @@ def _parallel_records(smiles: list, workers: int, timeout_seconds: float) -> lis
                     records[index] = asdict(_invalid(
                         smiles[index], "timeout", f"exceeded {timeout_seconds:g} seconds"
                     ))
+                    report_progress()
                     stop(connection)
                     if next_index < len(smiles):
                         submit(start_worker())

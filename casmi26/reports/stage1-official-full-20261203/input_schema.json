@@ -1,0 +1,67 @@
+{
+  "train.parquet": {
+    "path": "/workspace/kaggle/enveda-casmi-2026/data/train.parquet",
+    "size_bytes": 3033286496,
+    "rows": 2539608,
+    "row_groups": 21,
+    "columns": {
+      "ingest_lib": "string",
+      "normalized_smiles": "string",
+      "inchikey": "string",
+      "inchikey14": "string",
+      "molecular_formula": "string",
+      "ionization_mode": "string",
+      "instrument_type": "string",
+      "adduct": "string",
+      "adduct_orig": "string",
+      "precursor_mz": "double",
+      "precursor_error_ppm": "double",
+      "ms2_mzs": "list<element: double>",
+      "ms2_normalized_intensities": "list<element: double>",
+      "num_peaks": "int64",
+      "base_peak_intensity": "double",
+      "collision_energy_ev": "list<element: double>",
+      "collision_energy_orig": "string",
+      "collision_energy_orig_units": "string"
+    },
+    "schema_validation": {
+      "kind": "train",
+      "missing_columns": [],
+      "type_errors": [],
+      "schema_valid": true
+    }
+  },
+  "test.parquet": {
+    "path": "/workspace/kaggle/enveda-casmi-2026/data/test.parquet",
+    "size_bytes": 4848729,
+    "rows": 1213,
+    "row_groups": 1,
+    "columns": {
+      "molecule_id": "large_string",
+      "spectrum_id": "large_string",
+      "ms2_mzs": "list<element: double>",
+      "ms2_normalized_intensities": "list<element: double>",
+      "base_peak_intensity": "double",
+      "adduct": "large_string",
+      "ionization_mode": "large_string",
+      "instrument_type": "large_string",
+      "precursor_mz": "double",
+      "collision_energy_orig": "large_string",
+      "collision_energy_ev": "list<element: double>",
+      "collision_energy_orig_units": "large_string"
+    },
+    "schema_validation": {
+      "kind": "test",
+      "missing_columns": [],
+      "type_errors": [],
+      "schema_valid": true
+    }
+  },
+  "sample_submission.csv": {
+    "rows": 400,
+    "columns": [
+      "molecule_id",
+      "smiles"
+    ]
+  }
+}

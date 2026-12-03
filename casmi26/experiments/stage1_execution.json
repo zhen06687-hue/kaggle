@@ -1,20 +1,79 @@
 {
   "stage": 1,
-  "status": "blocked_on_official_data_authentication",
+  "status": "STAGE1_COMPLETED",
+  "run_id": "stage1-official-full-20261203",
+  "updated_date_asia_shanghai": "2026-12-03",
   "rdkit_runtime": "2026.03.3",
-  "unit_tests_passed": 111,
-  "synthetic_integration": {
-    "status": "passed",
-    "spectra": 1000,
-    "structures": 80,
-    "folds": 5,
-    "all_required_leakage_checks_verified": true,
-    "report": "../reports/stage1-integration-smoke/"
+  "elapsed_seconds": 1011.6092365739999,
+  "official_download": {
+    "status": "success",
+    "files": 3,
+    "api_file_sizes_and_all_row_decoding_verified": true,
+    "hashes": "../artifacts_manifest.json",
+    "agreement_accepted_by_agent": false
   },
-  "official_download": {"attempted": true, "exit_code": 1, "reason": "Kaggle API authentication required"},
-  "official_data_eda_complete": false,
+  "unit_tests_passed": 120,
+  "official_metric_conformance_passed": true,
+  "official_data_eda_complete": true,
+  "official_normalization_complete": true,
+  "official_five_fold_cv_complete": true,
+  "normalization": {
+    "unique_smiles": 277566,
+    "normalization_status_counts": [
+      {
+        "normalization_status": "ok",
+        "len": 277566
+      }
+    ],
+    "enumeration_status_counts": [
+      {
+        "enumeration_status": "Completed",
+        "len": 274533
+      },
+      {
+        "enumeration_status": "MaxTransformsReached",
+        "len": 1917
+      },
+      {
+        "enumeration_status": "MaxTautomersReached",
+        "len": 1116
+      }
+    ],
+    "shipped_key_comparable_unique_smiles": 277566,
+    "shipped_key_changed_unique_smiles": 4469,
+    "shipped_key_changed_fraction": 0.01610067515473797,
+    "denominator": "Unique normalized_smiles with nonnull shipped and recomputed keys",
+    "prompt_1_82_percent_claim": "not assumed; measure from this exact input version"
+  },
+  "clean_metadata_counts": {
+    "rows": 2539608,
+    "clean_rows": 2418827,
+    "ppm_missing_rows": 4286,
+    "precursor_error_ppm_exceeds_limit": 101237,
+    "canonicalization_failed_or_unmapped": 11748,
+    "no_valid_peaks_after_cleaning": 11053
+  },
+  "cv": {
+    "validation_pool_molecules": 1250,
+    "folds": 5,
+    "all_required_checks_verified": true,
+    "summary": "cv_protocol_summary.json"
+  },
+  "full_run_report": "stage1-official-full-20261203.json",
   "real_cv_scores": null,
   "leaderboard_score": null,
   "autodl_instance_started": false,
-  "gpu_shutdown_executed": false
+  "gpu_used": false,
+  "gpu_shutdown_executed": false,
+  "stage2_started": false,
+  "storage_root": "/workspace/casmi26-artifacts",
+  "artifact_count": 35,
+  "note": "Stage 1 measures data and constructs controlled novelty proxy splits; no trained model or leaderboard score.",
+  "independent_validation": {
+    "status": "passed",
+    "checks": 596,
+    "files_sha256_verified": 35,
+    "report": "../reports/stage1-official-full-20261203/independent_validation.json"
+  },
+  "ppm_definition_diagnostics": "../reports/stage1-official-full-20261203/ppm_definition_diagnostics.md"
 }

@@ -1,74 +1,58 @@
-# Enveda CASMI26 比赛调研
+# Enveda CASMI 2026：比赛要求与调研状态
 
-更新时间：2026-12-03（Asia/Shanghai）。当前状态：**官方比赛页面和数据清单尚未读取，不能视为已完成规则或数据调研。**
+更新：2026-12-03（Asia/Shanghai）。已读取官方 Data 页实时正文；概览、评测、赛程与规则来自 Kaggle 官方页面的搜索索引，正式报名和提交前应复核页面更新。**尚未下载原始比赛文件，也没有训练或排行榜成绩。** 本文替代此前仅记录访问故障的说明。
 
-## 官方来源
+## 比赛做什么
 
-- 比赛入口：https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra
-- 比赛概览：https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview
-- 比赛规则：https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/rules
-- 数据页面：https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/data
+根据小分子的 LC-MS/MS 串联质谱，推断二维化学结构，以 SMILES 表示。同一分子可能对应多个碰撞能量、多个加合物的谱图，需要把这些证据合并为一份候选排名，不能给每条谱图各交一行。
 
-以上为待核验的官方入口；记录这些地址不代表页面内容已成功取得。
+测试覆盖三类问题，比例和每个分子的类别均保密：已有公共参考谱图的结构；公共结构库中存在但没有参考谱图的结构；公共结构库之外、需要从头生成的结构。因此谱库检索、候选结构检索及结构生成可能需要组合，具体方案等待后续规划。
 
-## 已确认的环境事实
+## 评测和提交
 
-| 检查 | 结果 |
-| --- | --- |
-| GitHub 仓库 | `zhen06687-hue/kaggle`，GitHub API 返回 `public`，具备 push 权限 |
-| Kaggle 官方页面访问 | HTTPS CONNECT 阶段被当前网络代理拒绝，返回 403，未收到 Kaggle 页面内容 |
-| Kaggle CLI | 2.2.5，能够启动 |
-| Kaggle API 认证 | 当前机器未检测到已配置的 API Token、旧版 Key 或认证文件；比赛文件列表命令要求认证 |
-| 比赛文件 | 未下载；没有文件名、大小、字段或样本数量可报告 |
-| GPU | 未租用；未产生本任务 GPU 运行用量 |
+- 指标：分子级 **MRR@25**。第一个正确候选排第 r，得分为 1/r；25 个内未命中得 0；最后对分子取平均。例如第一名命中得 1，第二名命中得 0.5。
+- 每个测试 `molecule_id` 恰好一行；CSV 列为 `molecule_id,smiles`。`smiles` 字段中用英文分号 `;` 连接最多 25 个候选，最可能的排在最前。
+- 缺少必需列、空提交、必需字段为空、重复分子 ID 或单分子候选超过 25 都会被拒绝。
+- 匹配先按 RDKit **2026.03.3** 做互变异构规范化，再比较 InChIKey14；不要直接用原始 SMILES 字符串相等判断命中。官方评测不要求区分立体化学及等价互变异构形式。
+- 必须通过 **Kaggle Notebook** 提交并生成 `submission.csv`；CPU 或 GPU 运行均不超过 **9 小时**，最终推理**禁止联网**。AutoDL 可承担训练，但权重、依赖和候选库须能搬入离线 Notebook。
+- 公开榜约使用 33% 的隐藏测试，最终榜使用另外约 67%。
 
-代理的 403 与比赛服务自身的权限错误应区分处理；目前不能据此认定比赛不存在或 Kaggle 拒绝了参赛账号。
+来源：[官方概览](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/)、[评测](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview/evaluation)、[代码要求](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview/code-requirements)、[排行榜](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard)。
 
-## 访问恢复步骤
+## 时间和参赛限制
 
-1. 在云环境设置中保存并应用网络配置草稿。草稿新增 `kaggle.com`、`www.kaggle.com`、`api.kaggle.com`；保留原有软件包域名预设。
-2. 在环境设置中安全填写已声明的 `KAGGLE_API_TOKEN`。不要在聊天、Git、Notebook 输出或命令日志中放入令牌。
-3. 如比赛要求加入和接受规则，由参赛账号在 Kaggle 完成后再下载。当前尚未核实本比赛的具体加入条件。
-4. 重试官方页面读取和文件清单，遇到下载跳转域名后再按实际返回补充访问需求。
+| 事项 | 官方 UTC 时间 | 北京时间 |
+| --- | --- | --- |
+| 开始 | 2026-09-14 | 以官方页面为准 |
+| 报名、合队截止 | 2026-12-07 23:59 | 2026-12-08 07:59 |
+| 最终提交截止 | 2026-12-14 23:59 | 2026-12-15 07:59 |
 
-配置草稿的保存不等于当前机器已经应用设置，也不等于已经取得比赛访问权限。
+最多 5 人组队；每天最多 5 次提交，最终可选最多 2 次提交。奖金总计 50,000 美元。截止日期取官方绝对日期，不根据搜索摘要的“还剩几天”推算。
 
-当前实例的重试命令（依赖已经完成的云环境设置）：
+来源：[赛程](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview/timeline)、[规则](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/rules)。
 
-```bash
-source /workspace/.cloud-setup/kaggle/env.sh
-cd /workspace/kaggle
-kaggle competitions files enveda-CASMI26-molecule-id-mass-spectra --format json --page-size 200
-```
+## 数据与验证要点
 
-CLI 默认只返回 20 项，最大页大小为 200。若存在下一页，必须使用返回的分页信息继续获取，不能把第一页当作完整文件清单。不要使用会打印访问令牌的认证子命令。
+官方实时页面显示 **3 个文件、合计约 3.04 GB**：`train.parquet`、`test.parquet`、`sample_submission.csv`。训练集约 250 万条谱图、27.5 万个结构；测试描述约 1,500 条谱图、400 个分子，均在 Bruker timsTOF 上采集。详细字段、来源库和待做的本地审计见 [data.md](data.md)。
 
-## 比赛要求核验清单
+**公开 `test.parquet` 取自训练样例，Kaggle 重跑时会替换为隐藏测试。** 公开测试上的精确检索只能用于验证管线，不应作为泛化分数。真实验证需按分子分组，并检查跨谱库的同结构重复及评分规范化后重合。
 
-以下均为**待核验项**，没有预设本比赛的具体答案：
+## 外部资源和保存约束
 
-| 项目 | 需要记录的内容 |
-| --- | --- |
-| 任务定义 | 输入、预测目标、允许的结构表示、是否提供候选结构 |
-| 评价指标 | 官方公式、排名/置信度要求、并列分数处理、空值或重复预测规则 |
-| 提交格式 | 官方 sample submission 的文件名、列名、行数、ID 对应关系、文件大小限制 |
-| 时间 | 报名、组队、最后提交、结果公布日期及官方时区 |
-| 参赛与提交 | 账号资格、团队人数、每日提交上限、最终提交选择规则 |
-| 外部资源 | 外部数据、预训练模型、网络访问、许可证及公开分享要求 |
-| 执行限制 | 是否必须提交 Notebook、运行时长、CPU/GPU/内存与联网限制 |
-| 数据使用 | 是否允许重新分发原始文件、标签、衍生特征、模型及比赛结束后的使用 |
+允许使用符合规则的公开免费数据及预训练模型，但“能下载”不等于许可证自动兼容获奖交付。比赛数据标注 CC BY-NC 4.0；规则限制向未接受规则的人分发比赛数据，并限制比赛期间队外私下分享。获奖交付还包括训练/推理代码与可复现说明，获奖代码许可为 MIT。
 
-## 数据内容核验清单
+主办方的具体澄清应与正式规则一起审查：
 
-下列是质谱分子鉴定项目常见的检查方向，**不代表本比赛已经包含这些字段或文件**：
+- [欢迎帖](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741359)要求依赖资源的商业使用、再分发权利可兼容交付。
+- [MassSpecGym 澄清](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742991)：MassSpecGym 及基于其训练并以宽松许可证发布的模型可以使用；重点排除 NIST、METLIN 等限制模型权重分发的商业资源。
+- [Enveda-180 澄清](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/745148)：主办方确认其 Zenodo 发布数据可以使用。
+- 规则对输入数据/预训练模型有例外条款；不能简单把全部非商业许可资源归为禁止。每项依赖仍需记录来源、版本、许可证和适用的主办方回复。
 
-- 完整文件清单：路径、格式、压缩与解压大小、版本和校验和。
-- 训练/验证/测试：样本数量、唯一 ID、标签是否可见、数据来源和切分方式。
-- 光谱：峰的 m/z 与强度表示、每个分子的光谱数量、缺失与异常峰。
-- 元数据：若存在，检查前体离子质量、电荷、加合物、极性、碰撞能量、仪器及采集条件。
-- 结构标签：若存在，检查 SMILES/InChI/InChIKey/分子式等表示、立体化学、重复结构和标准化约定。
-- 候选库：若存在，检查候选规模、检索条件、真值是否位于候选集合、与外部库的关系。
-- 数据泄漏：按分子身份、光谱来源及重复样本检查训练与验证重叠；与官方目标一致后再选择验证切分。
-- 提交样例：逐项核对 ID、目标列、排序/候选列表编码及预测结果的覆盖率。
+GitHub API 在本轮核验时返回本仓库为 **public**，与最初创建时的私有状态不同。本轮只写入可公开的调研与执行约定；不改变仓库访问权限，也不上传凭证、原始比赛数据或未核实可公开的衍生物。
 
-取得文件后，补充真实的文件树、字段表、样本数量及脱敏示例，再决定基线和 GPU 方案。目前没有运行比赛训练、生成比赛提交或取得排行榜成绩。
+## 当前阻塞与接续
+
+1. 官方页面公开说明已读取；浏览器未登录 Kaggle，数据预览要求登录并接受比赛规则。未认证文件列表 API 返回 401。需要参赛账号完成登录/接受规则，并安全配置下载认证，才能核验实际文件、精确行数、字段类型、版本及校验和。
+2. 接收 Gemini 规划后，先结合上述限制落地 CPU 数据审计和小规模验证，再决定是否需要 AutoDL RTX 6000。
+3. 每轮代码、配置、摘要、指标和可公开结果归档到本目录；大文件/受限文件按 [execution.md](execution.md) 处理。
+4. 本轮没有登录 AutoDL、租用 GPU、创建实例或发生本任务 GPU 用量；远程执行与自动关机尚未验证。

@@ -1,0 +1,83 @@
+{
+  "sources": [
+    {
+      "name": "official",
+      "filename": "official.zip",
+      "url": "https://www.kaggle.com/api/v1/competitions/data/download-all/enveda-CASMI26-molecule-id-mass-spectra",
+      "license_id": "competition-private"
+    },
+    {
+      "name": "coconut",
+      "filename": "coconut_csv_lite-12-2026.zip",
+      "url": "https://coconut.s3.uni-jena.de/prod/downloads/2026-12/coconut_csv_lite-12-2026.zip",
+      "license_id": "CC0-1.0",
+      "license_sidecars": [
+        {
+          "name": "license-and-release",
+          "filename": "download.html",
+          "url": "https://coconut.naturalproducts.net/download"
+        }
+      ]
+    },
+    {
+      "name": "lotus",
+      "filename": "lotus_v7.tsv.gz",
+      "url": "https://zenodo.org/api/records/7534062/files/validated_referenced_structure_organism_pairs.tsv.gz/content",
+      "license_id": "CC-BY-4.0",
+      "md5": "72524b8008e7c321854a45e0e905fdfd",
+      "license_sidecars": [
+        {
+          "name": "zenodo-metadata",
+          "filename": "zenodo-7534062.json",
+          "url": "https://zenodo.org/api/records/7534062"
+        }
+      ]
+    },
+    {
+      "name": "npatlas",
+      "filename": "np_atlas_2024_03.tsv",
+      "url": "https://zenodo.org/api/records/8144459/files/np_atlas_2024_03.tsv/content",
+      "license_id": "CC-BY-4.0",
+      "md5": "c3095777d62acb660298a0c589437de7",
+      "license_sidecars": [
+        {
+          "name": "zenodo-metadata",
+          "filename": "zenodo-8144459.json",
+          "url": "https://zenodo.org/api/records/8144459"
+        }
+      ]
+    },
+    {
+      "name": "chebi",
+      "filename": "chebi_lite.sdf.gz",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/chebi/SDF/chebi_lite.sdf.gz",
+      "license_id": "CC-BY-4.0",
+      "license_sidecars": [
+        {
+          "name": "license",
+          "filename": "LICENSE",
+          "url": "https://ftp.ebi.ac.uk/pub/databases/chebi/SDF/LICENSE"
+        },
+        {
+          "name": "release",
+          "filename": "README",
+          "url": "https://ftp.ebi.ac.uk/pub/databases/chebi/SDF/README"
+        }
+      ]
+    },
+    {
+      "name": "massspecgym",
+      "filename": "MassSpecGym_retrieval_molecules_4M.tsv",
+      "url": "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/resolve/018a9542378725cf5620423f930608730c36dd8c/data/molecules/candidate_pools/MassSpecGym_retrieval_molecules_4M.tsv",
+      "license_id": "MIT",
+      "sha256": "1f8ca23530d594836a29f7b07daff3698b558135604d957d3c5d82b58ff95e5f",
+      "license_sidecars": [
+        {
+          "name": "dataset-card",
+          "filename": "README.md",
+          "url": "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/raw/018a9542378725cf5620423f930608730c36dd8c/README.md"
+        }
+      ]
+    }
+  ]
+}

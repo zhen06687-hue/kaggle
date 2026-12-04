@@ -1,0 +1,14 @@
+{
+  "python": "3.12.14",
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "polars": "2.2.0",
+    "rdkit": "2026.3.3",
+    "paramiko": "5.1.0",
+    "requests": "2.34.2",
+    "websocket-client": "1.9.2",
+    "pytest": "9.2.0"
+  }
+}

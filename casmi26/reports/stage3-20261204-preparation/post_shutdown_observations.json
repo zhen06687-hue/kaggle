@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "checked_at_utc": "2026-12-03T23:56:10.704945+00:00",
+      "ssh": "unavailable",
+      "jupyter_classifier": "unknown",
+      "http_status": 404,
+      "autodl_gateway_error_page": true,
+      "valid_jupyter_document": false
+    },
+    {
+      "checked_at_utc": "2026-12-03T23:56:14.433343+00:00",
+      "ssh": "unavailable",
+      "jupyter_classifier": "unknown",
+      "http_status": 404,
+      "autodl_gateway_error_page": true,
+      "valid_jupyter_document": false
+    },
+    {
+      "checked_at_utc": "2026-12-03T23:56:17.845161+00:00",
+      "ssh": "unavailable",
+      "jupyter_classifier": "unknown",
+      "http_status": 404,
+      "autodl_gateway_error_page": true,
+      "valid_jupyter_document": false
+    }
+  ],
+  "configured_jupyter_service_unavailable": true,
+  "platform_power_state_verified": false,
+  "reason": "No AutoDL platform API credential; gateway404 cannot establish power/billing state"
+}

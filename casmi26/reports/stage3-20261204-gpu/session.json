@@ -1,0 +1,149 @@
+{
+  "started_at_utc": "2026-12-04T00:22:43.213947+00:00",
+  "phases": [
+    {
+      "id": "bootstrap-stage1",
+      "exit_code": 0,
+      "completed_at_utc": "2026-12-04T00:26:08.751089+00:00"
+    },
+    {
+      "id": "observed-cache",
+      "exit_code": 0,
+      "completed_at_utc": "2026-12-04T00:33:51.467374+00:00"
+    },
+    {
+      "id": "catalog-inputs",
+      "exit_code": 0,
+      "completed_at_utc": "2026-12-04T00:34:56.528545+00:00"
+    },
+    {
+      "id": "gpu-fp32-padding",
+      "exit_code": 0,
+      "completed_at_utc": "2026-12-04T00:36:26.215330+00:00"
+    },
+    {
+      "id": "identity-cache",
+      "exit_code": 0,
+      "completed_at_utc": "2026-12-04T00:47:31.691435+00:00",
+      "background": false
+    },
+    {
+      "id": "core-catalog-benchmark",
+      "exit_code": 127,
+      "completed_at_utc": "2026-12-04T00:51:02.112132+00:00",
+      "background": true
+    }
+  ],
+  "autodl_shutdown_verified": false,
+  "transport": "jupyter-https",
+  "active_phases": {
+    "retriever-gpu-smoke": {
+      "id": "retriever-gpu-smoke",
+      "background": false,
+      "depends_on": [
+        "identity-cache",
+        "gpu-fp32-padding"
+      ],
+      "log_path": "/root/autodl-tmp/casmi26/runtime/session/retriever-gpu-smoke.log",
+      "pid_path": "/root/autodl-tmp/casmi26/runtime/session/retriever-gpu-smoke.pid",
+      "state": "interrupted",
+      "started_at_utc": "2026-12-04T00:50:53.721213+00:00",
+      "log_archived_at_utc": "2026-12-04T00:51:04.208490+00:00"
+    }
+  },
+  "resumptions": [
+    {
+      "resumed_at_utc": "2026-12-04T00:45:30.695617+00:00",
+      "previous_outcome": {}
+    }
+  ],
+  "error": "RuntimeError: Remote phase failed: core-catalog-benchmark",
+  "shutdown": {
+    "shutdown_command_attempted": true,
+    "shutdown_acknowledged": false,
+    "autodl_shutdown_verified": false,
+    "verification_started_at": "2026-12-04T00:51:06.276707+00:00",
+    "verification_completed_at": "2026-12-04T00:52:39.422180+00:00",
+    "probes": [
+      {
+        "checked_at": "2026-12-04T00:51:17.203035+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:51:23.048091+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:51:28.998970+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:51:34.784469+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:51:40.674100+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:51:46.402835+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:51:52.438820+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:51:58.436849+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:52:04.304563+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:52:10.298072+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:52:16.208763+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:52:22.007893+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:52:27.750589+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:52:33.641156+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-04T00:52:38.016559+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      }
+    ],
+    "limitation": "Connection unavailability does not independently prove billing state",
+    "shutdown_dispatch_error": "Connection to remote host was lost.",
+    "verification_error": "Shutdown command failed or consecutive connection-loss checks were insufficient"
+  },
+  "finished_at_utc": "2026-12-04T00:52:39.422297+00:00"
+}

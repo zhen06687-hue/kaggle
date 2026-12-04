@@ -1,0 +1,323 @@
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Collecting alembic==1.20.1 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 1))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/11/3c/8740f5b4e1bd57333e4f84265b9b6363da4f7cf70f5622dd1e2fde7a0bd5/alembic-1.20.1-py3-none-any.whl (270 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 270.4/270.4 kB 2.8 MB/s eta 0:00:00
+Collecting attrs==26.1.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 2))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl (67 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 235.7 kB/s eta 0:00:00
+Collecting bleach==6.4.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 3))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/58/9d/40b6267367182187139a4000b82a3b287d84d745bccd808e75d916920e9d/bleach-6.4.0-py3-none-any.whl (165 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 165.1/165.1 kB 2.9 MB/s eta 0:00:00
+Collecting certifi==2026.11.20 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 4))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl (127 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 3.4 MB/s eta 0:00:00
+Collecting charset-normalizer==3.5.3 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 5))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/67/92/6db11254f4009dd980e17473a0ee4a4b54945df4d8346af4bef8999ab85a/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 257.1/257.1 kB 9.7 MB/s eta 0:00:00
+Collecting colorlog==6.12.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 6))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/d4/19/0b6647bf5e331521e55d2b63bfbdc210bd9cd605189273f03614a05f702d/colorlog-6.12.0-py3-none-any.whl (12 kB)
+Collecting fastjsonschema==2.22.3 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 7))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/d7/0d/6caab33488dc9d26440c24221fa610c7c8b83c30715ab45d31f0e004308e/fastjsonschema-2.22.3-py3-none-any.whl (28 kB)
+Collecting idna==3.20 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 8))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl (69 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 7.4 MB/s eta 0:00:00
+Collecting iniconfig==2.3.1 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 9))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Collecting jsonschema==4.26.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 10))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/69/90/f63fb5873511e014207a475e2bb4e8b2e570d655b00ac19a9a0ca0a385ee/jsonschema-4.26.0-py3-none-any.whl (90 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 8.4 MB/s eta 0:00:00
+Collecting jsonschema-specifications==2025.9.1 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 11))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Collecting jupyter_core==5.9.1 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 12))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/e7/e7/80988e32bf6f73919a113473a604f5a8f09094de312b9d52b79c2df7612b/jupyter_core-5.9.1-py3-none-any.whl (29 kB)
+Collecting jupytext==1.19.7 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 13))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/bd/39/91092aadbcf43fb137492134f2509279355f826954304f9e8ef15c41e78c/jupytext-1.19.7-py3-none-any.whl (233 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 233.1/233.1 kB 16.9 MB/s eta 0:00:00
+Collecting kaggle==2.2.5 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 14))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/45/ef/93bee59e708657b392f995fdaed2d3fd9b2959a2b20140560417ebefdaed/kaggle-2.2.5-py3-none-any.whl (140 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.2/140.2 kB 6.5 MB/s eta 0:00:00
+Collecting kagglesdk==0.1.38 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 15))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/a6/36/706d494627f24e2d46e1b481a2641111454754b168b5c823442734d9f0cf/kagglesdk-0.1.38-py3-none-any.whl (290 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 290.9/290.9 kB 7.3 MB/s eta 0:00:00
+Collecting llvmlite==0.50.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 16))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/4c/72/22b6449e15bec4cc86c62b659e6c625ab777d01e87aaec717ecef440f87a/llvmlite-0.50.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (59.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.7/59.7 MB 8.6 MB/s eta 0:00:00
+Collecting Mako==1.4.3 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 17))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 7.5 MB/s eta 0:00:00
+Collecting markdown-it-py==4.3.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 18))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/c9/31/5f0ac2f1a1c67423c995c731a11cd4ad05d081a2be969d74f868bdb9cc70/markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.0/97.0 kB 5.9 MB/s eta 0:00:00
+Collecting MarkupSafe==3.0.4 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 19))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Collecting mdit-py-plugins==0.7.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 20))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/4d/d3/d07e61326f150944ead0da9d0b39fb20d7fa367bbc951b10fca6bb1c7382/mdit_py_plugins-0.7.0-py3-none-any.whl (72 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.9/72.9 kB 7.8 MB/s eta 0:00:00
+Collecting mdurl==0.1.2 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 21))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Collecting nbformat==5.11.1 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 22))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/1a/69/ee613f74085ca7103f79cd08d579c4f3177d1d26e5d3d9528d2d6536a707/nbformat-5.11.1-py3-none-any.whl (79 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.8/79.8 kB 7.6 MB/s eta 0:00:00
+Collecting numba==0.68.1 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 23))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/43/23/0813ab091f60403c33cb741392ae77db13324587748df6f52167bf3a2404/numba-0.68.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 9.6 MB/s eta 0:00:00
+Collecting numpy==2.5.5 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 24))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 9.2 MB/s eta 0:00:00
+Collecting optuna==5.1.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 25))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/fb/4d/2f5ceae39b004f14d84f6f6f9dec2d17f194074c10ccc82a64bb6162a64e/optuna-5.1.0-py3-none-any.whl (442 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 442.8/442.8 kB 8.3 MB/s eta 0:00:00
+Collecting packaging==26.4 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 26))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl (140 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 6.9 MB/s eta 0:00:00
+Collecting pandas==3.1.2 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 27))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/b3/23/bbcf4ce35c6d19c4b124a988bb7826ce524725468c714e2c25509809cecc/pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 9.2 MB/s eta 0:00:00
+Collecting pillow==13.0.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 28))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 9.5 MB/s eta 0:00:00
+Collecting platformdirs==4.14.9 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 29))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/3b/e7/fc53dfd2f9469cce9be9c58385bdcdb5087e790c135c9dadd4cc8401bb3d/platformdirs-4.14.9-py3-none-any.whl (94 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.3/94.3 kB 10.9 MB/s eta 0:00:00
+Collecting pluggy==1.7.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 30))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl (27 kB)
+Collecting polars==2.2.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 31))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/03/bd/f7e92f928be51649fb5ab5b230a5a1ff86c43402836b8989d16c6491fe75/polars-2.2.0-py3-none-any.whl (1.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 10.8 MB/s eta 0:00:00
+Collecting polars-runtime-32==2.2.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 32))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/ef/f8/45a4df9586584f0ed5e5f06b684e7b1e83fa1e38eb1b67efd73647c07f66/polars_runtime_32-2.2.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (52.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 52.1/52.1 MB 8.2 MB/s eta 0:00:00
+Collecting protobuf==7.36.2 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 33))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/db/f3/3996583dd2906297a637af12114deddf7658af6e683fedb83be061983fb5/protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 6.2 MB/s eta 0:00:00
+Collecting pyarrow==26.0.1 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 34))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/d3/79/e2fc9b1317b7a21e7bcd57eb035cac3fe72f47af3efe2ec3b4dea9a08a04/pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (55.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 8.0 MB/s eta 0:00:00
+Collecting Pygments==2.21.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 35))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl (1.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 8.1 MB/s eta 0:00:00
+Collecting pytest==9.2.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 36))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl (411 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 411.8/411.8 kB 12.0 MB/s eta 0:00:00
+Collecting python-dateutil==4.0.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 37))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 1.4 MB/s eta 0:00:00
+Collecting python-dotenv==1.2.4 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 38))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/60/d1/38f3a3405989a89ac18390803e70c6ad7c7760da4f9b83cbeca0c44a0c72/python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Collecting python-slugify==9.2.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 39))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/fe/ef/ba954e68262a1f658d0e127ecb0282c737ad18b215baf686e6a0e60a9bf8/python_slugify-9.2.0-py3-none-any.whl (17 kB)
+Collecting PyYAML==6.0.4 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 40))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/94/80/1d27f7084b983b7cfd1fb35e65a38276d9eddfdcdabc0922bb26cf9521bc/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 6.2 MB/s eta 0:00:00
+Collecting rdkit==2026.3.3 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 41))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/6f/ec/550313f340b10501e72e69faf7a04223f99e4877c1cab7972eb3fbac3617/rdkit-2026.3.3-cp312-cp312-manylinux_2_28_x86_64.whl (37.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.2/37.2 MB 8.3 MB/s eta 0:00:00
+Collecting referencing==0.37.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 42))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/2c/58/ca301544e1fa93ed4f80d724bf5b194f6e4b945841c5bfd555878eea9fcb/referencing-0.37.0-py3-none-any.whl (26 kB)
+Collecting requests==2.34.2 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 43))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl (73 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 1.1 MB/s eta 0:00:00
+Collecting rpds-py==2026.9.1 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 44))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/1d/6d/b26eb1e75395925b3a142ed351cbed2ec8212f5c9d937aee3df32c701baa/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 371.3/371.3 kB 3.6 MB/s eta 0:00:00
+Collecting scipy==1.18.1 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 45))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/df/64/ff35eb9e54894cf471ff4716abd3c81eb0a0626869217ce3e6ba4ccf17d7/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 7.9 MB/s eta 0:00:00
+Requirement already satisfied: six==1.17.0 in ./miniconda3/lib/python3.12/site-packages (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 46)) (1.17.0)
+Collecting SQLAlchemy==2.1.9 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 47))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/6d/87/83ee27f8d47ad9b4aacc2cde7bdcd80115f6aba5d1b3c51b7bce9ff099c3/sqlalchemy-2.1.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 8.4 MB/s eta 0:00:00
+Collecting text-unidecode==1.3 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 48))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/a6/a5/c0b6468d3824fe3fde30dbb5e1f687b291608f9473681bbf7dabbf5a87d7/text_unidecode-1.3-py2.py3-none-any.whl (78 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.2/78.2 kB 384.3 kB/s eta 0:00:00
+Collecting tqdm==4.70.1 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 49))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 1.2 MB/s eta 0:00:00
+Collecting traitlets==5.16.1 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 50))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/ad/66/0d785f0bc5e4315a96c989bb476d0fc07ea4f85132550c7b156ca2035d52/traitlets-5.16.1-py3-none-any.whl (86 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.2/86.2 kB 925.5 kB/s eta 0:00:00
+Collecting typing_extensions==4.16.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 51))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 402.4 kB/s eta 0:00:00
+Collecting tzdata==2026.6 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 52))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 3.8 MB/s eta 0:00:00
+Collecting urllib3==2.8.0 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 53))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl (135 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 1.4 MB/s eta 0:00:00
+Collecting webencodings==0.6.1 (from -r /root/autodl-tmp/casmi26/control_repo/casmi26/requirements_stage2_lock.txt (line 54))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/77/c6/040cbc72480d789a5f40d63fb484d3106554c4dfa2d2b70ad5022057750f/webencodings-0.6.1-py3-none-any.whl (8.7 kB)
+Installing collected packages: text-unidecode, webencodings, urllib3, tzdata, typing_extensions, traitlets, tqdm, rpds-py, PyYAML, python-slugify, python-dotenv, Pygments, pyarrow, protobuf, polars-runtime-32, pluggy, platformdirs, pillow, packaging, numpy, mdurl, MarkupSafe, llvmlite, iniconfig, idna, fastjsonschema, colorlog, charset-normalizer, certifi, attrs, SQLAlchemy, scipy, requests, referencing, rdkit, python-dateutil, pytest, polars, numba, markdown-it-py, Mako, jupyter_core, bleach, pandas, mdit-py-plugins, kagglesdk, jsonschema-specifications, alembic, optuna, jsonschema, nbformat, jupytext, kaggle
+  Attempting uninstall: webencodings
+    Found existing installation: webencodings 0.5.1
+    Not uninstalling webencodings at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'webencodings'. No files were found to uninstall.
+  Attempting uninstall: urllib3
+    Found existing installation: urllib3 2.1.0
+    Not uninstalling urllib3 at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'urllib3'. No files were found to uninstall.
+  Attempting uninstall: typing_extensions
+    Found existing installation: typing_extensions 4.14.1
+    Not uninstalling typing-extensions at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'typing_extensions'. No files were found to uninstall.
+  Attempting uninstall: traitlets
+    Found existing installation: traitlets 5.14.3
+    Not uninstalling traitlets at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'traitlets'. No files were found to uninstall.
+  Attempting uninstall: tqdm
+    Found existing installation: tqdm 4.66.2
+    Not uninstalling tqdm at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'tqdm'. No files were found to uninstall.
+  Attempting uninstall: rpds-py
+    Found existing installation: rpds-py 0.26.0
+    Not uninstalling rpds-py at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'rpds-py'. No files were found to uninstall.
+  Attempting uninstall: PyYAML
+    Found existing installation: PyYAML 6.0.2
+    Not uninstalling pyyaml at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'PyYAML'. No files were found to uninstall.
+  Attempting uninstall: Pygments
+    Found existing installation: Pygments 2.19.2
+    Not uninstalling pygments at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'Pygments'. No files were found to uninstall.
+  Attempting uninstall: protobuf
+    Found existing installation: protobuf 6.31.1
+    Not uninstalling protobuf at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'protobuf'. No files were found to uninstall.
+  Attempting uninstall: pluggy
+    Found existing installation: pluggy 1.0.0
+    Not uninstalling pluggy at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'pluggy'. No files were found to uninstall.
+  Attempting uninstall: platformdirs
+    Found existing installation: platformdirs 3.10.0
+    Not uninstalling platformdirs at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'platformdirs'. No files were found to uninstall.
+  Attempting uninstall: pillow
+    Found existing installation: pillow 11.3.0
+    Not uninstalling pillow at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'pillow'. No files were found to uninstall.
+  Attempting uninstall: packaging
+    Found existing installation: packaging 23.2
+    Not uninstalling packaging at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'packaging'. No files were found to uninstall.
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.3.2
+    Not uninstalling numpy at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'numpy'. No files were found to uninstall.
+  Attempting uninstall: MarkupSafe
+    Found existing installation: MarkupSafe 3.0.2
+    Not uninstalling markupsafe at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'MarkupSafe'. No files were found to uninstall.
+  Attempting uninstall: idna
+    Found existing installation: idna 3.7
+    Not uninstalling idna at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'idna'. No files were found to uninstall.
+  Attempting uninstall: fastjsonschema
+    Found existing installation: fastjsonschema 2.21.1
+    Not uninstalling fastjsonschema at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'fastjsonschema'. No files were found to uninstall.
+  Attempting uninstall: charset-normalizer
+    Found existing installation: charset-normalizer 2.0.4
+    Not uninstalling charset-normalizer at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'charset-normalizer'. No files were found to uninstall.
+  Attempting uninstall: certifi
+    Found existing installation: certifi 2024.2.2
+    Not uninstalling certifi at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'certifi'. No files were found to uninstall.
+  Attempting uninstall: attrs
+    Found existing installation: attrs 25.3.0
+    Not uninstalling attrs at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'attrs'. No files were found to uninstall.
+  Attempting uninstall: requests
+    Found existing installation: requests 2.31.0
+    Not uninstalling requests at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'requests'. No files were found to uninstall.
+  Attempting uninstall: referencing
+    Found existing installation: referencing 0.36.2
+    Not uninstalling referencing at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'referencing'. No files were found to uninstall.
+  Attempting uninstall: python-dateutil
+    Found existing installation: python-dateutil 2.9.0.post0
+    Not uninstalling python-dateutil at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'python-dateutil'. No files were found to uninstall.
+  Attempting uninstall: jupyter_core
+    Found existing installation: jupyter_core 5.8.1
+    Not uninstalling jupyter-core at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'jupyter_core'. No files were found to uninstall.
+  Attempting uninstall: bleach
+    Found existing installation: bleach 6.2.0
+    Not uninstalling bleach at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'bleach'. No files were found to uninstall.
+  Attempting uninstall: jsonschema-specifications
+    Found existing installation: jsonschema-specifications 2025.4.1
+    Not uninstalling jsonschema-specifications at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'jsonschema-specifications'. No files were found to uninstall.
+  Attempting uninstall: jsonschema
+    Found existing installation: jsonschema 4.25.0
+    Not uninstalling jsonschema at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'jsonschema'. No files were found to uninstall.
+  Attempting uninstall: nbformat
+    Found existing installation: nbformat 5.10.4
+    Not uninstalling nbformat at /root/miniconda3/lib/python3.12/site-packages, outside environment /root/autodl-tmp/casmi26/venv
+    Can't uninstall 'nbformat'. No files were found to uninstall.
+Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 PyYAML-6.0.4 Pygments-2.21.0 SQLAlchemy-2.1.9 alembic-1.20.1 attrs-26.1.0 bleach-6.4.0 certifi-2026.11.20 charset-normalizer-3.5.3 colorlog-6.12.0 fastjsonschema-2.22.3 idna-3.20 iniconfig-2.3.1 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 jupyter_core-5.9.1 jupytext-1.19.7 kaggle-2.2.5 kagglesdk-0.1.38 llvmlite-0.50.0 markdown-it-py-4.3.0 mdit-py-plugins-0.7.0 mdurl-0.1.2 nbformat-5.11.1 numba-0.68.1 numpy-2.5.5 optuna-5.1.0 packaging-26.4 pandas-3.1.2 pillow-13.0.0 platformdirs-4.14.9 pluggy-1.7.0 polars-2.2.0 polars-runtime-32-2.2.0 protobuf-7.36.2 pyarrow-26.0.1 pytest-9.2.0 python-dateutil-4.0.0 python-dotenv-1.2.4 python-slugify-9.2.0 rdkit-2026.3.3 referencing-0.37.0 requests-2.34.2 rpds-py-2026.9.1 scipy-1.18.1 text-unidecode-1.3 tqdm-4.70.1 traitlets-5.16.1 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 webencodings-0.6.1
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+{"torch": "2.8.0+cu128", "cuda_available": true, "cuda_runtime": "12.8", "bf16_supported": true, "rdkit": "2026.03.3", "polars": "2.2.0", "pyarrow": "26.0.1"}
+Stage 1 [0.1s]: input schemas and submission coverage verified
+Stage 1 [0.8s]: normalizing unique molecules
+Molecule normalization: 998/998
+Stage 1 [2.4s]: molecule normalization complete
+Stage 1 [2.5s]: building clean metadata
+Stage 1 [2.7s]: clean metadata complete; checking adduct ppm
+Stage 1 [2.7s]: adduct ppm audit complete; scanning full EDA
+Stage 1 [3.0s]: full EDA complete; building five-fold CV
+Stage 1 [3.0s]: CV verified; hashing artifact inventory
+{
+  "status": "smoke_passed",
+  "run_id": "stage3-gpu-stage1-rebuild-20261204-smoke",
+  "report_dir": "/root/autodl-tmp/casmi26/control_repo/casmi26/reports/stage3-gpu-stage1-rebuild-20261204-smoke"
+}
+Stage 1 [3.1s]: input schemas and submission coverage verified
+Stage 1 [3.1s]: normalizing unique molecules
+Molecule normalization: 10000/277566
+Molecule normalization: 20000/277566
+Molecule normalization: 30000/277566
+Molecule normalization: 40000/277566
+Molecule normalization: 50000/277566
+Molecule normalization: 60000/277566
+Molecule normalization: 70000/277566
+Molecule normalization: 80000/277566
+Molecule normalization: 90000/277566
+Molecule normalization: 100000/277566
+Molecule normalization: 110000/277566
+Molecule normalization: 120000/277566
+Molecule normalization: 130000/277566
+Molecule normalization: 140000/277566
+Molecule normalization: 150000/277566
+Molecule normalization: 160000/277566
+Molecule normalization: 170000/277566
+Molecule normalization: 180000/277566
+Molecule normalization: 190000/277566
+Molecule normalization: 200000/277566
+Molecule normalization: 210000/277566
+Molecule normalization: 220000/277566
+Molecule normalization: 230000/277566
+Molecule normalization: 240000/277566
+Molecule normalization: 250000/277566
+Molecule normalization: 260000/277566
+Molecule normalization: 270000/277566
+Molecule normalization: 277566/277566
+Stage 1 [185.3s]: molecule normalization complete
+Stage 1 [185.3s]: building clean metadata
+Stage 1 [333.4s]: clean metadata complete; checking adduct ppm
+Stage 1 [344.1s]: adduct ppm audit complete; scanning full EDA
+Stage 1 [373.1s]: full EDA complete; building five-fold CV
+Stage 1 [377.7s]: CV verified; hashing artifact inventory
+{
+  "status": "STAGE1_COMPLETED",
+  "run_id": "stage3-gpu-stage1-rebuild-20261204",
+  "report_dir": "/root/autodl-tmp/casmi26/control_repo/casmi26/reports/stage3-gpu-stage1-rebuild-20261204"
+}
+{"stage1_verified_files": 35, "stage1_missing": 0, "stage1_mismatches": 0, "stage1_ready": true}

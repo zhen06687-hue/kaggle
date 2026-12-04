@@ -1,0 +1,56 @@
+[
+  {
+    "source": "official",
+    "path": "/workspace/stage3-downloads/official.zip",
+    "size_bytes": 3032290079,
+    "sha256": "5f5c9bfd730090e5ab78313a2643a4492e8e2d9c9c03f0b2c734e934b51e7b45",
+    "provider_checksum_verified": false,
+    "license_id": "competition-private",
+    "provenance_url": "https://www.kaggle.com/api/v1/competitions/data/download-all/enveda-CASMI26-molecule-id-mass-spectra"
+  },
+  {
+    "source": "coconut",
+    "path": "/workspace/stage3-downloads/coconut_csv_lite-12-2026.zip",
+    "size_bytes": 199087074,
+    "sha256": "03993edd42121685769cec3ef36008b1bf869dcf42393ab74f2a8b91f9059be7",
+    "provider_checksum_verified": false,
+    "license_id": "CC0-1.0",
+    "provenance_url": "https://coconut.s3.uni-jena.de/prod/downloads/2026-12/coconut_csv_lite-12-2026.zip"
+  },
+  {
+    "source": "lotus",
+    "path": "/workspace/stage3-downloads/lotus_v7.tsv.gz",
+    "size_bytes": 303761978,
+    "sha256": "7d8f29ceb06900b8b469ca6eaa624b2fee179e62a8ac6c49ceb2ca19be0d254b",
+    "provider_checksum_verified": true,
+    "license_id": "CC-BY-4.0",
+    "provenance_url": "https://zenodo.org/api/records/7534062/files/validated_referenced_structure_organism_pairs.tsv.gz/content"
+  },
+  {
+    "source": "npatlas",
+    "path": "/workspace/stage3-downloads/np_atlas_2024_03.tsv",
+    "size_bytes": 33253716,
+    "sha256": "c3075b3c4f1ea9e6774540a37798809dbcdc55e6487ad787e0bc4b7311de4b3e",
+    "provider_checksum_verified": true,
+    "license_id": "CC-BY-4.0",
+    "provenance_url": "https://zenodo.org/api/records/8144459/files/np_atlas_2024_03.tsv/content"
+  },
+  {
+    "source": "chebi",
+    "path": "/workspace/stage3-downloads/chebi_lite.sdf.gz",
+    "size_bytes": 67572586,
+    "sha256": "990f4c29d1e6b1f34beec7294da79fc72e4e785539012481e40bc2acf0a395f2",
+    "provider_checksum_verified": false,
+    "license_id": "CC-BY-4.0",
+    "provenance_url": "https://ftp.ebi.ac.uk/pub/databases/chebi/SDF/chebi_lite.sdf.gz"
+  },
+  {
+    "source": "massspecgym",
+    "path": "/workspace/stage3-downloads/MassSpecGym_retrieval_molecules_4M.tsv",
+    "size_bytes": 309197911,
+    "sha256": "1f8ca23530d594836a29f7b07daff3698b558135604d957d3c5d82b58ff95e5f",
+    "provider_checksum_verified": true,
+    "license_id": "MIT",
+    "provenance_url": "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/resolve/018a9542378725cf5620423f930608730c36dd8c/data/molecules/candidate_pools/MassSpecGym_retrieval_molecules_4M.tsv"
+  }
+]

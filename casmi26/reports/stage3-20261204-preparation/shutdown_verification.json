@@ -1,0 +1,92 @@
+{
+  "autodl_shutdown_verified": false,
+  "archive_errors": [],
+  "validation_exit_code": 0,
+  "shutdown": {
+    "shutdown_command_attempted": true,
+    "shutdown_acknowledged": false,
+    "autodl_shutdown_verified": false,
+    "verification_started_at": "2026-12-03T23:51:53.306731+00:00",
+    "verification_completed_at": "2026-12-03T23:53:26.936145+00:00",
+    "probes": [
+      {
+        "checked_at": "2026-12-03T23:52:05.041323+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:52:10.993200+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:52:16.959232+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:52:22.963763+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:52:28.736294+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:52:34.722861+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:52:40.756509+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:52:46.677363+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:52:52.534905+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:52:58.452242+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:53:04.508874+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:53:10.160020+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:53:16.003190+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:53:21.828568+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      },
+      {
+        "checked_at": "2026-12-03T23:53:26.358928+00:00",
+        "ssh": "unavailable",
+        "jupyter": "unknown"
+      }
+    ],
+    "limitation": "Connection unavailability does not independently prove billing state",
+    "shutdown_dispatch_error": "Connection to remote host was lost.",
+    "verification_error": "Shutdown command failed or consecutive connection-loss checks were insufficient"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "STAGE3_GPU_SMOKE_INTERRUPTED_SETUP_ERROR",
+  "stage1_verified_files": 35,
+  "stage1_hash_mismatches": 0,
+  "observed_spectra_cached": 2539608,
+  "mechanical_identities_cached": 277566,
+  "candidate_input_sources": 6,
+  "production_candidate_catalog_completed": false,
+  "cpu_tests_passed": 470,
+  "gpu_fp32_padding_passed": true,
+  "bf16_hardware_passed": true,
+  "two_minute_training_smoke_completed": false,
+  "full_five_fold_cv_completed": false,
+  "new_cv_score": null,
+  "kaggle_submission_executed": false,
+  "setup_error": "Benchmark recipe depended on missing /usr/bin/time",
+  "setup_error_fixed": "Bash builtin time; public job recipe saved",
+  "shutdown_command_attempted": true,
+  "autodl_shutdown_verified": false,
+  "platform_power_api_configured": false
+}

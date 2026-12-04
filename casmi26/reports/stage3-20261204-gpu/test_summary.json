@@ -1,0 +1,11 @@
+{
+  "tests": "470",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "16.654",
+  "actual_gpu_fp32_batch_invariance_passed": true,
+  "embedding_max_abs_diff": 1.1920928955078125e-07,
+  "fingerprint_logits_max_abs_diff": 2.0265579223632812e-06,
+  "gpu_model_two_minute_smoke_completed": false
+}

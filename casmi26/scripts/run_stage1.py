@@ -134,7 +134,8 @@ def run(args):
     if args.smoke_test:
         train = args.storage_root / "smoke" / run_id / "train.parquet"
         subset_parquet(raw / "train.parquet", train, 1000)
-        sync_git(PROJECT.parent, "Stage 1 smoke preflight", dry_run=True)
+        if not getattr(args, "control_plane_managed", False):
+            sync_git(PROJECT.parent, "Stage 1 smoke preflight", dry_run=True)
 
     run_storage = args.storage_root / (Path("smoke") / run_id if args.smoke_test else Path("."))
     processed = run_storage / "processed"
@@ -258,14 +259,22 @@ def main():
     parser.add_argument("--synthetic-fixture", action="store_true", help="Explicitly label synthetic integration data")
     parser.add_argument("--sync-git", action="store_true")
     parser.add_argument("--autodl-shutdown", action="store_true")
+    parser.add_argument("--control-plane-managed", action="store_true",
+                        help="Run computation only; the external controller owns Git, archival, and shutdown")
     args = parser.parse_args()
+    if args.control_plane_managed and (args.sync_git or args.autodl_shutdown):
+        parser.error("--control-plane-managed cannot be combined with --sync-git or --autodl-shutdown")
     args.storage_root = args.storage_root.resolve()
     args.raw_dir = (args.raw_dir or args.storage_root / "raw").resolve()
     if args.workers < 1:
         parser.error("workers must be positive")
     if args.synthetic_fixture and not args.smoke_test:
         parser.error("--synthetic-fixture requires --smoke-test to protect official output files")
-    run_guarded(lambda: run(args), repo_root=PROJECT.parent,
+    if args.control_plane_managed:
+        # The control-plane run_autodl_job wrapper archives results and shuts down
+        # the selected remote in its finally block. Never push or stop it here.
+        return run(args)
+    return run_guarded(lambda: run(args), repo_root=PROJECT.parent,
                 error_log=PROJECT / "logs/stage1_error.log", sync=args.sync_git,
                 autodl_shutdown=args.autodl_shutdown)
 

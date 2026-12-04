@@ -1,0 +1,9 @@
+{
+  "tests": "390",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "9.244",
+  "official_metric_notebook_sha256": "bf8535f01bf73268a52819b38e7f6b205e37ec127c268e48081b780a10b609dd",
+  "gpu_tests_executed": false
+}

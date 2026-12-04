@@ -1,0 +1,9 @@
+{
+  "source_archive_sha256": "0d7dcd84b74cae97bf52f649f0a766cd7718d77972c773f5b49200c6316bb89f",
+  "remote_sha_match": true,
+  "remote_archive": "/root/autodl-tmp/casmi26/runtime/stage3_source.tar.gz",
+  "source_base_commit": "4b1a499af99322293cf69e7842d31b2074388b00",
+  "contains_uncommitted_stage3_source": true,
+  "cpu_test_count": 465,
+  "gpu_training_executed": false
+}

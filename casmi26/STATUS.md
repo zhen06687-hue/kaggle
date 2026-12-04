@@ -1,3 +1,19 @@
+# 当前状态：Stage 3 基础数据就绪，GPU smoke 待重跑
+
+Status: **STAGE3_GPU_SMOKE_INTERRUPTED_SETUP_ERROR**。更新：2026-12-04（Asia/Shanghai）。
+
+RTX PRO 6000 Blackwell 96GB、22 核 CPU、110GiB 实例上完成：Stage 1 全量重建 **35/35 原 SHA 一致**；2,539,608 条观察谱图 mmap、277,566 条官方身份/质量/分子式机械缓存、六来源候选输入准备。实际 GPU FP32 batch 1/32 差异为嵌入 1.19e-7、指纹 logits 2.03e-6，均通过 1e-5 门槛；BF16 硬件检查通过。最新完整 CPU 回归 **470 passed、0 skipped**。
+
+候选基准脚本误用了镜像缺失的 `/usr/bin/time`，返回127，控制器归档全部活动日志后执行远端关机保护。脚本已改用 Bash 内置 `time`，可审阅配方见 `scripts/jobs/`。并行的两分钟训练 smoke 被中断，尚无正式权重、新 CV 成绩或 Kaggle 提交；不能标记 STAGE3_COMPLETED。
+
+当前只配置 SSH/Jupyter 执行凭证，无法从关机状态自行开机。关机命令后服务连接断开，平台电源状态仍缺少独立 API 证明，严格字段 `autodl_shutdown_verified` 为 false。恢复实例与有效直连入口后，只需接续未完成任务。完整证据见 [Stage 3 报告](reports/stage3_retrieval_report.md) 和 `reports/stage3-20261204-gpu/session.json`。
+
+合规核心来源名单去重前不足约600万，千万级候选库尚未构建。生物相关性优先与独立专利扩展库的范围选择仍待确认；专利结构未混称为天然产物。见 [来源审计](docs/stage3_source_audit.md) 与 [PubChem 扩展审计](docs/stage3_pubchem_expansion.md)。
+
+---
+
+以下保留 Stage 2 与 Stage 1 执行历史。
+
 # 当前状态：Stage 2 已正式提交，等待评分
 
 Status: **STAGE2_SUBMITTED_SCORING_PENDING**。更新：2026-12-04（Asia/Shanghai）。Stage1完成后已按`2.md`进入Stage2；真实五折MRR@25为0.186582 / 0.189781 / 0.193222 / 0.203751，297项测试通过，400分子本地离线推理约19分钟。Kaggle私有CPU/断网Notebook第二版已成功完成（44.54分钟，全部10项断言通过），正式提交59318980等待隐藏评分，LB暂空。详细状态、消融及运行链接见[STAGE2_STATUS.md](STAGE2_STATUS.md)。

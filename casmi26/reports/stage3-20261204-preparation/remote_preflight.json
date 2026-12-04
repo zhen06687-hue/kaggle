@@ -1,0 +1,23 @@
+{
+  "mode": "A_no_gpu",
+  "transport": "jupyter-https",
+  "ssh_direct": "connection_failed",
+  "ssh_proxy": "banner_EOF",
+  "persistent_disk_existed": true,
+  "initial_persistent_free_gb": 161.1,
+  "initial_casmi26_directory_existed": false,
+  "nvidia_devices": [],
+  "nvidia_smi_executable": false,
+  "nvidia_smi_error": "PermissionError",
+  "torch_cuda_available": false,
+  "cgroup_cpu_max": "50000 100000",
+  "effective_cpu_cores": 0.5,
+  "cgroup_memory_max_bytes": 2147483648,
+  "host_cpu_count_not_allocation": 208,
+  "remote_python": "3.12.3",
+  "local_heavy_training_executed": false,
+  "gpu_training_executed": false,
+  "user_choice": "Adjust resources before complete build",
+  "stage1_rebuild_executed": false,
+  "production_candidate_index_built": false
+}

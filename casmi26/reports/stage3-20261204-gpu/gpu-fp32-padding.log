@@ -1,0 +1,1 @@
+{"embedding": 1.1920928955078125e-07, "fingerprint_logits": 2.0265579223632812e-06, "batch_sizes": [1, 32], "fp32_eval": true, "torch": "2.8.0+cu128", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "d_model": 512, "spectrum_layers": 6}

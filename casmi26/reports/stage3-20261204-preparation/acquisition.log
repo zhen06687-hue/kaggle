@@ -1,0 +1,12 @@
+{"source": "official", "event": "download_start"}
+{"source": "official", "event": "download_verified", "sha256": "5f5c9bfd730090e5ab78313a2643a4492e8e2d9c9c03f0b2c734e934b51e7b45"}
+{"source": "coconut", "event": "download_start"}
+{"source": "coconut", "event": "download_verified", "sha256": "03993edd42121685769cec3ef36008b1bf869dcf42393ab74f2a8b91f9059be7"}
+{"source": "lotus", "event": "download_start"}
+{"source": "lotus", "event": "download_verified", "sha256": "7d8f29ceb06900b8b469ca6eaa624b2fee179e62a8ac6c49ceb2ca19be0d254b"}
+{"source": "npatlas", "event": "download_start"}
+{"source": "npatlas", "event": "download_verified", "sha256": "c3075b3c4f1ea9e6774540a37798809dbcdc55e6487ad787e0bc4b7311de4b3e"}
+{"source": "chebi", "event": "download_start"}
+{"source": "chebi", "event": "download_verified", "sha256": "990f4c29d1e6b1f34beec7294da79fc72e4e785539012481e40bc2acf0a395f2"}
+{"source": "massspecgym", "event": "download_start"}
+{"source": "massspecgym", "event": "download_verified", "sha256": "1f8ca23530d594836a29f7b07daff3698b558135604d957d3c5d82b58ff95e5f"}

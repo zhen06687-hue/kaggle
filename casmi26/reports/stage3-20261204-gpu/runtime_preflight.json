@@ -1,0 +1,15 @@
+{
+  "status": "STAGE3_GPU_DATA_PREPARATION",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "vram_mib": 97887,
+  "effective_cpu_cores": 22,
+  "memory_limit_bytes": 118111600640,
+  "torch": "2.8.0+cu128",
+  "cuda_runtime": "12.8",
+  "bf16_matmul_passed": true,
+  "formal_two_minute_model_smoke_completed": false,
+  "gpu_training_completed": false,
+  "stage1_rebuild_started": true,
+  "controller_lifecycle": "archive logs then remote shutdown in finally; queued phases",
+  "control_process_stdout": "private file outside Git"
+}

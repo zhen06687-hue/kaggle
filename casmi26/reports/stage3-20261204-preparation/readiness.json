@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-03T23:49:05.125394+00:00",
+  "status": "STAGE3_DATA_NOT_READY",
+  "stage3_data_ready_for_gpu": false,
+  "stage1": {
+    "expected_files": 35,
+    "manifest_files": 35,
+    "verified_files": 3,
+    "files": [
+      {
+        "artifact": "cv_splits/fold_0/candidate_structures.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_0/candidate_structures.parquet",
+        "expected_sha256": "c61dfbbec4b159e5184dbc488e512b5baf272a391251543805e6b6065ec52cc1",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_0/forbidden_candidate_keys.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_0/forbidden_candidate_keys.parquet",
+        "expected_sha256": "655edfc008c11992eaf00115c96cd76a1d8b3113f864aff2b300382f0926c79f",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_0/ground_truth.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_0/ground_truth.parquet",
+        "expected_sha256": "46e55159a1122dae42d52cba307028e3ed2d68f61e6398e123daea5a191021b0",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_0/query_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_0/query_indices.parquet",
+        "expected_sha256": "4fab249fb7f9450026e225976a78b3eb27e0e8b2e09c1b7c3fbc3df35b3597d6",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_0/reference_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_0/reference_indices.parquet",
+        "expected_sha256": "24a374a8a15b91ee7bd4b982e732a115140d116a5d5a19287e5ed11b67e534b3",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_0/train_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_0/train_indices.parquet",
+        "expected_sha256": "18708acaa7561008c3f66d872a709e8e33b29ac11d4208d005c8181e82911208",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_1/candidate_structures.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_1/candidate_structures.parquet",
+        "expected_sha256": "6392e166b089306bf561043928cf2a30e2a84be4ad9b112c26ed93e93ff081dd",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_1/forbidden_candidate_keys.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_1/forbidden_candidate_keys.parquet",
+        "expected_sha256": "de4b0cb984ecaccb386c3439c5dd0cf283674de44d8a08f7d070e9e026ae280c",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_1/ground_truth.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_1/ground_truth.parquet",
+        "expected_sha256": "0dbe116284e4f4d35fec9dc8862d3ae8d1ec9bdeaa4760b781ead68dff5efe25",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_1/query_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_1/query_indices.parquet",
+        "expected_sha256": "757c5bcb20e72bbee9b706b09b086a9a41306e8d4c784f83e344180fe03d3f30",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_1/reference_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_1/reference_indices.parquet",
+        "expected_sha256": "e702e39549a9ad6fb4974cb6fe6ce1ff2d2a782e0c0812fcb3235917e1e02e1c",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_1/train_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_1/train_indices.parquet",
+        "expected_sha256": "d4847b71c8cf40a2b53bc68d3a8fd3ed0c85497b4519c994e076fcf055eb3ea1",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_2/candidate_structures.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_2/candidate_structures.parquet",
+        "expected_sha256": "86ceb1b0e61d20d7fc5f3db64700fe12a8c9658f08b581339dc7531e28e5a82a",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_2/forbidden_candidate_keys.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_2/forbidden_candidate_keys.parquet",
+        "expected_sha256": "a3d397d1641affd2eda07f4d86b5739d50e562dfe2c21ae627102b58a8edfa51",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_2/ground_truth.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_2/ground_truth.parquet",
+        "expected_sha256": "e231028dac74a2d63f355f5526179486fb125527045f003d7539f94d2d582a71",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_2/query_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_2/query_indices.parquet",
+        "expected_sha256": "d1c84b18fc87738ee8927c25015181dc29252d7968a61da2777222a48b7a47e3",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_2/reference_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_2/reference_indices.parquet",
+        "expected_sha256": "7dcd3d7e7b4e9ffc72f55391c42ec410a6c11eb8fd4ca6dae744d0706962db7d",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_2/train_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_2/train_indices.parquet",
+        "expected_sha256": "7bd83b4a7de11bd1b3c9104ea85dbaba9940a072d6ac8dcd66602fe4295656c2",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_3/candidate_structures.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_3/candidate_structures.parquet",
+        "expected_sha256": "01ae8d333b3b2673c354ef2f0916157e68fab9d18328ea6a5c94c25d1ea4272c",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_3/forbidden_candidate_keys.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_3/forbidden_candidate_keys.parquet",
+        "expected_sha256": "e406a4859783257a32bd269b11aaff8042697d6b45201808714873dc302a1fd2",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_3/ground_truth.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_3/ground_truth.parquet",
+        "expected_sha256": "c6bd979e7af72d6a29895c9d39d4d277493131c304290feece7459233b21c5d9",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_3/query_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_3/query_indices.parquet",
+        "expected_sha256": "92a2cde34c30b3ff5505eb2cbbaafb49ce64e8718523cdd5c4ffede265addbd1",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_3/reference_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_3/reference_indices.parquet",
+        "expected_sha256": "4384a443242f5c9aa4e77904fa1ff6aae877dad320e5ebeff43ea5459ffa11d5",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_3/train_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_3/train_indices.parquet",
+        "expected_sha256": "4ba95a13a2ece30fbba94c6cb19132b3455c00fc8f63c3b20b5419e783b6895b",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_4/candidate_structures.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_4/candidate_structures.parquet",
+        "expected_sha256": "bf7a6bec6f687baae47deeb5373a6dfeb20d43a0fa50ebea6a21e881f97b5c5e",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_4/forbidden_candidate_keys.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_4/forbidden_candidate_keys.parquet",
+        "expected_sha256": "c0773e975b80dc6a7419f5eb6cdee6dfca356ffa80304d491c37658d586cba3a",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_4/ground_truth.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_4/ground_truth.parquet",
+        "expected_sha256": "cedb82066a549d7dc134d34f7588fe76b54b58defe9978091ed66be7c94b6ba4",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_4/query_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_4/query_indices.parquet",
+        "expected_sha256": "eccdfaee205a86965f7fad7f638335d379f2994f6a442fcf91dfcad567ae9f61",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_4/reference_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_4/reference_indices.parquet",
+        "expected_sha256": "b5d0f43063449f1c0901edc860ab16478e0bcbf00039e9cd67ccaad28a1cb180",
+        "status": "missing"
+      },
+      {
+        "artifact": "cv_splits/fold_4/train_indices.parquet",
+        "path": "/root/autodl-tmp/casmi26/cv_splits/fold_4/train_indices.parquet",
+        "expected_sha256": "7d3f2e7fd7489e1f55c7c6831ae99dca0be404cbc586872794b2cbab143156a6",
+        "status": "missing"
+      },
+      {
+        "artifact": "processed/clean_train_meta.parquet",
+        "path": "/root/autodl-tmp/casmi26/processed/clean_train_meta.parquet",
+        "expected_sha256": "d8f6fc105a7159f4bd956e9852d2ad4d6d8cd495dfa13543e5d785d37fd46c40",
+        "status": "missing"
+      },
+      {
+        "artifact": "processed/unique_molecules.parquet",
+        "path": "/root/autodl-tmp/casmi26/processed/unique_molecules.parquet",
+        "expected_sha256": "853db67bd07edb98943909a0a3eec17deaa78907aee2bdf0369b16ef2396aa44",
+        "status": "missing"
+      },
+      {
+        "artifact": "raw/sample_submission.csv",
+        "path": "/root/autodl-tmp/casmi26/raw/sample_submission.csv",
+        "expected_sha256": "34c45718efeb03b9d130c7f1ed5a1a72f92c8818479a49d5feef08b5a9f18e04",
+        "actual_sha256": "34c45718efeb03b9d130c7f1ed5a1a72f92c8818479a49d5feef08b5a9f18e04",
+        "actual_size_bytes": 43619,
+        "status": "verified"
+      },
+      {
+        "artifact": "raw/test.parquet",
+        "path": "/root/autodl-tmp/casmi26/raw/test.parquet",
+        "expected_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+        "actual_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+        "actual_size_bytes": 4848729,
+        "status": "verified"
+      },
+      {
+        "artifact": "raw/train.parquet",
+        "path": "/root/autodl-tmp/casmi26/raw/train.parquet",
+        "expected_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "actual_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "actual_size_bytes": 3033286496,
+        "status": "verified"
+      }
+    ],
+    "missing": [
+      "cv_splits/fold_0/candidate_structures.parquet",
+      "cv_splits/fold_0/forbidden_candidate_keys.parquet",
+      "cv_splits/fold_0/ground_truth.parquet",
+      "cv_splits/fold_0/query_indices.parquet",
+      "cv_splits/fold_0/reference_indices.parquet",
+      "cv_splits/fold_0/train_indices.parquet",
+      "cv_splits/fold_1/candidate_structures.parquet",
+      "cv_splits/fold_1/forbidden_candidate_keys.parquet",
+      "cv_splits/fold_1/ground_truth.parquet",
+      "cv_splits/fold_1/query_indices.parquet",
+      "cv_splits/fold_1/reference_indices.parquet",
+      "cv_splits/fold_1/train_indices.parquet",
+      "cv_splits/fold_2/candidate_structures.parquet",
+      "cv_splits/fold_2/forbidden_candidate_keys.parquet",
+      "cv_splits/fold_2/ground_truth.parquet",
+      "cv_splits/fold_2/query_indices.parquet",
+      "cv_splits/fold_2/reference_indices.parquet",
+      "cv_splits/fold_2/train_indices.parquet",
+      "cv_splits/fold_3/candidate_structures.parquet",
+      "cv_splits/fold_3/forbidden_candidate_keys.parquet",
+      "cv_splits/fold_3/ground_truth.parquet",
+      "cv_splits/fold_3/query_indices.parquet",
+      "cv_splits/fold_3/reference_indices.parquet",
+      "cv_splits/fold_3/train_indices.parquet",
+      "cv_splits/fold_4/candidate_structures.parquet",
+      "cv_splits/fold_4/forbidden_candidate_keys.parquet",
+      "cv_splits/fold_4/ground_truth.parquet",
+      "cv_splits/fold_4/query_indices.parquet",
+      "cv_splits/fold_4/reference_indices.parquet",
+      "cv_splits/fold_4/train_indices.parquet",
+      "processed/clean_train_meta.parquet",
+      "processed/unique_molecules.parquet"
+    ],
+    "mismatches": [],
+    "errors": [],
+    "missing_expected_paths": [],
+    "ready": false
+  },
+  "candidate_database": {
+    "directory": "/root/autodl-tmp/casmi26/candidate_db",
+    "manifest_present": false,
+    "rows": 0,
+    "target_rows": 10000000,
+    "ten_million_target_verified": false,
+    "verified_files": 0,
+    "missing": [
+      "manifest.json"
+    ],
+    "mismatches": [],
+    "errors": [],
+    "ready": false
+  },
+  "blockers": [
+    "Official raw and all 35 Stage 1 artifacts are not hash-verified",
+    "Complete unrestricted >=10M-row compliant candidate database is not verified"
+  ]
+}

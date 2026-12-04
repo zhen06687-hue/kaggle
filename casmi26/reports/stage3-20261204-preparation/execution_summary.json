@@ -1,0 +1,22 @@
+{
+  "status": "STAGE3_WAITING_FOR_REMOTE_RECONNECT",
+  "all_six_sources_acquired": true,
+  "official_raw_sha_verified": true,
+  "external_source_count": 5,
+  "stage1_files_verified": 3,
+  "stage1_files_missing": 32,
+  "stage3_data_ready_for_gpu": false,
+  "cpu_tests_passed": 390,
+  "gpu_training_executed": false,
+  "full_five_fold_cv_completed": false,
+  "kaggle_submission_executed": false,
+  "autodl_shutdown_verified": false,
+  "remote_shutdown_dispatched": true,
+  "shutdown_connection_lost": true,
+  "platform_api_credentials_available": false,
+  "shutdown_power_state_confirmation_pending": true,
+  "user_reported_instance_restarted": true,
+  "user_reported_connection_details_unchanged": true,
+  "new_instance_hardware_verified": false,
+  "latest_connection_observation": "Configured SSH unavailable; configured full JupyterURL and both status paths return gateway404 including cache-busting probes"
+}

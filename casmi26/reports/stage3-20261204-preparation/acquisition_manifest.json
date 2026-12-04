@@ -1,0 +1,167 @@
+{
+  "created_at_utc": "2026-12-03T23:48:17.795321+00:00",
+  "sources": [
+    {
+      "source": "official",
+      "path": "/root/autodl-tmp/casmi26/downloads/official.zip",
+      "size_bytes": 3032290079,
+      "sha256": "5f5c9bfd730090e5ab78313a2643a4492e8e2d9c9c03f0b2c734e934b51e7b45",
+      "provider_checksum_verified": false,
+      "license_id": "competition-private",
+      "provenance_url": "https://www.kaggle.com/api/v1/competitions/data/download-all/enveda-CASMI26-molecule-id-mass-spectra",
+      "status": "complete",
+      "license_sidecars": []
+    },
+    {
+      "source": "coconut",
+      "path": "/root/autodl-tmp/casmi26/downloads/coconut_csv_lite-12-2026.zip",
+      "size_bytes": 199087074,
+      "sha256": "03993edd42121685769cec3ef36008b1bf869dcf42393ab74f2a8b91f9059be7",
+      "provider_checksum_verified": false,
+      "license_id": "CC0-1.0",
+      "provenance_url": "https://coconut.s3.uni-jena.de/prod/downloads/2026-12/coconut_csv_lite-12-2026.zip",
+      "status": "complete",
+      "license_sidecars": [
+        {
+          "source": "coconut:license-and-release",
+          "path": "/root/autodl-tmp/casmi26/downloads/provenance/coconut/download.html",
+          "size_bytes": 61923,
+          "sha256": "c145d0d35ebd05196418952a7e3721de733fdbc8ff8493e35a0eddd65d4eabac",
+          "provider_checksum_verified": false,
+          "license_id": "CC0-1.0",
+          "provenance_url": "https://coconut.naturalproducts.net/download"
+        }
+      ]
+    },
+    {
+      "source": "lotus",
+      "path": "/root/autodl-tmp/casmi26/downloads/lotus_v7.tsv.gz",
+      "size_bytes": 303761978,
+      "sha256": "7d8f29ceb06900b8b469ca6eaa624b2fee179e62a8ac6c49ceb2ca19be0d254b",
+      "provider_checksum_verified": true,
+      "license_id": "CC-BY-4.0",
+      "provenance_url": "https://zenodo.org/api/records/7534062/files/validated_referenced_structure_organism_pairs.tsv.gz/content",
+      "status": "complete",
+      "license_sidecars": [
+        {
+          "source": "lotus:zenodo-metadata",
+          "path": "/root/autodl-tmp/casmi26/downloads/provenance/lotus/zenodo-7534062.json",
+          "size_bytes": 6413,
+          "sha256": "8c2ad0516ae104b23caf6ab433ec57fb31a1c88f0b8cc8628c02829f1a88b0b7",
+          "provider_checksum_verified": false,
+          "license_id": "CC-BY-4.0",
+          "provenance_url": "https://zenodo.org/api/records/7534062"
+        }
+      ]
+    },
+    {
+      "source": "npatlas",
+      "path": "/root/autodl-tmp/casmi26/downloads/np_atlas_2024_03.tsv",
+      "size_bytes": 33253716,
+      "sha256": "c3075b3c4f1ea9e6774540a37798809dbcdc55e6487ad787e0bc4b7311de4b3e",
+      "provider_checksum_verified": true,
+      "license_id": "CC-BY-4.0",
+      "provenance_url": "https://zenodo.org/api/records/8144459/files/np_atlas_2024_03.tsv/content",
+      "status": "complete",
+      "license_sidecars": [
+        {
+          "source": "npatlas:zenodo-metadata",
+          "path": "/root/autodl-tmp/casmi26/downloads/provenance/npatlas/zenodo-8144459.json",
+          "size_bytes": 12271,
+          "sha256": "d1188696734a377c432b6c0674cdfab2f422f295f4417c509c30a2fb171dbc12",
+          "provider_checksum_verified": false,
+          "license_id": "CC-BY-4.0",
+          "provenance_url": "https://zenodo.org/api/records/8144459"
+        }
+      ]
+    },
+    {
+      "source": "chebi",
+      "path": "/root/autodl-tmp/casmi26/downloads/chebi_lite.sdf.gz",
+      "size_bytes": 67572586,
+      "sha256": "990f4c29d1e6b1f34beec7294da79fc72e4e785539012481e40bc2acf0a395f2",
+      "provider_checksum_verified": false,
+      "license_id": "CC-BY-4.0",
+      "provenance_url": "https://ftp.ebi.ac.uk/pub/databases/chebi/SDF/chebi_lite.sdf.gz",
+      "status": "complete",
+      "license_sidecars": [
+        {
+          "source": "chebi:license",
+          "path": "/root/autodl-tmp/casmi26/downloads/provenance/chebi/LICENSE",
+          "size_bytes": 18655,
+          "sha256": "fe7b4ce83b8381cc5b216bbb4af73c570688d1b819c73bbaed8ca401f4677cd6",
+          "provider_checksum_verified": false,
+          "license_id": "CC-BY-4.0",
+          "provenance_url": "https://ftp.ebi.ac.uk/pub/databases/chebi/SDF/LICENSE"
+        },
+        {
+          "source": "chebi:release",
+          "path": "/root/autodl-tmp/casmi26/downloads/provenance/chebi/README",
+          "size_bytes": 1675,
+          "sha256": "da750caf90789ae0644ce7b6b3fd030ed877f0b0ebbf0189d80552376365fce5",
+          "provider_checksum_verified": false,
+          "license_id": "CC-BY-4.0",
+          "provenance_url": "https://ftp.ebi.ac.uk/pub/databases/chebi/SDF/README"
+        }
+      ]
+    },
+    {
+      "source": "massspecgym",
+      "path": "/root/autodl-tmp/casmi26/downloads/MassSpecGym_retrieval_molecules_4M.tsv",
+      "size_bytes": 309197911,
+      "sha256": "1f8ca23530d594836a29f7b07daff3698b558135604d957d3c5d82b58ff95e5f",
+      "provider_checksum_verified": true,
+      "license_id": "MIT",
+      "provenance_url": "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/resolve/018a9542378725cf5620423f930608730c36dd8c/data/molecules/candidate_pools/MassSpecGym_retrieval_molecules_4M.tsv",
+      "status": "complete",
+      "license_sidecars": [
+        {
+          "source": "massspecgym:dataset-card",
+          "path": "/root/autodl-tmp/casmi26/downloads/provenance/massspecgym/README.md",
+          "size_bytes": 4758,
+          "sha256": "29a86fa2300e1d6dc1676a02475ff4bb7d20682e0e3a7b0811447b83ea234c1b",
+          "provider_checksum_verified": false,
+          "license_id": "MIT",
+          "provenance_url": "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/raw/018a9542378725cf5620423f930608730c36dd8c/README.md"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stage1_ready": false,
+  "candidate_index_built": false,
+  "requested_sources": [
+    "official",
+    "coconut",
+    "lotus",
+    "npatlas",
+    "chebi",
+    "massspecgym"
+  ],
+  "official_raw_files": [
+    {
+      "path": "/root/autodl-tmp/casmi26/raw/sample_submission.csv",
+      "sha256": "34c45718efeb03b9d130c7f1ed5a1a72f92c8818479a49d5feef08b5a9f18e04",
+      "size_bytes": 43619
+    },
+    {
+      "path": "/root/autodl-tmp/casmi26/raw/test.parquet",
+      "sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+      "size_bytes": 4848729
+    },
+    {
+      "path": "/root/autodl-tmp/casmi26/raw/train.parquet",
+      "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+      "size_bytes": 3033286496
+    }
+  ],
+  "completed_sources": [
+    "official",
+    "coconut",
+    "lotus",
+    "npatlas",
+    "chebi",
+    "massspecgym"
+  ],
+  "all_sources_completed": true
+}

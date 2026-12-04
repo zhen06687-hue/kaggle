@@ -1,0 +1,17 @@
+{
+  "kind": "real_pinned_source_development_smoke",
+  "source": "NPAtlas v2024_03",
+  "source_sha256": "c3075b3c4f1ea9e6774540a37798809dbcdc55e6487ad787e0bc4b7311de4b3e",
+  "development_record_limit": 100,
+  "rows": 98,
+  "counts": {
+    "input_records": 100,
+    "npatlas_input_records": 100,
+    "unique_molecules": 98,
+    "filtered_invalid_mass_elements_charge": 2
+  },
+  "seconds": 13.213,
+  "artifact_hashes_verified": true,
+  "production_index": false,
+  "full_candidate_count_claimed": false
+}

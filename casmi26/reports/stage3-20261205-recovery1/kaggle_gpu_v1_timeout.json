@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-12-05T00:02:42.458029+00:00",
+  "kernel_ref": "zgs6666/casmi26-stage3-five-fold-gpu-ensemble",
+  "kernel_version": 1,
+  "status": "CANCEL_ACKNOWLEDGED",
+  "failure_category": "max_execution_duration_exceeded",
+  "requested_session_timeout_seconds": 3600,
+  "last_observed_progress": {
+    "completed_molecules": 104,
+    "test_molecules": 400,
+    "query_batches": 13,
+    "elapsed_seconds": 3214.657877181
+  },
+  "completed_gpu_400": false,
+  "formally_submitted": false,
+  "code_sha256": "f1c31db96f6549f8eb485d1705498829e9899e276a6e3890bfa54f7a9141711d",
+  "bundle_manifest_sha256": "960d923361e647722d3f795c664c5cd9213f99b7f933f9c7b4d0937d8308da16",
+  "private_log_sha256": "e3a6ddb9d231f87350e5ebe57b13677978135f4972885b282143d67c5a7859d9",
+  "available_gpu_seconds_after_quota_refresh": 108000.0,
+  "data_reuploaded": false,
+  "training_repeated": false
+}

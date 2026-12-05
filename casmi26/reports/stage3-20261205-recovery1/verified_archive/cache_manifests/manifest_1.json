@@ -1,0 +1,13 @@
+{
+  "official_identity_source_sha256": "43737fa657222b9bc05ba881ac01780f238a008a94e2c6af6e13cf6c80922c7b",
+  "cache_implementation_sha256": "46e1614d82782942d13050daebdcaba7db0293edb091aadfc4296a79e87548d7",
+  "metadata_sha256": "d8f6fc105a7159f4bd956e9852d2ad4d6d8cd495dfa13543e5d785d37fd46c40",
+  "rows": 277566,
+  "invalid_structures": 0,
+  "workers": 16,
+  "identities_sha256": "72321ee140e99336451581720f0b82bef19e6a0df369460c7fe113f5ca298b93",
+  "identities_size_bytes": 13023149,
+  "learned_features": false,
+  "fold_roles_used": false,
+  "file_commitments": []
+}

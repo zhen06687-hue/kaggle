@@ -1,6 +1,37 @@
-# Stage 3 训练绑定、检索对照与 Nested OOF
+# Stage 3 训练绑定、GPU 检索与五折评测
 
-这些接口提供实际训练、候选打分和评测路径；测试中的小型合成数据不构成生产 CV 或提分证据。完整运行需要真实五折权重、Stage 1 数据、Stage 2 索引及合规候选库。`STAGE3_NESTED_OOF_EVALUATED` 只说明评测已执行，不等于离线发布、Python 3.13 验证或停机验收完成。
+当前用户修订范围为实际 **4,230,315** 行候选库、五个外层折共1,250分子、五折模型GPU集成部署；不继续20个有向嵌套上下文，也不重训all-clean生产模型。旧模型保留。测试fixture不是生产CV或提分证据，后续离线400分子、归档和关机须另行实测。
+
+## 当前五折GPU协议与受控复用
+
+固定先验对全部可用通道预先等权，不使用CV标签拟合。另报告“其他四个外层折调权→第五折”的level-2 crossfit。其他外层模型训练时可能见过报告折，因此后者是探索性结果，**不是无偏strict nested OOF，也不宣称零泄漏**。报告状态为`STAGE3_OUTER_OOF_LEVEL2_CROSSFIT_EVALUATED`，两个nested完成字段均为false。
+
+`capture_stage3_feature_snapshot.py`先捕获旧源与输入。可将该脚本和`stage3_feature_artifacts.py`平放runtime工具目录，用`--project`指向仍冻结的旧项目，不覆盖运行代码。快照逐项核验候选库/Stage2 manifest声明的载荷SHA、五折Parquet、权重/审计、观察缓存manifest、身份/图机械缓存及实际科学源码。driver外层调度可变，既有`EvaluationRunner`整个class AST和科学模块必须匹配。新GPU/融合模块SHA单独留在新context receipt。
+
+Fold0/1的完整双contrast JSON仅在250条真实ID、原始顺序、真值注释、折/模型/数据证明及文件SHA全部核验后接收，receipt明确标记事后legacy adoption。内存中的部分Fold2不是缓存。缓存接收不重写feature字典或排序key，从而保留求和和tie约定。
+
+```sh
+python scripts/evaluate_stage3.py --manifest EVALUATION.json --output PREFLIGHT \
+  --device cuda --feature-snapshot SNAPSHOT.json --context-worker fold_2 \
+  --preflight-only --preparation-workers 2 --formula-workers 1 \
+  --query-batch-size 32 --candidate-batch-size 512 --formula-batch-size 16
+python scripts/evaluate_stage3.py --manifest EVALUATION.json --output OOF \
+  --device cuda --feature-snapshot SNAPSHOT.json --context-workers 3 \
+  --adopt-legacy-contexts fold_0 fold_1 --preparation-workers 2 --formula-workers 1 \
+  --query-batch-size 32 --candidate-batch-size 512 --formula-batch-size 16
+```
+
+保留被快照捕获的清单字节；历史`nested`条目可留作库存，但不会被新CLI调度。每个context有独立GPU进程，CPU准备用bounded spawn池，任务只有观察白名单与分组ID，同任务Stage2只算一次供两种contrast。pending和待回填结果合计不超过2×CPU worker数，严格按查询原序交付。每进程的谱图/分子塔、分子式模型及学习分数均属于自己的验证折；只读机械缓存可以共享。
+
+真实首批检查旧FP32单query与新batch的NN分数、分子式概率/排名和固定先验top25；未通过不发布完成receipt。proof记录实际CPU等待、GPU调度阶段walltime和进程启动起的首块耗时。融合随机权重表用GPU float64，匹配运行Python的float sum（CPython3.12+含Neumaier补偿），保留候选key/SMILES tie次序；实际入选top25并集仍经过字面官方身份核验。失败仅回收调度器持有的子进程组。
+
+V2将原来仍串行发生在GPU父进程的分子图机械准备也移至CPU池。同任务合并两个contrast的候选，由原helper/只读机械cache生成不可变graphbytes；每个输入绑定exact SMILES、官方key、原质量、schema/helper/RDKit及内容SHA。父进程验证后只assemble tensors，正常评分与歧义回算不再执行RDKit。CPU子进程graph LRU封顶32,768，限制多进程RAM。
+
+批量FP32可能在接近并列的纯余弦排名中产生末位差异。V2检查cosine、fingerprint与固定先验top25及26名边界，gap≤2e-5的组使用原B1/候选batch128算式及已验证bytes完整回算，不做分数四舍五入。proof分别保留raw误差/排名、触发及回算后结果；独立原始`predictor.score`仅用于首批3个真实分子的oracle核验。旧失败proof保留。
+
+V3实测原始oracle同输入重复执行也出现1组纯cosine Top25变化，最大绝对差1.192×10⁻⁷；仅记录现象，不推断原因。V4主cosine契约明确标为`numeric_near_tie_equivalent`：仍要求分数绝对误差<1e-5，并验证全部候选顺序反转在两边的gap均≤1e-5，保留精确排名差异。FP Top25、固定先验和CF Top10仍要求精确一致。使用固定的第一轮oracle，不根据重复结果挑选参照，不重试到“碰巧通过”。V1/V2/V3失败proof分别留存。
+
+每个通过gate的真实batch先写不可变双contrast shard，再原子更新`private_features/partials/fold_N/prefix.json`。prefix绑定完整有序ID清单hash、数据/权重/源代码与每批实际执行参数；后续8→32的batch资源变化可继续，并逐批留痕。恢复只提交prefix之后的查询，孤立未发布shard不算缓存。即使prefix达到250，`complete_context`仍为false，必须另行验证全量双JSON并发布完整receipt。
 
 ## 折训练与权重身份
 
@@ -23,20 +54,11 @@ python scripts/train_stage3.py --raw-train RAW --metadata META --cv-root CV \
 
 所有数据库候选均重新解码最终输出 SMILES 的官方身份，并应用该折 Class 3 禁止键及其官方别名。独立规则生成产物保留预测身份：不能用真值黑名单筛除生成结果，否则 Class 3 得分会被人为固定为零。记录中的 `database_candidate` 和 `independently_generated` 区分这两条路径。
 
-## 严格 Nested OOF 融合
+## 旧严格Nested协议背景（当前不执行）
 
 仅拿“其他折 OOF 分数”调融合仍可能泄漏：其他折模型训练时见过当前报告折的监督标签。因此完整融合需要 5 个外层评分模型，以及 20 个分别排除外层与内层验证折的模型。分子式模型参与融合时也必须满足相同排除条件。
 
-`scripts/evaluate_stage3.py --example` 打印 JSON 清单格式。`folds` 提供 5 个评分模型；`nested` 提供全部 20 个 `outer_fold`/`query_fold` 组合。每个条目提供 `checkpoint`、`training_audit`；嵌套条目还提供实际 `train_indices`。可选 `formula_checkpoint`、`formula_training_audit`、`formula_train_indices` 指定独立分子式权重和审计。相对路径按清单文件所在目录解析。
-
-```sh
-python scripts/evaluate_stage3.py --manifest EVALUATION.json \
-  --output /root/autodl-tmp/casmi26/stage3_oof --device cuda
-```
-
-`--features-only` 可在权重齐备的折上准备私有特征，不输出 CV 完成状态。`--no-fusion` 明确只执行无融合的五折消融，不宣称 Nested OOF 已完成。缺失正式评分折、内层模型、真实训练审计、1250 个独立验证身份、每折 250 个分子或 250 个 NP 样本时，完整评测会报错。
-
-输出包含原候选/扩展库两组的 Stage 2、余弦、指纹、检索组合和 Nested OOF 融合消融；可用时还包含分子式消融。每组报告 overall、Class 1/2/3、NP 子集、各折 MRR@25，以及覆盖诊断和仅供调参的内层目标值。最终排名采用实际序列化 SMILES 的官方字面 Canonicalize 评分；无效/重复字符串的位置不会被压缩。
+旧清单中仍保存5个外层与20个有向嵌套条目及其训练证明，旧逻辑保留供审计。当前CLI不执行这条路径，也不接受旧`--no-fusion`参数掩盖协议差异。当前输出为原候选/扩展库的Stage2、余弦、指纹、检索组合、分子式、fixed_prior与level2_crossfit消融；各组报告overall、Class1/2/3、NP250及各折MRR@25。最终排名仍用实际序列化SMILES的官方字面Canonicalize评分。
 
 ## 离线接口
 

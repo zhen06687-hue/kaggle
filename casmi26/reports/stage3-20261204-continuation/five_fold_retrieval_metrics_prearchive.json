@@ -1,0 +1,841 @@
+{
+  "status": "STAGE3_OUTER_OOF_LEVEL2_CROSSFIT_EVALUATED",
+  "full_five_fold_cv_completed": true,
+  "nested_fusion_completed": false,
+  "strict_nested_fusion_completed": false,
+  "fusion_method": "level2_crossfit_other_four_outer_folds",
+  "validation_protocol": {
+    "name": "five_outer_folds_level2_crossfit",
+    "strict_nested": false,
+    "level2_crossfit_unbiased": false,
+    "target_fold_labels_used_for_its_fusion_fit": 0,
+    "caveat": "Fusion fits use labels from the other four outer folds. Those outer models may have trained on this reporting fold; level-2 crossfit is exploratory and is not unbiased strict nested OOF."
+  },
+  "candidate_db_rows": 4230315,
+  "candidate_catalogue_scope": "Measured 4,230,315-row catalog accepted by revised user scope; no ten-million claim.",
+  "manifest_sha256": "3d05e5a370b57c82ec5759f989701d71aaf53dd3e2a80cb94ed8308420c5878a",
+  "source_snapshot_fingerprint_sha256": "9005fa8703eccb4071d565f13ed971cd4d1a1d50ea822ba1df81e6613a4cdc32",
+  "candidate_db_manifest_sha256": "03273644131dfb445f81ca710c26e37139e78a3154af69c167f2391e581ca92e",
+  "stage2_index_manifest_sha256": "e1d201f3952eafe29ed9f61e19d8eb90ad4dfb2149669e320373a01d61bef49c",
+  "fixed_prior_weights": {
+    "stage2": 0.2,
+    "cosine": 0.2,
+    "fingerprint": 0.2,
+    "formula": 0.2,
+    "np_prior": 0.2
+  },
+  "fixed_prior_declared_at_utc": "2026-12-04T18:31:43.045645+00:00",
+  "execution_sources": {
+    "scripts/evaluate_stage3.py": "f99f2bfbefffac9f7c2b3dfb866ae494ba6fbe681922f7f6337f5ac5f84bdccc",
+    "src/pipeline/stage3_feature_artifacts.py": "9c9d69e467e182c0a1f4d30fcf729edbf6c7a184aa26e87948e63257dab7d3d0",
+    "src/pipeline/stage3_gpu_scoring.py": "8dbf0937fed953da59753378331d821f1dc5bde68f42c7759034a4326e85fcfa",
+    "src/pipeline/stage3_batched_formula.py": "1fd23e36447823d2b5ffd53c99b6c3ee3399b9fe7f44405e0700eb1898643801",
+    "src/pipeline/stage3_outer_metrics.py": "809c0f331cc157de9646af43a98a1b374bd410620f5f8b16d72c8ba33954eb65",
+    "src/pipeline/stage3_cpu_preparation.py": "7d126a1f5a3513a7fb9a028f9b9b25ad0f47ff1f1b493a5f91017bd6471e3f58",
+    "src/data/stage3_prepared_graphs.py": "a1bee147752820f5e75053e65edab796dbaf4ce55becfeb58b33bd10d3162256"
+  },
+  "actual_phase_exit_code": 0,
+  "full_report_sha256": "6087dc693a72f62600a5bae5e006e6f55ffdb9e75d85622b1b9fe9ce4392bd8a",
+  "candidate_contrasts": {
+    "original": {
+      "fusion_weights": {
+        "0": {
+          "stage2": 0.06846378877774688,
+          "cosine": 0.30607464150547264,
+          "fingerprint": 0.18171186093413863,
+          "formula": 0.16313416085806473,
+          "np_prior": 0.28061554792457705
+        },
+        "1": {
+          "stage2": 0.07321301114543047,
+          "cosine": 0.35429238637579663,
+          "fingerprint": 0.03767086376983965,
+          "formula": 0.43516115103698444,
+          "np_prior": 0.09966258767194874
+        },
+        "2": {
+          "stage2": 0.04565251672793135,
+          "cosine": 0.28783287115389045,
+          "fingerprint": 0.013133148911258614,
+          "formula": 0.3255984216785791,
+          "np_prior": 0.3277830415283405
+        },
+        "3": {
+          "stage2": 0.11957138894733463,
+          "cosine": 0.420607973855986,
+          "fingerprint": 0.05565984701420943,
+          "formula": 0.24783256353628141,
+          "np_prior": 0.15632822664618848
+        },
+        "4": {
+          "stage2": 0.02624284014158761,
+          "cosine": 0.25001405900152274,
+          "fingerprint": 0.007230328268107618,
+          "formula": 0.6229193708886898,
+          "np_prior": 0.09359340170009227
+        }
+      },
+      "fusion_table_execution": {
+        "device": "cuda",
+        "dtype": "float64",
+        "weight_vectors": 670,
+        "query_tables": 1250,
+        "elapsed_seconds": 400.55677803605795,
+        "reduction": "CPython3.12+ Neumaier compensated float64 sum",
+        "official_identity": "literal verification of ranked union"
+      },
+      "ablations": {
+        "stage2_only": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.20375135975135975
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.915774358974359
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.9122425103413697
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.017980672526127072
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.011928834489810098
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.1986874458874459
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.19986959706959706
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.1949934065934066
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.21756825396825394
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.2076380952380952
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        },
+        "cosine_only": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.14226424347367086
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.1417929554416807
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.1446151354119895
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.2734657278237311
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.009006074097537512
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.16003290794875397
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.1465366408334789
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.14579722585725546
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.13430776614256354
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.12464667658630238
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        },
+        "fingerprint_only": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.041262371475161895
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.09277188977532093
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.0904133804188786
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.0547214627912446
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.0014474008376447402
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.04687890587314602
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.039842658786898924
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.03136056054548045
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.03364356898780913
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.05458616318247493
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        },
+        "stage3_retrieval": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.1412221628896223
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.13452083054125993
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.13897291396340314
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.2733325144220611
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.009508602847017482
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.16007880253307363
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.14689306102655814
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.14244482252181942
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.13292550448698784
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.12376862387967248
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        },
+        "fixed_prior": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.248295158955461
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.9126320346320347
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.9089098480733462
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.13027419289856013
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.013902303183432836
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.24612057356815867
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.25254327198085713
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.2328293659969202
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.2683317051850798
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.2416508780462893
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        },
+        "formula_only": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.11685133876601854
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.288567914470328
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.27667124188266157
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.14509001469560417
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.0030082918049981863
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.11862222313903024
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.11452471235424662
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.11939932989357004
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.12086537286586822
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.11084505557737756
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        },
+        "level2_crossfit": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.2784579383831197
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.806128083028083
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.8072504736052865
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.2595347779542948
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.014828929539295392
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.2710736886429106
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.2903413380161664
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.2677741846388905
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.3023759844155187
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.2607244962021123
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        }
+      }
+    },
+    "expanded": {
+      "fusion_weights": {
+        "0": {
+          "stage2": 0.11949398511063407,
+          "cosine": 0.37704459017755815,
+          "fingerprint": 0.2691466586302417,
+          "formula": 0.20447108789624016,
+          "np_prior": 0.029843678185325954
+        },
+        "1": {
+          "stage2": 0.13987453767264696,
+          "cosine": 0.45431670762610776,
+          "fingerprint": 0.0966501792641864,
+          "formula": 0.166160353087114,
+          "np_prior": 0.14299822234994494
+        },
+        "2": {
+          "stage2": 0.15645250310715023,
+          "cosine": 0.4415533526918867,
+          "fingerprint": 0.1309768625454401,
+          "formula": 0.21796699265450042,
+          "np_prior": 0.053050289001022446
+        },
+        "3": {
+          "stage2": 0.1435804944528984,
+          "cosine": 0.5950064306509915,
+          "fingerprint": 0.000737829688335393,
+          "formula": 0.15685754020999346,
+          "np_prior": 0.10381770499778148
+        },
+        "4": {
+          "stage2": 0.1439591924054878,
+          "cosine": 0.35607367920112054,
+          "fingerprint": 0.2569645371214644,
+          "formula": 0.1688182894808319,
+          "np_prior": 0.07418430179109524
+        }
+      },
+      "fusion_table_execution": {
+        "device": "cuda",
+        "dtype": "float64",
+        "weight_vectors": 670,
+        "query_tables": 1250,
+        "elapsed_seconds": 917.8469460047781,
+        "reduction": "CPython3.12+ Neumaier compensated float64 sum",
+        "official_identity": "literal verification of ranked union"
+      },
+      "ablations": {
+        "stage2_only": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.20375135975135975
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.915774358974359
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.9122425103413697
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.017980672526127072
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.011928834489810098
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.1986874458874459
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.19986959706959706
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.1949934065934066
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.21756825396825394
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.2076380952380952
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        },
+        "cosine_only": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.06666544245593027
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.019412650857914018
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.021526407294103208
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.15247560264856733
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.0044612492693554395
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.0972101323796976
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.059142907202876245
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.06572774265727692
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.056360915852368264
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.05488551418743235
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        },
+        "fingerprint_only": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.013679161501754852
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.010616246498599439
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.011271298401986022
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.02754464726761867
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.0010162601626016261
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.018286984126984127
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.012112653425006366
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.00814888970080786
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.012568357487922704
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.0172789227680532
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        },
+        "stage3_retrieval": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.11166206469870597
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.02307515624472146
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.033705886975022366
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.25521331581638446
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.00890719770292941
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.13690627868863164
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.11116459533003752
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.10962116146069571
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.1075009344981158
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.09311735351604916
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        },
+        "fixed_prior": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.23520478699186279
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.8952739130434783
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.8927553944374906
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.10628869152395097
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.013411407923603045
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.2299304947624129
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.23838283283280184
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.22267243807194137
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.2536464839769793
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.23139168531517837
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        },
+        "formula_only": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.026599139145713917
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.052609506857091995
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.050181867907709295
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.04021136974939436
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.00029769237086310255
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.02167920236626119
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.02358711422138532
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.023431395670929927
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.039964605736615436
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.02433337773337773
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        },
+        "level2_crossfit": {
+          "overall": {
+            "molecules": 1250,
+            "mrr_at_25": 0.2643428345718982
+          },
+          "natural_products": {
+            "molecules": 250,
+            "mrr_at_25": 0.8579919228114881
+          },
+          "by_class": {
+            "1": {
+              "molecules": 263,
+              "mrr_at_25": 0.8569948569183979
+            },
+            "2": {
+              "molecules": 495,
+              "mrr_at_25": 0.19861633600308
+            },
+            "3": {
+              "molecules": 492,
+              "mrr_at_25": 0.013666279519938056
+            }
+          },
+          "by_fold": {
+            "0": {
+              "molecules": 250,
+              "mrr_at_25": 0.2659446161390097
+            },
+            "1": {
+              "molecules": 250,
+              "mrr_at_25": 0.2726095951348273
+            },
+            "2": {
+              "molecules": 250,
+              "mrr_at_25": 0.2429384919080262
+            },
+            "3": {
+              "molecules": 250,
+              "mrr_at_25": 0.2829383296726008
+            },
+            "4": {
+              "molecules": 250,
+              "mrr_at_25": 0.25728314000502717
+            }
+          },
+          "coverage": {
+            "database_covered_queries": 758,
+            "generated_hit_available_queries": 36
+          }
+        }
+      }
+    }
+  }
+}

@@ -222,11 +222,14 @@ def test_five_fold_formula_summary_requires_all_folds_and_full_denominator():
                                           'rank': 1 if fold == 0 else None, 'status': 'ok'}],
                 'metrics': {'molecules': 1}, 'formal_formula_checkpoint_verified': True,
                 'checkpoint_provenance': {'formal_training_completed': True, 'optimizer_steps': 1,
-                                          'excluded_training_folds': [fold]},
+                                          'excluded_training_folds': [fold], 'checkpoint_sha256': str(fold+1)*64,
+                                          'metadata_sha256': 'a'*64, 'raw_train_sha256': 'b'*64},
                 'truth_candidate_injection': False, 'enumeration_failures_counted_as_misses': True}
                for fold in range(5)]
     summary = summarize_five_fold_formula(reports, expected_molecules=5)
     assert summary['metrics']['top_1'] == .2
+    assert summary['checkpoint_provenance_by_fold']['0']['checkpoint_sha256'] == '1'*64
+    assert summary['checkpoint_provenance_by_fold']['4']['excluded_training_folds'] == [4]
     with pytest.raises(ValueError, match='five formula folds'):
         summarize_five_fold_formula(reports[:4], expected_molecules=4)
     with pytest.raises(ValueError, match='Incomplete'):
@@ -278,7 +281,8 @@ def test_cli_preparation_publishes_matching_audit_and_cache_without_training(tmp
     result = subprocess.run([sys.executable, str(script), '--mode', 'prepare',
         '--raw-train', str(raw), '--metadata', str(meta), '--cv-root', str(tmp_path),
         '--cache', str(tmp_path / 'cache'), '--output', str(output), '--fold', '0',
-        '--exclude-fold', '1', '--config', str(options), '--workers', '2'], capture_output=True, text=True)
+        '--exclude-fold', '1', '--config', str(options), '--workers', '2', '--universe-cache', str(tmp_path / 'shared_cli'),
+        '--init-spectrum-checkpoint', str(tmp_path / 'future_retriever.pt')], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)['gpu_training_executed'] is False
     audit = json.loads((output / 'formula_training_audit.json').read_text())
@@ -308,3 +312,342 @@ def test_unsupported_training_and_validation_formula_elements_are_explicit_misse
         [{'molecule_id': 'q', 'normalized_smiles': '[Na+].[Cl-]'}], fold=0)
     assert result['metrics']['top_1'] == 0
     assert result['details'][0]['status'] == 'unsupported_truth_formula'
+
+
+def test_production_formula_loader_requires_opt_in_locked_selection_and_completed_weights(tmp_path):
+    from dataclasses import asdict
+    from src.utils.artifacts import sha256_file
+    cfg = config()
+    binding = {'training_audit_sha256': 'a'*64, 'train_indices_sha256': 'b'*64,
+               'metadata_sha256': 'c'*64, 'raw_train_sha256': 'd'*64,
+               'observed_cache_manifest_sha256': 'e'*64, 'excluded_training_folds': [],
+               'purpose': 'production_all_clean', 'training_scope': 'all_clean_release',
+               'cv_selection_report_sha256': 'f'*64}
+    payload = {'formula': _model(cfg).state_dict(), 'version': FORMULA_PIPELINE_VERSION,
+               'config': asdict(cfg), 'formal_training_completed': True, 'optimizer_steps': 1,
+               'excluded_training_folds': [], 'training_provenance': binding}
+    checkpoint = tmp_path / 'production.pt'
+    torch.save(payload, checkpoint)
+    with pytest.raises(ValueError, match='release authorization'):
+        FormulaPredictor.from_checkpoint(checkpoint, device='cpu')
+    provenance = {**binding, 'checkpoint_sha256': sha256_file(checkpoint)}
+    predictor = FormulaPredictor.from_checkpoint(checkpoint, device='cpu', allow_production=True,
+                                                  provenance=provenance)
+    assert predictor.provenance['excluded_training_folds'] == []
+    with pytest.raises(ValueError, match='not trained with this validation fold'):
+        evaluate_formula_fold(predictor, {}, [], fold=0)
+    wrong = {**provenance, 'cv_selection_report_sha256': '0'*64}
+    with pytest.raises(ValueError, match='release provenance mismatch'):
+        FormulaPredictor.from_checkpoint(checkpoint, device='cpu', allow_production=True, provenance=wrong)
+    payload['formal_training_completed'] = False
+    torch.save(payload, checkpoint)
+    with pytest.raises(ValueError, match='release authorization'):
+        FormulaPredictor.from_checkpoint(checkpoint, device='cpu', require_formal=False, allow_production=True)
+
+
+def test_declared_formula_bound_misses_are_counted_in_full_validation_denominator():
+    class Bounded:
+        provenance = {'excluded_training_folds': [0]}
+        config = config(max_counts={'C': 8, 'H': 20, 'O': 4})
+        def predict(self, rows):
+            return {'status': 'ok', 'probabilities': {'C2H6O': 1.}, 'candidate_count': 1}
+    result = evaluate_formula_fold(Bounded(), {'q': [observation()]},
+        [{'molecule_id': 'q', 'normalized_smiles': 'CCCl'}], fold=0)
+    assert result['metrics']['molecules'] == 1 and result['metrics']['top_10'] == 0
+    assert result['metrics']['truth_outside_declared_bounds_molecules'] == 1
+    assert result['metrics']['incomplete_candidate_search_molecules'] == 0
+    assert result['details'][0]['truth_within_declared_bounds'] is False
+
+
+def test_shared_universe_cache_reuses_observations_across_folds_without_labels(tmp_path):
+    from src.pipeline.stage3_formula import _FormulaUniverseCache, _universe_cache_namespace, _observed_formula_digest
+    raw, meta = fixture(tmp_path)
+    build_observed_cache(raw, tmp_path / 'cache')
+    store = ObservedSpectrumStore(tmp_path / 'cache')
+    precursors = ObservedPrecursorTable(raw)
+    shared = tmp_path / 'shared_universes'
+    for fold in (0, 1):
+        molecules, audit = audit_formula_training(meta, tmp_path / f'fold_{fold}')
+        report = prepare_formula_training_cache(molecules, store, precursors, tmp_path / f'examples{fold}',
+                                                config(preparation_workers=2), audit, universe_cache_path=shared)
+        assert report['counts']['universe_cache_miss'] == (2 if fold == 0 else 1)
+        assert report['counts'].get('universe_cache_hit', 0) == (0 if fold == 0 else 1)
+        assert report['shared_universe_cache']['contains_supervised_labels'] is False
+    db = sqlite3.connect(shared / 'formula_universes.sqlite')
+    assert db.execute('SELECT COUNT(*) FROM universes').fetchone()[0] == 3
+    stored, storage_type = db.execute('SELECT candidates,typeof(candidates) FROM universes LIMIT 1').fetchone()
+    assert storage_type == 'blob' and isinstance(stored, bytes)
+    import zlib
+    assert isinstance(json.loads(zlib.decompress(stored)), list)
+    columns = {row[1] for row in db.execute('PRAGMA table_info(universes)')}
+    assert not columns.intersection({'target', 'truth_formula', 'molecule_key', 'fold'})
+    db.close()
+    observed = precursors.records([0], store)
+    assert _observed_formula_digest(observed) == _observed_formula_digest([
+        {**observed[0], 'normalized_smiles': 'SECRET', 'molecular_formula': 'C999', 'exact_neutral_mass': 900.}])
+    assert _universe_cache_namespace(store, config())[0] != _universe_cache_namespace(store, config(max_states=20))[0]
+
+
+@pytest.mark.parametrize('corrupt_column', ['features', 'candidates'])
+def test_shared_universe_cache_rejects_corruption_and_matches_target_only_after_lookup(tmp_path, corrupt_column):
+    raw, meta = fixture(tmp_path)
+    build_observed_cache(raw, tmp_path / 'cache')
+    store = ObservedSpectrumStore(tmp_path / 'cache')
+    precursors = ObservedPrecursorTable(raw)
+    molecules, audit = audit_formula_training(meta, tmp_path / 'fold_0')
+    first = [next(m for m in molecules if m.formula == 'C2H6O')]
+    shared = tmp_path / 'shared'
+    prepare_formula_training_cache(first, store, precursors, tmp_path / 'first', config(), audit, universe_cache_path=shared)
+    poisoned_label = [replace(first[0], formula='C6H6')]
+    result = prepare_formula_training_cache(poisoned_label, store, precursors, tmp_path / 'second', config(), audit,
+                                           universe_cache_path=shared)
+    assert result['counts']['universe_cache_hit'] == 1
+    assert result['counts']['training_truth_not_covered'] == 1
+    db = sqlite3.connect(shared / 'formula_universes.sqlite')
+    db.execute(f"UPDATE universes SET {corrupt_column}=?", (b'corrupt',))
+    db.commit()
+    db.close()
+    with pytest.raises(ValueError, match='record integrity'):
+        prepare_formula_training_cache(first, store, precursors, tmp_path / 'third', config(), audit,
+                                        universe_cache_path=shared)
+
+
+def test_formula_optimizer_resume_preserves_weights_optimizer_and_rng(tmp_path):
+    import random
+    from src.pipeline.stage3_formula import _save_formula_training_state, _restore_formula_training_state
+    cfg = config()
+    torch.manual_seed(61)
+    model = _model(cfg).train()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
+    inputs = collate_observed_formula_spectra([[observation()], [observation('C6H6')]])
+    features = torch.randn(2, 3, 16)
+    mask = torch.ones(2, 3, dtype=torch.bool)
+    targets = torch.tensor([1, 2])
+    rng = random.Random(43)
+    binding = {'audit': 'actual-fixture-binding'}
+    formula_optimization_step(model, optimizer, inputs, features, mask, targets)
+    state_path = tmp_path / 'resume.pt'
+    _save_formula_training_state(state_path, model, optimizer, cfg, binding, rng, 1, [{'step': 0}])
+    expected_choice = rng.random()
+    formula_optimization_step(model, optimizer, inputs, features, mask, targets)
+    expected = {key: value.detach().clone() for key, value in model.state_dict().items()}
+    resumed = _model(cfg).train()
+    resumed_optimizer = torch.optim.AdamW(resumed.parameters(), lr=1e-3)
+    step, history = _restore_formula_training_state(state_path, resumed, resumed_optimizer, cfg, binding, rng)
+    assert step == 1 and history == [{'step': 0}] and rng.random() == expected_choice
+    formula_optimization_step(resumed, resumed_optimizer, inputs, features, mask, targets)
+    for key, value in resumed.state_dict().items():
+        assert torch.equal(value, expected[key]), key
+    with pytest.raises(ValueError, match='provenance/configuration'):
+        _restore_formula_training_state(state_path, resumed, resumed_optimizer, cfg, {'audit': 'wrong'}, rng)
+    with pytest.raises(ValueError, match='provenance/configuration'):
+        _restore_formula_training_state(state_path, resumed, resumed_optimizer, replace(cfg, steps=3), binding, rng)
+
+
+def _warm_start_fixture(tmp_path, *, source_folds=(0,), production=False):
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    from dataclasses import asdict
+    from src.models.jestr_mist_retriever import HierarchicalSpectrumEncoder, GRAPH_FEATURE_SCHEMA_VERSION
+    from src.pipeline.stage3 import audit_training_exclusions, audit_production_training, TrainingConfig, write_json
+    from src.utils.artifacts import sha256_file
+    raw, meta = fixture(tmp_path)
+    build_observed_cache(raw, tmp_path / 'observed')
+    store = ObservedSpectrumStore(tmp_path / 'observed', verify_hashes=True)
+    folder = tmp_path / 'retriever'
+    cfg = replace(config(), aggregation_layers=2, embedding_dim=256, heads=8)
+    selected_path = None
+    if production:
+        selected_path = tmp_path / 'selected_cv.json'
+        metrics = {'overall': {'molecules': 1250, 'mrr_at_25': .2},
+                   'natural_products': {'molecules': 250}}
+        # A small schema fixture exercises binding checks; it is not a CV result.
+        write_json(selected_path, {'status': 'STAGE3_NESTED_OOF_EVALUATED',
+            'full_five_fold_cv_completed': True, 'nested_fusion_completed': True,
+            'metadata_sha256': sha256_file(meta), 'raw_train_sha256': sha256_file(raw),
+            'candidate_contrasts': {contrast: {'ablations': {'nested_fusion': metrics}}
+                                    for contrast in ('original', 'expanded')}})
+        _, audit = audit_production_training(meta, folder, cv_selection_report_path=selected_path,
+                                             raw_train_sha256=sha256_file(raw))
+        audit_path = folder / 'production_training_audit.json'
+    else:
+        _, audit = audit_training_exclusions(meta, tmp_path, source_folds, folder)
+        audit_path = folder / 'fold_training_audit.json'
+    write_json(audit_path, audit)
+    binding = {'training_audit_sha256': sha256_file(audit_path),
+               'train_indices_sha256': audit['train_indices_sha256'], 'metadata_sha256': sha256_file(meta),
+               'raw_train_sha256': sha256_file(raw),
+               'observed_cache_manifest_sha256': sha256_file(store.root / 'manifest.json'),
+               'excluded_training_folds': [] if production else list(source_folds)}
+    if production:
+        binding.update(purpose='production_all_clean', training_scope='all_clean_release',
+                       cv_selection_report_sha256=sha256_file(selected_path))
+    source = HierarchicalSpectrumEncoder(d_model=cfg.d_model, num_layers=cfg.spectrum_layers)
+    payload = {'spectrum': source.state_dict(), 'molecular': {},
+               'config': asdict(TrainingConfig(d_model=cfg.d_model, spectrum_layers=cfg.spectrum_layers,
+                                              pretrain_steps=1, finetune_steps=1)),
+               'completed_phases': ['pretrain', 'domain_finetune'],
+               'graph_feature_schema': GRAPH_FEATURE_SCHEMA_VERSION, 'training_provenance': binding}
+    checkpoint = folder / 'retriever_weights.pt'
+    torch.save(payload, checkpoint)
+    return raw, meta, store, cfg, payload, checkpoint, selected_path
+
+
+def _initialize_from_fixture(data, *, target_folds=(0,), target_production=False, cfg=None, rows=None):
+    from src.pipeline.stage3_formula import _initialize_formula_spectrum
+    raw, meta, store, original_cfg, payload, checkpoint, selected = data
+    cfg = cfg or original_cfg
+    target = dict(payload['training_provenance'])
+    target['excluded_training_folds'] = [] if target_production else list(target_folds)
+    if target_production:
+        target.update(purpose='production_all_clean', training_scope='all_clean_release')
+    else:
+        target.pop('purpose', None)
+        target.pop('training_scope', None)
+        target.pop('cv_selection_report_sha256', None)
+    model = _model(cfg)
+    before_ranker = {name: tensor.clone() for name, tensor in model.ranker.state_dict().items()}
+    proof = _initialize_formula_spectrum(model, checkpoint, cfg, target, metadata_path=meta,
+        raw_train_path=raw, observed_cache_manifest_path=store.root / 'manifest.json',
+        target_row_ids=rows if rows is not None else ([0, 1, 2] if target_production else [0, 1]),
+        cv_root=raw.parent, cv_selection_report_path=selected)
+    for name, tensor in before_ranker.items():
+        assert torch.equal(tensor, model.ranker.state_dict()[name])
+    return model, proof
+
+
+def test_formula_warm_start_loads_only_audited_matching_spectrum_tower(tmp_path):
+    data = _warm_start_fixture(tmp_path)
+    model, proof = _initialize_from_fixture(data)
+    for name, tensor in model.spectrum_encoder.state_dict().items():
+        assert torch.equal(tensor, data[4]['spectrum'][name])
+    assert proof['initialization_scope'] == 'same_fold'
+    assert proof['source_excluded_training_folds'] == [0]
+    assert proof['required_excluded_training_folds'] == [0]
+    assert len(proof['checkpoint_sha256']) == 64
+
+
+def test_formula_warm_start_allows_stricter_source_exclusions_without_relabeling(tmp_path):
+    data = _warm_start_fixture(tmp_path, source_folds=(0, 1))
+    _, proof = _initialize_from_fixture(data)
+    assert proof['initialization_scope'] == 'stricter_fold_exclusions'
+    assert proof['excluded_training_folds'] == [0, 1]
+    assert proof['required_excluded_training_folds'] == [0]
+    with pytest.raises(ValueError, match='supervised rows exceed'):
+        _initialize_from_fixture(data, rows=[1])
+
+
+def test_formula_warm_start_rejects_foreign_fold_and_missing_inner_exclusion(tmp_path):
+    data = _warm_start_fixture(tmp_path, source_folds=(1,))
+    with pytest.raises(ValueError, match='every FormulaNet held-out fold'):
+        _initialize_from_fixture(data, target_folds=(0,))
+    same = _warm_start_fixture(tmp_path / 'other', source_folds=(0,))
+    with pytest.raises(ValueError, match='every FormulaNet held-out fold'):
+        _initialize_from_fixture(same, target_folds=(0, 1))
+
+
+@pytest.mark.parametrize('change', ['smoke', 'incomplete', 'zero_steps', 'resume_state'])
+def test_formula_warm_start_rejects_unfinished_retriever_sources(tmp_path, change):
+    data = _warm_start_fixture(tmp_path)
+    payload = data[4]
+    if change == 'smoke':
+        payload['config']['smoke_seconds'] = 120.
+    elif change == 'incomplete':
+        payload['completed_phases'] = ['pretrain']
+    elif change == 'zero_steps':
+        payload['config']['pretrain_steps'] = 0
+    else:
+        payload['training_progress'] = {'phase_index': 1}
+    torch.save(payload, data[5])
+    with pytest.raises(ValueError, match='smoke or incomplete'):
+        _initialize_from_fixture(data)
+
+
+@pytest.mark.parametrize('override', [{'d_model': 64}, {'heads': 4}, {'aggregation_layers': 1}, {'embedding_dim': 16}])
+def test_formula_warm_start_checks_architecture_even_when_head_weight_shapes_match(tmp_path, override):
+    data = _warm_start_fixture(tmp_path)
+    with pytest.raises(ValueError, match='architecture differs'):
+        _initialize_from_fixture(data, cfg=replace(data[3], **override))
+
+
+def test_formula_warm_start_checks_actual_source_audit_and_observation_binding(tmp_path):
+    from src.utils.artifacts import sha256_file
+    data = _warm_start_fixture(tmp_path)
+    audit_path = data[5].parent / 'fold_training_audit.json'
+    audit = json.loads(audit_path.read_text())
+    audit['official_identity_overlap'] = 1
+    audit_path.write_text(json.dumps(audit))
+    data[4]['training_provenance']['training_audit_sha256'] = sha256_file(audit_path)
+    torch.save(data[4], data[5])
+    with pytest.raises(ValueError, match='zero-leakage'):
+        _initialize_from_fixture(data)
+    other = _warm_start_fixture(tmp_path / 'other')
+    raw, meta, store, cfg, payload, checkpoint, _ = other
+    from src.pipeline.stage3_formula import _initialize_formula_spectrum
+    wrong_target = {**payload['training_provenance'], 'raw_train_sha256': '0'*64}
+    with pytest.raises(ValueError, match='data/cache binding mismatch'):
+        _initialize_formula_spectrum(_model(cfg), checkpoint, cfg, wrong_target,
+            metadata_path=meta, raw_train_path=raw, observed_cache_manifest_path=store.root/'manifest.json',
+            target_row_ids=[0, 1], cv_root=raw.parent)
+
+
+def test_formula_warm_start_enforces_cv_production_separation_and_locked_release(tmp_path):
+    cv_data = _warm_start_fixture(tmp_path / 'cv')
+    with pytest.raises(ValueError, match='mix CV and production'):
+        _initialize_from_fixture(cv_data, target_production=True)
+    production = _warm_start_fixture(tmp_path / 'production', production=True)
+    with pytest.raises(ValueError, match='mix CV and production'):
+        _initialize_from_fixture(production)
+    _, proof = _initialize_from_fixture(production, target_production=True)
+    assert proof['initialization_scope'] == 'production_all_clean'
+    assert proof['excluded_training_folds'] == []
+    assert proof['cv_selection_report_sha256'] == production[4]['training_provenance']['cv_selection_report_sha256']
+
+
+def test_formula_universe_namespace_tracks_generation_not_training_initialization(tmp_path, monkeypatch):
+    import src.pipeline.stage3_formula as module
+    raw, _ = fixture(tmp_path)
+    build_observed_cache(raw, tmp_path / 'cache')
+    store = ObservedSpectrumStore(tmp_path / 'cache')
+    before, payload = module._universe_cache_namespace(store, config())
+    assert 'pipeline/stage3_formula.py' not in json.loads(payload)['source_sha256']
+    monkeypatch.setattr(module, '_initialize_formula_spectrum', lambda *args, **kwargs: None)
+    assert module._universe_cache_namespace(store, config())[0] == before
+    original = module.generate_formula_universe
+    def changed_generation(*args, **kwargs):
+        return original(*args, **kwargs)
+    monkeypatch.setattr(module, 'generate_formula_universe', changed_generation)
+    assert module._universe_cache_namespace(store, config())[0] != before
+
+
+def test_formula_warm_start_provenance_protects_resume_and_never_overwrites_cf_weights(tmp_path):
+    import random
+    from src.pipeline.stage3_formula import _save_formula_training_state, _restore_formula_training_state
+    data = _warm_start_fixture(tmp_path)
+    model, proof = _initialize_from_fixture(data)
+    cfg = data[3]
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
+    inputs = collate_observed_formula_spectra([[observation()], [observation('C6H6')]])
+    features = torch.randn(2, 2, 16)
+    mask, targets = torch.ones(2, 2, dtype=torch.bool), torch.tensor([0, 1])
+    formula_optimization_step(model, optimizer, inputs, features, mask, targets)
+    trained = {name: tensor.clone() for name, tensor in model.state_dict().items()}
+    binding = {'spectrum_initialization': proof, 'actual_cf_audit': 'fixture'}
+    state_path = tmp_path / 'cf_state.pt'
+    rng = random.Random(41)
+    _save_formula_training_state(state_path, model, optimizer, cfg, binding, rng, 1, [])
+    restored, same_proof = _initialize_from_fixture(data)
+    restored_optimizer = torch.optim.AdamW(restored.parameters(), lr=1e-3)
+    _restore_formula_training_state(state_path, restored, restored_optimizer, cfg,
+        {'spectrum_initialization': same_proof, 'actual_cf_audit': 'fixture'}, rng)
+    for name, tensor in restored.state_dict().items():
+        assert torch.equal(tensor, trained[name])
+    # A different valid source may share every data/fold binding, but its SHA
+    # still prevents silently resuming the CF optimizer under another init.
+    data[4]['spectrum']['retrieval_head.bias'].add_(.1)
+    torch.save(data[4], data[5])
+    different, different_proof = _initialize_from_fixture(data)
+    assert different_proof['checkpoint_sha256'] != proof['checkpoint_sha256']
+    with pytest.raises(ValueError, match='provenance/configuration'):
+        _restore_formula_training_state(state_path, different,
+            torch.optim.AdamW(different.parameters(), lr=1e-3), cfg,
+            {'spectrum_initialization': different_proof, 'actual_cf_audit': 'fixture'}, rng)

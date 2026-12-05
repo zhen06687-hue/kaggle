@@ -1,0 +1,124 @@
+{
+  "actual_job_exit_code": 0,
+  "status": "ACTUAL_GPU_BATCH_PREFLIGHT_PASSED",
+  "full_fold_completed": false,
+  "unique_query_molecules": 3,
+  "contrast_groups": 6,
+  "candidate_rows": 6404,
+  "rank_mismatch_queries": {
+    "cosine_top25": 0,
+    "fingerprint_top25": 0
+  },
+  "raw_batch_comparison": {
+    "queries": 6,
+    "candidate_rows": 6404,
+    "max_abs_cosine_difference": 2.384185791015625e-07,
+    "max_abs_fingerprint_difference": 4.470348358154297e-08,
+    "fp32_within_1e_5": true,
+    "bit_exact": false,
+    "rank_mismatch_queries": {
+      "cosine_top25": 0,
+      "fingerprint_top25": 0
+    },
+    "scope": "Measured score and standalone rank parity only; fused top25 must also be compared."
+  },
+  "primary_returned_vs_original_oracle": {
+    "passed": true,
+    "score_bound_passed": true,
+    "inversion_band_passed": true,
+    "score_atol": 1e-05,
+    "rank_band": 1e-05,
+    "top_k": 25,
+    "raw_exact_comparison": {
+      "queries": 6,
+      "candidate_rows": 6404,
+      "max_abs_cosine_difference": 1.1920928955078125e-07,
+      "max_abs_fingerprint_difference": 0.0,
+      "fp32_within_1e_5": true,
+      "bit_exact": false,
+      "rank_mismatch_queries": {
+        "cosine_top25": 0,
+        "fingerprint_top25": 0
+      },
+      "scope": "Measured score and standalone rank parity only; fused top25 must also be compared."
+    },
+    "exact_rank_mismatch_queries": {
+      "cosine_top25": 0,
+      "fingerprint_top25": 0
+    },
+    "inverted_groups": {
+      "cosine": 3,
+      "fingerprint": 0
+    },
+    "maximum_abs_score_difference": 1.1920928955078125e-07,
+    "maximum_reference_inversion_gap": 2.9802322387695312e-08,
+    "maximum_actual_inversion_gap": 5.960464477539063e-08,
+    "outside_band_witnesses": [],
+    "all_candidate_inversions_checked": true,
+    "inversion_method": "Both complete stable permutations checked by monotone prefix extrema",
+    "scope": "Numerical near-tie equivalence only for explicitly permitted channels; exact rank differences retained, all other channel/fused/formula gates remain separate and strict."
+  },
+  "max_abs_cosine_difference": 1.1920928955078125e-07,
+  "max_abs_fingerprint_difference": 0.0,
+  "formula_top10_rank_mismatch_queries": 0,
+  "formula_status_mismatch_queries": 0,
+  "fixed_prior_rank_mismatch_queries": 0,
+  "first_batch_end_to_end_seconds": 242.94465942680836,
+  "cpu_preparation_wait_seconds": 121.70496437698603,
+  "retrieval_batch_wall_seconds": 1.2793044559657574,
+  "formula_batch_wall_seconds": 5.00480093434453,
+  "persisted_prefix_molecules": 8,
+  "original_oracle_self_repeat": {
+    "queries": 6,
+    "candidate_rows": 6404,
+    "max_abs_cosine_difference": 1.1920928955078125e-07,
+    "max_abs_fingerprint_difference": 0.0,
+    "fp32_within_1e_5": true,
+    "bit_exact": false,
+    "rank_mismatch_queries": {
+      "cosine_top25": 0,
+      "fingerprint_top25": 0
+    },
+    "scope": "Measured score and standalone rank parity only; fused top25 must also be compared."
+  },
+  "primary_cosine_rank_contract": "numeric_near_tie_equivalent",
+  "primary_fingerprint_rank_contract": "exact_top25",
+  "fixed_prior_rank_contract": "exact_top25",
+  "max_abs_formula_probability_difference": 8.940696716308594e-07,
+  "prepared_reference_vs_original_oracle": {
+    "passed": true,
+    "score_bound_passed": true,
+    "inversion_band_passed": true,
+    "score_atol": 1e-05,
+    "rank_band": 1e-05,
+    "top_k": 25,
+    "raw_exact_comparison": {
+      "queries": 6,
+      "candidate_rows": 6404,
+      "max_abs_cosine_difference": 1.1920928955078125e-07,
+      "max_abs_fingerprint_difference": 0.0,
+      "fp32_within_1e_5": true,
+      "bit_exact": false,
+      "rank_mismatch_queries": {
+        "cosine_top25": 0,
+        "fingerprint_top25": 0
+      },
+      "scope": "Measured score and standalone rank parity only; fused top25 must also be compared."
+    },
+    "exact_rank_mismatch_queries": {
+      "cosine_top25": 0,
+      "fingerprint_top25": 0
+    },
+    "inverted_groups": {
+      "cosine": 2,
+      "fingerprint": 0
+    },
+    "maximum_abs_score_difference": 1.1920928955078125e-07,
+    "maximum_reference_inversion_gap": 5.960464477539063e-08,
+    "maximum_actual_inversion_gap": 5.960464477539063e-08,
+    "outside_band_witnesses": [],
+    "all_candidate_inversions_checked": true,
+    "inversion_method": "Both complete stable permutations checked by monotone prefix extrema",
+    "scope": "Numerical near-tie equivalence only for explicitly permitted channels; exact rank differences retained, all other channel/fused/formula gates remain separate and strict."
+  }
+}

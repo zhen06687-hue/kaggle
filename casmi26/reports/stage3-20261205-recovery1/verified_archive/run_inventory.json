@@ -1,0 +1,1588 @@
+{
+  "run_id": "stage3-20261205-recovery1",
+  "actual_training_checkpoints": 30,
+  "production_checkpoints": 0,
+  "deployment_checkpoints": 10,
+  "unused_historical_checkpoints": 20,
+  "model_scope": "5fold_ensemble",
+  "strict_nested_fusion_completed": false,
+  "validation_protocol": {
+    "name": "five_outer_folds_level2_crossfit",
+    "strict_nested": false,
+    "level2_crossfit_unbiased": false,
+    "target_fold_labels_used_for_its_fusion_fit": 0
+  },
+  "candidate_scale_user_approved": {
+    "user_explicitly_accepted_4_23m_scale": true,
+    "actual_candidate_rows": 4230315,
+    "ten_million_target_superseded": true,
+    "candidate_db_cv_manifest_sha256": "03273644131dfb445f81ca710c26e37139e78a3154af69c167f2391e581ca92e"
+  },
+  "checkpoints": [
+    {
+      "path": "stage3/models/fold_0/retriever/retriever_weights.pt",
+      "role": "deployment_checkpoint_hash_only",
+      "sha256": "4f2d1b1529267600eb086ab92e5ea1a22603e5d0acc6efebb02bd5953ebb5f61",
+      "bytes": 121035867,
+      "used_for_deployment": true,
+      "used_for_current_evaluation": true
+    },
+    {
+      "path": "stage3/models/fold_0/formula/formula_weights.pt",
+      "role": "deployment_checkpoint_hash_only",
+      "sha256": "77d9b47f9df8896ce9c59bb94b1d3b66fc2729006fa6ec3082e8516af90e3e61",
+      "bytes": 110798457,
+      "used_for_deployment": true,
+      "used_for_current_evaluation": true
+    },
+    {
+      "path": "stage3/models/fold_1/retriever/retriever_weights.pt",
+      "role": "deployment_checkpoint_hash_only",
+      "sha256": "105c7928e2f637ad43cd2c7802a090383190a60e3482df0d162fb572a4f5fb11",
+      "bytes": 121035931,
+      "used_for_deployment": true,
+      "used_for_current_evaluation": true
+    },
+    {
+      "path": "stage3/models/fold_1/formula/formula_weights.pt",
+      "role": "deployment_checkpoint_hash_only",
+      "sha256": "66c311877b94b229862c84650f02632573290dbabde0bc21d810017608fa9db2",
+      "bytes": 110798457,
+      "used_for_deployment": true,
+      "used_for_current_evaluation": true
+    },
+    {
+      "path": "stage3/models/fold_2/retriever/retriever_weights.pt",
+      "role": "deployment_checkpoint_hash_only",
+      "sha256": "64b4892caf136a736cf7763287c476e2ee268fa02a7130be560e367217eb5ebf",
+      "bytes": 121035931,
+      "used_for_deployment": true,
+      "used_for_current_evaluation": true
+    },
+    {
+      "path": "stage3/models/fold_2/formula/formula_weights.pt",
+      "role": "deployment_checkpoint_hash_only",
+      "sha256": "9d8e0942f180be76dc39aae453d2c39c074462d2e8c8ac76067bb4819b0e65d2",
+      "bytes": 110798457,
+      "used_for_deployment": true,
+      "used_for_current_evaluation": true
+    },
+    {
+      "path": "stage3/models/fold_3/retriever/retriever_weights.pt",
+      "role": "deployment_checkpoint_hash_only",
+      "sha256": "6c8bfe86e334f3c59087cbd7168e4429d1ce22fdb30e52b33075cfc325ae6006",
+      "bytes": 121035931,
+      "used_for_deployment": true,
+      "used_for_current_evaluation": true
+    },
+    {
+      "path": "stage3/models/fold_3/formula/formula_weights.pt",
+      "role": "deployment_checkpoint_hash_only",
+      "sha256": "3e175079c53fe5e1de60fda3a679b1e8b395a6432f1fe02fc8f494ff3e8dff4d",
+      "bytes": 110798457,
+      "used_for_deployment": true,
+      "used_for_current_evaluation": true
+    },
+    {
+      "path": "stage3/models/fold_4/retriever/retriever_weights.pt",
+      "role": "deployment_checkpoint_hash_only",
+      "sha256": "b960de9a87cce8d9e3016a665c77dbe30af1c5ad2f4524dc4c5798b8d6e68b85",
+      "bytes": 121035931,
+      "used_for_deployment": true,
+      "used_for_current_evaluation": true
+    },
+    {
+      "path": "stage3/models/fold_4/formula/formula_weights.pt",
+      "role": "deployment_checkpoint_hash_only",
+      "sha256": "a92729fefccdcf01054ff98a15123ca702219576dbac1085b38905ad63bea903",
+      "bytes": 110798457,
+      "used_for_deployment": true,
+      "used_for_current_evaluation": true
+    },
+    {
+      "path": "stage3/models/pair_0_1/retriever/retriever_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "edbaf6fc1d296a2401b95c0e2eb0222bcf9a1a361e3ee9a266d46e4c9986eacf",
+      "bytes": 121035931,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_0_1/formula/formula_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "5ec630188f15df515be6ddb95d3cee33c778b914dfc082483882f34e7bdcbcc6",
+      "bytes": 110798969,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_0_2/retriever/retriever_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "594244fcd2a77ba35477d7aab3861ac3357f1fd1b81686fa92e86616c145b8d5",
+      "bytes": 121035931,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_0_2/formula/formula_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "9c006be8c8ac123f14645bb9ee6e24515345e9b3e89ad007b03fabbe5d904c11",
+      "bytes": 110798969,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_0_3/retriever/retriever_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "14bffa78dd7d16e9221ac7b3cebcdf9e23297c19849f2ee9106211b932939c40",
+      "bytes": 121035931,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_0_3/formula/formula_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "c42927cda25066611be107cc4d0132071bc0bbc2e4803241cb455fbfcdd1ff4a",
+      "bytes": 110798969,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_0_4/retriever/retriever_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "39c0682c05c5d21e36534f12298cb8b6cd5c9b48604b03496253f00b85689f04",
+      "bytes": 121035931,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_0_4/formula/formula_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "75e142a28206a4091ea766e24f6cc34395714370beeee252d9e31a5e5dd467d6",
+      "bytes": 110798969,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_1_2/retriever/retriever_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "28098c1782091d0e902db31639c178207a5985c0522ecc499d6ef249e0cb8c31",
+      "bytes": 121035931,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_1_2/formula/formula_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "83cdbd527503801d037fd3a2149610de49c4bd1901d462713a7c16113ba311f7",
+      "bytes": 110798969,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_1_3/retriever/retriever_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "028e937884af34c6a7f475ad59161546fa191f5372f6a6d566466ed93c730c14",
+      "bytes": 121035931,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_1_3/formula/formula_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "c734e1df5b9ed694fb318a328b538d85008ab0c1eee1ebd649d5b41e0f6146c2",
+      "bytes": 110798969,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_1_4/retriever/retriever_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "b65aa1c329c006eceeaa520c8a9d7ed67588de07734d62286cf1c36fad9ef56d",
+      "bytes": 121035931,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_1_4/formula/formula_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "64d14d05f5052598b882b8653aa6e153dca21acaba5d73ac78b6cc160d85c37c",
+      "bytes": 110798969,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_2_3/retriever/retriever_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "0e32ecbff7bee3a9cbff6a52243c115df3c9224224650ecf8e1b50a0b03e5f62",
+      "bytes": 121035931,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_2_3/formula/formula_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "917d9ea1a14936157229bd7ffac1b1456939a2ea072a354562875078a6bdb308",
+      "bytes": 110798969,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_2_4/retriever/retriever_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "1dcbcb4defe46bd5d0d5efaf6068f1c4d84c2fc6e7a60a45749117750f1edf05",
+      "bytes": 121035931,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_2_4/formula/formula_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "8025575f3306b76b9baf3c36c23b3789e8323ad682dcf6c5c8b103784e28f175",
+      "bytes": 110798969,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_3_4/retriever/retriever_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "467bb84ffd1f04dafa078492da0ef7f86c4bb4beb8a5ba37a4450e67121d4ad5",
+      "bytes": 121035931,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    },
+    {
+      "path": "stage3/models/pair_3_4/formula/formula_weights.pt",
+      "role": "unused_historical_checkpoint_hash_only",
+      "sha256": "ed01661995b02664d2ca591f7c42c2f14d662ef507d4c8be0915b6045a0f1291",
+      "bytes": 110798969,
+      "used_for_deployment": false,
+      "used_for_current_evaluation": false
+    }
+  ],
+  "evidence_sources": [
+    {
+      "path": "stage3/models/fold_0/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "be1b1b51a20f1445d7e2c84ccca516159bc83f60af6e3468881ca36ddb662779",
+      "bytes": 221255
+    },
+    {
+      "path": "stage3/models/fold_0/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "9815cb7cb10a3c0b626645ab11636ccd85241ec178b184e00f819a9f928581bc",
+      "bytes": 823
+    },
+    {
+      "path": "stage3/models/fold_0/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "70eaceaf9e8ed105abb6d03315f7d12746117945832a8c5a77862b8271a8588e",
+      "bytes": 38393
+    },
+    {
+      "path": "stage3/models/fold_0/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "ff715f7d9d57233f173986a3d109e484b2428eb3bf54b0041484a5e6502292d6",
+      "bytes": 1325
+    },
+    {
+      "path": "stage3/models/fold_0/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "a314090301051af3a48a9777667fafc50a28fe595ff19f360e864451c4286cc3",
+      "bytes": 3897
+    },
+    {
+      "path": "stage3/models/fold_1/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "3458bb32641909a1a54c9d5076e6065078c54a3087865a1d75a592dde7769482",
+      "bytes": 660646
+    },
+    {
+      "path": "stage3/models/fold_1/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "763c6ef2ac9a45ec896076a6e10c9aca4337310e4fa85c38b3bda62d4d8fdb7b",
+      "bytes": 823
+    },
+    {
+      "path": "stage3/models/fold_1/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "6a0097bccd452a2f50c8f8ff5dd4250bc649c15aadac01ebe0ae17cb315706d9",
+      "bytes": 38390
+    },
+    {
+      "path": "stage3/models/fold_1/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "86f30a7f1019e07e4acb588d24b062201b9c6c84b5876ac1f12e753904be11dd",
+      "bytes": 1325
+    },
+    {
+      "path": "stage3/models/fold_1/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "229dd8cf56d4621e48d7e555363da3df9600713811f8e5bd869ac492f27849e2",
+      "bytes": 3892
+    },
+    {
+      "path": "stage3/models/fold_2/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "22b7f7834edf4a59e4f15ad73de0bfaab168295ac9a22516f84f256fa1d61176",
+      "bytes": 660586
+    },
+    {
+      "path": "stage3/models/fold_2/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "fbb43e2eccfe7a4bd5f454162f0ea1986851171068fd161ca253e9fe1a1d485f",
+      "bytes": 823
+    },
+    {
+      "path": "stage3/models/fold_2/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "fe7067efb821599a3d83e26b00bc3de0f236115e159b2278e2f5bb8bad7e5c7c",
+      "bytes": 38382
+    },
+    {
+      "path": "stage3/models/fold_2/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "01547e1027ba958ae7ef7964b586d237702d6f296649990a785336d0a227366d",
+      "bytes": 1325
+    },
+    {
+      "path": "stage3/models/fold_2/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "cde3cfbeda664731299527fc5f52f034188b78013005adece0a3cb658f4c6b73",
+      "bytes": 3895
+    },
+    {
+      "path": "stage3/models/fold_3/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "f74ac4fffc8d41c9e7bfae6c9a165d5f584af6e61b539e6afd2173767b9b2ba6",
+      "bytes": 660766
+    },
+    {
+      "path": "stage3/models/fold_3/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "a58816af5f07bbfabd810696e4449bffd5a77400331ade77bb78c4f06815acd6",
+      "bytes": 823
+    },
+    {
+      "path": "stage3/models/fold_3/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "4c1b2e9ef1cee3b5340d58a2dce2708e0c778e872fc42fc91da728a3879e72cb",
+      "bytes": 38384
+    },
+    {
+      "path": "stage3/models/fold_3/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "8d2a516f4f41650de65c6010880092e369e1bdfddcf2a945784c95c36f1c4887",
+      "bytes": 1325
+    },
+    {
+      "path": "stage3/models/fold_3/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "b0ec348f9cc8cf73eddfb3dbf3aab5bf065d841f1561b945aaa9b2c7f7eeafa2",
+      "bytes": 3893
+    },
+    {
+      "path": "stage3/models/fold_4/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "eb8e55dbf905c7ec97547011bb6822281b1680a2fb6650fa81efa6b43105ba51",
+      "bytes": 660718
+    },
+    {
+      "path": "stage3/models/fold_4/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "360499d35d25a68b0712df5f3daf87c10205092f53d7e29996e3e7651961d4b1",
+      "bytes": 823
+    },
+    {
+      "path": "stage3/models/fold_4/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "49cab61d78d33213354703b738e7ee2caf418ebee8472b528b11381fedc0832c",
+      "bytes": 38340
+    },
+    {
+      "path": "stage3/models/fold_4/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "6ff2f47839f7e10d6a4acd4313fdcc561f93726a031f3f5ff6db48d138a87b94",
+      "bytes": 1325
+    },
+    {
+      "path": "stage3/models/fold_4/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "3298d896444bf4c559532ae94d5aa69a3d071e88715c96e4db59400446f0954f",
+      "bytes": 3862
+    },
+    {
+      "path": "stage3/models/pair_0_1/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "4e7e783af695e4de200fa84c57d0d5781b846e55201ddeaf046388de5282a754",
+      "bytes": 660862
+    },
+    {
+      "path": "stage3/models/pair_0_1/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "223b0d5842d1c260757732b0cb6288b5bdcb63eb809947a87d7e07558ab0e8df",
+      "bytes": 864
+    },
+    {
+      "path": "stage3/models/pair_0_1/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "8d1dab44e05bba746458bbc3bd6006d028cdf0eeb2bbe0424391630ff4f690d8",
+      "bytes": 39184
+    },
+    {
+      "path": "stage3/models/pair_0_1/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "9aa9b3ed5fc456f141a884ce1896b3351cd052402a899901e0982af952ce1c12",
+      "bytes": 2076
+    },
+    {
+      "path": "stage3/models/pair_0_1/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "8c7838585e280918b5a5f9d5ea71216946ebba11160da8a0b0517d873b716bb1",
+      "bytes": 4674
+    },
+    {
+      "path": "stage3/models/pair_0_2/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "01f57c679d4887c6303d55bee66be82ac22e1d9a99fa6fa018f5cdcb51760fda",
+      "bytes": 660727
+    },
+    {
+      "path": "stage3/models/pair_0_2/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "9bc7f1eef47a4cb0cee3c0345cb1aeada08198108ef8460a21034d82c4c239a4",
+      "bytes": 864
+    },
+    {
+      "path": "stage3/models/pair_0_2/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "02cdb5d163453c82c822dec61f4baa12bfc6d228f711599c136fe9c88ba5a1ba",
+      "bytes": 39189
+    },
+    {
+      "path": "stage3/models/pair_0_2/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "1465e4de219a02cc7c3cd7c65ad50036791ceda022db0373810413e7e555b560",
+      "bytes": 2076
+    },
+    {
+      "path": "stage3/models/pair_0_2/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "d0b12edae555a6a2abf0e3917d4542a220c6ce96d9d7b1df3e3924036666ade0",
+      "bytes": 4674
+    },
+    {
+      "path": "stage3/models/pair_0_3/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "e451f37c9aae6ff693e8d9292e22c059de617b70b7534056d7b8f2bdccfd2f9f",
+      "bytes": 661102
+    },
+    {
+      "path": "stage3/models/pair_0_3/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "ff6a8fc3a191e07362773eccf2ebe662f591c3594f005d78b7dbdb9a6bbe1bde",
+      "bytes": 864
+    },
+    {
+      "path": "stage3/models/pair_0_3/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "9eca066d10d16073b9bad15cc187d4759bb8e3b3dadad2fee180334657d475ad",
+      "bytes": 39170
+    },
+    {
+      "path": "stage3/models/pair_0_3/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "6561fb2dec034d1a1e3045c51836c8e8ab6971c28a937167c75b313080163602",
+      "bytes": 2076
+    },
+    {
+      "path": "stage3/models/pair_0_3/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "487e0fcbdbe914454d7c7674f5237f53c9524f945d75ccf1977fdb313c5e4114",
+      "bytes": 4674
+    },
+    {
+      "path": "stage3/models/pair_0_4/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "4496dd08a7476af86ec7e333adf4d5e1cbbe6a3e7f2a6084a9d04c9faa9cc9da",
+      "bytes": 661051
+    },
+    {
+      "path": "stage3/models/pair_0_4/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "518c7fbd8cc64afae09e857ef4d4b107caacae66316e522e40c2f11aa3141fca",
+      "bytes": 864
+    },
+    {
+      "path": "stage3/models/pair_0_4/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "c2dfaa734515fe1bc80f81ff81cf807d8dca0e69faadd5a63e7f33a124bc86aa",
+      "bytes": 39192
+    },
+    {
+      "path": "stage3/models/pair_0_4/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "5f1addb01a105a98b83152f592a7a30eaa1b13073ed0e721bd090474c8e2a896",
+      "bytes": 2076
+    },
+    {
+      "path": "stage3/models/pair_0_4/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "111c790a58ed32050cd662e876627f2e1f3c1393d96d4c77ae5fa4f2b2a476e1",
+      "bytes": 4674
+    },
+    {
+      "path": "stage3/models/pair_1_2/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "3caa657d7fc19a7f0223e4aae31675899fc15ae0c811b6825287fa1ec87e99c0",
+      "bytes": 661414
+    },
+    {
+      "path": "stage3/models/pair_1_2/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "fe114d6950ab2fe9dfdd7373cbe6e473b7bc7c115437c6bc873b079beb11f377",
+      "bytes": 864
+    },
+    {
+      "path": "stage3/models/pair_1_2/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "18cb3b4b9db4792639d8302596409440977609528f13cd8a31230268a0602591",
+      "bytes": 39157
+    },
+    {
+      "path": "stage3/models/pair_1_2/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "bae08393b132fe0c649091bdac71083463d72f96e39f74b9ad480b06dab16465",
+      "bytes": 2076
+    },
+    {
+      "path": "stage3/models/pair_1_2/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "d60a9bedccd0a6d01fbcf6d5572b7beaa014118b9eaa123e7a6d61a3aa7731fb",
+      "bytes": 4674
+    },
+    {
+      "path": "stage3/models/pair_1_3/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "960ccd8ff708af6b9142d639609e48bcadbbcc94c4f3d443fa6f927253616e43",
+      "bytes": 661453
+    },
+    {
+      "path": "stage3/models/pair_1_3/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "ffe46e664fa41e2ea8e124e7fc0353850a5d160479d12ae461825fea5adb082c",
+      "bytes": 864
+    },
+    {
+      "path": "stage3/models/pair_1_3/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "47bdfc345f88d8fd0fa3d6352a8defcd2eaed80915272ecdeac7398799e4d12d",
+      "bytes": 39186
+    },
+    {
+      "path": "stage3/models/pair_1_3/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "7ab05ab7691d9939d3d72f05bed30904d5851eaa6d633da78a2af1f431753dcf",
+      "bytes": 2076
+    },
+    {
+      "path": "stage3/models/pair_1_3/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "b0f8959c2fdde053e49a326111e1d778a07c7404163fb720de1ae4961192a5d7",
+      "bytes": 4674
+    },
+    {
+      "path": "stage3/models/pair_1_4/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "f60d9921af9fe705a2212d816e472dbf822523872e80e59c54fd54f0e1a27fab",
+      "bytes": 661475
+    },
+    {
+      "path": "stage3/models/pair_1_4/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "ca4ec6494205d44f5898ea15fd3b6913d90d38277609e2fdfd2d30671a7863c6",
+      "bytes": 864
+    },
+    {
+      "path": "stage3/models/pair_1_4/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "d7067d2fc09a901bfd9596fe4193e6e6471584b16943a4283fc4d20b5a6d7772",
+      "bytes": 39208
+    },
+    {
+      "path": "stage3/models/pair_1_4/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "3bd5f1fbf6cb36b4530cace753a636a8cca93a7d201bee8b2471cf31c67dece5",
+      "bytes": 2076
+    },
+    {
+      "path": "stage3/models/pair_1_4/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "9fef962df5ee69308fb8895c08d30bb73602694d1c3722ae7e5712c29226baf8",
+      "bytes": 4673
+    },
+    {
+      "path": "stage3/models/pair_2_3/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "8107b260d2a312667c240dcad1245a93c8efd1c1d0e7fec8d6c5f569eabfc8ae",
+      "bytes": 661435
+    },
+    {
+      "path": "stage3/models/pair_2_3/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "de659b1432d09e84baaedac2fa0be684f1c0c8019a0da00d4a5aab38c81e364c",
+      "bytes": 864
+    },
+    {
+      "path": "stage3/models/pair_2_3/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "2bba0785ee63560f66b2ce6f7326bed5b23f14a37666d3aadbe49fffa1fece26",
+      "bytes": 39203
+    },
+    {
+      "path": "stage3/models/pair_2_3/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "7df16c9d819985ffca12f63654f976154e8960c0ac000d10b40fd950571a62eb",
+      "bytes": 2076
+    },
+    {
+      "path": "stage3/models/pair_2_3/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "180f29ac494f3160a06fb7020c60def1214fc20daab9a65889fba8d9e267cf1a",
+      "bytes": 4674
+    },
+    {
+      "path": "stage3/models/pair_2_4/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "0803bb8ed6c2fa9b898b679f3158ded43f9c8a19387b0d2190f4b847ff87045c",
+      "bytes": 660526
+    },
+    {
+      "path": "stage3/models/pair_2_4/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "3de2af09f48fde9c51d1ed29c17e9691f785f56868307b251d2bcfd31a845ee1",
+      "bytes": 864
+    },
+    {
+      "path": "stage3/models/pair_2_4/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "2bc00fa80632754e88577a7eca6341eb21bf9184638671ca8190b3c045e241d8",
+      "bytes": 39192
+    },
+    {
+      "path": "stage3/models/pair_2_4/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "ebdb658ee186a8a1b7ce5c65a6d1cf09966f565d0b5ee85a4d311c622df2c5eb",
+      "bytes": 2076
+    },
+    {
+      "path": "stage3/models/pair_2_4/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "7194b29f02655bba06b27a5bca7bdca99c54fb9ceae8685a4165bf2909cebcf7",
+      "bytes": 4674
+    },
+    {
+      "path": "stage3/models/pair_3_4/retriever/training_report.json",
+      "role": "training_report_projected",
+      "sha256": "db9846e7c5ba6b0ae651c4293feac61e2362e1dfc7c1d399c49ff55b2d8e2b3c",
+      "bytes": 660799
+    },
+    {
+      "path": "stage3/models/pair_3_4/retriever/fold_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "a4d354f59f6d2d91c531d7b92bec6c28e9fd359c64ea7bf95fe1091893fd0dbc",
+      "bytes": 864
+    },
+    {
+      "path": "stage3/models/pair_3_4/formula/formula_training_report.json",
+      "role": "training_report_projected",
+      "sha256": "c3cf081273f2260fcb136a3fff3aa9d9e2741cebe9c85037db6b66640b737fcc",
+      "bytes": 39191
+    },
+    {
+      "path": "stage3/models/pair_3_4/formula/formula_training_audit.json",
+      "role": "training_audit_projected",
+      "sha256": "b0f83dea2e116fe780ec75392a6b14e76b5a7a6ffeb4d8101f5e1b4ad53ab22b",
+      "bytes": 2076
+    },
+    {
+      "path": "stage3/models/pair_3_4/formula/examples/formula_examples_manifest.json",
+      "role": "cache_manifest_projected",
+      "sha256": "99b8b067900b9ef1cbf8bfde59ec89e530813c732828b4581092c518fdf9017c",
+      "bytes": 4673
+    },
+    {
+      "path": "candidate_db/keys.npy",
+      "role": "private_candidate_keys_hash_only",
+      "sha256": "3267a5cdb5eff0554b10c07d9d740fa73e049713a779f57bab11f5af17408f5f",
+      "bytes": 59224538
+    },
+    {
+      "path": "release/stage3_bundle/fold_embeddings/fold_embeddings_manifest.json",
+      "role": "fold_embedding_manifest_hash_only",
+      "sha256": "2fd6e5a394bf147bea833880afae722c6ad41d3ffcaa7db943951bddbcdbfd60",
+      "bytes": 9063
+    },
+    {
+      "path": "release/stage3_bundle/fold_embeddings/fold_0/embeddings.npy",
+      "role": "private_fold_embedding_hash_only",
+      "sha256": "dd9bdcaca679f29f38e8beec9fae89a924f2815269b54a8ff839df8a05b69fb6",
+      "bytes": 2165921408
+    },
+    {
+      "path": "release/stage3_bundle/fold_embeddings/fold_1/embeddings.npy",
+      "role": "private_fold_embedding_hash_only",
+      "sha256": "61a5c02f83fb0ae8bdf7ad0f6b4f9307554ecd8e1ecee15f70d8ed7405dd90ba",
+      "bytes": 2165921408
+    },
+    {
+      "path": "release/stage3_bundle/fold_embeddings/fold_2/embeddings.npy",
+      "role": "private_fold_embedding_hash_only",
+      "sha256": "de1867306582a3a1c0f23016570b621db14bdd081a1eec80c4e119b067d3142a",
+      "bytes": 2165921408
+    },
+    {
+      "path": "release/stage3_bundle/fold_embeddings/fold_3/embeddings.npy",
+      "role": "private_fold_embedding_hash_only",
+      "sha256": "75c185858997cabe14814e344cf6dea4bbef2e8bc790f9d56fc00a82f43b43df",
+      "bytes": 2165921408
+    },
+    {
+      "path": "release/stage3_bundle/fold_embeddings/fold_4/embeddings.npy",
+      "role": "private_fold_embedding_hash_only",
+      "sha256": "7b55d0f4f24b2524e50cbdced27075133746f8ac84ce82a0448e42921efe1e32",
+      "bytes": 2165921408
+    },
+    {
+      "path": "release/stage3_bundle/fold_embeddings/mechanical_fingerprints.npy",
+      "role": "private_mechanical_fingerprints_hash_only",
+      "sha256": "4e35f3f8e1765b407847f17cba62d651b374d000633249aa6af44715f020c551",
+      "bytes": 2254758023
+    },
+    {
+      "path": "stage3/observed_cache/manifest.json",
+      "role": "cache_or_release_manifest_projected",
+      "sha256": "13fc4c01631be116cf51d6d3be6dcb548929a2e75ee9a078a388bb4999f520a2",
+      "bytes": 1278
+    },
+    {
+      "path": "identity_cache/manifest.json",
+      "role": "cache_or_release_manifest_projected",
+      "sha256": "27915df28469243ee80ecc71eada148d0a5eded448538ffcd13a1ae2cad19aa7",
+      "bytes": 732
+    },
+    {
+      "path": "mechanical_graph_cache/prebuild_manifest.json",
+      "role": "cache_or_release_manifest_projected",
+      "sha256": "575964e52b81fcf64a83bbacfeeb9191ca4daff03ae8b953d3810e0433b27086",
+      "bytes": 985
+    },
+    {
+      "path": "candidate_db/manifest.json",
+      "role": "cache_or_release_manifest_projected",
+      "sha256": "03273644131dfb445f81ca710c26e37139e78a3154af69c167f2391e581ca92e",
+      "bytes": 11364
+    },
+    {
+      "path": "stage2/index/manifest.json",
+      "role": "cache_or_release_manifest_projected",
+      "sha256": "e1d201f3952eafe29ed9f61e19d8eb90ad4dfb2149669e320373a01d61bef49c",
+      "bytes": 3549
+    },
+    {
+      "path": "release/stage3_bundle/stage3_bundle_manifest.json",
+      "role": "cache_or_release_manifest_projected",
+      "sha256": "960d923361e647722d3f795c664c5cd9213f99b7f933f9c7b4d0937d8308da16",
+      "bytes": 20637
+    },
+    {
+      "path": "release/candidate_db_cv_manifest.json",
+      "role": "cache_or_release_manifest_projected",
+      "sha256": "03273644131dfb445f81ca710c26e37139e78a3154af69c167f2391e581ca92e",
+      "bytes": 11364
+    },
+    {
+      "path": "release/stage3_attachment/stage3_runtime_archive.json",
+      "role": "private_release_wrapper_hash_only",
+      "sha256": "a36589d19f79529391414ab06177a1f9421c39d79e142293550243382e346f4e",
+      "bytes": 434
+    },
+    {
+      "path": "stage3/oof/stage3_oof_results.json",
+      "role": "private_full_oof_projected",
+      "sha256": "6087dc693a72f62600a5bae5e006e6f55ffdb9e75d85622b1b9fe9ce4392bd8a",
+      "bytes": 5991330
+    },
+    {
+      "path": "stage3/formula_cv/five_fold_formula_recall.json",
+      "role": "formula_aggregate_projected",
+      "sha256": "efd1ccb88ae2175b948302befff3963dca9c5a9ea33a78031757144b3b460707",
+      "bytes": 5057
+    },
+    {
+      "path": "release/stage3_offline_inference_report.json",
+      "role": "actual400_application_projected",
+      "sha256": "e38b6ee96778b573d30c3657a778557e19d9a2b4f2b72dc7163ffac8728a177e",
+      "bytes": 4524
+    },
+    {
+      "path": "release/stage3_offline_guard_proof.json",
+      "role": "actual400_guard_projected",
+      "sha256": "0108174c8f70cb9f8edec01f0b87b351dfe44bae3596c0697f9632cc19e405d1",
+      "bytes": 9018
+    },
+    {
+      "path": "stage2/stage2_restore_report.json",
+      "role": "stage2_restore_projected",
+      "sha256": "cc5a0d18aa7fe803aa754b7e93b60c5a1510c11f0102574a06151b1908e7c03c",
+      "bytes": 8182
+    },
+    {
+      "path": "release/stage3_attachment/casmi26-stage3-runtime.zip",
+      "role": "private_release_zip_hash_only",
+      "sha256": "fbee24f5f1f09f3a38ac111f0ca9620f91aca77ef58cdaf19f5595120ed58256",
+      "bytes": 19108786846
+    }
+  ],
+  "logs": [
+    {
+      "path": "runtime/session/archive-final.log",
+      "role": "private_log_projected",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "lines": 0,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 0,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.053371+00:00",
+      "source_log_may_grow": true
+    },
+    {
+      "path": "runtime/session/assets-return-gate.log",
+      "role": "private_log_projected",
+      "sha256": "0a44864eb7d88662b10c7de019b5018b168dca988454a6c0cb626be7a22bf8d2",
+      "bytes": 488,
+      "lines": 1,
+      "retained_records": 1,
+      "omitted_freeform_or_private_lines": 0,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.053819+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/bootstrap-stage1.log",
+      "role": "private_log_projected",
+      "sha256": "413c1fae5cf3601846e53d2bc302292b52e1eae4fc6cf9a1921d72e381e0c557",
+      "bytes": 35026,
+      "lines": 323,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 323,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.057682+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/catalog-inputs.log",
+      "role": "private_log_projected",
+      "sha256": "a51729926c1918750de96e339c32a58ccc9befa1a080d7d32801ed05502adc46",
+      "bytes": 202,
+      "lines": 1,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 1,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.058010+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/core-catalog-benchmark.log",
+      "role": "private_log_projected",
+      "sha256": "91e6b8fb6810342a92d963b57358a9576683570bc6f1f95e90113bc9c03f2c90",
+      "bytes": 109,
+      "lines": 1,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 1,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.058350+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/core-catalog-build.log",
+      "role": "private_log_projected",
+      "sha256": "bdbf9f0bb5c40cc68611ca1609e5672a6bd9b354e9d6eeee0d44491b1c054b4b",
+      "bytes": 82593,
+      "lines": 558,
+      "retained_records": 558,
+      "omitted_freeform_or_private_lines": 0,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.068387+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/cuda-baseline-syscalls-private.log",
+      "role": "private_log_projected",
+      "sha256": "5e9511143a08ee388e4f53c3f5a36680e80efab2e553ef0f6d019bd2ae79d445",
+      "bytes": 5074908,
+      "lines": 35694,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 35694,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.412489+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/cuda-baseline-syscalls.log",
+      "role": "private_log_projected",
+      "sha256": "997cecf6d0962a78980b444b08b5be05a6b5ae22e8c2865d2bb03522ea1357b7",
+      "bytes": 64,
+      "lines": 1,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 1,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.412816+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/fold-ensemble-embed.log",
+      "role": "private_log_projected",
+      "sha256": "0b7ae77ead67b81cb1a0ccfb020d61c3ec136c457aa1ca78cd92a8a71e56b6a4",
+      "bytes": 322411,
+      "lines": 1255,
+      "retained_records": 1033,
+      "omitted_freeform_or_private_lines": 222,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.435116+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formal-fold0.log",
+      "role": "private_log_projected",
+      "sha256": "5afccadfe54b0bbf4ec17cb563ce11d3a63fe95b9f9a6e16009a32717f9d5865",
+      "bytes": 521084,
+      "lines": 5708,
+      "retained_records": 602,
+      "omitted_freeform_or_private_lines": 5106,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.497280+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula-fold0.log",
+      "role": "private_log_projected",
+      "sha256": "be73d4552ed38193fdded851852aad7c5222d3276495e8e630a4e8d106f98dff",
+      "bytes": 1619,
+      "lines": 5,
+      "retained_records": 2,
+      "omitted_freeform_or_private_lines": 3,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.497811+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula-prefetch.log",
+      "role": "private_log_projected",
+      "sha256": "31aad34c72c7ba41f608bff0ed6a83b049bcf1d4f785e723faace2786b55e96b",
+      "bytes": 102178,
+      "lines": 261,
+      "retained_records": 261,
+      "omitted_freeform_or_private_lines": 0,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.503508+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula-prepare0-unordered.log",
+      "role": "private_log_projected",
+      "sha256": "0d081112f5f2219ae51b8a5d6c97ec9dc64c1a9ce2b37df6ce11bc40ae568f7a",
+      "bytes": 266830,
+      "lines": 273,
+      "retained_records": 273,
+      "omitted_freeform_or_private_lines": 0,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.512034+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula-prepare0.log",
+      "role": "private_log_projected",
+      "sha256": "c6d131678dcb10140e0f0020860465d1717780f03749aa22ea77838ce75582a2",
+      "bytes": 14333,
+      "lines": 21,
+      "retained_records": 18,
+      "omitted_freeform_or_private_lines": 3,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.512965+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula-remaining.log",
+      "role": "private_log_projected",
+      "sha256": "68eb7df95c9b66d562e4db6fa4d6f813d45bb5ba5f6e8f3529122f6d696a610b",
+      "bytes": 98800,
+      "lines": 242,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 242,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.516751+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/fold_1_formula.log",
+      "role": "private_log_projected",
+      "sha256": "b71f9cf2b61ce67b7ed08913682694535b6f5e2809be37075d7cbc176d5f5848",
+      "bytes": 267089,
+      "lines": 277,
+      "retained_records": 274,
+      "omitted_freeform_or_private_lines": 3,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.525367+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/fold_2_formula.log",
+      "role": "private_log_projected",
+      "sha256": "f77ecb8cb62655f7828be57fcc9ba94094621e68f338277922e274a9128ba215",
+      "bytes": 267069,
+      "lines": 277,
+      "retained_records": 274,
+      "omitted_freeform_or_private_lines": 3,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.534007+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/fold_3_formula.log",
+      "role": "private_log_projected",
+      "sha256": "17c0fa1335d39aca5f885cd14b81b0cc3c02a5d9ad43fc5bba1a175e47625801",
+      "bytes": 266538,
+      "lines": 277,
+      "retained_records": 274,
+      "omitted_freeform_or_private_lines": 3,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.542647+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/fold_4_formula.log",
+      "role": "private_log_projected",
+      "sha256": "cc2c34c3e30fb8792b91a36e1f670efba61cc0371b8b07ad4c34ce1ea0f4ebb9",
+      "bytes": 259456,
+      "lines": 277,
+      "retained_records": 274,
+      "omitted_freeform_or_private_lines": 3,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.551141+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/pair_0_1_formula.log",
+      "role": "private_log_projected",
+      "sha256": "f4fc30dcddaad3fb0579085166a1a2994edd4d04bef290341d5dd24963369018",
+      "bytes": 258047,
+      "lines": 275,
+      "retained_records": 273,
+      "omitted_freeform_or_private_lines": 2,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.559587+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/pair_0_2_formula.log",
+      "role": "private_log_projected",
+      "sha256": "3c24f19a7db58c45d3f85d08b058ddf92a6eb97617ec707721a39efdf2b4b2aa",
+      "bytes": 258090,
+      "lines": 275,
+      "retained_records": 273,
+      "omitted_freeform_or_private_lines": 2,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.568062+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/pair_0_3_formula.log",
+      "role": "private_log_projected",
+      "sha256": "dd3b10332bb7bca19f4327972a4e4aba7f44d94402b5c84b7f146f8809819146",
+      "bytes": 258057,
+      "lines": 275,
+      "retained_records": 273,
+      "omitted_freeform_or_private_lines": 2,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.576537+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/pair_0_4_formula.log",
+      "role": "private_log_projected",
+      "sha256": "b7cb4dcffebc01084ba2a9914239577dab889b4e933d13d7dca73ebc548a4994",
+      "bytes": 258073,
+      "lines": 275,
+      "retained_records": 273,
+      "omitted_freeform_or_private_lines": 2,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.584961+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/pair_1_2_formula.log",
+      "role": "private_log_projected",
+      "sha256": "700e39254fe63e0f83b928a9c1872a63849e8baba38a458730c859d67600cc19",
+      "bytes": 258098,
+      "lines": 275,
+      "retained_records": 273,
+      "omitted_freeform_or_private_lines": 2,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.593410+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/pair_1_3_formula.log",
+      "role": "private_log_projected",
+      "sha256": "1b230426028354dd72e5b475f47267457d1f775b1e45a9a536589b2df3e71064",
+      "bytes": 258085,
+      "lines": 275,
+      "retained_records": 273,
+      "omitted_freeform_or_private_lines": 2,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.601893+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/pair_1_4_formula.log",
+      "role": "private_log_projected",
+      "sha256": "5f4736a12167ebc62da95e0302caace3a6889b24d9986108833ba2850cc410f6",
+      "bytes": 258117,
+      "lines": 275,
+      "retained_records": 273,
+      "omitted_freeform_or_private_lines": 2,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.610322+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/pair_2_3_formula.log",
+      "role": "private_log_projected",
+      "sha256": "6679c9112ce172e4e8332efaf29504c19f3dc40756817689cd449d78c760269c",
+      "bytes": 258076,
+      "lines": 275,
+      "retained_records": 273,
+      "omitted_freeform_or_private_lines": 2,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.618794+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/pair_2_4_formula.log",
+      "role": "private_log_projected",
+      "sha256": "6265c44bd6c02cad762586e57b36450a14e7ad2c6d453ed69b511409c72a7141",
+      "bytes": 257925,
+      "lines": 275,
+      "retained_records": 273,
+      "omitted_freeform_or_private_lines": 2,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.627298+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/formula_schedule/pair_3_4_formula.log",
+      "role": "private_log_projected",
+      "sha256": "4ad6e39bb9ce1c4beb8e4b7b7c99125feaa71fbde41267b1cc0822c59f847682",
+      "bytes": 257973,
+      "lines": 275,
+      "retained_records": 273,
+      "omitted_freeform_or_private_lines": 2,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.635768+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/gpu-evaluation-preflight-v2.log",
+      "role": "private_log_projected",
+      "sha256": "b14b9d58cb7031847c57321eafa0b2fb66cb77b3501814545ff8d425251ac535",
+      "bytes": 55229,
+      "lines": 835,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 835,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.644032+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/gpu-evaluation-preflight-v3.log",
+      "role": "private_log_projected",
+      "sha256": "c462a7027bba3c8055074694f61aefe1a5681ecad104cfe0c2920fc7521785df",
+      "bytes": 55390,
+      "lines": 837,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 837,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.652204+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/gpu-evaluation-preflight-v4.log",
+      "role": "private_log_projected",
+      "sha256": "61a8f823c84de83366d7a3bae53fa25288f82ee3bb9f15fcb6973e5022d9299d",
+      "bytes": 54191,
+      "lines": 822,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 822,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.660205+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/gpu-evaluation-preflight.log",
+      "role": "private_log_projected",
+      "sha256": "89448b38ae1979ac26160962689dd20e711c6d8e8955472f74bade3a386b9be0",
+      "bytes": 86080,
+      "lines": 1342,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 1342,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.672981+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/gpu-fold-embedding-preflight.log",
+      "role": "private_log_projected",
+      "sha256": "285336d0318abc71a1e56054d0e256acdf0f3e13558e02cc2e7337ac4c44c849",
+      "bytes": 6922,
+      "lines": 1,
+      "retained_records": 1,
+      "omitted_freeform_or_private_lines": 0,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.673445+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/gpu-fp32-padding.log",
+      "role": "private_log_projected",
+      "sha256": "e44ce9d9f60e24c81d870f6d2f732be808227f5f7afb921be905c9519e2e5b29",
+      "bytes": 244,
+      "lines": 1,
+      "retained_records": 1,
+      "omitted_freeform_or_private_lines": 0,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.673778+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/gpu-fusion-prefix20-profile.log",
+      "role": "private_log_projected",
+      "sha256": "d542f9c9985997789119e3a3335217f01fe8ca48b9d3e5008086c29dbc97f8a9",
+      "bytes": 397,
+      "lines": 1,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 1,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.674081+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/gpu-outer-metric-parity.log",
+      "role": "private_log_projected",
+      "sha256": "4014033607bc52eed73602df3126bed197e72abc344415ddfab2bf1d2a06219f",
+      "bytes": 98,
+      "lines": 2,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 2,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.674416+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/gpu-runtime-network-preflight-v2.log",
+      "role": "private_log_projected",
+      "sha256": "6bbedba74b6e69c1016a5a965270eb2cb299fb3441670dd66d5735f72771dc71",
+      "bytes": 339,
+      "lines": 1,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 1,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.674704+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/gpu-runtime-ready.log",
+      "role": "private_log_projected",
+      "sha256": "b519b92fd7b5e2a9eb36ddae0dfd132e72ebc0874584dbb986d097963bba76d9",
+      "bytes": 334,
+      "lines": 1,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 1,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.674988+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/graph-cache-build.log",
+      "role": "private_log_projected",
+      "sha256": "d37a0d47fda9b25507263235d12565675c10a471e8cbeb0e68e81caf9c6f3e44",
+      "bytes": 31186,
+      "lines": 278,
+      "retained_records": 278,
+      "omitted_freeform_or_private_lines": 0,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:21.679440+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/guard-cuda-syscalls-private.log",
+      "role": "private_log_projected",
+      "sha256": "59e795860df6475da42de08cfb188d781f77de906e7a93db936973b62cf8bbcf",
+      "bytes": 5292953,
+      "lines": 37295,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 37295,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.048944+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/guard-cuda-syscalls.log",
+      "role": "private_log_projected",
+      "sha256": "40e818adcabe17ba108af89f5ed3716eb8ddccb5ec9ccfafadcdf9c331d09216",
+      "bytes": 614,
+      "lines": 3,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 3,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.049307+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/identity-cache.log",
+      "role": "private_log_projected",
+      "sha256": "ba095bfe9efaa910d4dcf111f90cf1bd3d921e15ea71beb80c89b3e74696fabc",
+      "bytes": 1293,
+      "lines": 28,
+      "retained_records": 1,
+      "omitted_freeform_or_private_lines": 27,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.049886+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/observed-cache.log",
+      "role": "private_log_projected",
+      "sha256": "4be5f03658d8ccceadd68f671f29a4b02c2957a44e603a49ca8aa462fa46a29b",
+      "bytes": 77,
+      "lines": 1,
+      "retained_records": 1,
+      "omitted_freeform_or_private_lines": 0,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.050199+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/offline-400.log",
+      "role": "private_log_projected",
+      "sha256": "f85658f80de069101fb6fc6eb7ab7af4c62e648d5fc6158cd5b0a8c91d38f9e1",
+      "bytes": 1249583,
+      "lines": 19994,
+      "retained_records": 13,
+      "omitted_freeform_or_private_lines": 19981,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.237125+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/python313-gpu-runtime-local.log",
+      "role": "private_log_projected",
+      "sha256": "5d37bbeb959612cd359ccd5735e5a4c1cde1dc8b3f39c7b736b62f0d6d5591e4",
+      "bytes": 2540,
+      "lines": 64,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 64,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.238032+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/python313-gpu-runtime-prepare.log",
+      "role": "private_log_projected",
+      "sha256": "6bf5d0f00e3a04b06d65d3c2a32cb02fc3626424980e159361cfd1378988a642",
+      "bytes": 159,
+      "lines": 1,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 1,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.238334+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/release-inputs.log",
+      "role": "private_log_projected",
+      "sha256": "401fae8fb750849674abbc5dffc98a67cd0f9aed86e88cef159f0087ba293557",
+      "bytes": 172,
+      "lines": 1,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 1,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.238631+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/release-package-recovery1.log",
+      "role": "private_log_projected",
+      "sha256": "3ff5bcedc12beb7be709a14eb9c6bc534f5e96e7eaf465164b8aeaf462404117",
+      "bytes": 791,
+      "lines": 20,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 20,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.239109+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/release-package.log",
+      "role": "private_log_projected",
+      "sha256": "3fcaefa436d7b0e5b9601c6dee16cbbaa6ac839e1d3d8260e759a25343921698",
+      "bytes": 1881,
+      "lines": 23,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 23,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.239615+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/restore-stage2.log",
+      "role": "private_log_projected",
+      "sha256": "e2efbe6e60a19630cb911eac0e285b99e67c3191c1af9b197ab373956795a0f7",
+      "bytes": 13221,
+      "lines": 211,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 211,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.241864+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/retriever-gpu-smoke.log",
+      "role": "private_log_projected",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "lines": 0,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 0,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.242129+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/retriever-shard0.log",
+      "role": "private_log_projected",
+      "sha256": "a19fcba093f0f482c3a29610c89fed73e0b0209941e4385867f3c31d69aa0c5d",
+      "bytes": 3269190,
+      "lines": 3632,
+      "retained_records": 3619,
+      "omitted_freeform_or_private_lines": 13,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.356518+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/retriever-shard1.log",
+      "role": "private_log_projected",
+      "sha256": "7af7ad0f2064152ccfceba7bf004d5bacdd0f9cfb844002ff6d47540edac3285",
+      "bytes": 3268891,
+      "lines": 3632,
+      "retained_records": 3619,
+      "omitted_freeform_or_private_lines": 13,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.470145+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/retriever-smoke-continued.log",
+      "role": "private_log_projected",
+      "sha256": "224d4d04df7b47866ab4dbfca3ed6018ffc217742dc66e2de2b68c86c5ef5305",
+      "bytes": 20812,
+      "lines": 346,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 346,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.474105+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/retriever-tail-parallel.log",
+      "role": "private_log_projected",
+      "sha256": "de66c5e814d7c23230d6ed090e162d189fc1466b54ed023f1326e2583e339948",
+      "bytes": 1088914,
+      "lines": 1211,
+      "retained_records": 1206,
+      "omitted_freeform_or_private_lines": 5,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.512115+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/runtime-acquire.log",
+      "role": "private_log_projected",
+      "sha256": "97b836c8839f3fad274a1ba6551ce2ac41c57ee826619be862f6f7e4b1e1db97",
+      "bytes": 1755,
+      "lines": 24,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 24,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.512822+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/runtime-install-probe.log",
+      "role": "private_log_projected",
+      "sha256": "329a37d0ed55a124a91cef6e97a63952952f5fc974e081c52bb8115aad2a03e3",
+      "bytes": 2161,
+      "lines": 24,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 24,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.513355+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/stage3-full-evaluation-gpu.log",
+      "role": "private_log_projected",
+      "sha256": "41c40f7fa0e3d74f2edc6cf1b46069720d69aaed3d0883bc22472b9c3d9d890c",
+      "bytes": 9240,
+      "lines": 95,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 95,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.514551+00:00",
+      "source_log_may_grow": false
+    },
+    {
+      "path": "runtime/session/stage3-full-evaluation.log",
+      "role": "private_log_projected",
+      "sha256": "c20683e5edddd9dab35081d789c1b90460eaf879367ee9b43b1e61abde608a39",
+      "bytes": 1192798,
+      "lines": 18437,
+      "retained_records": 0,
+      "omitted_freeform_or_private_lines": 18437,
+      "max_retained_records": 4000,
+      "snapshot_at_utc": "2026-12-04T22:26:22.686138+00:00",
+      "source_log_may_grow": false
+    }
+  ],
+  "release_archive": {
+    "path": "release/stage3_attachment/casmi26-stage3-runtime.zip",
+    "role": "private_release_zip_hash_only",
+    "sha256": "fbee24f5f1f09f3a38ac111f0ca9620f91aca77ef58cdaf19f5595120ed58256",
+    "bytes": 19108786846
+  },
+  "actual_400_offline_verified": true,
+  "kaggle_submitted": false,
+  "oof_id_policy": "Per-archive keyed HMAC pseudonyms; private key remains on remote data disk",
+  "oof_annotations_included": [
+    "fold",
+    "novelty_class",
+    "natural_product_flag",
+    "rank",
+    "reciprocal_rank"
+  ],
+  "structural_truths_included": false,
+  "checkpoint_bytes_included": false,
+  "shutdown_performed": false
+}

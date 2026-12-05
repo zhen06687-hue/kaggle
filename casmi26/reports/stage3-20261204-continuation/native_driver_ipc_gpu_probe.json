@@ -1,0 +1,22 @@
+{
+  "status": "GUARD_SMOKE_PASSED",
+  "created_at_utc": "2026-12-04T18:24:27.555581+00:00",
+  "python_version": "3.13.5",
+  "helper_source_sha256": "fb76dcec183af607804a8944001eccb26bab596d3e9c14b1c87e8d9b1840d140",
+  "external_guard_verified": true,
+  "thread_synchronized_filter_load": true,
+  "ip_network_isolated": true,
+  "local_ipc_policy": "af_unix_stream_pairs_and_seqpacket_driver_endpoints",
+  "external_unix_connections_allowed": true,
+  "local_ipc_peer_trust_required": true,
+  "adversarial_unix_ipc_isolated": false,
+  "child_exit_code": 0,
+  "actual_test_inference_executed": false,
+  "actual_400_assertions_passed": false,
+  "scientific_import_smoke_after_guard": {
+    "numpy": true,
+    "torch": true
+  },
+  "cuda_allocation_and_matmul_verified": true,
+  "guard_smoke_process_wall_seconds": 2.029232367873192
+}

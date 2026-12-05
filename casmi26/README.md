@@ -1,6 +1,6 @@
 # CASMI26 molecule identification
 
-Stage 1 completed on full official data. Stage 2's real five-fold ablation and 400-molecule local offline replay are complete; the full literal-identity catalog/isolation audit also passed. Kaggle CPU/Internet-off execution passed in 44.54 minutes; competition submission 59318980 is awaiting scoring. See [STATUS.md](STATUS.md), [Stage 2 status](STAGE2_STATUS.md) and the [full ablation report](reports/stage2-20261204-full/ablation_report.md) for measured results and their limits.
+Stage 1 completed on full official data. Stage 2's real five-fold ablation and 400-molecule local offline replay are complete; the full literal-identity catalog/isolation audit also passed. Kaggle CPU/Internet-off execution passed in 44.54 minutes; competition submission 59318980 completed with public LB 0.167. Stage3 five-fold evaluation, independent full-catalogue indexes and the real AutoDL GPU400 replay are complete; current Kaggle validation/submission facts are recorded in STATUS.md. See [STATUS.md](STATUS.md), [Stage 2 status](STAGE2_STATUS.md) and the [full ablation report](reports/stage2-20261204-full/ablation_report.md) for measured results and their limits.
 
 ## Setup and execution
 
@@ -27,7 +27,7 @@ On AutoDL, use `/root/autodl-tmp/casmi26` as persistent storage. First download 
 
 Use an authenticated Kaggle CLI account that has joined this competition. Existing default credentials and an explicit `KAGGLE_CONFIG_DIR` are preserved. Store credentials outside Git; do not put tokens in command arguments or reports. On the current CPU Cloud computer, use `--storage-root /workspace/casmi26-artifacts`; this is a local working location, not an AutoDL persistent mount.
 
-An identified AutoDL GPU host automatically enables Git archival and shutdown in `finally`, including after errors. Full GPU-host execution first runs the 1,000-row smoke internally. Git network operations have bounded timeouts and disable interactive password prompts. Ordinary Cloud machines are never shut down by this code. The real AutoDL instance, platform stopped state and residual disk charges still require verification when that environment is actually used.
+Every future AutoDL shutdown requires separate, fresh user approval. The current Stage3 controller defaults to `--shutdown-policy require-approval`: it archives results after success, failure or interruption and records `shutdown_pending_approval` without powering off. The legacy standalone Stage1 command shown above retains its historical automatic-finalization behavior and must not be invoked under this task’s current policy; reuse the completed Stage1 artifacts through the current controller. Git operations use bounded timeouts and disable interactive prompts. A dispatched guest shutdown and connection loss do not independently prove provider power or billing state.
 
 ## Reproduce the synthetic integration check
 

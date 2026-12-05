@@ -1,0 +1,60 @@
+{
+  "application_report_sha256": "e38b6ee96778b573d30c3657a778557e19d9a2b4f2b72dc7163ffac8728a177e",
+  "guard_report_sha256": "0108174c8f70cb9f8edec01f0b87b351dfe44bae3596c0697f9632cc19e405d1",
+  "actual_test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+  "submission_sha256": "36f0d86509fae7995c9af688bf574aa2a9863d86b17ad00a9d700e3cced3521d",
+  "bundle_manifest_sha256": "960d923361e647722d3f795c664c5cd9213f99b7f933f9c7b4d0937d8308da16",
+  "test_molecules": 400,
+  "test_spectra": 1213,
+  "application_elapsed_seconds": 1541.5120877884328,
+  "whole_fresh_process_wall_seconds": 1561.0590070076287,
+  "submission_validation": {
+    "all_passed": true,
+    "molecules": 400,
+    "assertions_count": 10,
+    "candidates": 10000,
+    "candidate_count_min": 25,
+    "candidate_count_max": 25,
+    "assertions": {
+      "pinned_rdkit_version": true,
+      "exact_two_column_schema": true,
+      "nonempty_submission": true,
+      "nonempty_string_values": true,
+      "unique_molecule_ids": true,
+      "exact_query_id_coverage": true,
+      "one_to_twenty_five_nonempty_candidates": true,
+      "all_candidates_have_valid_identity": true,
+      "unique_canonical_candidates_per_molecule": true,
+      "csv_roundtrip_integrity": true
+    }
+  },
+  "independent_submission_validation": {
+    "all_passed": true,
+    "molecules": 400,
+    "assertions_count": 10,
+    "candidates": 10000,
+    "candidate_count_min": 25,
+    "candidate_count_max": 25,
+    "assertions": {
+      "pinned_rdkit_version": true,
+      "exact_two_column_schema": true,
+      "nonempty_submission": true,
+      "nonempty_string_values": true,
+      "unique_molecule_ids": true,
+      "exact_query_id_coverage": true,
+      "one_to_twenty_five_nonempty_candidates": true,
+      "all_candidates_have_valid_identity": true,
+      "unique_canonical_candidates_per_molecule": true,
+      "csv_roundtrip_integrity": true
+    }
+  },
+  "os_guard_verified": true,
+  "same_process_filter_reverified": true,
+  "application_network_isolation_verified": false,
+  "guard_status": "ACTUAL_400_OS_OFFLINE_INFERENCE_VERIFIED",
+  "fresh_python313_cuda": true,
+  "model_scope": "5fold_ensemble",
+  "inference_device": "cuda",
+  "system_cuda_torch_preserved": true,
+  "kaggle_submitted": false
+}

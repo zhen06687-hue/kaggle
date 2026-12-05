@@ -1,0 +1,15 @@
+{
+  "system": "Linux",
+  "machine": "x86_64",
+  "cpu_count": 208,
+  "python": "3.12.3",
+  "gpu_query_succeeded": true,
+  "gpu_query_exit_code": 0,
+  "devices": [
+    {
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "memory_mib": 97887,
+      "driver": "580.105.08"
+    }
+  ]
+}

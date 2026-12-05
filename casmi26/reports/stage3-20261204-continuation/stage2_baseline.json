@@ -1,0 +1,39 @@
+{
+  "source_artifact_sha256": "7512743e8a984fce8a2ced65eb33794f21c334011b720d10207cfd1981ea1a67",
+  "data": {
+    "status": "STAGE2_BASELINE_REPRODUCED",
+    "baseline_verified": true,
+    "expected_mrr_at_25": 0.20375135975135975,
+    "measured_mrr_at_25": 0.20375135975135975,
+    "absolute_difference": 0.0,
+    "elapsed_seconds": 3255.699467562139,
+    "metrics": {
+      "overall": {
+        "molecules": 1250,
+        "mrr_at_25": 0.20375135975135975
+      },
+      "by_class": {
+        "1": {
+          "molecules": 263,
+          "mrr_at_25": 0.9122425103413697
+        },
+        "2": {
+          "molecules": 495,
+          "mrr_at_25": 0.017980672526127072
+        },
+        "3": {
+          "molecules": 492,
+          "mrr_at_25": 0.011928834489810098
+        }
+      },
+      "natural_products": {
+        "molecules": 250,
+        "mrr_at_25": 0.915774358974359
+      }
+    },
+    "index_manifest_sha256": "e1d201f3952eafe29ed9f61e19d8eb90ad4dfb2149669e320373a01d61bef49c",
+    "historical_report_sha256": "907ad1431d6e2c9ccb122c2dcd5e9898ae505a5b5df51261329aa355da3e89dc",
+    "prediction_policy": "Unmodified frozen Stage2 allowed reference/candidate masks; independent analog products remain predictions and are never screened by the truth blacklist.",
+    "neural_checkpoint_used": false
+  }
+}

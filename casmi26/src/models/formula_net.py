@@ -124,7 +124,7 @@ def _formula_string(counts: Mapping[str, int]) -> str:
                    for e in order if counts[e])
 
 
-def enumerate_formulas(
+def _enumerate_formulas_python(
     neutral_mass: float, ppm: float = 15.0,
     max_counts: Mapping[str, int] | None = None,
     max_states: int = 2_000_000, max_candidates: int = 50_000,
@@ -135,6 +135,11 @@ def enumerate_formulas(
     With a mapping, omitted elements are disabled, making chemistry-specific
     bounds explicit. Large unrestricted searches can legitimately exceed the
     budget; callers must widen the budget or declare their chemistry limits.
+
+    ``max_states`` counts scalar recursion-node visits, including rejected
+    branches. Narrow N/C/H tails are vectorized, but charge the same C/H child
+    nodes and mass-valid hydrogen leaf visits before chemistry filtering. The
+    optimization therefore does not turn a bounded search into an unbounded one.
     """
     if not math.isfinite(neutral_mass) or neutral_mass <= 0:
         raise ValueError("neutral_mass must be finite and positive")
@@ -193,12 +198,84 @@ def enumerate_formulas(
             return False
         return bool((reachable[i] >> lower) & ((1 << (upper - lower + 1)) - 1))
 
-    def visit(i: int, total: float) -> None:
+    def charge(amount: int) -> None:
         nonlocal states
-        states += 1
+        states += amount
         if states > max_states:
             raise EnumerationBudgetExceeded("Formula state budget exceeded; search is incomplete")
+
+    def carbon_hydrogen_tail(total: float) -> None:
+        """Vectorize C choices and their unique possible H in a narrow interval.
+
+        The C node has already been visited. Every C choice would visit an H
+        node even if suffix DP later rejected it, so all those visits are charged.
+        Each mass-valid H would also visit a leaf, before any Senior/RDBE filter.
+        """
+        previous_c, previous_h = counts["C"], counts["H"]
+        try:
+            carbon_max = min(caps["C"], int((hi - total + tolerance) // ATOMIC_MASSES["C"]))
+            if carbon_max < 0:
+                return
+            carbons = np.arange(carbon_max + 1, dtype=np.int64)
+            charge(len(carbons))
+            heavy_mass = total + carbons * ATOMIC_MASSES["C"]
+            # The padded interval is strictly narrower than one hydrogen mass;
+            # consequently a valid integer H is unique and nearest its midpoint.
+            hydrogens = np.rint(((lo + hi) / 2 - heavy_mass) / ATOMIC_MASSES["H"]).astype(np.int64)
+            masses = heavy_mass + hydrogens * ATOMIC_MASSES["H"]
+            mass_valid = ((hydrogens >= 0) & (hydrogens <= caps["H"]) &
+                          (masses >= lo - tolerance) & (masses <= hi + tolerance))
+            charge(int(np.count_nonzero(mass_valid)))
+            fixed_rdbe = 1 + counts["C"] + (counts["N"] + counts["P"] - counts["H"] -
+                         sum(counts[e] for e in ("F", "Cl", "Br", "I"))) / 2
+            fixed_valence = sum(_BASE_VALENCES[e] * counts[e] for e in ELEMENTS)
+            chemistry_possible = (mass_valid &
+                                  (fixed_rdbe + carbons - hydrogens / 2 >= -.5) &
+                                  ((fixed_valence + 4 * carbons + hydrogens) % 2 == 0))
+            for index in np.flatnonzero(chemistry_possible):
+                counts["C"] = int(carbons[index])
+                counts["H"] = int(hydrogens[index])
+                if not senior_valid(counts):
+                    continue
+                values = tuple(counts[e] for e in ELEMENTS)
+                exact_mass = exact_formula_mass(values)
+                if not lo - tolerance <= exact_mass <= hi + tolerance:
+                    continue
+                if len(results) >= max_candidates:
+                    raise EnumerationBudgetExceeded("Formula candidate budget exceeded; search is incomplete")
+                results.append(FormulaCandidate(_formula_string(counts), values, exact_mass, rdbe(values)))
+        finally:
+            counts["C"], counts["H"] = previous_c, previous_h
+
+    def vectorized_tail(i: int, total: float) -> bool:
+        # Preserve full scalar/DP handling whenever multiple hydrogen integers
+        # might fit or either C/H variable is absent.
+        if hi - lo + 2 * tolerance >= ATOMIC_MASSES["H"]:
+            return False
+        tail = variables[i:]
+        if tail == ["C", "H"]:
+            carbon_hydrogen_tail(total)
+            return True
+        if tail != ["N", "C", "H"]:
+            return False
+        previous_n = counts["N"]
+        try:
+            nitrogen_max = min(caps["N"], int((hi - total + tolerance) // ATOMIC_MASSES["N"]))
+            for nitrogen in range(nitrogen_max + 1):
+                counts["N"] = nitrogen
+                nitrogen_mass = total + nitrogen * ATOMIC_MASSES["N"]
+                charge(1)  # The C node visited by this N choice, even if pruned.
+                if possible(i + 1, nitrogen_mass):
+                    carbon_hydrogen_tail(nitrogen_mass)
+        finally:
+            counts["N"] = previous_n
+        return True
+
+    def visit(i: int, total: float) -> None:
+        charge(1)
         if not possible(i, total):
+            return
+        if vectorized_tail(i, total):
             return
         if i == len(variables):
             if lo - tolerance <= total <= hi + tolerance and senior_valid(counts):
@@ -222,6 +299,25 @@ def enumerate_formulas(
 
     visit(0, 0.)
     return sorted(results, key=lambda c: (abs(c.ppm_error(neutral_mass)), c.formula))
+
+
+def enumerate_formulas(
+    neutral_mass: float, ppm: float = 15.0,
+    max_counts: Mapping[str, int] | None = None,
+    max_states: int = 2_000_000, max_candidates: int = 50_000,
+) -> list[FormulaCandidate]:
+    """Use the parity-checked compiled engine when its optional dependency exists.
+
+    ImportError alone selects the preserved reference implementation. Search
+    budgets, validation errors and runtime/compiler failures are not suppressed.
+    Explicit reference injection prevents numerical-boundary fallback recursion.
+    """
+    try:
+        from .formula_enum_accel import enumerate_formulas_compiled
+    except ImportError:
+        return _enumerate_formulas_python(neutral_mass, ppm, max_counts, max_states, max_candidates)
+    return enumerate_formulas_compiled(neutral_mass, ppm, max_counts, max_states, max_candidates,
+                                      reference_enumerator=_enumerate_formulas_python)
 
 
 def formula_feature_vector(

@@ -1,0 +1,16 @@
+{
+  "status": "ZIP_RETURN_VERIFIED_WAITING_FOR_OFFLINE400",
+  "archive_bytes": 19108786846,
+  "archive_sha256": "fbee24f5f1f09f3a38ac111f0ca9620f91aca77ef58cdaf19f5595120ed58256",
+  "cloud_copy_bytes": 19108786846,
+  "cloud_copy_sha256": "fbee24f5f1f09f3a38ac111f0ca9620f91aca77ef58cdaf19f5595120ed58256",
+  "zip_entries": 105,
+  "bundle_manifest_sha256": "960d923361e647722d3f795c664c5cd9213f99b7f933f9c7b4d0937d8308da16",
+  "archive_extracted": false,
+  "zip_uncompressed_bytes": 19108771028,
+  "cloud_whole_file_verified": true,
+  "actual_400_completed": false,
+  "shutdown_policy": "require-approval",
+  "shutdown_approval_granted": false,
+  "updated_at_utc": "2026-12-04T22:13:54.074142+00:00"
+}

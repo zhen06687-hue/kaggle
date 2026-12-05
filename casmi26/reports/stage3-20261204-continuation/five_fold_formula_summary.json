@@ -1,0 +1,35 @@
+{
+  "captured_at_utc": "2026-12-04T09:38:22.942952+00:00",
+  "full_five_fold_formula_recall_completed": true,
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "metrics": {
+    "molecules": 1250,
+    "top_1": 0.6888,
+    "top_5": 0.8704,
+    "top_10": 0.9064,
+    "candidate_coverage": 0.94,
+    "truth_outside_declared_bounds_molecules": 67,
+    "unsupported_truth_formula_molecules": 0,
+    "candidate_generation_failure_molecules": 8,
+    "incomplete_candidate_search_molecules": 8
+  },
+  "remote_formula_aggregate_sha256": "efd1ccb88ae2175b948302befff3963dca9c5a9ea33a78031757144b3b460707",
+  "verified_fold_projection_sha256": "7307272244bd75cd495a848029b746e0001ec275d442eeaf984807e6d2c00f47",
+  "checkpoint_sha256_by_fold": {
+    "0": "77d9b47f9df8896ce9c59bb94b1d3b66fc2729006fa6ec3082e8516af90e3e61",
+    "1": "66c311877b94b229862c84650f02632573290dbabde0bc21d810017608fa9db2",
+    "2": "9d8e0942f180be76dc39aae453d2c39c074462d2e8c8ac76067bb4819b0e65d2",
+    "3": "3e175079c53fe5e1de60fda3a679b1e8b395a6432f1fe02fc8f494ff3e8dff4d",
+    "4": "a92729fefccdcf01054ff98a15123ca702219576dbac1085b38905ad63bea903"
+  },
+  "truth_candidate_injection": false,
+  "enumeration_failures_counted_as_misses": true,
+  "strict_nested_fusion_completed": false,
+  "kaggle_submitted": false
+}

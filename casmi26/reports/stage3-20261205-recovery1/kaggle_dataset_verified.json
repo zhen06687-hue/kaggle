@@ -1,0 +1,14 @@
+{
+  "dataset_ref": "zgs6666/casmi26-stage3-private-gpu-assets",
+  "dataset_version": 1,
+  "status": "DATASET_READY_VERIFIED",
+  "is_private": true,
+  "layout": "server_expanded",
+  "file_count": 106,
+  "server_file_sizes_verified": true,
+  "server_file_hashes_verified": false,
+  "archive_sha256": "fbee24f5f1f09f3a38ac111f0ca9620f91aca77ef58cdaf19f5595120ed58256",
+  "archive_bytes": 19108786846,
+  "wrapper_sha256": "e68a6071b196c8e6f6bed13086b026c1d6e0dae93f253528df89c3a062d29646",
+  "bundle_manifest_sha256": "960d923361e647722d3f795c664c5cd9213f99b7f933f9c7b4d0937d8308da16"
+}

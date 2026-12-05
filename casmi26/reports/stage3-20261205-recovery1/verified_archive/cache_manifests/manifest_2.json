@@ -1,0 +1,19 @@
+{
+  "source_bindings": {
+    "helper_source_sha256": "f88a6fe057d4e2c262b5d275e01718057dcf3ae75feed90a8592a11d2b69d2bc",
+    "cache_implementation_sha256": "654b96d8213260d575e67520315409f8ce26ef7a1c91c2bf8019344edd97176e",
+    "learned_features": false,
+    "fold_roles_used": false
+  },
+  "metadata_sha256": "d8f6fc105a7159f4bd956e9852d2ad4d6d8cd495dfa13543e5d785d37fd46c40",
+  "unique_inputs": 277566,
+  "workers": 4,
+  "counts": {
+    "processed": 277566
+  },
+  "require_single_component": false,
+  "allow_unknown_elements": true,
+  "learned_features": false,
+  "fold_roles_used": false,
+  "file_commitments": []
+}

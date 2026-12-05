@@ -1,0 +1,11 @@
+{
+  "bytes": 4848729,
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "downloaded_at_utc": "2026-12-05T00:17:16.252095+00:00",
+  "file": "test.parquet",
+  "official_authenticated_download": true,
+  "sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+  "test_spectra": 1213,
+  "test_molecules": 400,
+  "field_counts_verified_from_downloaded_parquet": true
+}

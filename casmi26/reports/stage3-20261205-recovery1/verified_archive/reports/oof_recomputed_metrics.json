@@ -1,0 +1,58 @@
+{
+  "original_stage2_only": {
+    "queries": 1250,
+    "mrr_at_25": 0.20375135975135975
+  },
+  "original_cosine_only": {
+    "queries": 1250,
+    "mrr_at_25": 0.14226424347367086
+  },
+  "original_fingerprint_only": {
+    "queries": 1250,
+    "mrr_at_25": 0.041262371475161895
+  },
+  "original_stage3_retrieval": {
+    "queries": 1250,
+    "mrr_at_25": 0.1412221628896223
+  },
+  "original_fixed_prior": {
+    "queries": 1250,
+    "mrr_at_25": 0.248295158955461
+  },
+  "original_formula_only": {
+    "queries": 1250,
+    "mrr_at_25": 0.11685133876601854
+  },
+  "original_level2_crossfit": {
+    "queries": 1250,
+    "mrr_at_25": 0.2784579383831197
+  },
+  "expanded_stage2_only": {
+    "queries": 1250,
+    "mrr_at_25": 0.20375135975135975
+  },
+  "expanded_cosine_only": {
+    "queries": 1250,
+    "mrr_at_25": 0.06666544245593027
+  },
+  "expanded_fingerprint_only": {
+    "queries": 1250,
+    "mrr_at_25": 0.013679161501754852
+  },
+  "expanded_stage3_retrieval": {
+    "queries": 1250,
+    "mrr_at_25": 0.11166206469870597
+  },
+  "expanded_fixed_prior": {
+    "queries": 1250,
+    "mrr_at_25": 0.23520478699186279
+  },
+  "expanded_formula_only": {
+    "queries": 1250,
+    "mrr_at_25": 0.026599139145713917
+  },
+  "expanded_level2_crossfit": {
+    "queries": 1250,
+    "mrr_at_25": 0.2643428345718982
+  }
+}

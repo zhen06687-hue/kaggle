@@ -210,10 +210,10 @@ def observed_formula_features_batch(
     single-parent mass bound also passes. Count-vector comparisons are chunked;
     the temporary dominance matrix is bounded by 128 parents x 256 fragments.
 
-    If broader union caps exhaust the enumeration budget, retry the existing
-    per-parent helper. Thus an expensive union never incorrectly turns a feasible
-    narrow search into failed or missing evidence. Any individual budget failure
-    still propagates. No partial feature matrix is returned on failure.
+    If broader union caps exhaust the enumeration budget, partition parents and
+    retry narrower unions for that peak only. A single-parent budget failure
+    still propagates. Successful searches for other peaks are retained; no
+    partial feature matrix is returned when a required narrow search fails.
 
     ``neutral_masses`` supplies one observed mass hypothesis per parent. The
     returned diagnostics summarize the batch rather than storing a large JSON
@@ -247,7 +247,8 @@ def observed_formula_features_batch(
         "missing_or_invalid_adduct_spectra": 0, "missing_precursor_spectra": 0,
         "selected_peaks": 0, "unique_neutral_fragment_masses": 0,
         "union_fragment_searches": 0, "union_budget_failures": 0,
-        "per_candidate_fallbacks": 0, "explained_peak_parent_pairs": 0,
+        "per_candidate_fallbacks": 0, "per_candidate_peak_searches": 0,
+        "partitioned_union_searches": 0, "explained_peak_parent_pairs": 0,
         "selected_peak_parent_pairs": 0, "explanation_feature_sum": 0.,
         "explain_top_peaks": explain_top_peaks, "fragment_ppm": float(fragment_ppm),
         "max_fragment_states_per_peak": max_fragment_states,
@@ -259,7 +260,6 @@ def observed_formula_features_batch(
         return np.empty((0, FORMULA_FEATURE_DIM), dtype=np.float32), summary
     parent_caps = np.asarray(caps_rows, dtype=np.int64)
     parent_masses_array = np.asarray(parent_masses, dtype=np.float64)
-    union_caps = dict(zip(ELEMENTS, parent_caps.max(axis=0).tolist()))
     precursor_observations: list[tuple[float, str]] = []
     # Dictionary values count repeated selected masses across spectra. Store
     # masses and counts only; do not retain every fragment formula for every peak.
@@ -299,51 +299,54 @@ def observed_formula_features_batch(
     summary["unique_neutral_fragment_masses"] = len(fragment_multiplicity)
     summary["selected_peak_parent_pairs"] = summary["selected_peaks"] * len(candidates)
     explained_counts = np.zeros(len(candidates), dtype=np.int64)
-    try:
-        for fragment_mass, multiplicity in fragment_multiplicity.items():
-            eligible = (fragment_mass * (1 - fragment_ppm * 1e-6)
-                        <= parent_masses_array + 1e-9)
-            if not eligible.any():
-                continue
-            summary["union_fragment_searches"] += 1
+    # Similar atom-count profiles form narrower unions. Ordering uses only the
+    # proposed formulas, with no learned statistics or validation labels.
+    parent_order = sorted(range(len(candidates)), key=lambda i: tuple(parent_caps[i, ::-1]))
+    fallback_parents = set()
+
+    def match_group(indices, fragment_mass, matched, *, partitioned=False):
+        caps = dict(zip(ELEMENTS, parent_caps[indices].max(axis=0).tolist()))
+        summary["union_fragment_searches"] += 1
+        if partitioned:
+            summary["partitioned_union_searches"] += 1
+        if partitioned and len(indices) == 1:
+            fallback_parents.add(indices[0])
+            summary["per_candidate_peak_searches"] += 1
+        try:
             fragments = enumerate_formulas(fragment_mass, ppm=fragment_ppm,
-                                           max_counts=union_caps,
-                                           max_states=max_fragment_states)
-            if not fragments:
-                continue
-            fragment_counts = np.asarray([fragment.counts for fragment in fragments], dtype=np.int64)
-            matched = np.zeros(len(candidates), dtype=bool)
-            for start in range(0, len(candidates), summary["matching_parent_chunk"]):
-                stop = min(start + summary["matching_parent_chunk"], len(candidates))
-                possible_parents = eligible[start:stop]
-                if not possible_parents.any():
-                    continue
-                parent_chunk = parent_caps[start:stop]
-                found = np.zeros(stop - start, dtype=bool)
-                for frag_start in range(0, len(fragments), summary["matching_fragment_chunk"]):
-                    chunk = fragment_counts[frag_start:frag_start + summary["matching_fragment_chunk"]]
-                    found |= (chunk[None, :, :] <= parent_chunk[:, None, :]).all(axis=2).any(axis=1)
-                    if np.all(found | ~possible_parents):
-                        break
-                matched[start:stop] = found & possible_parents
-            explained_counts += matched.astype(np.int64) * multiplicity
-    except EnumerationBudgetExceeded:
-        # A union can be much broader than any physically proposed parent. Retry
-        # each original search rather than treating a union budget as evidence.
-        summary["mode"] = "per_candidate_fallback"
-        summary["union_budget_failures"] += 1
-        summary["per_candidate_fallbacks"] = len(candidates)
-        output = np.empty((len(candidates), FORMULA_FEATURE_DIM), dtype=np.float32)
-        explained_total = 0
-        for index, candidate in enumerate(candidates):
-            output[index], details = observed_formula_feature_details(
-                candidate, float(masses[index]), observed_spectra,
-                explain_top_peaks=explain_top_peaks, fragment_ppm=fragment_ppm,
-                max_fragment_states=max_fragment_states)
-            explained_total += details["explained_peaks"]
-        summary["explained_peak_parent_pairs"] = explained_total
-        summary["explanation_feature_sum"] = float(output[:, 14].astype(np.float64).sum())
-        return output, summary
+                                           max_counts=caps, max_states=max_fragment_states)
+        except EnumerationBudgetExceeded:
+            summary["union_budget_failures"] += 1
+            if len(indices) == 1:
+                raise
+            summary["mode"] = "partitioned_union_subformula_search"
+            midpoint = len(indices) // 2
+            match_group(indices[:midpoint], fragment_mass, matched, partitioned=True)
+            match_group(indices[midpoint:], fragment_mass, matched, partitioned=True)
+            return
+        if not fragments:
+            return
+        fragment_counts = np.asarray([fragment.counts for fragment in fragments], dtype=np.int64)
+        for start in range(0, len(indices), summary["matching_parent_chunk"]):
+            selected_indices = indices[start:start + summary["matching_parent_chunk"]]
+            parent_chunk = parent_caps[selected_indices]
+            found = np.zeros(len(selected_indices), dtype=bool)
+            for frag_start in range(0, len(fragments), summary["matching_fragment_chunk"]):
+                chunk = fragment_counts[frag_start:frag_start + summary["matching_fragment_chunk"]]
+                found |= (chunk[None, :, :] <= parent_chunk[:, None, :]).all(axis=2).any(axis=1)
+                if found.all():
+                    break
+            matched[selected_indices] = found
+
+    for fragment_mass, multiplicity in fragment_multiplicity.items():
+        eligible = (fragment_mass * (1 - fragment_ppm * 1e-6) <= parent_masses_array + 1e-9)
+        indices = [index for index in parent_order if eligible[index]]
+        if not indices:
+            continue
+        matched = np.zeros(len(candidates), dtype=bool)
+        match_group(indices, fragment_mass, matched)
+        explained_counts += matched.astype(np.int64) * multiplicity
+    summary["per_candidate_fallbacks"] = len(fallback_parents)
     output = np.empty((len(candidates), FORMULA_FEATURE_DIM), dtype=np.float32)
     denominator = summary["selected_peaks"]
     for index, candidate in enumerate(candidates):

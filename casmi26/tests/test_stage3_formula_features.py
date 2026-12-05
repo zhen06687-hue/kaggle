@@ -195,8 +195,8 @@ def test_batch_union_budget_falls_back_to_exact_original_parent_searches(monkeyp
     monkeypatch.setattr(module, 'enumerate_formulas', broad_union_budget)
     actual, summary = module.observed_formula_features_batch(parents, masses, spectra)
     np.testing.assert_array_equal(actual, expected)
-    assert summary['mode'] == 'per_candidate_fallback'
-    assert summary['union_budget_failures'] == 1
+    assert summary['mode'] == 'partitioned_union_subformula_search'
+    assert summary['union_budget_failures'] == 2
     assert summary['per_candidate_fallbacks'] == 2
     assert len(calls) > 1
     assert summary['explained_peak_parent_pairs'] == 1
@@ -221,3 +221,31 @@ def test_batch_empty_shape_and_explicit_mass_hypothesis_shape():
     assert summary['candidates'] == 0
     with pytest.raises(ValueError, match='one finite positive mass'):
         observed_formula_features_batch([_candidate()], [], [])
+
+
+def test_union_budget_partition_reuses_completed_other_peaks(monkeypatch):
+    import src.models.formula_features as module
+    parents = [_candidate(), _candidate('C8H16O4')]
+    masses = [parent.exact_mass for parent in parents]
+    spectrum = _spectrum()
+    # The easy peak is searched before the expensive union. Its completed search
+    # must not be repeated separately for each parent when the other peak splits.
+    spectrum['ms2_mzs'].reverse()
+    spectrum['ms2_normalized_intensities'].reverse()
+    expected = np.stack([module.observed_formula_features(parent, mass, [spectrum])
+                         for parent, mass in zip(parents, masses)])
+    original = module.enumerate_formulas
+    calls = []
+    def one_broad_peak_budget(neutral_mass, *args, **kwargs):
+        calls.append(neutral_mass)
+        caps = kwargs['max_counts']
+        if neutral_mass > 160 and caps['C'] == 8 and caps['O'] == 6:
+            raise EnumerationBudgetExceeded('broad peak union incomplete')
+        return original(neutral_mass, *args, **kwargs)
+    monkeypatch.setattr(module, 'enumerate_formulas', one_broad_peak_budget)
+    actual, diagnostics = module.observed_formula_features_batch(parents, masses, [spectrum])
+    np.testing.assert_array_equal(actual, expected)
+    assert sum(mass < 100 for mass in calls) == 1
+    assert diagnostics['union_budget_failures'] == 1
+    assert diagnostics['per_candidate_fallbacks'] == 2
+    assert diagnostics['per_candidate_peak_searches'] == 2

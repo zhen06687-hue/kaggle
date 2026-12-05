@@ -14,6 +14,7 @@ import json
 import math
 from pathlib import Path
 import random
+from types import MappingProxyType
 from typing import Callable, Mapping, Sequence
 
 import numpy as np
@@ -25,7 +26,9 @@ from rdkit import Chem
 from rdkit.Chem import rdMolDescriptors
 
 from src.chemistry.mass_triangulation import triangulate_mass
-from src.chemistry.official_identity import canonicalize_smiles_to_ik14
+from src.chemistry.official_identity import assert_rdkit_version, canonicalize_smiles_to_ik14
+from src.data.stage3_identity_cache import load_identity_cache
+from src.data.stage3_portable_identity_cache import PortableIdentityCache
 from src.data.spectra import clean_spectrum
 from src.pipeline.stage2 import OBSERVED_COLUMNS, observed_spectra
 from src.pipeline.stage3 import FORBIDDEN_QUERY_FIELDS, evaluate_rankings, metadata_features
@@ -90,8 +93,64 @@ class Candidate:
     origin: str = "original_database"
 
 
-def candidate_from_smiles(smiles, *, mass=None, np_likeness=0., source_flags=0, origin="original_database"):
-    key = canonicalize_smiles_to_ik14(smiles)
+class VerifiedEvaluationIdentityCache:
+    """Read-only, exact-input official identities verified against source metadata.
+
+    Only official keys are reused. Canonicalization can change formula/mass for
+    isotope-bearing tautomers, so candidate attributes still come from the
+    original serialized molecule. Unknown strings retain literal metric logic.
+    """
+    def __init__(self, identity_cache_dir, metadata_path):
+        directory = Path(identity_cache_dir)
+        manifest_path = directory / "manifest.json"
+        manifest_sha = sha256_file(manifest_path)
+        cache = load_identity_cache(directory, metadata_path)
+        if sha256_file(manifest_path) != manifest_sha:
+            raise ValueError("Mechanical identity cache manifest changed while loading")
+        self._keys = MappingProxyType({smiles: row["official_key"]
+                                      for smiles, row in cache.items() if row["status"] == "ok"})
+        self._manifest = MappingProxyType(dict(cache.manifest))
+        self._manifest_sha256 = manifest_sha
+        self._hits = self._misses = 0
+
+    def official_key(self, smiles):
+        # As at the literal boundary, the version check also applies to hits.
+        assert_rdkit_version()
+        if isinstance(smiles, str) and smiles in self._keys:
+            self._hits += 1
+            return self._keys[smiles]
+        self._misses += 1
+        return canonicalize_smiles_to_ik14(smiles)
+
+    def report(self):
+        return {"identity_cache_manifest_sha256": self._manifest_sha256,
+                "metadata_sha256": self._manifest["metadata_sha256"],
+                "identities_sha256": self._manifest["identities_sha256"],
+                "identity_method": self._manifest["identity_method"],
+                "rdkit_version": self._manifest["rdkit_version"],
+                "official_identity_source_sha256": self._manifest["official_identity_source_sha256"],
+                "cache_implementation_sha256": self._manifest["cache_implementation_sha256"],
+                "rows": self._manifest["rows"], "usable_keys": len(self._keys),
+                "hits": self._hits, "misses": self._misses,
+                "reused_attributes": ["official_key"], "exact_serialized_input_lookup": True,
+                "original_formula_and_mass_preserved": True,
+                "learned_features_cached": False, "fold_roles_used": False}
+
+
+def _verified_identity_cache(identity_cache):
+    if identity_cache is not None and not isinstance(identity_cache, (VerifiedEvaluationIdentityCache, PortableIdentityCache)):
+        raise TypeError("Expected a verified evaluation identity cache loaded from directory and metadata")
+    return identity_cache
+
+
+def _official_key(smiles, identity_cache=None):
+    cache = _verified_identity_cache(identity_cache)
+    return canonicalize_smiles_to_ik14(smiles) if cache is None else cache.official_key(smiles)
+
+
+def candidate_from_smiles(smiles, *, mass=None, np_likeness=0., source_flags=0, origin="original_database",
+                          identity_cache=None):
+    key = _official_key(smiles, identity_cache)
     molecule = Chem.MolFromSmiles(smiles) if key else None
     if molecule is None:
         raise ValueError("Invalid serialized candidate structure")
@@ -112,13 +171,15 @@ class OriginalCandidateCatalogue:
     cannot encode an original candidate must fail explicitly; no silent coverage
     loss can then be mistaken for a model-vs-library comparison.
     """
-    def __init__(self, path):
+    def __init__(self, path, *, identity_cache=None):
+        identity_cache = _verified_identity_cache(identity_cache)
         self.path = Path(path)
         rows = pl.read_parquet(path).to_dicts()
         candidates, seen = [], set()
         for row in rows:
             smiles = row.get("normalized_smiles") or row.get("canonical_smiles")
-            candidate = candidate_from_smiles(smiles, mass=row.get("exact_neutral_mass"))
+            candidate = candidate_from_smiles(smiles, mass=row.get("exact_neutral_mass"),
+                                              identity_cache=identity_cache)
             if candidate.key not in seen:
                 candidates.append(candidate)
                 seen.add(candidate.key)
@@ -138,7 +199,8 @@ class OriginalCandidateCatalogue:
 class FoldCandidatePolicy:
     """Class-3 database mask in both legacy and exact serialized namespaces."""
     def __init__(self, fold_directory, *, metadata_path=None, extra_forbidden_keys=(),
-                 original_key_intersection=None):
+                 original_key_intersection=None, identity_cache=None):
+        self.identity_cache = _verified_identity_cache(identity_cache)
         self.fold = Path(fold_directory)
         path = self.fold / "forbidden_candidate_keys.parquet"
         forbidden = set(pl.read_parquet(path)["tautomer_inchikey14"].to_list())
@@ -150,7 +212,7 @@ class FoldCandidatePolicy:
         if metadata_path is not None:
             aliases = pl.read_parquet(metadata_path, columns=["tautomer_inchikey14", "normalized_smiles"])
             smiles.extend(aliases.filter(pl.col("tautomer_inchikey14").is_in(list(forbidden)))["normalized_smiles"].unique().to_list())
-        official = {canonicalize_smiles_to_ik14(s) for s in smiles}
+        official = {_official_key(s, self.identity_cache) for s in smiles}
         if None in official or "" in official:
             raise ValueError("Invalid official Class-3 identity")
         self.forbidden = forbidden | official | set(extra_forbidden_keys)
@@ -162,7 +224,7 @@ class FoldCandidatePolicy:
 
     def permits(self, candidate, *, original=False):
         # Decode the final string even when a supplied/stored key claims otherwise.
-        exact = canonicalize_smiles_to_ik14(candidate.smiles)
+        exact = _official_key(candidate.smiles, self.identity_cache)
         if not exact or exact != candidate.key:
             raise ValueError("Candidate key does not match final serialized official identity")
         if exact in self.forbidden:
@@ -172,7 +234,9 @@ class FoldCandidatePolicy:
         return True
 
 
-def database_candidates(observed, originals, policy, *, expanded_database=None, ppm=15., max_hypotheses=3):
+def database_candidates(observed, originals, policy, *, expanded_database=None, ppm=15., max_hypotheses=3,
+                        identity_cache=None):
+    identity_cache = _verified_identity_cache(identity_cache)
     spectra = observed_spectra(observed)
     masses = triangulate_mass(spectra, ppm_tolerance=ppm)["mass_hypotheses"][:max_hypotheses]
     found = {}
@@ -186,7 +250,8 @@ def database_candidates(observed, originals, policy, *, expanded_database=None, 
                 index = int(index)
                 candidate = candidate_from_smiles(expanded_database.smiles(index),
                     mass=expanded_database.masses[index], np_likeness=expanded_database.np_likeness[index],
-                    source_flags=expanded_database.source_flags[index], origin="expanded_database")
+                    source_flags=expanded_database.source_flags[index], origin="expanded_database",
+                    identity_cache=identity_cache)
                 # Check stored identifiers as an additional corruption boundary.
                 stored = expanded_database.keys[index]
                 stored = stored.decode("ascii") if isinstance(stored, bytes) else str(stored)
@@ -272,6 +337,8 @@ def validate_checkpoint_provenance(checkpoint, audit_path, *, cv_root, excluded_
     import torch
     checkpoint_data = torch.load(checkpoint, map_location="cpu", weights_only=True)
     bound = checkpoint_data.get("training_provenance", {})
+    if bound.get("purpose") == "production_all_clean" or bound.get("training_scope") == "all_clean_release":
+        raise ValueError("Production all-clean checkpoints are prohibited in OOF evaluation")
     if (bound.get("training_audit_sha256") != sha256_file(audit_path)
             or bound.get("train_indices_sha256") != sha256_file(train_indices_path)
             or bound.get("metadata_sha256") != metadata_sha
@@ -295,6 +362,46 @@ def validate_checkpoint_provenance(checkpoint, audit_path, *, cv_root, excluded_
             "observed_cache_manifest_sha256": cache_sha, "training_rows": len(actual)}
 
 
+def validate_release_checkpoint_provenance(checkpoint, audit_path, *, metadata_path, raw_train_path,
+        train_indices_path, cv_selection_report_path, observed_cache_manifest_path=None):
+    """Verify all-clean production supervision separately from OOF validation."""
+    import torch
+    from src.pipeline.stage3 import validate_cv_selection_report
+    paths = [checkpoint, audit_path, metadata_path, raw_train_path, train_indices_path]
+    checkpoint, audit_path, metadata_path, raw_train_path, train_indices_path = map(Path, paths)
+    metadata_sha, raw_sha = sha256_file(metadata_path), sha256_file(raw_train_path)
+    selected = validate_cv_selection_report(cv_selection_report_path, metadata_sha256=metadata_sha, raw_train_sha256=raw_sha)
+    metadata = pl.read_parquet(metadata_path, columns=["row_id", "is_clean"])
+    expected = set(metadata.filter(pl.col("is_clean").fill_null(False))["row_id"].to_list())
+    actual = _indices(train_indices_path)
+    if not actual or actual != expected:
+        raise ValueError("Release training rows must equal every actual clean training row")
+    audit = json.loads(audit_path.read_text())
+    data = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    binding = data.get("training_provenance", {})
+    required = {"purpose": "production_all_clean", "training_scope": "all_clean_release",
+                "excluded_training_folds": [], "training_audit_sha256": sha256_file(audit_path),
+                "train_indices_sha256": sha256_file(train_indices_path), "metadata_sha256": metadata_sha,
+                "raw_train_sha256": raw_sha, "cv_selection_report_sha256": selected["cv_selection_report_sha256"]}
+    if any(binding.get(key) != value for key, value in required.items()):
+        raise ValueError("Release checkpoint production/data/CV binding mismatch")
+    if (audit.get("purpose") != "production_all_clean" or audit.get("training_scope") != "all_clean_release"
+            or audit.get("excluded_training_folds") != [] or audit.get("train_spectra") != len(actual)
+            or audit.get("metadata_sha256") != metadata_sha
+            or audit.get("train_indices_sha256") != required["train_indices_sha256"]
+            or audit.get("cv_selection_report_sha256") != selected["cv_selection_report_sha256"]):
+        raise ValueError("Release checkpoint requires a matching actual all-clean training audit")
+    cache_sha = binding.get("observed_cache_manifest_sha256")
+    if not isinstance(cache_sha, str) or len(cache_sha) != 64 or any(c not in "0123456789abcdef" for c in cache_sha):
+        raise ValueError("Release checkpoint lacks a valid observed cache binding")
+    if observed_cache_manifest_path is not None:
+        cache_path = Path(observed_cache_manifest_path)
+        if sha256_file(cache_path) != cache_sha or json.loads(cache_path.read_text()).get("raw_sha256") != raw_sha:
+            raise ValueError("Release observed cache binding mismatch")
+    return {**required, "checkpoint_sha256": sha256_file(checkpoint), "observed_cache_manifest_sha256": cache_sha,
+            "training_rows": len(actual)}
+
+
 class RetrieverPredictor:
     def __init__(self, spectrum, molecular, *, device="cpu", provenance=None, batch_size=128):
         self.spectrum, self.molecular = spectrum.eval(), molecular.eval()
@@ -303,18 +410,26 @@ class RetrieverPredictor:
             raise ValueError("Candidate encoding batch size must be positive")
 
     @classmethod
-    def from_checkpoint(cls, path, *, provenance, device="cpu", batch_size=128):
+    def from_checkpoint(cls, path, *, provenance, device="cpu", batch_size=128, allow_production=False):
         import torch
         from src.models.jestr_mist_retriever import (HierarchicalSpectrumEncoder, MolecularGraphEncoder,
                                                      GRAPH_FEATURE_SCHEMA_VERSION)
         checkpoint = torch.load(path, map_location="cpu", weights_only=True)
         config = checkpoint["config"]
+        bound = checkpoint.get("training_provenance", {})
+        if bound.get("purpose") == "production_all_clean":
+            if not allow_production or provenance.get("training_scope") != "all_clean_release":
+                raise ValueError("Production all-clean checkpoint requires explicit verified release loading")
+        elif allow_production:
+            raise ValueError("A fold checkpoint cannot replace an all-clean release model")
         if config.get("smoke_seconds") is not None or set(checkpoint.get("completed_phases", [])) != {"pretrain", "domain_finetune"}:
             raise ValueError("A smoke or incomplete checkpoint cannot be reported as a trained fold")
         if checkpoint.get("graph_feature_schema") != GRAPH_FEATURE_SCHEMA_VERSION:
             raise ValueError("Checkpoint molecular graph feature schema differs from this runtime")
         if provenance.get("checkpoint_sha256") != sha256_file(path):
             raise ValueError("Checkpoint bytes differ from verified training provenance")
+        if any(provenance.get(key) != value for key, value in bound.items()):
+            raise ValueError("Checkpoint training binding differs from verified inference proof")
         spectrum = HierarchicalSpectrumEncoder(d_model=config.get("d_model", 512),
                                                num_layers=config.get("spectrum_layers", 6))
         molecular = MolecularGraphEncoder()
@@ -349,11 +464,12 @@ class RetrieverPredictor:
 
 
 def collect_query_features(observed, originals, policy, retriever, *, expanded_database=None,
-                           stage2_predictor=None, formula_predictor=None, ppm=15.):
+                           stage2_predictor=None, formula_predictor=None, ppm=15., identity_cache=None):
     """Generate label-free candidate features under one fold-trained model."""
     spectra = observed_spectra(observed)
     candidates, mass_hypotheses = database_candidates(spectra, originals, policy,
-                                                      expanded_database=expanded_database, ppm=ppm)
+                                                      expanded_database=expanded_database, ppm=ppm,
+                                                      identity_cache=identity_cache)
     by_key = {candidate.key: candidate for candidate in candidates}
     database_keys = set(by_key)
     stage2_scores, stage2_ranks, generated_keys = {}, {}, set()
@@ -363,7 +479,7 @@ def collect_query_features(observed, originals, policy, retriever, *, expanded_d
             origin = row.get("candidate_origin", "stage2_database")
             generated = origin == "generated_from_allowed_reference_parent"
             independent_prediction = generated or origin == "constant_last_resort_fallback"
-            candidate = candidate_from_smiles(smiles, origin=origin)
+            candidate = candidate_from_smiles(smiles, origin=origin, identity_cache=identity_cache)
             if not independent_prediction:
                 if candidate.key not in originals.keys or (policy is not None and not policy.permits(candidate, original=True)):
                     continue

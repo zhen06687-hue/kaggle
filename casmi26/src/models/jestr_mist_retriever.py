@@ -17,6 +17,7 @@ from torch import Tensor, nn
 import torch.nn.functional as F
 
 GRAPH_FEATURE_SCHEMA_VERSION = 'casmi26-graph-32-v2-atomic-number'
+_molecular_graph_disk_cache = None
 
 
 class ContinuousFourierEmbedding(nn.Module):
@@ -221,15 +222,20 @@ def _immutable_molecular_features(text, require_single_component, allow_unknown_
             np.asarray(edge_features, dtype='<f4').reshape(-1, 8).tobytes(), packed)
 
 
-def configure_molecular_graph_cache(maxsize=32768):
+def configure_molecular_graph_cache(maxsize=32768, *, preserve_existing=False):
     """Bound CPU structural bytes; larger remote caches never change features.
 
     The default is suitable for offline inference; a large training machine can
-    explicitly increase this. Reconfiguration discards all previous cache data.
+    explicitly increase this. By default reconfiguration discards prior data;
+    preserve_existing=True retains it only when the capacity is unchanged.
     """
     global _immutable_molecular_features
     if type(maxsize) is not int or not 0 <= maxsize <= 1_000_000:
         raise ValueError('Graph cache size must be an integer in0..1000000')
+    if type(preserve_existing) is not bool:
+        raise ValueError('preserve_existing must be a boolean')
+    if preserve_existing and _immutable_molecular_features.cache_info().maxsize == maxsize:
+        return
     original = _immutable_molecular_features.__wrapped__
     _immutable_molecular_features.cache_clear()
     _immutable_molecular_features = lru_cache(maxsize=maxsize)(original)
@@ -241,6 +247,37 @@ def molecular_graph_cache_info():
 
 def clear_molecular_graph_cache():
     _immutable_molecular_features.cache_clear()
+
+
+def configure_molecular_graph_disk_cache(directory=None, *, read_only=True):
+    """Opt in to hash-verified mechanical bytes, leaving default features intact.
+
+    Read-only trainers may share a prebuild writer safely under SQLite WAL.
+    Missing records use the existing exact-input helper and in-process LRU.
+    """
+    global _molecular_graph_disk_cache
+    if directory is None:
+        if _molecular_graph_disk_cache is not None:
+            _molecular_graph_disk_cache.close()
+        _molecular_graph_disk_cache = None
+        return
+    from pathlib import Path
+    from src.data.stage3_graph_cache import GraphByteCache
+    directory = Path(directory).resolve()
+    previous = _molecular_graph_disk_cache
+    if previous is not None and previous.directory == directory and previous.read_only == read_only:
+        return
+    current = GraphByteCache(directory, read_only=read_only)
+    if previous is not None:
+        previous.close()
+    _molecular_graph_disk_cache = current
+
+
+def molecular_graph_disk_cache_info():
+    if _molecular_graph_disk_cache is None:
+        return {"enabled": False}
+    return {"enabled": True, **_molecular_graph_disk_cache.stats(),
+            "source_bindings": dict(_molecular_graph_disk_cache.bindings)}
 
 
 def molecular_graph_batch(smiles: Sequence[str], device=None, *, require_single_component=False,
@@ -265,8 +302,17 @@ def molecular_graph_batch(smiles: Sequence[str], device=None, *, require_single_
         raise ValueError('Graph policy flags must be booleans')
     nodes, edges, bonds, assignments, fingerprints, offset = [], [], [], [], [], 0
     for graph_index, text in enumerate(smiles):
-        n, node_bytes, e, edge_bytes, bond_bytes, packed = _immutable_molecular_features(
-            text, bool(require_single_component), bool(allow_unknown_elements), GRAPH_FEATURE_SCHEMA_VERSION)
+        features = None
+        if _molecular_graph_disk_cache is not None:
+            features = _molecular_graph_disk_cache.get(
+                text, require_single_component, allow_unknown_elements, GRAPH_FEATURE_SCHEMA_VERSION)
+        if features is None:
+            features = _immutable_molecular_features(
+                text, require_single_component, allow_unknown_elements, GRAPH_FEATURE_SCHEMA_VERSION)
+            if _molecular_graph_disk_cache is not None and not _molecular_graph_disk_cache.read_only:
+                _molecular_graph_disk_cache.put(
+                    text, require_single_component, allow_unknown_elements, GRAPH_FEATURE_SCHEMA_VERSION, features)
+        n, node_bytes, e, edge_bytes, bond_bytes, packed = features
         nodes.append(np.frombuffer(node_bytes, dtype='<f4').reshape(n, 32))
         edges.append(np.frombuffer(edge_bytes, dtype='<i8').reshape(e, 2) + offset)
         bonds.append(np.frombuffer(bond_bytes, dtype='<f4').reshape(e, 8))

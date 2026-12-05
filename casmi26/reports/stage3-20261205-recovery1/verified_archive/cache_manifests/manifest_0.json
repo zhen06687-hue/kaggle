@@ -1,0 +1,34 @@
+{
+  "raw_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+  "top_peaks": 256,
+  "rows": 2539608,
+  "peaks": 201328932,
+  "empty_spectra": 11053,
+  "file_commitments": [
+    {
+      "name": "mz.f32",
+      "sha256": "4ad2d293a609c52419edcf69e03bcd0e0f7c135997977144b66b9b0d3e625b40",
+      "bytes": 805315728
+    },
+    {
+      "name": "intensity.f32",
+      "sha256": "9ebff0c3a049f9849900e4eff2645de577f8caef89ddbb7eb3c774fec0af4bdb",
+      "bytes": 805315728
+    },
+    {
+      "name": "offsets.i64",
+      "sha256": "4c4f16894c9b3423c399796f8f0ecb0709ea07b5960137abdf3ac5103821ce58",
+      "bytes": 20316872
+    },
+    {
+      "name": "precursor.f64",
+      "sha256": "f7d9dcaf22cad88399a82a6d6934e0bbb47bc05e33ff1a54b1bc744545930269",
+      "bytes": 20316864
+    },
+    {
+      "name": "metadata.f32",
+      "sha256": "19fa8bd871de5a13149b503a227778cad52e215d2df3450bd8debbe642e7d713",
+      "bytes": 81267456
+    }
+  ]
+}

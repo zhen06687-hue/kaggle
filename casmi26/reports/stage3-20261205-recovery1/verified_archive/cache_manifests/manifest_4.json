@@ -1,0 +1,46 @@
+{
+  "counts": {},
+  "elapsed_seconds": 92.85747106000781,
+  "file_commitments": [
+    {
+      "name": "entropy_intensity.npy",
+      "sha256": "0a68af6679f282c8956757ca3c7f65c541d510dca0172d7646a3983302c73724",
+      "bytes": 581868164
+    },
+    {
+      "name": "intensity.npy",
+      "sha256": "853326c68c3e59da49f1123125ce6ca9c4bcc26f5f3585bec8a97cb4ad0ffdc8",
+      "bytes": 581868164
+    },
+    {
+      "name": "mass_order.npy",
+      "sha256": "1212af54c0a512ce358f2c4dc6a9270315ee6f0797a975eba5b50c3c53ce7c8d",
+      "bytes": 19350744
+    },
+    {
+      "name": "metadata.parquet",
+      "sha256": "7211507182e842ff8bb80c29fc08eab90b3b5e6cb4e47b615a573de6bf5d3b15",
+      "bytes": 31600158
+    },
+    {
+      "name": "mz.npy",
+      "sha256": "63f55c610fcd0798a149ca4adf146058451b41bef950a29b2a2000fb1932b696",
+      "bytes": 581868164
+    },
+    {
+      "name": "offsets.npy",
+      "sha256": "141f8bbb04d6cd2e40a72a68ac16b82ef463b106a99d0a362b5e9bd24e58b34f",
+      "bytes": 19350752
+    },
+    {
+      "name": "row_id_to_index.npy",
+      "sha256": "527928ea097115fc1bc8c934036c1f1e03360da896b71bd01097ca98c7efc3a4",
+      "bytes": 20316992
+    },
+    {
+      "name": "sorted_masses.npy",
+      "sha256": "1aaf005a29d3a372fdc005b5c23829a12ea72515588f0fdf9e26560285d13936",
+      "bytes": 19350744
+    }
+  ]
+}

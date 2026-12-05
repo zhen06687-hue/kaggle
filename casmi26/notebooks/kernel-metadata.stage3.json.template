@@ -1,0 +1,18 @@
+{
+  "id": "zgs6666/casmi26-stage3-five-fold-gpu-ensemble",
+  "title": "CASMI26 Stage3 Five Fold GPU Ensemble",
+  "code_file": "stage3_offline_submission.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "zgs6666/casmi26-stage3-private-gpu-assets"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": []
+}

@@ -1,0 +1,30 @@
+{
+  "checked_at_utc": "2026-12-05T00:07:08.933434+00:00",
+  "kernel_ref": "zgs6666/casmi26-stage3-five-fold-gpu-ensemble",
+  "kernel_version": 2,
+  "status": "RUNNING",
+  "private": true,
+  "gpu_enabled": true,
+  "internet_enabled": false,
+  "code_sha256": "36db3a600c3a334d6a2b77c6cbd508d9657e0237696eb368f2e4ae22fd1054d4",
+  "dataset_ref": "zgs6666/casmi26-stage3-private-gpu-assets",
+  "dataset_version": 1,
+  "bundle_manifest_sha256": "960d923361e647722d3f795c664c5cd9213f99b7f933f9c7b4d0937d8308da16",
+  "archive_sha256": "fbee24f5f1f09f3a38ac111f0ca9620f91aca77ef58cdaf19f5595120ed58256",
+  "session_timeout_seconds": 21600,
+  "actual_kaggle_400_completed": false,
+  "actual_assertions_passed": false,
+  "formally_submitted": false,
+  "prior_version": 1,
+  "prior_version_failure": "actual_3600s_maximum_duration_exceeded",
+  "data_reuploaded": false,
+  "new_training": false,
+  "batch_overrides": {
+    "query": 32,
+    "candidate": 4096,
+    "formula": 16
+  },
+  "cuda_oom_backoff_enabled": true,
+  "client_identity_return_reconciled_from_actual_server": true,
+  "extra_retry_push_executed": false
+}

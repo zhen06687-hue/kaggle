@@ -1,0 +1,2 @@
+{"source_line": 2, "progress": {"optimizer_steps": 10000, "checkpoint_sha256": "77d9b47f9df8896ce9c59bb94b1d3b66fc2729006fa6ec3082e8516af90e3e61"}}
+{"source_line": 4, "progress": {"checkpoint_sha256": "77d9b47f9df8896ce9c59bb94b1d3b66fc2729006fa6ec3082e8516af90e3e61", "formula_recall_report_sha256": "b4243f47b970855f5044753d3671cd784e3f03087eb78921e012e91ba8a88c64"}}

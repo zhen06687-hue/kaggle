@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2026-12-05T00:24:17.091881+00:00",
+  "kernel_version": 2,
+  "status": "CANCEL_ACKNOWLEDGED",
+  "user_requested_stop": true,
+  "cancel_request_sent_once": true,
+  "platform_cancel_acknowledged": true,
+  "exact_version_identity_from_official_output_redirect": true,
+  "replacement_public_smoke_molecules": 3,
+  "replacement_fallback_public_molecules": 397,
+  "hidden_rerun_all_molecules_required": true,
+  "formal_competition_submission_created": false
+}

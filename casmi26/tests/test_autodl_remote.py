@@ -265,6 +265,96 @@ def test_shutdown_can_disconnect_before_acknowledgement(monkeypatch):
     assert not report['shutdown_acknowledged']
     assert report['autodl_shutdown_verified']
     assert 'shutdown_dispatch_error' in report
+    assert calls.count('/usr/bin/shutdown -h now') == 1
+
+
+@pytest.mark.parametrize('disconnect_at_dispatch', [False, True])
+def test_shutdown_preflight_retries_fresh_transport_and_power_dispatches_once(monkeypatch, disconnect_at_dispatch):
+    config = remote.RemoteConfig(host='private-unit-host', password='unit-password',
+        jupyter_url='https://unit.example/jupyter/lab?token=unit-token')
+    executor = remote.RemoteExecutor(config)
+    executor.transport = 'jupyter-https'
+    old_connection = Mock()
+    executor._http = old_connection
+    connect = Mock(side_effect=[OSError('private-unit-host unit-token <html>unknown-cookie</html>'), None])
+    ssh = Mock(side_effect=AssertionError('A selected Jupyter transport must stay selected'))
+    monkeypatch.setattr(executor, '_connect_jupyter', connect)
+    monkeypatch.setattr(executor, '_connect_ssh', ssh)
+    calls = []
+    def run_jupyter(command, timeout, max_output_bytes):
+        calls.append(command)
+        if command.startswith('python -c '):
+            assert timeout == 15 and max_output_bytes == 4096
+            if len(calls) == 1:
+                raise remote.RemoteError('unit-password unit-token Handshake status 404 <html>unknown-cookie</html>')
+            return remote.RemoteResult(0, json.dumps({'autodl_marker': True, 'persistent_directory': True}))
+        assert command == '/usr/bin/shutdown -h now'
+        if disconnect_at_dispatch:
+            raise remote.RemoteError('terminal disconnected')
+        return remote.RemoteResult(0, '')
+    monkeypatch.setattr(executor, '_run_jupyter', run_jupyter)
+    probe = Mock(return_value={'ssh': 'unavailable', 'jupyter': 'unavailable'})
+    monkeypatch.setattr(executor, '_probe_availability', probe)
+    sleep = Mock()
+    monkeypatch.setattr(remote.time, 'sleep', sleep)
+    report = executor.shutdown_and_verify(authorized=True, timeout=1, interval=.001)
+    assert report['preflight_attempts'] == 3
+    assert report['preflight_retry_journal'] == [
+        {'attempt': 1, 'operation': 'shutdown_preflight', 'error_class': 'RemoteError'},
+        {'attempt': 2, 'operation': 'shutdown_preflight', 'error_class': 'RemoteError'}]
+    assert [call.args[0] for call in sleep.call_args_list[:2]] == [1, 2]
+    assert calls.count('/usr/bin/shutdown -h now') == 1
+    assert sum(command.startswith('python -c ') for command in calls) == 2
+    assert connect.call_count == 2
+    old_connection.close.assert_called_once()
+    ssh.assert_not_called()
+    assert executor.config is config
+    assert report['autodl_shutdown_verified']
+    assert report['shutdown_acknowledged'] is not disconnect_at_dispatch
+    for forbidden in ('unit-password', 'unit-token', 'private-unit-host', 'unknown-cookie', '<html>'):
+        assert forbidden not in json.dumps(report)
+
+
+def test_shutdown_persistent_preflight_failure_exhausts_five_reads_without_power(monkeypatch):
+    executor = remote.RemoteExecutor(remote.RemoteConfig(jupyter_url='https://unit.example/jupyter/lab'))
+    executor.transport = 'jupyter-https'
+    run = Mock(side_effect=remote.RemoteError('unknown-secret Handshake status 404 <html>private</html>'))
+    connect = Mock(side_effect=OSError('unknown-secret 192.0.2.123'))
+    probe, sleep = Mock(), Mock()
+    monkeypatch.setattr(executor, '_run_jupyter', run)
+    monkeypatch.setattr(executor, '_connect_jupyter', connect)
+    monkeypatch.setattr(executor, '_probe_availability', probe)
+    monkeypatch.setattr(remote.time, 'sleep', sleep)
+    with pytest.raises(remote.RemoteError, match='preflight unavailable after 5 attempts') as error:
+        executor.shutdown_and_verify(authorized=True)
+    assert [call.args[0] for call in sleep.call_args_list] == [1, 2, 4, 8]
+    assert run.call_count == 1 and connect.call_count == 4
+    assert all(call.args[0].startswith('python -c ') for call in run.call_args_list)
+    assert executor.transport is None
+    probe.assert_not_called()
+    assert str(error.value) == 'Shutdown preflight unavailable after 5 attempts (RemoteError)'
+    assert error.value.__suppress_context__
+
+
+@pytest.mark.parametrize('document', ['invalid-json-private-value', '[]',
+    '{"autodl_marker": false, "persistent_directory": true}',
+    '{"autodl_marker": true, "persistent_directory": false}',
+    '{"autodl_marker": 1, "persistent_directory": true}'])
+def test_shutdown_invalid_or_wrong_identity_fails_without_retry_or_power(monkeypatch, document):
+    executor = remote.RemoteExecutor(remote.RemoteConfig(jupyter_url='https://unit.example/jupyter/lab'))
+    run = Mock(return_value=remote.RemoteResult(0, document))
+    close, sleep, probe = Mock(), Mock(), Mock()
+    monkeypatch.setattr(executor, 'run', run)
+    monkeypatch.setattr(executor, 'close', close)
+    monkeypatch.setattr(executor, '_probe_availability', probe)
+    monkeypatch.setattr(remote.time, 'sleep', sleep)
+    with pytest.raises(remote.RemoteError) as error:
+        executor.shutdown_and_verify(authorized=True)
+    assert run.call_count == 1 and run.call_args.args[0].startswith('python -c ')
+    close.assert_not_called()
+    sleep.assert_not_called()
+    probe.assert_not_called()
+    assert 'invalid-json-private-value' not in str(error.value)
 
 
 def test_nonzero_shutdown_never_marks_verified(monkeypatch):
@@ -298,3 +388,81 @@ def test_fresh_jupyter_shutdown_probe_distinguishes_auth_from_unavailability(mon
     states = executor._probe_availability(timeout=0.05)
     assert states == {'ssh': 'not_configured', 'jupyter': expected}
     assert session.get.call_args.kwargs['allow_redirects'] is False
+
+
+def test_jupyter_parent_stays_alive_until_delete_preventing_numeric_name_reuse(monkeypatch):
+    """A second client may allocate between WebSocket close and REST DELETE."""
+    executor = remote.RemoteExecutor(remote.RemoteConfig())
+    executor.transport = 'jupyter-https'
+    executor._api_base = 'https://unit.example/jupyter/'
+    executor._ws_base = 'wss://unit.example/jupyter/'
+    executor._jupyter_origin = 'https://unit.example'
+    executor._http = SimpleNamespace(cookies=[])
+    active, allocated, deleted = set(), [], []
+    pending_second = []
+    sent = []
+    def allocate():
+        name = str(next(number for number in range(1, 100) if str(number) not in active))
+        active.add(name)
+        allocated.append(name)
+        return name
+    def request(method, suffix, **kwargs):
+        if method == 'POST':
+            name = allocate()
+            return SimpleNamespace(json=lambda: {'name': name})
+        assert method == 'DELETE'
+        name = suffix.rsplit('/', 1)[-1]
+        deleted.append(name)
+        active.discard(name)
+    class Socket:
+        def __init__(self, name):
+            self.name, self.marker = name, None
+        def send(self, packet):
+            command = json.loads(packet)[1]
+            sent.append(command)
+            self.marker = remote.re.search(r'(CASMI_[0-9a-f]+)_BEGIN', command).group(1)
+            # Model Jupyter's automatic numeric-name reclamation if the
+            # interactive shell exits before the client's explicit cleanup.
+            if remote.re.search(r';\s*exit\s*\n?$', command):
+                active.remove(self.name)
+        def settimeout(self, timeout):
+            pass
+        def recv(self):
+            return json.dumps(['stdout', self.marker + '_BEGIN\r\nresult\r\n' + self.marker + '_END:0\r\n'])
+        def close(self):
+            # Concurrent client has POSTed but has not opened its WebSocket
+            # yet. The first client's forthcoming DELETE must not remove it.
+            pending_second.append(allocate())
+    def connect(url, **kwargs):
+        name = url.rsplit('/', 1)[-1]
+        if name not in active:
+            raise RuntimeError('Handshake status 404: terminal was deleted')
+        return Socket(name)
+    monkeypatch.setattr(executor, '_request', request)
+    monkeypatch.setitem(sys.modules, 'websocket', SimpleNamespace(
+        create_connection=connect, WebSocketTimeoutException=TimeoutError))
+    assert executor.run('exit 0').stdout == 'result'
+    assert not remote.re.search(r';\s*exit\s*\n?$', sent[0])
+    assert allocated == ['1', '2'] and deleted == ['1']
+    assert pending_second[0] in active
+    # The second client's handshake remains valid after the first cleanup.
+    connect('wss://unit.example/jupyter/terminals/websocket/' + pending_second[0])
+
+
+def test_jupyter_websocket_close_error_cannot_skip_own_terminal_delete(monkeypatch):
+    executor = remote.RemoteExecutor(remote.RemoteConfig())
+    executor.transport = 'jupyter-https'
+    executor._api_base = 'https://unit.example/jupyter/'
+    executor._ws_base = 'wss://unit.example/jupyter/'
+    executor._jupyter_origin = 'https://unit.example'
+    executor._http = SimpleNamespace(cookies=[])
+    monkeypatch.setattr(remote.uuid, 'uuid4', lambda: SimpleNamespace(hex='fixed'))
+    ws = Mock()
+    ws.recv.return_value = json.dumps(['stdout', 'CASMI_fixed_BEGIN\r\nresult\r\nCASMI_fixed_END:0\r\n'])
+    ws.close.side_effect = OSError('already disconnected')
+    request = Mock(return_value=SimpleNamespace(json=lambda: {'name': '17'}))
+    monkeypatch.setattr(executor, '_request', request)
+    monkeypatch.setitem(sys.modules, 'websocket', SimpleNamespace(
+        create_connection=Mock(return_value=ws), WebSocketTimeoutException=TimeoutError))
+    assert executor.run('true').stdout == 'result'
+    assert request.call_args.args == ('DELETE', 'api/terminals/17')

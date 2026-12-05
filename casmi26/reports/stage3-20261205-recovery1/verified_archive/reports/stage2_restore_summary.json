@@ -1,0 +1,11 @@
+{
+  "status": "STAGE2_BASELINE_REPRODUCED",
+  "full_frozen_inputs_verified": true,
+  "index_payloads_identical_to_historical": true,
+  "baseline_verified": true,
+  "index_manifest_sha256": "e1d201f3952eafe29ed9f61e19d8eb90ad4dfb2149669e320373a01d61bef49c",
+  "historical_index_manifest_sha256": "8c947b24ab959963514ec83caf784d498651ff6a35e719c18a197d641f051f76",
+  "fold_configs_sha256": "27a5410e3a505daf799dce8529cc70a370900835304ce12795b702b8da0e4564",
+  "historical_report_sha256": "907ad1431d6e2c9ccb122c2dcd5e9898ae505a5b5df51261329aa355da3e89dc",
+  "baseline_report_sha256": "7512743e8a984fce8a2ced65eb33794f21c334011b720d10207cfd1981ea1a67"
+}

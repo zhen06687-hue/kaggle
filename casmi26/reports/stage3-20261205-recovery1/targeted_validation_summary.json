@@ -1,0 +1,48 @@
+{
+  "baseline_full_suite": {
+    "passed": 1262,
+    "skipped": 3,
+    "proof": "pytest-full-recovery.xml",
+    "scope": "Before later Kaggle orchestration and public-three-query changes"
+  },
+  "later_targeted_checks": [
+    {
+      "scope": "Private/public Kaggle control planes including real SDK identity shapes, double gate, three-query timing/model health, immutable submission journals",
+      "passed": 504,
+      "seconds": 2.88,
+      "exit_code": 0,
+      "recorded_summary": "504 passed in 2.88s",
+      "actual_api_calls_in_tests": false,
+      "private_test_record_sha256": "821ef7d4a651db1defcc3ceaf36ce18a9ff0fb284839e16caf70ce9e445761d3"
+    },
+    {
+      "scope": "Three-query branch/real RDKit merge, hidden full execution path, notebook/cache/bootstrap",
+      "passed": 61,
+      "seconds": 0.83,
+      "exit_code": 0,
+      "command": "python -m pytest -q tests/test_stage3_commit_smoke.py tests/test_stage3_commit_notebook.py tests/test_stage3_gpu_notebook.py tests/test_stage3_runtime_bootstrap.py",
+      "source_hashes": {
+        "src/inference/stage3_commit_smoke.py": "fa420f2d3419494eb726ad2fa72648869711cc0e7bf5ae908e97c317975d590a",
+        "notebooks/stage3_offline_submission.ipynb": "550e65527a5f6d76df940675e0144d93f4500bf853749094166bde0ed04479b4",
+        "tests/test_stage3_commit_smoke.py": "c2a4beaeabfe1400819e7b0ad65173cc3f7af0418380edc8698555f822c29883",
+        "tests/test_stage3_commit_notebook.py": "f85821c2cad2cedfd9eb92bf78dd069ce1fe2a2c7c8a9071b9ec614a650f9980"
+      },
+      "actual_cuda_inference_in_unit_tests": false,
+      "private_test_record_sha256": "b868d07ef59531842523eccff4fe11d9d1c1384dc87da32d0bbae4eb80f8efbc"
+    },
+    {
+      "scope": "Watcher private default and receipt handling existing focused regressions",
+      "passed": 8,
+      "deselected": 24
+    }
+  ],
+  "independent_synthetic_cross_component_contract": {
+    "wrapper_merge_to_controller": true,
+    "official_public_test_identity_and_real_csv_ten_assertions_exercised": true,
+    "synthetic_execution_fixture": true,
+    "gpu_inference_or_submission_performed": false
+  },
+  "test_counts_are_not_additive": true,
+  "actual_kaggle_gpu_evidence": "kaggle_three_query_result.json",
+  "actual_autodl_gpu400_evidence": "verified_archive/reports/offline400_aggregate.json"
+}

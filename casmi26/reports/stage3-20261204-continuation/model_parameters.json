@@ -1,0 +1,34 @@
+{
+  "captured_at_utc": "2026-12-04T10:51:27.475875+00:00",
+  "architecture": {
+    "d_model": 512,
+    "spectrum_layers": 6,
+    "aggregation_layers": 2,
+    "embedding_dim": 256,
+    "fingerprint_dim": 4263,
+    "heads": 8
+  },
+  "retriever_parameters": {
+    "spectrum": 27616167,
+    "molecular": 2626309,
+    "total": 30242476
+  },
+  "formula_parameters": {
+    "registered_total": 27686312,
+    "spectrum": 27616167,
+    "ranker": 70145,
+    "unused_fingerprint_head": 2186919,
+    "participating_in_formula_loss": 25499393
+  },
+  "count_method": "Sum actual instantiated module parameters; independent read-only audit matches current remote checkpoint config",
+  "external_pretrained_base_used": false,
+  "retriever_initialization": "Random initialization followed by fold-local pretraining and timsTOF domain finetuning",
+  "formula_initialization": "Matching fold or pair retriever spectrum encoder; validated remote Fold0 training provenance reports same_fold",
+  "spectrum_backbone_frozen": false,
+  "source_sha256": {
+    "src/models/jestr_mist_retriever.py": "a0514bb21e10613c7f4852c50af70bdf80dedc96fde2dedcc08380316f06b960",
+    "src/models/formula_net.py": "6e34aafc6a67da6ec068355b0ae4f882aac44ab10ec818ea29299dfe9a812c84",
+    "src/pipeline/stage3.py": "f7d2f0b54eef0d385e79690932ae3c45a6386454f7bc6e66d7319e30b93ea313",
+    "src/pipeline/stage3_formula.py": "8097caae61951475e6339b53ad1d6f6b4732a955285ec425535f5a35744db10d"
+  }
+}

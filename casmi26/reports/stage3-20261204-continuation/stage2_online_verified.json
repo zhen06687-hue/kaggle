@@ -1,0 +1,9 @@
+{
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "submission_ref": "59318980",
+  "status": "SubmissionStatus.COMPLETE",
+  "public_score": "0.167",
+  "private_score": "",
+  "verified_at_utc": "2026-12-04T16:32:35.354758+00:00",
+  "verification": "Authenticated official Kaggle competition_submissions API"
+}

@@ -1,0 +1,83 @@
+{
+  "rows": 4230315,
+  "counts": {
+    "input_records": 11695311,
+    "coconut_input_records": 738793,
+    "processed_records": 5572395,
+    "unique_molecules": 4230315,
+    "filtered_invalid_mass_elements_charge": 312903,
+    "deduplicated_records": 1029163,
+    "lotus_input_records": 6269689,
+    "deduplicated_raw_records": 6122916,
+    "npatlas_input_records": 36395,
+    "chebi_input_records": 199790,
+    "massspecgym_input_records": 4175091,
+    "chemistry_errors": 14,
+    "train_input_records": 275553
+  },
+  "mass_range_da": [
+    140.0,
+    1200.0
+  ],
+  "elements": [
+    "Br",
+    "C",
+    "Cl",
+    "F",
+    "H",
+    "I",
+    "N",
+    "O",
+    "P",
+    "S"
+  ],
+  "identity": "metric-v14 literal Canonicalize on serialized neutral single-component parent",
+  "redistribution_scope": "private_competition",
+  "public_release_allowed": false,
+  "manifest_sha256": "03273644131dfb445f81ca710c26e37139e78a3154af69c167f2391e581ca92e",
+  "file_hashes_verified": true,
+  "verification_method": "Remote CandidateDB(directory, verify_hashes=True) completed successfully",
+  "source_progress_sha256": "8a47fad15c90995ea4e6d3629699d5a1d3fe82351254eebf681e9ddfae3fe96d",
+  "captured_at_utc": "2026-12-04T10:47:31.023963+00:00",
+  "ten_million_target_verified": false,
+  "target_rows": 10000000,
+  "production_embeddings_attached": false,
+  "sources": [
+    {
+      "name": "coconut",
+      "sha256": "74864b7aecaf8f36271291164d914a11c21efb2702d9c183f67cc29f282b109b",
+      "license_id": "CC0-1.0",
+      "redistribution_scope": "public"
+    },
+    {
+      "name": "lotus",
+      "sha256": "7d8f29ceb06900b8b469ca6eaa624b2fee179e62a8ac6c49ceb2ca19be0d254b",
+      "license_id": "CC-BY-4.0",
+      "redistribution_scope": "public"
+    },
+    {
+      "name": "npatlas",
+      "sha256": "c3075b3c4f1ea9e6774540a37798809dbcdc55e6487ad787e0bc4b7311de4b3e",
+      "license_id": "CC-BY-4.0",
+      "redistribution_scope": "public"
+    },
+    {
+      "name": "chebi",
+      "sha256": "990f4c29d1e6b1f34beec7294da79fc72e4e785539012481e40bc2acf0a395f2",
+      "license_id": "CC-BY-4.0",
+      "redistribution_scope": "public"
+    },
+    {
+      "name": "massspecgym",
+      "sha256": "1f8ca23530d594836a29f7b07daff3698b558135604d957d3c5d82b58ff95e5f",
+      "license_id": "MIT",
+      "redistribution_scope": "public"
+    },
+    {
+      "name": "train",
+      "sha256": "3876884c9749924dfbde18be2d0bd9a85c770eb9c74a5e2bceea05e3bfe4fa7a",
+      "license_id": "competition-private",
+      "redistribution_scope": "private_competition"
+    }
+  ]
+}

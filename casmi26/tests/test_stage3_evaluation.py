@@ -329,3 +329,136 @@ def test_runner_reuses_nested_fold_context_and_metadata_alias_scan(tmp_path, mon
     assert len(runner._stage2_contexts) == 1
     assert runner.stage2_library.calls == 2
     assert len(metadata_reads) == 1
+
+
+def test_all_clean_release_audit_requires_completed_same_input_cv_and_never_becomes_oof(tmp_path):
+    from src.pipeline.stage3 import audit_production_training
+    from src.pipeline.stage3_evaluation import validate_release_checkpoint_provenance, RetrieverPredictor
+    cv, metadata = _training_fixture(tmp_path)
+    raw = tmp_path / "raw.parquet"
+    raw.write_bytes(b"fixture raw identity")
+    raw_sha = sha256_file(raw)
+    report = {"status": "STAGE3_NESTED_OOF_EVALUATED", "full_five_fold_cv_completed": True,
+              "nested_fusion_completed": True, "metadata_sha256": sha256_file(metadata),
+              "raw_train_sha256": raw_sha, "candidate_contrasts": {contrast: {"ablations": {"nested_fusion": {
+                  "overall": {"molecules": 1250, "mrr_at_25": .25}, "natural_products": {"molecules": 250}}}}
+                  for contrast in ("original", "expanded")}}
+    selection = tmp_path / "selection.json"
+    write_json(selection, report)
+    output = tmp_path / "production"
+    molecules, audit = audit_production_training(metadata, output, cv_selection_report_path=selection, raw_train_sha256=raw_sha)
+    assert sum(len(m.row_ids) for m in molecules) == 3
+    assert audit["train_spectra"] == 3 and audit["validation_molecules"] == 0
+    assert audit["excluded_training_folds"] == [] and audit["training_scope"] == "all_clean_release"
+    audit_path = output / "production_training_audit.json"
+    write_json(audit_path, audit)
+    cache_manifest = tmp_path / "cache.json"
+    write_json(cache_manifest, {"raw_sha256": raw_sha})
+    binding = {"purpose": "production_all_clean", "training_scope": "all_clean_release", "excluded_training_folds": [],
+               "training_audit_sha256": sha256_file(audit_path), "train_indices_sha256": audit["train_indices_sha256"],
+               "metadata_sha256": sha256_file(metadata), "raw_train_sha256": raw_sha,
+               "observed_cache_manifest_sha256": sha256_file(cache_manifest), "cv_selection_report_sha256": sha256_file(selection)}
+    checkpoint = output / "retriever_weights.pt"
+    torch.save({"training_provenance": binding, "config": {}}, checkpoint)
+    proof = validate_release_checkpoint_provenance(checkpoint, audit_path, metadata_path=metadata, raw_train_path=raw,
+        train_indices_path=audit["training_indices_path"], cv_selection_report_path=selection,
+        observed_cache_manifest_path=cache_manifest)
+    assert proof["training_rows"] == 3 and proof["training_scope"] == "all_clean_release"
+    with pytest.raises(ValueError, match="explicit verified release"):
+        RetrieverPredictor.from_checkpoint(checkpoint, provenance=proof)
+    pl.DataFrame({"row_id": [2]}).write_parquet(output / "incomplete.parquet")
+    with pytest.raises(ValueError, match="every actual clean"):
+        validate_release_checkpoint_provenance(checkpoint, audit_path, metadata_path=metadata, raw_train_path=raw,
+            train_indices_path=output / "incomplete.parquet", cv_selection_report_path=selection)
+    report["nested_fusion_completed"] = False
+    write_json(selection, report)
+    with pytest.raises(ValueError, match="completed strict CV"):
+        audit_production_training(metadata, tmp_path / "bad", cv_selection_report_path=selection, raw_train_sha256=raw_sha)
+
+
+def test_nested_stage2_features_use_outer_frozen_fit_and_ignore_inner_fit_mutation(tmp_path, monkeypatch):
+    from scripts import evaluate_stage3 as script
+    import src.pipeline.stage2 as pipeline
+    cv, metadata = _training_fixture(tmp_path)
+    keys = [canonicalize_smiles_to_ik14(s) for s in [BENZENE, ETHANOL, CAFFEINE]]
+    for fold in [0, 1]:
+        folder = cv / f"fold_{fold}"
+        pl.DataFrame({"row_id": [0, 1, 2]}).write_parquet(folder / "reference_indices.parquet")
+        pl.DataFrame({"tautomer_inchikey14": keys}).write_parquet(folder / "candidate_structures.parquet")
+    class Library:
+        metadata = pl.DataFrame({"tautomer_inchikey14": keys})
+        def prepare_reference_mask(self, ids):
+            return np.ones(3, dtype=bool)
+    runner = script.EvaluationRunner.__new__(script.EvaluationRunner)
+    runner.cv, runner.metadata, runner.stage2_library = cv, metadata, Library()
+    runner._stage2_contexts, runner._validation_keys = {}, {}
+    runner._reference_masks, runner._legacy_candidate_keys, runner._stage2_predictions = {}, {}, {}
+    runner.stage2_configs = {
+        "0": {"weights": {"entropy": .123, "sqrt_cosine": .321}, "analog_weight": .37, "mass_ppm": 13.},
+        "1": {"weights": {"entropy": .987, "sqrt_cosine": .001}, "analog_weight": .99, "mass_ppm": 29.}}
+    captured = []
+    def collect(observed, library, allowed, *, candidate_keys, config, enable_analog):
+        captured.append({"config": dict(config), "allowed": allowed.copy()})
+        return {}
+    monkeypatch.setattr(pipeline, "collect_molecule_features", collect)
+    monkeypatch.setattr(pipeline, "rank_feature_candidates", lambda *args, **kwargs: [])
+    runner.stage2_predictor(1, 0, "first")(_observed(200.))
+    runner.stage2_configs["1"]["weights"]["entropy"] = 1000.
+    runner.stage2_configs["1"]["analog_weight"] = 1000.
+    runner._stage2_contexts.clear()
+    runner.stage2_predictor(1, 0, "second")(_observed(200.))
+    runner.stage2_predictor(0, None, "outer")(_observed(200.))
+    assert [r["config"]["analog_weight"] for r in captured] == [.37, .37, .37]
+    assert [r["config"]["weights"]["entropy"] for r in captured] == [.123, .123, .123]
+    assert all(r["config"]["mass_ppm"] == 13. for r in captured)
+    # Reporting-fold identities are absent in inner contexts, while the outer
+    # context retains the independent reference rows permitted by its own mask.
+    assert not captured[0]["allowed"][0] and not captured[1]["allowed"][0]
+    assert captured[2]["allowed"][0]
+
+
+def test_remote_eval_opts_into_verified_disk_cache_and_large_lru_without_changing_features(tmp_path):
+    from scripts.evaluate_stage3 import EvaluationRunner
+    from src.data.stage3_graph_cache import GraphByteCache
+    from src.models import jestr_mist_retriever as graphs
+    old_capacity = graphs.molecular_graph_cache_info().maxsize
+    graphs.configure_molecular_graph_disk_cache(None)
+    graphs.clear_molecular_graph_cache()
+    baseline = graphs.molecular_graph_batch([ETHANOL, BENZENE])
+    directory = tmp_path / 'mechanical_graph_cache'
+    features = graphs._immutable_molecular_features.__wrapped__(ETHANOL, False, True, graphs.GRAPH_FEATURE_SCHEMA_VERSION)
+    with GraphByteCache(directory) as cache:
+        cache.put(ETHANOL, False, True, graphs.GRAPH_FEATURE_SCHEMA_VERSION, features)
+    write_json(directory / 'prebuild_manifest.json', {'fixture': True, 'learned_features': False})
+    graphs.clear_molecular_graph_cache()
+    runner = EvaluationRunner.__new__(EvaluationRunner)
+    runner.spec = {'mechanical_graph_cache': 'mechanical_graph_cache'}
+    runner.base, runner._mechanical_cache_config = tmp_path, None
+    try:
+        runner.configure_mechanical_graph_cache()
+        first = graphs.molecular_graph_batch([ETHANOL, BENZENE])
+        second = graphs.molecular_graph_batch([ETHANOL, BENZENE])
+        assert all(torch.equal(baseline[key], first[key]) and torch.equal(first[key], second[key]) for key in baseline)
+        report = runner.mechanical_cache_report()
+        assert report['graph_cache_size'] == report['final_lru']['maxsize'] == 300000
+        assert report['disk_delta'] == {'hits': 2, 'misses': 2, 'writes': 0}
+        assert report['lru_delta'] == {'hits': 1, 'misses': 1}
+        assert report['prebuild_manifest_sha256'] == sha256_file(directory / 'prebuild_manifest.json')
+        assert report['final_disk']['read_only'] and not report['learned_features_cached']
+        assert report['final_disk']['source_bindings']
+    finally:
+        graphs.configure_molecular_graph_disk_cache(None)
+        graphs.configure_molecular_graph_cache(maxsize=old_capacity)
+
+
+def test_eval_without_remote_cache_manifest_options_does_not_change_default_cache(tmp_path, monkeypatch):
+    from scripts.evaluate_stage3 import EvaluationRunner
+    from src.models import jestr_mist_retriever as graphs
+    def forbidden(*args, **kwargs):
+        pytest.fail('Default/offline evaluation must not reconfigure the graph cache')
+    monkeypatch.setattr(graphs, 'configure_molecular_graph_cache', forbidden)
+    monkeypatch.setattr(graphs, 'configure_molecular_graph_disk_cache', forbidden)
+    runner = EvaluationRunner.__new__(EvaluationRunner)
+    runner.spec, runner.base, runner._mechanical_cache_config = {}, tmp_path, None
+    runner.configure_mechanical_graph_cache()
+    assert runner.mechanical_cache_report() is None

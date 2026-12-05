@@ -172,3 +172,21 @@ def test_graph_cache_cannot_hide_bad_input_policy_types_or_changed_rdkit_version
     monkeypatch.setattr(rdkit, '__version__', 'unsupported')
     with pytest.raises(RuntimeError, match='RDKit'):
         molecular_graph_batch(['CCO'])  # Cached structural bytes cannot bypass pin.
+
+
+def test_graph_cache_preserve_existing_keeps_hits_only_at_same_capacity():
+    from src.models.jestr_mist_retriever import configure_molecular_graph_cache,molecular_graph_cache_info
+    configure_molecular_graph_cache(2)
+    try:
+        molecular_graph_batch(['CCO'])
+        configure_molecular_graph_cache(2, preserve_existing=True)
+        assert molecular_graph_cache_info().currsize == 1
+        molecular_graph_batch(['CCO'])
+        assert molecular_graph_cache_info().hits == 1
+        configure_molecular_graph_cache(3, preserve_existing=True)
+        assert molecular_graph_cache_info().currsize == 0
+        molecular_graph_batch(['CCO'])
+        configure_molecular_graph_cache(3)
+        assert molecular_graph_cache_info().currsize == 0
+    finally:
+        configure_molecular_graph_cache(32768)

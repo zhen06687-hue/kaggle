@@ -1,0 +1,159 @@
+{
+  "validated_at_utc": "2026-12-04T02:15:52.415126+00:00",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "implementation": "cpython",
+  "platform": "linux",
+  "wheelhouse": "/workspace/stage3-offline-runtime/wheels",
+  "runtime": "/workspace/stage3-offline-runtime/venv",
+  "cpu_only": true,
+  "wheel_metadata_closure_checked": true,
+  "target_runtime_executed": true,
+  "installation_no_index": true,
+  "worker_socket_creation_blocked": true,
+  "external_network_isolation_verified": false,
+  "random_eval_weights_only": true,
+  "neural_training_executed": false,
+  "actual_test_inference_executed": false,
+  "versions": {
+    "filelock": "4.3.2",
+    "fsspec": "2026.9.0",
+    "jinja2": "3.1.6",
+    "llvmlite": "0.50.0",
+    "markupsafe": "3.0.4",
+    "mpmath": "1.3.0",
+    "networkx": "3.7",
+    "numba": "0.68.1",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "polars": "2.2.0",
+    "polars-runtime-32": "2.2.0",
+    "pyarrow": "26.0.1",
+    "rdkit": "2026.3.3",
+    "setuptools": "84.2.1",
+    "sympy": "1.14.0",
+    "torch": "2.15.0+cpu",
+    "typing-extensions": "4.16.0"
+  },
+  "wheel_files": [
+    {
+      "name": "filelock-4.3.2-py3-none-any.whl",
+      "sha256": "02a8801bc6b2a80921bf3d7895c63084d53bae2a3c86783adce5ae2b89a1825b",
+      "bytes": 244905
+    },
+    {
+      "name": "fsspec-2026.9.0-py3-none-any.whl",
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+      "bytes": 221738
+    },
+    {
+      "name": "jinja2-3.1.6-py3-none-any.whl",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "bytes": 134899
+    },
+    {
+      "name": "llvmlite-0.50.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "425845f415a06dc50db08db033c6b568e0d85c4937e932c605a4d49e1514b2da",
+      "bytes": 59696589
+    },
+    {
+      "name": "markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "434139499bb20b502ed3baa1f169e618f924a97e7a777fea1a49446d80106cf6",
+      "bytes": 23017
+    },
+    {
+      "name": "mpmath-1.3.0-py3-none-any.whl",
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "bytes": 536198
+    },
+    {
+      "name": "networkx-3.7-py3-none-any.whl",
+      "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+      "bytes": 2142205
+    },
+    {
+      "name": "numba-0.68.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "4d1b544f37fc237d16698a4266bb3d5b3c40ec8aa4c925a191ff09ec6d115310",
+      "bytes": 3850592
+    },
+    {
+      "name": "numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "824025655df929268bfe6b47ed91a00d14209a6f760847cf150be446829e1ce4",
+      "bytes": 15713899
+    },
+    {
+      "name": "pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582",
+      "bytes": 7142544
+    },
+    {
+      "name": "polars-2.2.0-py3-none-any.whl",
+      "sha256": "892770de126ceb0233e7dee9084c69bd49dd3c8939f90c4a53eb7b5dc735d60f",
+      "bytes": 1031193
+    },
+    {
+      "name": "polars_runtime_32-2.2.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "4e5aea725db862ebbaf7f54511d0b2a89b40c8e8fcf6b4ba8cd61331579c9ba9",
+      "bytes": 52143061
+    },
+    {
+      "name": "pyarrow-26.0.1-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "sha256": "f71221bbc7707e3fad920d0478db9350791d4714ec445299ee0d56559fbc156c",
+      "bytes": 55038406
+    },
+    {
+      "name": "rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "sha256": "9a21f96d92c434c32a4c0d1cc6ebde5f0e57ddbbf24cbfbfd085a3a80e1ceab3",
+      "bytes": 37187145
+    },
+    {
+      "name": "setuptools-84.2.1-py3-none-any.whl",
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "bytes": 876263
+    },
+    {
+      "name": "sympy-1.14.0-py3-none-any.whl",
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "bytes": 6299353
+    },
+    {
+      "name": "torch-2.15.0+cpu-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "sha256": "0f6f69701b2d38ddc412364dfb92e2e13e74960d33fa3573b4930ced626e81c7",
+      "bytes": 209528982
+    },
+    {
+      "name": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "bytes": 45571
+    }
+  ],
+  "batch1_vs32_max_abs_diff": {
+    "embedding": 1.1920928955078125e-07,
+    "fingerprint_logits": 1.3709068298339844e-06
+  },
+  "release_architecture": {
+    "d_model": 512,
+    "spectrum_layers": 6,
+    "embedding_dim": 256
+  },
+  "elapsed_seconds": 3.6325386129992694,
+  "checks": [
+    "CPython 3.13 native imports",
+    "CPU-only Torch distribution and runtime",
+    "Numba numerical JIT",
+    "PyArrow in-memory Parquet roundtrip",
+    "Polars Arrow conversion",
+    "Pillow image creation",
+    "RDKit structure parsing",
+    "Stage3 spectral, molecular, formula forward passes in evaluation mode",
+    "actual d=512 six-layer FP32 batch1 versus32 padding invariance",
+    "all pinned distributions installed inside isolated venv"
+  ],
+  "wheel_bytes": 451856560,
+  "validation_script_sha256": "0e8ffa5ff6f2820395751aee8e39a7c1050d067c4a31e2dfb49f48027e6d9554",
+  "bundle_regression_tests_passed": 27,
+  "notes": [
+    "Scientific runtime only; actual production checkpoints, full test inference and submission assertions remain pending.",
+    "No external/container network isolation is claimed.",
+    "Torch CPU version matches the exact current repository pin 2.15.0 through its +cpu local build."
+  ]
+}

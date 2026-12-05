@@ -1,0 +1,13 @@
+{
+  "status": "REMOTE_RELEASE_PACKAGE_PREPARED",
+  "run_id": "stage3-20261205-recovery1",
+  "actual_package_exit_code": 0,
+  "archive_sha256": "fbee24f5f1f09f3a38ac111f0ca9620f91aca77ef58cdaf19f5595120ed58256",
+  "archive_bytes": 19108786846,
+  "bundle_manifest_sha256": "960d923361e647722d3f795c664c5cd9213f99b7f933f9c7b4d0937d8308da16",
+  "uncompressed_bytes": 19108771028,
+  "cloud_whole_file_verified": false,
+  "actual_400_completed": false,
+  "shutdown_policy": "require-approval",
+  "shutdown_approval_granted": false
+}

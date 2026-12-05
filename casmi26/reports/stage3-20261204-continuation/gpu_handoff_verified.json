@@ -1,0 +1,21 @@
+{
+  "status": "HANDOFF_COMPLETE",
+  "old_phase": "stage3-full-evaluation",
+  "new_phase": "stage3-full-evaluation-gpu",
+  "old_guardian_pid": 29395,
+  "new_guardian_pid": 67834,
+  "replacement_pid": 326319,
+  "old_guardian_reaped": true,
+  "other_active_jobs_adopted": [
+    "fold-ensemble-embed"
+  ],
+  "shutdown_attempted": false,
+  "actual_old_evaluator_exit_code": 143,
+  "old_evaluator_intentionally_retired": true,
+  "legacy_complete_folds_reused": 2,
+  "validated_partial_fold2_molecules": 8,
+  "embedding_job_preserved": true,
+  "obsolete_nested_feature_contexts_cancelled": 20,
+  "extra_production_retraining_cancelled": true,
+  "scheduled_automation_enabled": false
+}

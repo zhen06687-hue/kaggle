@@ -1,0 +1,4283 @@
+{
+  "context": "pair_0_3",
+  "kind": "retriever",
+  "production_all_clean": false,
+  "used_for_deployment": false,
+  "used_for_current_evaluation": false,
+  "checkpoint": {
+    "path": "stage3/models/pair_0_3/retriever/retriever_weights.pt",
+    "role": "unused_historical_checkpoint_hash_only",
+    "sha256": "14bffa78dd7d16e9221ac7b3cebcdf9e23297c19849f2ee9106211b932939c40",
+    "bytes": 121035931,
+    "used_for_deployment": false,
+    "used_for_current_evaluation": false
+  },
+  "report_sha256": "e451f37c9aae6ff693e8d9292e22c059de617b70b7534056d7b8f2bdccfd2f9f",
+  "audit_sha256": "ff6a8fc3a191e07362773eccf2ebe662f591c3594f005d78b7dbdb9a6bbe1bde",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "precision": "bf16",
+  "training": {
+    "elapsed_seconds": 2514.813079662621,
+    "optimizer_steps": 12000,
+    "resumed": false,
+    "history": [
+      {
+        "step": 1,
+        "optimizer_steps": 1,
+        "loss": 5.66048526763916,
+        "elapsed_seconds": 0.29955286532640457,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 21,
+        "optimizer_steps": 21,
+        "loss": 5.561154842376709,
+        "elapsed_seconds": 5.621394082903862,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 41,
+        "optimizer_steps": 41,
+        "loss": 5.4473772048950195,
+        "elapsed_seconds": 10.938023041933775,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 61,
+        "optimizer_steps": 61,
+        "loss": 5.305896282196045,
+        "elapsed_seconds": 16.15462339296937,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 81,
+        "optimizer_steps": 81,
+        "loss": 5.394012928009033,
+        "elapsed_seconds": 21.05833362042904,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 101,
+        "optimizer_steps": 101,
+        "loss": 5.27878475189209,
+        "elapsed_seconds": 26.522920701652765,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 121,
+        "optimizer_steps": 121,
+        "loss": 5.597060680389404,
+        "elapsed_seconds": 31.93062447756529,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 141,
+        "optimizer_steps": 141,
+        "loss": 5.207367897033691,
+        "elapsed_seconds": 37.19811959564686,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 161,
+        "optimizer_steps": 161,
+        "loss": 4.911769390106201,
+        "elapsed_seconds": 41.64409947395325,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 181,
+        "optimizer_steps": 181,
+        "loss": 5.042531490325928,
+        "elapsed_seconds": 45.49814232066274,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 201,
+        "optimizer_steps": 201,
+        "loss": 5.066197395324707,
+        "elapsed_seconds": 49.61059299856424,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 221,
+        "optimizer_steps": 221,
+        "loss": 4.997738361358643,
+        "elapsed_seconds": 53.59792606905103,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 241,
+        "optimizer_steps": 241,
+        "loss": 4.948059558868408,
+        "elapsed_seconds": 57.597999442368746,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 261,
+        "optimizer_steps": 261,
+        "loss": 5.222352027893066,
+        "elapsed_seconds": 62.106833938509226,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 281,
+        "optimizer_steps": 281,
+        "loss": 5.0804948806762695,
+        "elapsed_seconds": 66.19797475263476,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 301,
+        "optimizer_steps": 301,
+        "loss": 5.316197395324707,
+        "elapsed_seconds": 71.59799417853355,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 321,
+        "optimizer_steps": 321,
+        "loss": 4.8257293701171875,
+        "elapsed_seconds": 76.7171921916306,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 341,
+        "optimizer_steps": 341,
+        "loss": 4.893946170806885,
+        "elapsed_seconds": 81.33436669036746,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 361,
+        "optimizer_steps": 361,
+        "loss": 4.909402370452881,
+        "elapsed_seconds": 86.55564700439572,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 381,
+        "optimizer_steps": 381,
+        "loss": 5.0019121170043945,
+        "elapsed_seconds": 91.8421013765037,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 401,
+        "optimizer_steps": 401,
+        "loss": 5.267321586608887,
+        "elapsed_seconds": 96.92171938344836,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 421,
+        "optimizer_steps": 421,
+        "loss": 5.349902153015137,
+        "elapsed_seconds": 102.39787520095706,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 441,
+        "optimizer_steps": 441,
+        "loss": 4.598325729370117,
+        "elapsed_seconds": 107.4229720570147,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 461,
+        "optimizer_steps": 461,
+        "loss": 5.041045665740967,
+        "elapsed_seconds": 112.71897054836154,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 481,
+        "optimizer_steps": 481,
+        "loss": 5.274728298187256,
+        "elapsed_seconds": 117.79796943441033,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 501,
+        "optimizer_steps": 501,
+        "loss": 4.783404350280762,
+        "elapsed_seconds": 123.6620931699872,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 521,
+        "optimizer_steps": 521,
+        "loss": 5.4919562339782715,
+        "elapsed_seconds": 129.19801193103194,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 541,
+        "optimizer_steps": 541,
+        "loss": 4.607992172241211,
+        "elapsed_seconds": 134.297952093184,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 561,
+        "optimizer_steps": 561,
+        "loss": 4.60063362121582,
+        "elapsed_seconds": 139.6048668846488,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 581,
+        "optimizer_steps": 581,
+        "loss": 5.3414177894592285,
+        "elapsed_seconds": 145.13235929235816,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 601,
+        "optimizer_steps": 601,
+        "loss": 5.2994489669799805,
+        "elapsed_seconds": 150.49796491861343,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 621,
+        "optimizer_steps": 621,
+        "loss": 4.831260681152344,
+        "elapsed_seconds": 155.89792932197452,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 641,
+        "optimizer_steps": 641,
+        "loss": 4.662060260772705,
+        "elapsed_seconds": 161.737873531878,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 661,
+        "optimizer_steps": 661,
+        "loss": 4.635482311248779,
+        "elapsed_seconds": 166.9979395158589,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 681,
+        "optimizer_steps": 681,
+        "loss": 4.738593578338623,
+        "elapsed_seconds": 172.12380791828036,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 701,
+        "optimizer_steps": 701,
+        "loss": 4.424666881561279,
+        "elapsed_seconds": 177.33272904530168,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 721,
+        "optimizer_steps": 721,
+        "loss": 5.169661521911621,
+        "elapsed_seconds": 182.6979944370687,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 741,
+        "optimizer_steps": 741,
+        "loss": 4.74422025680542,
+        "elapsed_seconds": 187.85944268107414,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 761,
+        "optimizer_steps": 761,
+        "loss": 4.8040080070495605,
+        "elapsed_seconds": 193.65431533008814,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 781,
+        "optimizer_steps": 781,
+        "loss": 4.567947864532471,
+        "elapsed_seconds": 198.73302487283945,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 801,
+        "optimizer_steps": 801,
+        "loss": 4.215234756469727,
+        "elapsed_seconds": 204.35213558375835,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 821,
+        "optimizer_steps": 821,
+        "loss": 4.637582778930664,
+        "elapsed_seconds": 209.2149382084608,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 841,
+        "optimizer_steps": 841,
+        "loss": 4.503844261169434,
+        "elapsed_seconds": 214.44440352916718,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 861,
+        "optimizer_steps": 861,
+        "loss": 5.585751533508301,
+        "elapsed_seconds": 219.69942324608564,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 881,
+        "optimizer_steps": 881,
+        "loss": 4.8508806228637695,
+        "elapsed_seconds": 224.85757755488157,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 901,
+        "optimizer_steps": 901,
+        "loss": 4.938459873199463,
+        "elapsed_seconds": 230.1384385637939,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 921,
+        "optimizer_steps": 921,
+        "loss": 4.673031330108643,
+        "elapsed_seconds": 235.6410360559821,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 941,
+        "optimizer_steps": 941,
+        "loss": 4.284183979034424,
+        "elapsed_seconds": 240.65761057659984,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 961,
+        "optimizer_steps": 961,
+        "loss": 4.40000581741333,
+        "elapsed_seconds": 246.00131728872657,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 981,
+        "optimizer_steps": 981,
+        "loss": 4.143319606781006,
+        "elapsed_seconds": 251.49811171740294,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1001,
+        "optimizer_steps": 1001,
+        "loss": 4.205981254577637,
+        "elapsed_seconds": 257.7134303562343,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1021,
+        "optimizer_steps": 1021,
+        "loss": 4.650477886199951,
+        "elapsed_seconds": 263.0335131511092,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1041,
+        "optimizer_steps": 1041,
+        "loss": 4.091726779937744,
+        "elapsed_seconds": 268.45235261693597,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1061,
+        "optimizer_steps": 1061,
+        "loss": 4.556593894958496,
+        "elapsed_seconds": 273.19794945791364,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1081,
+        "optimizer_steps": 1081,
+        "loss": 4.505454063415527,
+        "elapsed_seconds": 277.23270674049854,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1101,
+        "optimizer_steps": 1101,
+        "loss": 4.124996662139893,
+        "elapsed_seconds": 281.2024120390415,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1121,
+        "optimizer_steps": 1121,
+        "loss": 4.534278392791748,
+        "elapsed_seconds": 284.89783200621605,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1141,
+        "optimizer_steps": 1141,
+        "loss": 4.139056205749512,
+        "elapsed_seconds": 288.8979027569294,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1161,
+        "optimizer_steps": 1161,
+        "loss": 4.483536720275879,
+        "elapsed_seconds": 292.8584106042981,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1181,
+        "optimizer_steps": 1181,
+        "loss": 4.341235637664795,
+        "elapsed_seconds": 296.9007230550051,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1201,
+        "optimizer_steps": 1201,
+        "loss": 4.612795829772949,
+        "elapsed_seconds": 300.9047420658171,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1221,
+        "optimizer_steps": 1221,
+        "loss": 4.694993019104004,
+        "elapsed_seconds": 304.89794382825494,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1241,
+        "optimizer_steps": 1241,
+        "loss": 5.715594291687012,
+        "elapsed_seconds": 308.9125756882131,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1261,
+        "optimizer_steps": 1261,
+        "loss": 4.354350566864014,
+        "elapsed_seconds": 313.6407543234527,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1281,
+        "optimizer_steps": 1281,
+        "loss": 4.185972690582275,
+        "elapsed_seconds": 317.69957691803575,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1301,
+        "optimizer_steps": 1301,
+        "loss": 4.768447399139404,
+        "elapsed_seconds": 321.2980693988502,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1321,
+        "optimizer_steps": 1321,
+        "loss": 4.563119411468506,
+        "elapsed_seconds": 325.16904402151704,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1341,
+        "optimizer_steps": 1341,
+        "loss": 4.573364734649658,
+        "elapsed_seconds": 329.41705203056335,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1361,
+        "optimizer_steps": 1361,
+        "loss": 4.378836154937744,
+        "elapsed_seconds": 333.4077960141003,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1381,
+        "optimizer_steps": 1381,
+        "loss": 4.569317817687988,
+        "elapsed_seconds": 337.4082605317235,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1401,
+        "optimizer_steps": 1401,
+        "loss": 4.946375846862793,
+        "elapsed_seconds": 341.3979911543429,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1421,
+        "optimizer_steps": 1421,
+        "loss": 4.865540504455566,
+        "elapsed_seconds": 345.3114538677037,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1441,
+        "optimizer_steps": 1441,
+        "loss": 4.9137444496154785,
+        "elapsed_seconds": 349.3003740757704,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1461,
+        "optimizer_steps": 1461,
+        "loss": 4.117953777313232,
+        "elapsed_seconds": 353.3010866381228,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1481,
+        "optimizer_steps": 1481,
+        "loss": 3.828707218170166,
+        "elapsed_seconds": 357.1537409648299,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1501,
+        "optimizer_steps": 1501,
+        "loss": 4.711783409118652,
+        "elapsed_seconds": 361.8043750450015,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1521,
+        "optimizer_steps": 1521,
+        "loss": 4.243126392364502,
+        "elapsed_seconds": 365.65964733064175,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1541,
+        "optimizer_steps": 1541,
+        "loss": 3.970663547515869,
+        "elapsed_seconds": 369.5245489887893,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1561,
+        "optimizer_steps": 1561,
+        "loss": 3.6135027408599854,
+        "elapsed_seconds": 373.63115641474724,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1581,
+        "optimizer_steps": 1581,
+        "loss": 3.8227412700653076,
+        "elapsed_seconds": 377.4470514841378,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1601,
+        "optimizer_steps": 1601,
+        "loss": 3.9556901454925537,
+        "elapsed_seconds": 381.4088928177953,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1621,
+        "optimizer_steps": 1621,
+        "loss": 3.6365275382995605,
+        "elapsed_seconds": 385.4028544463217,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1641,
+        "optimizer_steps": 1641,
+        "loss": 4.806507587432861,
+        "elapsed_seconds": 389.3345881253481,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1661,
+        "optimizer_steps": 1661,
+        "loss": 4.593411922454834,
+        "elapsed_seconds": 393.1977774836123,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1681,
+        "optimizer_steps": 1681,
+        "loss": 4.543511867523193,
+        "elapsed_seconds": 397.1978190615773,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1701,
+        "optimizer_steps": 1701,
+        "loss": 4.49527645111084,
+        "elapsed_seconds": 401.0106758438051,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1721,
+        "optimizer_steps": 1721,
+        "loss": 5.0521392822265625,
+        "elapsed_seconds": 404.99805160984397,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1741,
+        "optimizer_steps": 1741,
+        "loss": 3.8492186069488525,
+        "elapsed_seconds": 408.9979944676161,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1761,
+        "optimizer_steps": 1761,
+        "loss": 4.857909679412842,
+        "elapsed_seconds": 413.5425730533898,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1781,
+        "optimizer_steps": 1781,
+        "loss": 4.38268518447876,
+        "elapsed_seconds": 417.4475676678121,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1801,
+        "optimizer_steps": 1801,
+        "loss": 4.525432586669922,
+        "elapsed_seconds": 420.9979213029146,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1821,
+        "optimizer_steps": 1821,
+        "loss": 4.6424713134765625,
+        "elapsed_seconds": 424.91449239850044,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1841,
+        "optimizer_steps": 1841,
+        "loss": 3.638012647628784,
+        "elapsed_seconds": 428.7979913838208,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1861,
+        "optimizer_steps": 1861,
+        "loss": 5.031768798828125,
+        "elapsed_seconds": 432.55810644105077,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1881,
+        "optimizer_steps": 1881,
+        "loss": 4.601719856262207,
+        "elapsed_seconds": 436.50634472072124,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1901,
+        "optimizer_steps": 1901,
+        "loss": 4.0064778327941895,
+        "elapsed_seconds": 440.5011511258781,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1921,
+        "optimizer_steps": 1921,
+        "loss": 4.723791122436523,
+        "elapsed_seconds": 444.49801624938846,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1941,
+        "optimizer_steps": 1941,
+        "loss": 4.185961723327637,
+        "elapsed_seconds": 448.2979716770351,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1961,
+        "optimizer_steps": 1961,
+        "loss": 3.669064998626709,
+        "elapsed_seconds": 452.43210615590215,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1981,
+        "optimizer_steps": 1981,
+        "loss": 4.190742015838623,
+        "elapsed_seconds": 456.5149068161845,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2001,
+        "optimizer_steps": 2001,
+        "loss": 4.105079174041748,
+        "elapsed_seconds": 460.9979756549001,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2021,
+        "optimizer_steps": 2021,
+        "loss": 4.304720878601074,
+        "elapsed_seconds": 465.16453990340233,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2041,
+        "optimizer_steps": 2041,
+        "loss": 3.506861686706543,
+        "elapsed_seconds": 468.7235204875469,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2061,
+        "optimizer_steps": 2061,
+        "loss": 4.47094202041626,
+        "elapsed_seconds": 472.7979963719845,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2081,
+        "optimizer_steps": 2081,
+        "loss": 3.8697142601013184,
+        "elapsed_seconds": 476.7707047574222,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2101,
+        "optimizer_steps": 2101,
+        "loss": 4.552689552307129,
+        "elapsed_seconds": 480.7978794425726,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2121,
+        "optimizer_steps": 2121,
+        "loss": 3.9005215167999268,
+        "elapsed_seconds": 484.8180524893105,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2141,
+        "optimizer_steps": 2141,
+        "loss": 4.251278877258301,
+        "elapsed_seconds": 488.7993253916502,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2161,
+        "optimizer_steps": 2161,
+        "loss": 4.682689666748047,
+        "elapsed_seconds": 492.7650868445635,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2181,
+        "optimizer_steps": 2181,
+        "loss": 4.36603307723999,
+        "elapsed_seconds": 496.76334235817194,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2201,
+        "optimizer_steps": 2201,
+        "loss": 4.50978422164917,
+        "elapsed_seconds": 500.79803965613246,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2221,
+        "optimizer_steps": 2221,
+        "loss": 3.6758077144622803,
+        "elapsed_seconds": 504.8033610545099,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2241,
+        "optimizer_steps": 2241,
+        "loss": 4.647489070892334,
+        "elapsed_seconds": 508.7086832039058,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2261,
+        "optimizer_steps": 2261,
+        "loss": 4.098615646362305,
+        "elapsed_seconds": 512.8979794383049,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2281,
+        "optimizer_steps": 2281,
+        "loss": 3.543036460876465,
+        "elapsed_seconds": 516.6979095898569,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2301,
+        "optimizer_steps": 2301,
+        "loss": 4.268469333648682,
+        "elapsed_seconds": 520.4020450599492,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2321,
+        "optimizer_steps": 2321,
+        "loss": 4.888662338256836,
+        "elapsed_seconds": 524.5979470722377,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2341,
+        "optimizer_steps": 2341,
+        "loss": 4.463905334472656,
+        "elapsed_seconds": 528.6980179511011,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2361,
+        "optimizer_steps": 2361,
+        "loss": 4.602564811706543,
+        "elapsed_seconds": 532.8107158131897,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2381,
+        "optimizer_steps": 2381,
+        "loss": 4.595435619354248,
+        "elapsed_seconds": 536.6413876377046,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2401,
+        "optimizer_steps": 2401,
+        "loss": 3.7292537689208984,
+        "elapsed_seconds": 540.4979999363422,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2421,
+        "optimizer_steps": 2421,
+        "loss": 4.342109680175781,
+        "elapsed_seconds": 544.3980933278799,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2441,
+        "optimizer_steps": 2441,
+        "loss": 3.3212499618530273,
+        "elapsed_seconds": 548.3980461843312,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2461,
+        "optimizer_steps": 2461,
+        "loss": 5.170368194580078,
+        "elapsed_seconds": 552.2442774176598,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2481,
+        "optimizer_steps": 2481,
+        "loss": 3.1902029514312744,
+        "elapsed_seconds": 555.9979339838028,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2501,
+        "optimizer_steps": 2501,
+        "loss": 3.968520402908325,
+        "elapsed_seconds": 560.597891125828,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2521,
+        "optimizer_steps": 2521,
+        "loss": 3.682701349258423,
+        "elapsed_seconds": 564.6985926702619,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2541,
+        "optimizer_steps": 2541,
+        "loss": 3.866243839263916,
+        "elapsed_seconds": 568.7979188263416,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2561,
+        "optimizer_steps": 2561,
+        "loss": 3.878448486328125,
+        "elapsed_seconds": 572.5979461483657,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2581,
+        "optimizer_steps": 2581,
+        "loss": 3.9372479915618896,
+        "elapsed_seconds": 576.665057130158,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2601,
+        "optimizer_steps": 2601,
+        "loss": 4.328952789306641,
+        "elapsed_seconds": 580.5979276373982,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2621,
+        "optimizer_steps": 2621,
+        "loss": 3.7598214149475098,
+        "elapsed_seconds": 584.5980220846832,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2641,
+        "optimizer_steps": 2641,
+        "loss": 3.700117588043213,
+        "elapsed_seconds": 588.5979566797614,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2661,
+        "optimizer_steps": 2661,
+        "loss": 4.164446830749512,
+        "elapsed_seconds": 592.3979463502765,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2681,
+        "optimizer_steps": 2681,
+        "loss": 3.9043588638305664,
+        "elapsed_seconds": 596.3980937972665,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2701,
+        "optimizer_steps": 2701,
+        "loss": 4.155337333679199,
+        "elapsed_seconds": 600.3506335876882,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2721,
+        "optimizer_steps": 2721,
+        "loss": 5.012353897094727,
+        "elapsed_seconds": 604.1979105323553,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2741,
+        "optimizer_steps": 2741,
+        "loss": 3.765657901763916,
+        "elapsed_seconds": 608.0336457416415,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2761,
+        "optimizer_steps": 2761,
+        "loss": 3.8314218521118164,
+        "elapsed_seconds": 612.453284483403,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2781,
+        "optimizer_steps": 2781,
+        "loss": 4.381960868835449,
+        "elapsed_seconds": 616.1996482089162,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2801,
+        "optimizer_steps": 2801,
+        "loss": 3.77679181098938,
+        "elapsed_seconds": 620.1398681029677,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2821,
+        "optimizer_steps": 2821,
+        "loss": 3.771968364715576,
+        "elapsed_seconds": 624.0979746319354,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2841,
+        "optimizer_steps": 2841,
+        "loss": 4.209863185882568,
+        "elapsed_seconds": 628.2453081049025,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2861,
+        "optimizer_steps": 2861,
+        "loss": 4.286663055419922,
+        "elapsed_seconds": 632.0616005882621,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2881,
+        "optimizer_steps": 2881,
+        "loss": 2.9472529888153076,
+        "elapsed_seconds": 636.0977428853512,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2901,
+        "optimizer_steps": 2901,
+        "loss": 3.854175329208374,
+        "elapsed_seconds": 640.2257226742804,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2921,
+        "optimizer_steps": 2921,
+        "loss": 4.458695888519287,
+        "elapsed_seconds": 644.1979357637465,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2941,
+        "optimizer_steps": 2941,
+        "loss": 4.345606327056885,
+        "elapsed_seconds": 648.0094632171094,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2961,
+        "optimizer_steps": 2961,
+        "loss": 3.5972096920013428,
+        "elapsed_seconds": 652.0037343241274,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2981,
+        "optimizer_steps": 2981,
+        "loss": 4.112010955810547,
+        "elapsed_seconds": 656.0979653187096,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3001,
+        "optimizer_steps": 3001,
+        "loss": 4.47538948059082,
+        "elapsed_seconds": 660.6980171613395,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3021,
+        "optimizer_steps": 3021,
+        "loss": 4.189119338989258,
+        "elapsed_seconds": 664.9729443714023,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3041,
+        "optimizer_steps": 3041,
+        "loss": 3.700449228286743,
+        "elapsed_seconds": 668.9980506971478,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3061,
+        "optimizer_steps": 3061,
+        "loss": 3.492980480194092,
+        "elapsed_seconds": 672.9979656860232,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3081,
+        "optimizer_steps": 3081,
+        "loss": 4.265125751495361,
+        "elapsed_seconds": 677.1113938242197,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3101,
+        "optimizer_steps": 3101,
+        "loss": 5.247529983520508,
+        "elapsed_seconds": 681.0334551744163,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3121,
+        "optimizer_steps": 3121,
+        "loss": 3.6283633708953857,
+        "elapsed_seconds": 685.0127403847873,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3141,
+        "optimizer_steps": 3141,
+        "loss": 3.4677088260650635,
+        "elapsed_seconds": 688.8980679772794,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3161,
+        "optimizer_steps": 3161,
+        "loss": 3.8562967777252197,
+        "elapsed_seconds": 693.1080127507448,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3181,
+        "optimizer_steps": 3181,
+        "loss": 4.2981486320495605,
+        "elapsed_seconds": 697.0978771038353,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3201,
+        "optimizer_steps": 3201,
+        "loss": 3.2592453956604004,
+        "elapsed_seconds": 701.1012522615492,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3221,
+        "optimizer_steps": 3221,
+        "loss": 3.8145978450775146,
+        "elapsed_seconds": 704.9979541413486,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3241,
+        "optimizer_steps": 3241,
+        "loss": 3.7335307598114014,
+        "elapsed_seconds": 708.9980281107128,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3261,
+        "optimizer_steps": 3261,
+        "loss": 4.113121509552002,
+        "elapsed_seconds": 713.431950353086,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3281,
+        "optimizer_steps": 3281,
+        "loss": 3.7688002586364746,
+        "elapsed_seconds": 717.3290961012244,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3301,
+        "optimizer_steps": 3301,
+        "loss": 4.07221794128418,
+        "elapsed_seconds": 721.2979193590581,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3321,
+        "optimizer_steps": 3321,
+        "loss": 3.2583658695220947,
+        "elapsed_seconds": 725.1980635747313,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3341,
+        "optimizer_steps": 3341,
+        "loss": 2.7868762016296387,
+        "elapsed_seconds": 728.9980522692204,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3361,
+        "optimizer_steps": 3361,
+        "loss": 4.059654235839844,
+        "elapsed_seconds": 733.0236106030643,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3381,
+        "optimizer_steps": 3381,
+        "loss": 3.8795323371887207,
+        "elapsed_seconds": 737.036247998476,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3401,
+        "optimizer_steps": 3401,
+        "loss": 3.901212692260742,
+        "elapsed_seconds": 740.9981028139591,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3421,
+        "optimizer_steps": 3421,
+        "loss": 4.410963535308838,
+        "elapsed_seconds": 744.8695209510624,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3441,
+        "optimizer_steps": 3441,
+        "loss": 2.932828426361084,
+        "elapsed_seconds": 748.79795249179,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3461,
+        "optimizer_steps": 3461,
+        "loss": 3.778372287750244,
+        "elapsed_seconds": 752.5977476760745,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3481,
+        "optimizer_steps": 3481,
+        "loss": 4.479814529418945,
+        "elapsed_seconds": 756.3979063332081,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3501,
+        "optimizer_steps": 3501,
+        "loss": 3.2301502227783203,
+        "elapsed_seconds": 760.7991421967745,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3521,
+        "optimizer_steps": 3521,
+        "loss": 3.0056920051574707,
+        "elapsed_seconds": 764.9705898426473,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3541,
+        "optimizer_steps": 3541,
+        "loss": 3.801236867904663,
+        "elapsed_seconds": 768.7059113383293,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3561,
+        "optimizer_steps": 3561,
+        "loss": 3.877981424331665,
+        "elapsed_seconds": 772.6979634203017,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3581,
+        "optimizer_steps": 3581,
+        "loss": 3.9358127117156982,
+        "elapsed_seconds": 776.6979433260858,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3601,
+        "optimizer_steps": 3601,
+        "loss": 3.7116153240203857,
+        "elapsed_seconds": 780.7012260332704,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3621,
+        "optimizer_steps": 3621,
+        "loss": 3.7475786209106445,
+        "elapsed_seconds": 784.6534285619855,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3641,
+        "optimizer_steps": 3641,
+        "loss": 3.997513771057129,
+        "elapsed_seconds": 788.6979726180434,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3661,
+        "optimizer_steps": 3661,
+        "loss": 3.0466058254241943,
+        "elapsed_seconds": 792.7187573648989,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3681,
+        "optimizer_steps": 3681,
+        "loss": 3.1988284587860107,
+        "elapsed_seconds": 796.4979535974562,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3701,
+        "optimizer_steps": 3701,
+        "loss": 3.7022087574005127,
+        "elapsed_seconds": 800.4977830052376,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3721,
+        "optimizer_steps": 3721,
+        "loss": 3.761561393737793,
+        "elapsed_seconds": 804.5074757859111,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3741,
+        "optimizer_steps": 3741,
+        "loss": 2.946737051010132,
+        "elapsed_seconds": 808.5113671012223,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3761,
+        "optimizer_steps": 3761,
+        "loss": 3.7896816730499268,
+        "elapsed_seconds": 813.0626363828778,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3781,
+        "optimizer_steps": 3781,
+        "loss": 3.323552370071411,
+        "elapsed_seconds": 816.8638310953975,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3801,
+        "optimizer_steps": 3801,
+        "loss": 2.917367935180664,
+        "elapsed_seconds": 820.5979161374271,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3821,
+        "optimizer_steps": 3821,
+        "loss": 4.276444911956787,
+        "elapsed_seconds": 824.5979338549078,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3841,
+        "optimizer_steps": 3841,
+        "loss": 3.381542921066284,
+        "elapsed_seconds": 828.4979729987681,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3861,
+        "optimizer_steps": 3861,
+        "loss": 3.3057289123535156,
+        "elapsed_seconds": 832.3980526849627,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3881,
+        "optimizer_steps": 3881,
+        "loss": 3.608790397644043,
+        "elapsed_seconds": 836.2979867830873,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3901,
+        "optimizer_steps": 3901,
+        "loss": 3.575270175933838,
+        "elapsed_seconds": 840.5294750370085,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3921,
+        "optimizer_steps": 3921,
+        "loss": 2.9676549434661865,
+        "elapsed_seconds": 844.9029838219285,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3941,
+        "optimizer_steps": 3941,
+        "loss": 3.329455852508545,
+        "elapsed_seconds": 848.7978927008808,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3961,
+        "optimizer_steps": 3961,
+        "loss": 3.4080660343170166,
+        "elapsed_seconds": 852.7980017103255,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 3981,
+        "optimizer_steps": 3981,
+        "loss": 3.402139186859131,
+        "elapsed_seconds": 856.5530437268317,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4001,
+        "optimizer_steps": 4001,
+        "loss": 3.893965721130371,
+        "elapsed_seconds": 861.0111292824149,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4021,
+        "optimizer_steps": 4021,
+        "loss": 4.355095863342285,
+        "elapsed_seconds": 864.9979401566088,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4041,
+        "optimizer_steps": 4041,
+        "loss": 3.687136173248291,
+        "elapsed_seconds": 868.766712628305,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4061,
+        "optimizer_steps": 4061,
+        "loss": 3.5027477741241455,
+        "elapsed_seconds": 872.7979666441679,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4081,
+        "optimizer_steps": 4081,
+        "loss": 3.3289432525634766,
+        "elapsed_seconds": 876.2983723506331,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4101,
+        "optimizer_steps": 4101,
+        "loss": 3.710627794265747,
+        "elapsed_seconds": 880.3657937683165,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4121,
+        "optimizer_steps": 4121,
+        "loss": 4.501081943511963,
+        "elapsed_seconds": 884.0471937544644,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4141,
+        "optimizer_steps": 4141,
+        "loss": 3.7814528942108154,
+        "elapsed_seconds": 888.02979548648,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4161,
+        "optimizer_steps": 4161,
+        "loss": 4.372663497924805,
+        "elapsed_seconds": 891.9980118460953,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4181,
+        "optimizer_steps": 4181,
+        "loss": 3.8011202812194824,
+        "elapsed_seconds": 896.0390852801502,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4201,
+        "optimizer_steps": 4201,
+        "loss": 3.2651495933532715,
+        "elapsed_seconds": 899.8979460299015,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4221,
+        "optimizer_steps": 4221,
+        "loss": 4.170551300048828,
+        "elapsed_seconds": 903.9623761996627,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4241,
+        "optimizer_steps": 4241,
+        "loss": 3.1564583778381348,
+        "elapsed_seconds": 907.8979281149805,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4261,
+        "optimizer_steps": 4261,
+        "loss": 3.306671619415283,
+        "elapsed_seconds": 912.5110821314156,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4281,
+        "optimizer_steps": 4281,
+        "loss": 4.131913661956787,
+        "elapsed_seconds": 916.1979396604002,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4301,
+        "optimizer_steps": 4301,
+        "loss": 3.235574722290039,
+        "elapsed_seconds": 919.7977804653347,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4321,
+        "optimizer_steps": 4321,
+        "loss": 3.815743923187256,
+        "elapsed_seconds": 923.6979044228792,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4341,
+        "optimizer_steps": 4341,
+        "loss": 4.487399101257324,
+        "elapsed_seconds": 927.6977904848754,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4361,
+        "optimizer_steps": 4361,
+        "loss": 2.865680694580078,
+        "elapsed_seconds": 931.9120288081467,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4381,
+        "optimizer_steps": 4381,
+        "loss": 3.5398786067962646,
+        "elapsed_seconds": 935.9344768002629,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4401,
+        "optimizer_steps": 4401,
+        "loss": 3.574267625808716,
+        "elapsed_seconds": 939.9977969750762,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4421,
+        "optimizer_steps": 4421,
+        "loss": 3.7054646015167236,
+        "elapsed_seconds": 943.8979294225574,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4441,
+        "optimizer_steps": 4441,
+        "loss": 3.9517269134521484,
+        "elapsed_seconds": 947.7979468777776,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4461,
+        "optimizer_steps": 4461,
+        "loss": 3.432156562805176,
+        "elapsed_seconds": 951.6676768921316,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4481,
+        "optimizer_steps": 4481,
+        "loss": 3.4354798793792725,
+        "elapsed_seconds": 955.6745601557195,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4501,
+        "optimizer_steps": 4501,
+        "loss": 3.382972002029419,
+        "elapsed_seconds": 960.0534269958735,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4521,
+        "optimizer_steps": 4521,
+        "loss": 4.146888732910156,
+        "elapsed_seconds": 964.1180623695254,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4541,
+        "optimizer_steps": 4541,
+        "loss": 3.3550469875335693,
+        "elapsed_seconds": 967.9980585202575,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4561,
+        "optimizer_steps": 4561,
+        "loss": 3.447567939758301,
+        "elapsed_seconds": 971.9063399583101,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4581,
+        "optimizer_steps": 4581,
+        "loss": 3.8847105503082275,
+        "elapsed_seconds": 976.0980328842998,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4601,
+        "optimizer_steps": 4601,
+        "loss": 3.140723466873169,
+        "elapsed_seconds": 980.1291670426726,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4621,
+        "optimizer_steps": 4621,
+        "loss": 4.389052867889404,
+        "elapsed_seconds": 984.1252336204052,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4641,
+        "optimizer_steps": 4641,
+        "loss": 3.4794809818267822,
+        "elapsed_seconds": 988.0979182608426,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4661,
+        "optimizer_steps": 4661,
+        "loss": 3.4323079586029053,
+        "elapsed_seconds": 992.0979227088392,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4681,
+        "optimizer_steps": 4681,
+        "loss": 3.5980489253997803,
+        "elapsed_seconds": 995.9980277456343,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4701,
+        "optimizer_steps": 4701,
+        "loss": 4.265362739562988,
+        "elapsed_seconds": 1000.1979440003633,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4721,
+        "optimizer_steps": 4721,
+        "loss": 2.598076105117798,
+        "elapsed_seconds": 1004.1979718878865,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4741,
+        "optimizer_steps": 4741,
+        "loss": 3.540196657180786,
+        "elapsed_seconds": 1008.1576986387372,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4761,
+        "optimizer_steps": 4761,
+        "loss": 3.7351837158203125,
+        "elapsed_seconds": 1012.6507384106517,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4781,
+        "optimizer_steps": 4781,
+        "loss": 3.375993490219116,
+        "elapsed_seconds": 1016.5983683019876,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4801,
+        "optimizer_steps": 4801,
+        "loss": 3.7747280597686768,
+        "elapsed_seconds": 1020.2979473955929,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4821,
+        "optimizer_steps": 4821,
+        "loss": 3.3373665809631348,
+        "elapsed_seconds": 1024.1143732443452,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4841,
+        "optimizer_steps": 4841,
+        "loss": 4.218389987945557,
+        "elapsed_seconds": 1028.1621726229787,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4861,
+        "optimizer_steps": 4861,
+        "loss": 2.9523370265960693,
+        "elapsed_seconds": 1032.1980355456471,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4881,
+        "optimizer_steps": 4881,
+        "loss": 3.517505407333374,
+        "elapsed_seconds": 1036.005465079099,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4901,
+        "optimizer_steps": 4901,
+        "loss": 3.7922356128692627,
+        "elapsed_seconds": 1040.4679871797562,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4921,
+        "optimizer_steps": 4921,
+        "loss": 4.105581760406494,
+        "elapsed_seconds": 1044.4980981945992,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4941,
+        "optimizer_steps": 4941,
+        "loss": 3.540586471557617,
+        "elapsed_seconds": 1048.26688509807,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4961,
+        "optimizer_steps": 4961,
+        "loss": 4.519021511077881,
+        "elapsed_seconds": 1052.197920423001,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 4981,
+        "optimizer_steps": 4981,
+        "loss": 2.7287850379943848,
+        "elapsed_seconds": 1056.1530211642385,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5001,
+        "optimizer_steps": 5001,
+        "loss": 3.9866507053375244,
+        "elapsed_seconds": 1060.797848213464,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5021,
+        "optimizer_steps": 5021,
+        "loss": 3.597208023071289,
+        "elapsed_seconds": 1064.797919087112,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5041,
+        "optimizer_steps": 5041,
+        "loss": 3.3222498893737793,
+        "elapsed_seconds": 1068.6979343742132,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5061,
+        "optimizer_steps": 5061,
+        "loss": 3.513720989227295,
+        "elapsed_seconds": 1072.5979620441794,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5081,
+        "optimizer_steps": 5081,
+        "loss": 3.2945380210876465,
+        "elapsed_seconds": 1076.4647442772985,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5101,
+        "optimizer_steps": 5101,
+        "loss": 3.6512131690979004,
+        "elapsed_seconds": 1080.4504618607461,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5121,
+        "optimizer_steps": 5121,
+        "loss": 4.443017959594727,
+        "elapsed_seconds": 1084.3278194218874,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5141,
+        "optimizer_steps": 5141,
+        "loss": 3.598843574523926,
+        "elapsed_seconds": 1088.4423813968897,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5161,
+        "optimizer_steps": 5161,
+        "loss": 3.612628221511841,
+        "elapsed_seconds": 1092.4724584296346,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5181,
+        "optimizer_steps": 5181,
+        "loss": 3.2632155418395996,
+        "elapsed_seconds": 1096.3979238010943,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5201,
+        "optimizer_steps": 5201,
+        "loss": 3.1048598289489746,
+        "elapsed_seconds": 1100.4648576453328,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5221,
+        "optimizer_steps": 5221,
+        "loss": 2.909550189971924,
+        "elapsed_seconds": 1104.4980619363487,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5241,
+        "optimizer_steps": 5241,
+        "loss": 3.852823495864868,
+        "elapsed_seconds": 1108.5986030995846,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5261,
+        "optimizer_steps": 5261,
+        "loss": 3.775968074798584,
+        "elapsed_seconds": 1112.997897643596,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5281,
+        "optimizer_steps": 5281,
+        "loss": 3.3067548274993896,
+        "elapsed_seconds": 1116.897932253778,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5301,
+        "optimizer_steps": 5301,
+        "loss": 3.349656105041504,
+        "elapsed_seconds": 1120.5046944469213,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5321,
+        "optimizer_steps": 5321,
+        "loss": 4.528977394104004,
+        "elapsed_seconds": 1124.2688330747187,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5341,
+        "optimizer_steps": 5341,
+        "loss": 4.117406845092773,
+        "elapsed_seconds": 1128.2980468086898,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5361,
+        "optimizer_steps": 5361,
+        "loss": 2.968672752380371,
+        "elapsed_seconds": 1132.198066689074,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5381,
+        "optimizer_steps": 5381,
+        "loss": 4.945622444152832,
+        "elapsed_seconds": 1136.4385708533227,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5401,
+        "optimizer_steps": 5401,
+        "loss": 4.003490924835205,
+        "elapsed_seconds": 1140.4555877447128,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5421,
+        "optimizer_steps": 5421,
+        "loss": 2.9476423263549805,
+        "elapsed_seconds": 1144.5084438994527,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5441,
+        "optimizer_steps": 5441,
+        "loss": 2.3152718544006348,
+        "elapsed_seconds": 1148.5979752987623,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5461,
+        "optimizer_steps": 5461,
+        "loss": 3.4296252727508545,
+        "elapsed_seconds": 1152.4979218356311,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5481,
+        "optimizer_steps": 5481,
+        "loss": 3.4418370723724365,
+        "elapsed_seconds": 1156.3978980481625,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5501,
+        "optimizer_steps": 5501,
+        "loss": 3.543910026550293,
+        "elapsed_seconds": 1160.797869246453,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5521,
+        "optimizer_steps": 5521,
+        "loss": 3.0478055477142334,
+        "elapsed_seconds": 1165.0785561874509,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5541,
+        "optimizer_steps": 5541,
+        "loss": 4.512964248657227,
+        "elapsed_seconds": 1168.9982974976301,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5561,
+        "optimizer_steps": 5561,
+        "loss": 3.970824956893921,
+        "elapsed_seconds": 1172.9979176968336,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5581,
+        "optimizer_steps": 5581,
+        "loss": 3.6776163578033447,
+        "elapsed_seconds": 1176.9980480521917,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5601,
+        "optimizer_steps": 5601,
+        "loss": 3.151668071746826,
+        "elapsed_seconds": 1180.797894347459,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5621,
+        "optimizer_steps": 5621,
+        "loss": 3.586388111114502,
+        "elapsed_seconds": 1184.769180368632,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5641,
+        "optimizer_steps": 5641,
+        "loss": 3.0535852909088135,
+        "elapsed_seconds": 1188.8980158045888,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5661,
+        "optimizer_steps": 5661,
+        "loss": 3.6004467010498047,
+        "elapsed_seconds": 1192.8612088300288,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5681,
+        "optimizer_steps": 5681,
+        "loss": 3.7800333499908447,
+        "elapsed_seconds": 1196.7524704411626,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5701,
+        "optimizer_steps": 5701,
+        "loss": 3.09574294090271,
+        "elapsed_seconds": 1200.7161193490028,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5721,
+        "optimizer_steps": 5721,
+        "loss": 3.3815078735351562,
+        "elapsed_seconds": 1204.6980036087334,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5741,
+        "optimizer_steps": 5741,
+        "loss": 4.367326736450195,
+        "elapsed_seconds": 1208.7738239876926,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5761,
+        "optimizer_steps": 5761,
+        "loss": 3.7277028560638428,
+        "elapsed_seconds": 1213.3980062380433,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5781,
+        "optimizer_steps": 5781,
+        "loss": 2.7398922443389893,
+        "elapsed_seconds": 1217.2979798205197,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5801,
+        "optimizer_steps": 5801,
+        "loss": 3.4319396018981934,
+        "elapsed_seconds": 1221.098060593009,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5821,
+        "optimizer_steps": 5821,
+        "loss": 2.684776782989502,
+        "elapsed_seconds": 1225.0352781750262,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5841,
+        "optimizer_steps": 5841,
+        "loss": 2.9815731048583984,
+        "elapsed_seconds": 1228.8643856048584,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5861,
+        "optimizer_steps": 5861,
+        "loss": 4.104673385620117,
+        "elapsed_seconds": 1233.0010539107025,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5881,
+        "optimizer_steps": 5881,
+        "loss": 5.102890491485596,
+        "elapsed_seconds": 1237.012022729963,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5901,
+        "optimizer_steps": 5901,
+        "loss": 3.1197307109832764,
+        "elapsed_seconds": 1240.930686775595,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5921,
+        "optimizer_steps": 5921,
+        "loss": 4.6218719482421875,
+        "elapsed_seconds": 1244.9040013961494,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5941,
+        "optimizer_steps": 5941,
+        "loss": 3.1385140419006348,
+        "elapsed_seconds": 1248.8996935002506,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5961,
+        "optimizer_steps": 5961,
+        "loss": 2.645031690597534,
+        "elapsed_seconds": 1252.865542639047,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 5981,
+        "optimizer_steps": 5981,
+        "loss": 2.757927656173706,
+        "elapsed_seconds": 1256.8168710917234,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6001,
+        "optimizer_steps": 6001,
+        "loss": 3.2780003547668457,
+        "elapsed_seconds": 1261.4527823887765,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6021,
+        "optimizer_steps": 6021,
+        "loss": 3.3886876106262207,
+        "elapsed_seconds": 1265.398003283888,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6041,
+        "optimizer_steps": 6041,
+        "loss": 3.428166151046753,
+        "elapsed_seconds": 1269.4224944859743,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6061,
+        "optimizer_steps": 6061,
+        "loss": 3.7565276622772217,
+        "elapsed_seconds": 1273.5420700982213,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6081,
+        "optimizer_steps": 6081,
+        "loss": 4.137207508087158,
+        "elapsed_seconds": 1277.5495808720589,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6101,
+        "optimizer_steps": 6101,
+        "loss": 3.5863499641418457,
+        "elapsed_seconds": 1281.5125486403704,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6121,
+        "optimizer_steps": 6121,
+        "loss": 4.489123344421387,
+        "elapsed_seconds": 1285.5979725830257,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6141,
+        "optimizer_steps": 6141,
+        "loss": 3.9745423793792725,
+        "elapsed_seconds": 1289.4979595430195,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6161,
+        "optimizer_steps": 6161,
+        "loss": 4.032769680023193,
+        "elapsed_seconds": 1293.497987434268,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6181,
+        "optimizer_steps": 6181,
+        "loss": 3.9229276180267334,
+        "elapsed_seconds": 1297.498029768467,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6201,
+        "optimizer_steps": 6201,
+        "loss": 3.3777315616607666,
+        "elapsed_seconds": 1301.5980057157576,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6221,
+        "optimizer_steps": 6221,
+        "loss": 2.647026300430298,
+        "elapsed_seconds": 1305.5978762842715,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6241,
+        "optimizer_steps": 6241,
+        "loss": 2.8795294761657715,
+        "elapsed_seconds": 1309.5979782529175,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6261,
+        "optimizer_steps": 6261,
+        "loss": 3.6410088539123535,
+        "elapsed_seconds": 1314.1978659518063,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6281,
+        "optimizer_steps": 6281,
+        "loss": 3.6563189029693604,
+        "elapsed_seconds": 1318.297885261476,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6301,
+        "optimizer_steps": 6301,
+        "loss": 4.634212017059326,
+        "elapsed_seconds": 1321.7611733525991,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6321,
+        "optimizer_steps": 6321,
+        "loss": 3.5738461017608643,
+        "elapsed_seconds": 1325.797875739634,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6341,
+        "optimizer_steps": 6341,
+        "loss": 2.7955641746520996,
+        "elapsed_seconds": 1329.7644953243434,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6361,
+        "optimizer_steps": 6361,
+        "loss": 4.31935453414917,
+        "elapsed_seconds": 1333.8706257008016,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6381,
+        "optimizer_steps": 6381,
+        "loss": 3.8656110763549805,
+        "elapsed_seconds": 1337.697909168899,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6401,
+        "optimizer_steps": 6401,
+        "loss": 3.519921064376831,
+        "elapsed_seconds": 1341.8079122453928,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6421,
+        "optimizer_steps": 6421,
+        "loss": 3.2200403213500977,
+        "elapsed_seconds": 1345.7978293597698,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6441,
+        "optimizer_steps": 6441,
+        "loss": 2.6496427059173584,
+        "elapsed_seconds": 1349.7651797309518,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6461,
+        "optimizer_steps": 6461,
+        "loss": 3.408289670944214,
+        "elapsed_seconds": 1353.9334796741605,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6481,
+        "optimizer_steps": 6481,
+        "loss": 3.638697862625122,
+        "elapsed_seconds": 1357.7979139052331,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6501,
+        "optimizer_steps": 6501,
+        "loss": 2.814145803451538,
+        "elapsed_seconds": 1362.3590283542871,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6521,
+        "optimizer_steps": 6521,
+        "loss": 3.2798476219177246,
+        "elapsed_seconds": 1366.1977656781673,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6541,
+        "optimizer_steps": 6541,
+        "loss": 3.7393617630004883,
+        "elapsed_seconds": 1369.8977956585586,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6561,
+        "optimizer_steps": 6561,
+        "loss": 3.630436897277832,
+        "elapsed_seconds": 1373.805476412177,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6581,
+        "optimizer_steps": 6581,
+        "loss": 2.8675618171691895,
+        "elapsed_seconds": 1378.0161160081625,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6601,
+        "optimizer_steps": 6601,
+        "loss": 2.7799582481384277,
+        "elapsed_seconds": 1381.8980289287865,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6621,
+        "optimizer_steps": 6621,
+        "loss": 2.9006519317626953,
+        "elapsed_seconds": 1385.839187324047,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6641,
+        "optimizer_steps": 6641,
+        "loss": 4.046381950378418,
+        "elapsed_seconds": 1389.8978245295584,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6661,
+        "optimizer_steps": 6661,
+        "loss": 2.9369847774505615,
+        "elapsed_seconds": 1393.913988020271,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6681,
+        "optimizer_steps": 6681,
+        "loss": 3.118140697479248,
+        "elapsed_seconds": 1397.915360212326,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6701,
+        "optimizer_steps": 6701,
+        "loss": 2.9970200061798096,
+        "elapsed_seconds": 1402.1157835870981,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6721,
+        "optimizer_steps": 6721,
+        "loss": 3.029067277908325,
+        "elapsed_seconds": 1405.9663041867316,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6741,
+        "optimizer_steps": 6741,
+        "loss": 4.428586959838867,
+        "elapsed_seconds": 1409.9978549927473,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6761,
+        "optimizer_steps": 6761,
+        "loss": 3.6919872760772705,
+        "elapsed_seconds": 1414.6311460286379,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6781,
+        "optimizer_steps": 6781,
+        "loss": 3.7709054946899414,
+        "elapsed_seconds": 1418.9667337350547,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6801,
+        "optimizer_steps": 6801,
+        "loss": 3.4052722454071045,
+        "elapsed_seconds": 1422.5181670747697,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6821,
+        "optimizer_steps": 6821,
+        "loss": 3.180933713912964,
+        "elapsed_seconds": 1426.4275547154248,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6841,
+        "optimizer_steps": 6841,
+        "loss": 4.582588195800781,
+        "elapsed_seconds": 1430.2671591565013,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6861,
+        "optimizer_steps": 6861,
+        "loss": 3.207217216491699,
+        "elapsed_seconds": 1434.1343886479735,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6881,
+        "optimizer_steps": 6881,
+        "loss": 3.380840539932251,
+        "elapsed_seconds": 1437.9979292228818,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6901,
+        "optimizer_steps": 6901,
+        "loss": 3.043994188308716,
+        "elapsed_seconds": 1441.8690657168627,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6921,
+        "optimizer_steps": 6921,
+        "loss": 4.119506359100342,
+        "elapsed_seconds": 1445.9153370186687,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6941,
+        "optimizer_steps": 6941,
+        "loss": 4.399873733520508,
+        "elapsed_seconds": 1449.7979002185166,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6961,
+        "optimizer_steps": 6961,
+        "loss": 3.0801680088043213,
+        "elapsed_seconds": 1453.7715717479587,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 6981,
+        "optimizer_steps": 6981,
+        "loss": 3.103055953979492,
+        "elapsed_seconds": 1457.6597101390362,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7001,
+        "optimizer_steps": 7001,
+        "loss": 3.364654779434204,
+        "elapsed_seconds": 1462.0979043245316,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7021,
+        "optimizer_steps": 7021,
+        "loss": 2.9819986820220947,
+        "elapsed_seconds": 1465.9979252405465,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7041,
+        "optimizer_steps": 7041,
+        "loss": 3.6312062740325928,
+        "elapsed_seconds": 1469.8319232463837,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7061,
+        "optimizer_steps": 7061,
+        "loss": 2.7249045372009277,
+        "elapsed_seconds": 1473.7978579998016,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7081,
+        "optimizer_steps": 7081,
+        "loss": 3.492460012435913,
+        "elapsed_seconds": 1477.7625321783125,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7101,
+        "optimizer_steps": 7101,
+        "loss": 2.6654343605041504,
+        "elapsed_seconds": 1481.959753047675,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7121,
+        "optimizer_steps": 7121,
+        "loss": 3.20571231842041,
+        "elapsed_seconds": 1485.9978607445955,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7141,
+        "optimizer_steps": 7141,
+        "loss": 2.807589292526245,
+        "elapsed_seconds": 1489.80532848835,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7161,
+        "optimizer_steps": 7161,
+        "loss": 3.5005338191986084,
+        "elapsed_seconds": 1493.7979788444936,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7181,
+        "optimizer_steps": 7181,
+        "loss": 3.308887243270874,
+        "elapsed_seconds": 1497.7680003158748,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7201,
+        "optimizer_steps": 7201,
+        "loss": 2.8227574825286865,
+        "elapsed_seconds": 1501.7978940457106,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7221,
+        "optimizer_steps": 7221,
+        "loss": 3.0913877487182617,
+        "elapsed_seconds": 1505.8304271697998,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7241,
+        "optimizer_steps": 7241,
+        "loss": 2.695277214050293,
+        "elapsed_seconds": 1509.6979122422636,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7261,
+        "optimizer_steps": 7261,
+        "loss": 3.4404866695404053,
+        "elapsed_seconds": 1514.1980640403926,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7281,
+        "optimizer_steps": 7281,
+        "loss": 3.1154937744140625,
+        "elapsed_seconds": 1518.2979916781187,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7301,
+        "optimizer_steps": 7301,
+        "loss": 3.1424124240875244,
+        "elapsed_seconds": 1522.0350278280675,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7321,
+        "optimizer_steps": 7321,
+        "loss": 3.159280300140381,
+        "elapsed_seconds": 1525.997859813273,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7341,
+        "optimizer_steps": 7341,
+        "loss": 4.320578575134277,
+        "elapsed_seconds": 1529.9980024397373,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7361,
+        "optimizer_steps": 7361,
+        "loss": 2.779451608657837,
+        "elapsed_seconds": 1534.010274745524,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7381,
+        "optimizer_steps": 7381,
+        "loss": 2.810065746307373,
+        "elapsed_seconds": 1538.1980029419065,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7401,
+        "optimizer_steps": 7401,
+        "loss": 2.9216411113739014,
+        "elapsed_seconds": 1542.2162618748844,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7421,
+        "optimizer_steps": 7421,
+        "loss": 3.9002866744995117,
+        "elapsed_seconds": 1546.1982101984322,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7441,
+        "optimizer_steps": 7441,
+        "loss": 3.4653208255767822,
+        "elapsed_seconds": 1550.3539183326066,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7461,
+        "optimizer_steps": 7461,
+        "loss": 3.1152701377868652,
+        "elapsed_seconds": 1554.2641146667302,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7481,
+        "optimizer_steps": 7481,
+        "loss": 3.9556665420532227,
+        "elapsed_seconds": 1558.1686790250242,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7501,
+        "optimizer_steps": 7501,
+        "loss": 2.2685024738311768,
+        "elapsed_seconds": 1562.6980089321733,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7521,
+        "optimizer_steps": 7521,
+        "loss": 2.46531081199646,
+        "elapsed_seconds": 1566.6980409100652,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7541,
+        "optimizer_steps": 7541,
+        "loss": 3.2023699283599854,
+        "elapsed_seconds": 1570.4981223978102,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7561,
+        "optimizer_steps": 7561,
+        "loss": 3.410644054412842,
+        "elapsed_seconds": 1574.6373771503568,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7581,
+        "optimizer_steps": 7581,
+        "loss": 3.135521173477173,
+        "elapsed_seconds": 1578.6684801131487,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7601,
+        "optimizer_steps": 7601,
+        "loss": 3.335521936416626,
+        "elapsed_seconds": 1582.5979735478759,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7621,
+        "optimizer_steps": 7621,
+        "loss": 2.8988559246063232,
+        "elapsed_seconds": 1586.3980939127505,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7641,
+        "optimizer_steps": 7641,
+        "loss": 3.9222192764282227,
+        "elapsed_seconds": 1590.6263163499534,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7661,
+        "optimizer_steps": 7661,
+        "loss": 2.8941397666931152,
+        "elapsed_seconds": 1594.649741500616,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7681,
+        "optimizer_steps": 7681,
+        "loss": 4.314309120178223,
+        "elapsed_seconds": 1598.5980314388871,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7701,
+        "optimizer_steps": 7701,
+        "loss": 3.042729616165161,
+        "elapsed_seconds": 1602.4569902829826,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7721,
+        "optimizer_steps": 7721,
+        "loss": 3.141740083694458,
+        "elapsed_seconds": 1606.4126659817994,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7741,
+        "optimizer_steps": 7741,
+        "loss": 3.3994929790496826,
+        "elapsed_seconds": 1610.3231328092515,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7761,
+        "optimizer_steps": 7761,
+        "loss": 2.517721176147461,
+        "elapsed_seconds": 1615.197875175625,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7781,
+        "optimizer_steps": 7781,
+        "loss": 3.2609670162200928,
+        "elapsed_seconds": 1619.2567558772862,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7801,
+        "optimizer_steps": 7801,
+        "loss": 2.7517824172973633,
+        "elapsed_seconds": 1623.198073901236,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7821,
+        "optimizer_steps": 7821,
+        "loss": 3.3614485263824463,
+        "elapsed_seconds": 1627.2979267314076,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7841,
+        "optimizer_steps": 7841,
+        "loss": 3.289957284927368,
+        "elapsed_seconds": 1631.229986667633,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7861,
+        "optimizer_steps": 7861,
+        "loss": 3.899005889892578,
+        "elapsed_seconds": 1635.2422229237854,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7881,
+        "optimizer_steps": 7881,
+        "loss": 3.038348436355591,
+        "elapsed_seconds": 1639.523611921817,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7901,
+        "optimizer_steps": 7901,
+        "loss": 3.064692258834839,
+        "elapsed_seconds": 1643.3979137800634,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7921,
+        "optimizer_steps": 7921,
+        "loss": 2.443361759185791,
+        "elapsed_seconds": 1647.3980168439448,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7941,
+        "optimizer_steps": 7941,
+        "loss": 3.0192997455596924,
+        "elapsed_seconds": 1651.3505091965199,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7961,
+        "optimizer_steps": 7961,
+        "loss": 3.426312208175659,
+        "elapsed_seconds": 1655.3010726459324,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 7981,
+        "optimizer_steps": 7981,
+        "loss": 3.0444257259368896,
+        "elapsed_seconds": 1688.19951377064,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8001,
+        "optimizer_steps": 8001,
+        "loss": 3.5496938228607178,
+        "elapsed_seconds": 1717.4979739263654,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8021,
+        "optimizer_steps": 8021,
+        "loss": 2.7034053802490234,
+        "elapsed_seconds": 1726.0979950614274,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8041,
+        "optimizer_steps": 8041,
+        "loss": 3.4840736389160156,
+        "elapsed_seconds": 1729.8194832578301,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8061,
+        "optimizer_steps": 8061,
+        "loss": 2.4307355880737305,
+        "elapsed_seconds": 1733.498990252614,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8081,
+        "optimizer_steps": 8081,
+        "loss": 3.4123799800872803,
+        "elapsed_seconds": 1737.5980133265257,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8101,
+        "optimizer_steps": 8101,
+        "loss": 3.146531343460083,
+        "elapsed_seconds": 1741.709069531411,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8121,
+        "optimizer_steps": 8121,
+        "loss": 3.342750310897827,
+        "elapsed_seconds": 1745.6645232066512,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8141,
+        "optimizer_steps": 8141,
+        "loss": 3.0421390533447266,
+        "elapsed_seconds": 1749.7103657610714,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8161,
+        "optimizer_steps": 8161,
+        "loss": 2.9895036220550537,
+        "elapsed_seconds": 1753.6659003011882,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8181,
+        "optimizer_steps": 8181,
+        "loss": 3.0909652709960938,
+        "elapsed_seconds": 1757.5978903733194,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8201,
+        "optimizer_steps": 8201,
+        "loss": 3.1279659271240234,
+        "elapsed_seconds": 1761.5487107560039,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8221,
+        "optimizer_steps": 8221,
+        "loss": 3.7866785526275635,
+        "elapsed_seconds": 1765.525430366397,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8241,
+        "optimizer_steps": 8241,
+        "loss": 2.629345655441284,
+        "elapsed_seconds": 1769.3978219404817,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8261,
+        "optimizer_steps": 8261,
+        "loss": 3.565742254257202,
+        "elapsed_seconds": 1774.1978363022208,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8281,
+        "optimizer_steps": 8281,
+        "loss": 2.95462965965271,
+        "elapsed_seconds": 1778.1978993564844,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8301,
+        "optimizer_steps": 8301,
+        "loss": 2.760119915008545,
+        "elapsed_seconds": 1781.8980307802558,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8321,
+        "optimizer_steps": 8321,
+        "loss": 3.03578782081604,
+        "elapsed_seconds": 1785.8980127982795,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8341,
+        "optimizer_steps": 8341,
+        "loss": 3.321556329727173,
+        "elapsed_seconds": 1789.7447376549244,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8361,
+        "optimizer_steps": 8361,
+        "loss": 3.686349630355835,
+        "elapsed_seconds": 1793.7978630363941,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8381,
+        "optimizer_steps": 8381,
+        "loss": 3.3137035369873047,
+        "elapsed_seconds": 1797.8098504766822,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8401,
+        "optimizer_steps": 8401,
+        "loss": 3.40902042388916,
+        "elapsed_seconds": 1801.764444347471,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8421,
+        "optimizer_steps": 8421,
+        "loss": 3.2851815223693848,
+        "elapsed_seconds": 1805.6040486507118,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8441,
+        "optimizer_steps": 8441,
+        "loss": 2.6810081005096436,
+        "elapsed_seconds": 1809.5675208680332,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8461,
+        "optimizer_steps": 8461,
+        "loss": 2.987818717956543,
+        "elapsed_seconds": 1813.2978565655649,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8481,
+        "optimizer_steps": 8481,
+        "loss": 3.4388539791107178,
+        "elapsed_seconds": 1817.0414048098028,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8501,
+        "optimizer_steps": 8501,
+        "loss": 3.635612726211548,
+        "elapsed_seconds": 1821.8688244745135,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8521,
+        "optimizer_steps": 8521,
+        "loss": 3.5210206508636475,
+        "elapsed_seconds": 1826.0697992891073,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8541,
+        "optimizer_steps": 8541,
+        "loss": 2.871554374694824,
+        "elapsed_seconds": 1829.51938149333,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8561,
+        "optimizer_steps": 8561,
+        "loss": 3.5817480087280273,
+        "elapsed_seconds": 1833.371091004461,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8581,
+        "optimizer_steps": 8581,
+        "loss": 2.2867674827575684,
+        "elapsed_seconds": 1837.497861187905,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8601,
+        "optimizer_steps": 8601,
+        "loss": 3.6549272537231445,
+        "elapsed_seconds": 1841.4165247417986,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8621,
+        "optimizer_steps": 8621,
+        "loss": 3.4289588928222656,
+        "elapsed_seconds": 1845.4131801575422,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8641,
+        "optimizer_steps": 8641,
+        "loss": 3.06844425201416,
+        "elapsed_seconds": 1849.397832814604,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8661,
+        "optimizer_steps": 8661,
+        "loss": 2.3307154178619385,
+        "elapsed_seconds": 1853.4002629369497,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8681,
+        "optimizer_steps": 8681,
+        "loss": 2.0801494121551514,
+        "elapsed_seconds": 1857.3977952748537,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8701,
+        "optimizer_steps": 8701,
+        "loss": 3.3583550453186035,
+        "elapsed_seconds": 1861.3256841637194,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8721,
+        "optimizer_steps": 8721,
+        "loss": 3.381413459777832,
+        "elapsed_seconds": 1865.2977110221982,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8741,
+        "optimizer_steps": 8741,
+        "loss": 3.309891939163208,
+        "elapsed_seconds": 1869.3978347852826,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8761,
+        "optimizer_steps": 8761,
+        "loss": 3.1609578132629395,
+        "elapsed_seconds": 1873.9616949819028,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8781,
+        "optimizer_steps": 8781,
+        "loss": 3.2585833072662354,
+        "elapsed_seconds": 1877.8978095017374,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8801,
+        "optimizer_steps": 8801,
+        "loss": 3.4711334705352783,
+        "elapsed_seconds": 1881.5101935528219,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8821,
+        "optimizer_steps": 8821,
+        "loss": 3.034450054168701,
+        "elapsed_seconds": 1885.7017444297671,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8841,
+        "optimizer_steps": 8841,
+        "loss": 3.109975814819336,
+        "elapsed_seconds": 1889.6979215964675,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8861,
+        "optimizer_steps": 8861,
+        "loss": 3.4434173107147217,
+        "elapsed_seconds": 1893.5980282574892,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8881,
+        "optimizer_steps": 8881,
+        "loss": 2.920485019683838,
+        "elapsed_seconds": 1897.4036480039358,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8901,
+        "optimizer_steps": 8901,
+        "loss": 3.5609636306762695,
+        "elapsed_seconds": 1901.3979859538376,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8921,
+        "optimizer_steps": 8921,
+        "loss": 3.7917091846466064,
+        "elapsed_seconds": 1905.32192132622,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8941,
+        "optimizer_steps": 8941,
+        "loss": 3.507753372192383,
+        "elapsed_seconds": 1909.2979479320347,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8961,
+        "optimizer_steps": 8961,
+        "loss": 3.7596280574798584,
+        "elapsed_seconds": 1913.2979695647955,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 8981,
+        "optimizer_steps": 8981,
+        "loss": 2.5541815757751465,
+        "elapsed_seconds": 1917.2979714535177,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9001,
+        "optimizer_steps": 9001,
+        "loss": 3.0084245204925537,
+        "elapsed_seconds": 1921.8010821081698,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9021,
+        "optimizer_steps": 9021,
+        "loss": 2.9928722381591797,
+        "elapsed_seconds": 1925.6978167966008,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9041,
+        "optimizer_steps": 9041,
+        "loss": 3.292804002761841,
+        "elapsed_seconds": 1929.4092405810952,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9061,
+        "optimizer_steps": 9061,
+        "loss": 3.4220104217529297,
+        "elapsed_seconds": 1933.3492342047393,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9081,
+        "optimizer_steps": 9081,
+        "loss": 2.6885881423950195,
+        "elapsed_seconds": 1937.3117655180395,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9101,
+        "optimizer_steps": 9101,
+        "loss": 2.557924509048462,
+        "elapsed_seconds": 1941.1530213542283,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9121,
+        "optimizer_steps": 9121,
+        "loss": 3.4013731479644775,
+        "elapsed_seconds": 1945.1978566907346,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9141,
+        "optimizer_steps": 9141,
+        "loss": 3.4548118114471436,
+        "elapsed_seconds": 1949.055348996073,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9161,
+        "optimizer_steps": 9161,
+        "loss": 2.7996742725372314,
+        "elapsed_seconds": 1952.9650258012116,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9181,
+        "optimizer_steps": 9181,
+        "loss": 3.2400565147399902,
+        "elapsed_seconds": 1956.898040432483,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9201,
+        "optimizer_steps": 9201,
+        "loss": 2.912247657775879,
+        "elapsed_seconds": 1960.7550217062235,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9221,
+        "optimizer_steps": 9221,
+        "loss": 2.3554091453552246,
+        "elapsed_seconds": 1964.801243506372,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9241,
+        "optimizer_steps": 9241,
+        "loss": 2.471829652786255,
+        "elapsed_seconds": 1968.8978891186416,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9261,
+        "optimizer_steps": 9261,
+        "loss": 3.2962188720703125,
+        "elapsed_seconds": 1973.497886825353,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9281,
+        "optimizer_steps": 9281,
+        "loss": 3.2266664505004883,
+        "elapsed_seconds": 1977.4104757979512,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9301,
+        "optimizer_steps": 9301,
+        "loss": 2.1482126712799072,
+        "elapsed_seconds": 1981.197792481631,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9321,
+        "optimizer_steps": 9321,
+        "loss": 2.8109121322631836,
+        "elapsed_seconds": 1985.0979726985097,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9341,
+        "optimizer_steps": 9341,
+        "loss": 3.4779088497161865,
+        "elapsed_seconds": 1988.8276483230293,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9361,
+        "optimizer_steps": 9361,
+        "loss": 3.4353065490722656,
+        "elapsed_seconds": 1992.797964733094,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9381,
+        "optimizer_steps": 9381,
+        "loss": 2.816080093383789,
+        "elapsed_seconds": 1996.8286592401564,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9401,
+        "optimizer_steps": 9401,
+        "loss": 3.2616312503814697,
+        "elapsed_seconds": 2000.4101990386844,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9421,
+        "optimizer_steps": 9421,
+        "loss": 3.5223677158355713,
+        "elapsed_seconds": 2004.497685737908,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9441,
+        "optimizer_steps": 9441,
+        "loss": 2.9882192611694336,
+        "elapsed_seconds": 2008.4663424119353,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9461,
+        "optimizer_steps": 9461,
+        "loss": 2.735335350036621,
+        "elapsed_seconds": 2012.4464901164174,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9481,
+        "optimizer_steps": 9481,
+        "loss": 3.677565574645996,
+        "elapsed_seconds": 2016.5058722048998,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9501,
+        "optimizer_steps": 9501,
+        "loss": 2.5033421516418457,
+        "elapsed_seconds": 2020.928057294339,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9521,
+        "optimizer_steps": 9521,
+        "loss": 2.8855559825897217,
+        "elapsed_seconds": 2024.9318142607808,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9541,
+        "optimizer_steps": 9541,
+        "loss": 2.4372003078460693,
+        "elapsed_seconds": 2028.464556708932,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9561,
+        "optimizer_steps": 9561,
+        "loss": 3.2607505321502686,
+        "elapsed_seconds": 2032.3382833115757,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9581,
+        "optimizer_steps": 9581,
+        "loss": 3.17470121383667,
+        "elapsed_seconds": 2036.4185343161225,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9601,
+        "optimizer_steps": 9601,
+        "loss": 2.7242307662963867,
+        "elapsed_seconds": 2040.397911451757,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9621,
+        "optimizer_steps": 9621,
+        "loss": 2.9728386402130127,
+        "elapsed_seconds": 2044.4278870522976,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9641,
+        "optimizer_steps": 9641,
+        "loss": 3.167632579803467,
+        "elapsed_seconds": 2048.411822259426,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9661,
+        "optimizer_steps": 9661,
+        "loss": 3.067514181137085,
+        "elapsed_seconds": 2052.41800390929,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9681,
+        "optimizer_steps": 9681,
+        "loss": 3.8887271881103516,
+        "elapsed_seconds": 2056.5005608685315,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9701,
+        "optimizer_steps": 9701,
+        "loss": 2.2680160999298096,
+        "elapsed_seconds": 2060.450278941542,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9721,
+        "optimizer_steps": 9721,
+        "loss": 2.519678831100464,
+        "elapsed_seconds": 2064.39779657498,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9741,
+        "optimizer_steps": 9741,
+        "loss": 2.693326711654663,
+        "elapsed_seconds": 2068.2977901808918,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9761,
+        "optimizer_steps": 9761,
+        "loss": 3.7677977085113525,
+        "elapsed_seconds": 2072.8978375419974,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9781,
+        "optimizer_steps": 9781,
+        "loss": 2.4277141094207764,
+        "elapsed_seconds": 2076.4227904714644,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9801,
+        "optimizer_steps": 9801,
+        "loss": 2.814739465713501,
+        "elapsed_seconds": 2080.297803942114,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9821,
+        "optimizer_steps": 9821,
+        "loss": 3.3947582244873047,
+        "elapsed_seconds": 2084.118368398398,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9841,
+        "optimizer_steps": 9841,
+        "loss": 2.8310465812683105,
+        "elapsed_seconds": 2087.998668000102,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9861,
+        "optimizer_steps": 9861,
+        "loss": 4.138365745544434,
+        "elapsed_seconds": 2091.797721672803,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9881,
+        "optimizer_steps": 9881,
+        "loss": 2.970677614212036,
+        "elapsed_seconds": 2095.89796435833,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9901,
+        "optimizer_steps": 9901,
+        "loss": 3.2195732593536377,
+        "elapsed_seconds": 2099.8029878251255,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9921,
+        "optimizer_steps": 9921,
+        "loss": 3.2395644187927246,
+        "elapsed_seconds": 2103.79789057374,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9941,
+        "optimizer_steps": 9941,
+        "loss": 2.8570806980133057,
+        "elapsed_seconds": 2107.7979576066136,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9961,
+        "optimizer_steps": 9961,
+        "loss": 2.7443113327026367,
+        "elapsed_seconds": 2111.7645260207355,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 9981,
+        "optimizer_steps": 9981,
+        "loss": 3.313554048538208,
+        "elapsed_seconds": 2115.8227426223457,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 10000,
+        "optimizer_steps": 10000,
+        "loss": 3.343479871749878,
+        "elapsed_seconds": 2119.600748896599,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1,
+        "optimizer_steps": 10001,
+        "loss": 2.893361806869507,
+        "elapsed_seconds": 2120.375454019755,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 21,
+        "optimizer_steps": 10021,
+        "loss": 2.927212715148926,
+        "elapsed_seconds": 2124.3978136852384,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 41,
+        "optimizer_steps": 10041,
+        "loss": 3.3385605812072754,
+        "elapsed_seconds": 2127.867338016629,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 61,
+        "optimizer_steps": 10061,
+        "loss": 2.628591299057007,
+        "elapsed_seconds": 2131.953355934471,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 81,
+        "optimizer_steps": 10081,
+        "loss": 2.741868019104004,
+        "elapsed_seconds": 2135.933135148138,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 101,
+        "optimizer_steps": 10101,
+        "loss": 2.802307367324829,
+        "elapsed_seconds": 2139.7471895180643,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 121,
+        "optimizer_steps": 10121,
+        "loss": 4.036241054534912,
+        "elapsed_seconds": 2143.7349550127983,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 141,
+        "optimizer_steps": 10141,
+        "loss": 2.570451259613037,
+        "elapsed_seconds": 2147.6978604868054,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 161,
+        "optimizer_steps": 10161,
+        "loss": 2.470512866973877,
+        "elapsed_seconds": 2151.662441175431,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 181,
+        "optimizer_steps": 10181,
+        "loss": 2.584773540496826,
+        "elapsed_seconds": 2155.633333340287,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 201,
+        "optimizer_steps": 10201,
+        "loss": 2.4685518741607666,
+        "elapsed_seconds": 2159.3980186656117,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 221,
+        "optimizer_steps": 10221,
+        "loss": 2.329411506652832,
+        "elapsed_seconds": 2163.39792445302,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 241,
+        "optimizer_steps": 10241,
+        "loss": 3.02105450630188,
+        "elapsed_seconds": 2167.4691780097783,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 261,
+        "optimizer_steps": 10261,
+        "loss": 2.8829610347747803,
+        "elapsed_seconds": 2172.106247227639,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 281,
+        "optimizer_steps": 10281,
+        "loss": 2.555887222290039,
+        "elapsed_seconds": 2175.4978419318795,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 301,
+        "optimizer_steps": 10301,
+        "loss": 3.9324710369110107,
+        "elapsed_seconds": 2179.1978612691164,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 321,
+        "optimizer_steps": 10321,
+        "loss": 3.4706497192382812,
+        "elapsed_seconds": 2183.198115926236,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 341,
+        "optimizer_steps": 10341,
+        "loss": 3.210329532623291,
+        "elapsed_seconds": 2186.957925133407,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 361,
+        "optimizer_steps": 10361,
+        "loss": 2.4028847217559814,
+        "elapsed_seconds": 2190.8978833556175,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 381,
+        "optimizer_steps": 10381,
+        "loss": 2.4077396392822266,
+        "elapsed_seconds": 2194.6992165893316,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 401,
+        "optimizer_steps": 10401,
+        "loss": 2.616464614868164,
+        "elapsed_seconds": 2198.7175925411284,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 421,
+        "optimizer_steps": 10421,
+        "loss": 2.5270986557006836,
+        "elapsed_seconds": 2202.87321517244,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 441,
+        "optimizer_steps": 10441,
+        "loss": 2.49509334564209,
+        "elapsed_seconds": 2206.997908733785,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 461,
+        "optimizer_steps": 10461,
+        "loss": 1.8712422847747803,
+        "elapsed_seconds": 2210.5390258282423,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 481,
+        "optimizer_steps": 10481,
+        "loss": 3.346428871154785,
+        "elapsed_seconds": 2214.3701837696135,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 501,
+        "optimizer_steps": 10501,
+        "loss": 2.5596704483032227,
+        "elapsed_seconds": 2218.9977448284626,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 521,
+        "optimizer_steps": 10521,
+        "loss": 2.7831008434295654,
+        "elapsed_seconds": 2223.097844772041,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 541,
+        "optimizer_steps": 10541,
+        "loss": 2.2962942123413086,
+        "elapsed_seconds": 2226.628256585449,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 561,
+        "optimizer_steps": 10561,
+        "loss": 3.1062941551208496,
+        "elapsed_seconds": 2230.4979879036546,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 581,
+        "optimizer_steps": 10581,
+        "loss": 3.0049962997436523,
+        "elapsed_seconds": 2234.347180597484,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 601,
+        "optimizer_steps": 10601,
+        "loss": 3.4443085193634033,
+        "elapsed_seconds": 2238.167759925127,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 621,
+        "optimizer_steps": 10621,
+        "loss": 2.5731260776519775,
+        "elapsed_seconds": 2242.0977171994746,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 641,
+        "optimizer_steps": 10641,
+        "loss": 2.5576469898223877,
+        "elapsed_seconds": 2245.9710265398026,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 661,
+        "optimizer_steps": 10661,
+        "loss": 3.1257638931274414,
+        "elapsed_seconds": 2250.057005558163,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 681,
+        "optimizer_steps": 10681,
+        "loss": 2.384282350540161,
+        "elapsed_seconds": 2253.897985126823,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 701,
+        "optimizer_steps": 10701,
+        "loss": 2.2772536277770996,
+        "elapsed_seconds": 2257.7983923070133,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 721,
+        "optimizer_steps": 10721,
+        "loss": 2.5406296253204346,
+        "elapsed_seconds": 2261.6978454627097,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 741,
+        "optimizer_steps": 10741,
+        "loss": 2.9989559650421143,
+        "elapsed_seconds": 2265.7525457181036,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 761,
+        "optimizer_steps": 10761,
+        "loss": 2.46952223777771,
+        "elapsed_seconds": 2270.197745412588,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 781,
+        "optimizer_steps": 10781,
+        "loss": 2.865875005722046,
+        "elapsed_seconds": 2273.797822933644,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 801,
+        "optimizer_steps": 10801,
+        "loss": 2.8486831188201904,
+        "elapsed_seconds": 2277.4978330358863,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 821,
+        "optimizer_steps": 10821,
+        "loss": 2.8036160469055176,
+        "elapsed_seconds": 2281.4978644661605,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 841,
+        "optimizer_steps": 10841,
+        "loss": 2.4049603939056396,
+        "elapsed_seconds": 2285.2977086231112,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 861,
+        "optimizer_steps": 10861,
+        "loss": 2.7618932723999023,
+        "elapsed_seconds": 2289.2980568520725,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 881,
+        "optimizer_steps": 10881,
+        "loss": 2.303370237350464,
+        "elapsed_seconds": 2293.0690204426646,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 901,
+        "optimizer_steps": 10901,
+        "loss": 2.9699788093566895,
+        "elapsed_seconds": 2297.497966349125,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 921,
+        "optimizer_steps": 10921,
+        "loss": 2.711712598800659,
+        "elapsed_seconds": 2301.4980147480965,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 941,
+        "optimizer_steps": 10941,
+        "loss": 4.192619800567627,
+        "elapsed_seconds": 2305.3978365175426,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 961,
+        "optimizer_steps": 10961,
+        "loss": 2.7969210147857666,
+        "elapsed_seconds": 2309.504058327526,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 981,
+        "optimizer_steps": 10981,
+        "loss": 3.0551438331604004,
+        "elapsed_seconds": 2313.56796272099,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1001,
+        "optimizer_steps": 11001,
+        "loss": 3.53153657913208,
+        "elapsed_seconds": 2318.2033383511007,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1021,
+        "optimizer_steps": 11021,
+        "loss": 3.073173999786377,
+        "elapsed_seconds": 2322.0699887424707,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1041,
+        "optimizer_steps": 11041,
+        "loss": 3.341672658920288,
+        "elapsed_seconds": 2325.8670115806162,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1061,
+        "optimizer_steps": 11061,
+        "loss": 2.52213454246521,
+        "elapsed_seconds": 2329.769650667906,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1081,
+        "optimizer_steps": 11081,
+        "loss": 3.0872349739074707,
+        "elapsed_seconds": 2333.70299167186,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1101,
+        "optimizer_steps": 11101,
+        "loss": 3.005993604660034,
+        "elapsed_seconds": 2337.5691549926996,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1121,
+        "optimizer_steps": 11121,
+        "loss": 2.834634780883789,
+        "elapsed_seconds": 2341.4131376594305,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1141,
+        "optimizer_steps": 11141,
+        "loss": 3.269059181213379,
+        "elapsed_seconds": 2345.31966682896,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1161,
+        "optimizer_steps": 11161,
+        "loss": 2.1666758060455322,
+        "elapsed_seconds": 2349.2645836919546,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1181,
+        "optimizer_steps": 11181,
+        "loss": 3.6427924633026123,
+        "elapsed_seconds": 2353.197812806815,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1201,
+        "optimizer_steps": 11201,
+        "loss": 2.4552001953125,
+        "elapsed_seconds": 2357.1996795907617,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1221,
+        "optimizer_steps": 11221,
+        "loss": 2.787601947784424,
+        "elapsed_seconds": 2361.0980127453804,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1241,
+        "optimizer_steps": 11241,
+        "loss": 3.5343587398529053,
+        "elapsed_seconds": 2365.0039830990136,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1261,
+        "optimizer_steps": 11261,
+        "loss": 2.8192286491394043,
+        "elapsed_seconds": 2369.5049472115934,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1281,
+        "optimizer_steps": 11281,
+        "loss": 2.849421977996826,
+        "elapsed_seconds": 2372.9294005967677,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1301,
+        "optimizer_steps": 11301,
+        "loss": 2.22554349899292,
+        "elapsed_seconds": 2377.097990438342,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1321,
+        "optimizer_steps": 11321,
+        "loss": 2.3525686264038086,
+        "elapsed_seconds": 2380.997993592173,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1341,
+        "optimizer_steps": 11341,
+        "loss": 3.68430233001709,
+        "elapsed_seconds": 2384.9236043207347,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1361,
+        "optimizer_steps": 11361,
+        "loss": 2.7668895721435547,
+        "elapsed_seconds": 2388.7027429938316,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1381,
+        "optimizer_steps": 11381,
+        "loss": 2.9797515869140625,
+        "elapsed_seconds": 2392.597928583622,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1401,
+        "optimizer_steps": 11401,
+        "loss": 3.2227346897125244,
+        "elapsed_seconds": 2396.4979551658034,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1421,
+        "optimizer_steps": 11421,
+        "loss": 3.014508008956909,
+        "elapsed_seconds": 2400.506337825209,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1441,
+        "optimizer_steps": 11441,
+        "loss": 2.753962993621826,
+        "elapsed_seconds": 2404.438417609781,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1461,
+        "optimizer_steps": 11461,
+        "loss": 3.1732470989227295,
+        "elapsed_seconds": 2408.1979827024043,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1481,
+        "optimizer_steps": 11481,
+        "loss": 2.7292468547821045,
+        "elapsed_seconds": 2411.9979855306447,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1501,
+        "optimizer_steps": 11501,
+        "loss": 3.556663990020752,
+        "elapsed_seconds": 2416.512544322759,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1521,
+        "optimizer_steps": 11521,
+        "loss": 3.454936981201172,
+        "elapsed_seconds": 2420.4591851234436,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1541,
+        "optimizer_steps": 11541,
+        "loss": 2.7332236766815186,
+        "elapsed_seconds": 2423.708673350513,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1561,
+        "optimizer_steps": 11561,
+        "loss": 2.401639699935913,
+        "elapsed_seconds": 2427.365152604878,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1581,
+        "optimizer_steps": 11581,
+        "loss": 2.023088216781616,
+        "elapsed_seconds": 2431.158616539091,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1601,
+        "optimizer_steps": 11601,
+        "loss": 2.776876211166382,
+        "elapsed_seconds": 2435.022612269968,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1621,
+        "optimizer_steps": 11621,
+        "loss": 2.748528242111206,
+        "elapsed_seconds": 2439.2038042508066,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1641,
+        "optimizer_steps": 11641,
+        "loss": 2.2948672771453857,
+        "elapsed_seconds": 2443.1056666933,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1661,
+        "optimizer_steps": 11661,
+        "loss": 2.1174745559692383,
+        "elapsed_seconds": 2447.098005566746,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1681,
+        "optimizer_steps": 11681,
+        "loss": 2.8002727031707764,
+        "elapsed_seconds": 2451.01375445351,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1701,
+        "optimizer_steps": 11701,
+        "loss": 2.638805627822876,
+        "elapsed_seconds": 2454.897811021656,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1721,
+        "optimizer_steps": 11721,
+        "loss": 2.123988628387451,
+        "elapsed_seconds": 2458.7530199475586,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1741,
+        "optimizer_steps": 11741,
+        "loss": 2.549018144607544,
+        "elapsed_seconds": 2462.6978358216584,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1761,
+        "optimizer_steps": 11761,
+        "loss": 3.00876522064209,
+        "elapsed_seconds": 2467.0590687282383,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1781,
+        "optimizer_steps": 11781,
+        "loss": 1.8291289806365967,
+        "elapsed_seconds": 2470.6652795895934,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1801,
+        "optimizer_steps": 11801,
+        "loss": 2.667832612991333,
+        "elapsed_seconds": 2474.6528946347535,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1821,
+        "optimizer_steps": 11821,
+        "loss": 2.690333127975464,
+        "elapsed_seconds": 2478.5575773641467,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1841,
+        "optimizer_steps": 11841,
+        "loss": 3.2418155670166016,
+        "elapsed_seconds": 2482.543577324599,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1861,
+        "optimizer_steps": 11861,
+        "loss": 2.340893268585205,
+        "elapsed_seconds": 2486.597783472389,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1881,
+        "optimizer_steps": 11881,
+        "loss": 2.2476816177368164,
+        "elapsed_seconds": 2490.604484781623,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1901,
+        "optimizer_steps": 11901,
+        "loss": 2.819262981414795,
+        "elapsed_seconds": 2494.497844044119,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1921,
+        "optimizer_steps": 11921,
+        "loss": 2.1175343990325928,
+        "elapsed_seconds": 2498.5979669317603,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1941,
+        "optimizer_steps": 11941,
+        "loss": 3.4734745025634766,
+        "elapsed_seconds": 2502.646045334637,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1961,
+        "optimizer_steps": 11961,
+        "loss": 2.047922134399414,
+        "elapsed_seconds": 2506.463176507503,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 1981,
+        "optimizer_steps": 11981,
+        "loss": 3.1588003635406494,
+        "elapsed_seconds": 2510.2539782375097,
+        "peak_cuda_memory_bytes": 10224756736
+      },
+      {
+        "step": 2000,
+        "optimizer_steps": 12000,
+        "loss": 2.5796775817871094,
+        "elapsed_seconds": 2514.097985677421,
+        "peak_cuda_memory_bytes": 10224756736
+      }
+    ],
+    "hard_negative_shortage_examples": 20898,
+    "checkpoint_sha256": "14bffa78dd7d16e9221ac7b3cebcdf9e23297c19849f2ee9106211b932939c40",
+    "training_molecules": 271904,
+    "config": {
+      "batch_size": 16,
+      "pretrain_steps": 10000,
+      "finetune_steps": 2000,
+      "learning_rate": 0.0002,
+      "finetune_learning_rate": 2e-05,
+      "max_spectra": 16,
+      "seed": 42,
+      "d_model": 512,
+      "spectrum_layers": 6
+    },
+    "training_provenance": {
+      "training_audit_sha256": "ff6a8fc3a191e07362773eccf2ebe662f591c3594f005d78b7dbdb9a6bbe1bde",
+      "train_indices_sha256": "e25956018b7596f1899c8c56b7d8d0d9f788a80fcebd430a32e585ddb1f0aaf2",
+      "metadata_sha256": "d8f6fc105a7159f4bd956e9852d2ad4d6d8cd495dfa13543e5d785d37fd46c40",
+      "raw_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+      "observed_cache_manifest_sha256": "13fc4c01631be116cf51d6d3be6dcb548929a2e75ee9a078a388bb4999f520a2",
+      "excluded_training_folds": [
+        0,
+        3
+      ]
+    }
+  },
+  "audit": {
+    "train_spectra": 2392595,
+    "query_spectra": 2895,
+    "train_molecules": 271904,
+    "validation_molecules": 500,
+    "legacy_identity_overlap": 0,
+    "official_identity_overlap": 0,
+    "exact_spectrum_overlap": 0,
+    "train_indices_sha256": "e25956018b7596f1899c8c56b7d8d0d9f788a80fcebd430a32e585ddb1f0aaf2",
+    "query_indices_sha256": "ea0fc1c2e3e54b6bf204cb8a8cb5f6f2073ecb36f53ad1ba8f369fd85d6c772f",
+    "ground_truth_sha256": "ba102dab21d9b1b4f4d182ea20673863176bebf78ee934dd8cf7cb32debfebeb",
+    "metadata_sha256": "d8f6fc105a7159f4bd956e9852d2ad4d6d8cd495dfa13543e5d785d37fd46c40",
+    "identity_cache_manifest_sha256": "27915df28469243ee80ecc71eada148d0a5eded448538ffcd13a1ae2cad19aa7",
+    "excluded_training_folds": [
+      0,
+      3
+    ]
+  }
+}

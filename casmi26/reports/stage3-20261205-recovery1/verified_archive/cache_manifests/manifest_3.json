@@ -1,0 +1,58 @@
+{
+  "rows": 4230315,
+  "counts": {
+    "input_records": 11695311,
+    "processed_records": 5572395,
+    "unique_molecules": 4230315,
+    "filtered_invalid_mass_elements_charge": 312903,
+    "chemistry_errors": 14
+  },
+  "workers": 16,
+  "file_commitments": [
+    {
+      "name": "fingerprints.npy",
+      "sha256": "6946f124e6754e5ec715cf72fcd856f36502b5c453227ff93eff3f2086173cf2",
+      "bytes": 2254758023
+    },
+    {
+      "name": "formula_hashes.npy",
+      "sha256": "865248c1134c485fb3c6aa2f048bb1a630ac5c37a68b96fe6ca408b4f531a7d8",
+      "bytes": 33842648
+    },
+    {
+      "name": "keys.npy",
+      "sha256": "3267a5cdb5eff0554b10c07d9d740fa73e049713a779f57bab11f5af17408f5f",
+      "bytes": 59224538
+    },
+    {
+      "name": "masses.npy",
+      "sha256": "07b2c568f7cf77970dc97294f8c07f217150acd08c6f960d0a8a8c444f07ca1f",
+      "bytes": 33842648
+    },
+    {
+      "name": "np_likeness.npy",
+      "sha256": "f6c6f30677e18c567b979b6ca7340c9c8fcf03569ebe5177b97e7dfecb8fb86e",
+      "bytes": 8460758
+    },
+    {
+      "name": "smiles.utf8",
+      "sha256": "3159953f3fc9a9e217f7e2a44dd1a1f9106691dec18966e1271d832476affde0",
+      "bytes": 209871059
+    },
+    {
+      "name": "smiles_offsets.npy",
+      "sha256": "e51f78252dd369de88252e9470b0fe2c6c858cdfcf15f0b0a85785ac87fa538b",
+      "bytes": 33842656
+    },
+    {
+      "name": "source_flags.npy",
+      "sha256": "fafbf5143e1473cc3597329ee244a61112ab454f89619da8d6b9bb17f3cc4281",
+      "bytes": 16921388
+    },
+    {
+      "name": "structures.parquet",
+      "sha256": "a8ddfb790472f662ba50fb9947c4650785f146520f4d4a8dac11b7e507224e65",
+      "bytes": 114813383
+    }
+  ]
+}

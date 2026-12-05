@@ -1,0 +1,23 @@
+{
+  "status": "PUBLIC_ARCHIVE_RETURN_VERIFIED",
+  "run_id": "stage3-20261205-recovery1",
+  "archive_sha256": "f42d6a4e4a460d866176eccd5f1e6a375c582079cab8545a91dc8d81170137df",
+  "archive_bytes": 1510450,
+  "public_payload_files": 133,
+  "anonymous_oof_tables": 14,
+  "oof_molecules_per_table": 1250,
+  "deployment_zip_sha256": "fbee24f5f1f09f3a38ac111f0ca9620f91aca77ef58cdaf19f5595120ed58256",
+  "deployment_zip_bytes": 19108786846,
+  "private_logs_archive_sha256": "34a64d0c008f040e44c1b9446ffb5bca669281e52b6886f7c63375ee748a1a86",
+  "actual_400_assertions_passed": true,
+  "actual_400_whole_fresh_process_wall_seconds": 1561.0590070076287,
+  "formula_failure_queries": 0,
+  "formula_ensemble_successful_models_distribution": {
+    "5": 400
+  },
+  "shutdown_policy": "require-approval",
+  "shutdown_pending_user_approval": true,
+  "power_action_performed": false,
+  "kaggle_submitted": false,
+  "verified_at_utc": "2026-12-04T22:29:03.336429+00:00"
+}

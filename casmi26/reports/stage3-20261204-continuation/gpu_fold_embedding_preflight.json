@@ -1,0 +1,56 @@
+{
+  "status": "GPU_PREFLIGHT_PASSED",
+  "purpose": "bounded_gpu_preflight_only",
+  "full_catalogue_encoded": false,
+  "index_published": false,
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch_version": "2.8.0+cu128",
+  "precision": "bf16",
+  "inference_mode": true,
+  "catalogue_rows": 4230315,
+  "prefix_rows_encoded": 4096,
+  "fold_models": 5,
+  "candidate_db_manifest_sha256": "03273644131dfb445f81ca710c26e37139e78a3154af69c167f2391e581ca92e",
+  "fold_models_manifest_sha256": "098ce5a81ec07b8dc829490746c3603da98038c69d06daf3bb25dc59d70d2132",
+  "precision_validation_first_rows": [
+    {
+      "fold": 0,
+      "sample_rows": 8,
+      "min_fp32_cosine": 0.9999952912330627,
+      "max_abs_diff": 0.0007333755493164062
+    },
+    {
+      "fold": 1,
+      "sample_rows": 8,
+      "min_fp32_cosine": 0.9999962449073792,
+      "max_abs_diff": 0.0007980465888977051
+    },
+    {
+      "fold": 2,
+      "sample_rows": 8,
+      "min_fp32_cosine": 0.9999964833259583,
+      "max_abs_diff": 0.000685766339302063
+    },
+    {
+      "fold": 3,
+      "sample_rows": 8,
+      "min_fp32_cosine": 0.9999973773956299,
+      "max_abs_diff": 0.0005279183387756348
+    },
+    {
+      "fold": 4,
+      "sample_rows": 8,
+      "min_fp32_cosine": 0.9999964833259583,
+      "max_abs_diff": 0.0006459653377532959
+    }
+  ],
+  "max_actual_batch_rows": 4096,
+  "max_actual_nodes": 39858,
+  "max_actual_edges": 78614,
+  "peak_cuda_memory_bytes": 474806784,
+  "cpu_preparation_seconds": 3.0239619240164757,
+  "gpu_encoding_seconds": 0.15504165366292,
+  "total_seconds": 13.661540817469358,
+  "completed_at_utc": "2026-12-04T16:40:09.774328+00:00",
+  "actual_report_sha256": "47b8e195c735cd5d5b3c38b317885c933569a52ed2eff2aba89be7598e5afb8a"
+}

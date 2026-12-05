@@ -1,0 +1,1 @@
+{"source_line": 1, "progress": {"candidate_db_manifest_sha256": "03273644131dfb445f81ca710c26e37139e78a3154af69c167f2391e581ca92e", "fold_models_manifest_sha256": "098ce5a81ec07b8dc829490746c3603da98038c69d06daf3bb25dc59d70d2132", "prefix_row_keys_sha256": "e51ffc362036f3dc8f8d178c280e7e63585bb6f83437ec59b9c88ee9396c75e0", "peak_cuda_memory_bytes": 474806784}}

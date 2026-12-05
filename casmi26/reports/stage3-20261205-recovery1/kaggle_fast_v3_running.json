@@ -1,0 +1,23 @@
+{
+  "checked_at_utc": "2026-12-05T00:37:23.903142+00:00",
+  "kernel_ref": "zgs6666/casmi26-stage3-five-fold-gpu-ensemble",
+  "kernel_version": 3,
+  "status": "RUNNING",
+  "gpu_enabled": true,
+  "internet_enabled": false,
+  "private": true,
+  "dataset_ref": "zgs6666/casmi26-stage3-private-gpu-assets",
+  "dataset_version": 1,
+  "code_sha256": "5c4ca097a3b129cd0f61a4dbd9710d8bb04b5c47112d00ec5a849fe17e45d9f7",
+  "bundle_manifest_sha256": "960d923361e647722d3f795c664c5cd9213f99b7f933f9c7b4d0937d8308da16",
+  "archive_sha256": "fbee24f5f1f09f3a38ac111f0ca9620f91aca77ef58cdaf19f5595120ed58256",
+  "public_smoke_actual_inference_molecules": 3,
+  "public_smoke_fallback_molecules": 397,
+  "hidden_test_inference": "all current molecule IDs; no subset or fallback",
+  "session_timeout_seconds": 32400,
+  "actual_smoke_completed": false,
+  "formal_competition_submission_created": false,
+  "data_reuploaded": false,
+  "new_training": false,
+  "api_push_executed_once_for_this_version": true
+}

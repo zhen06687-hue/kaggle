@@ -169,3 +169,71 @@ def test_reusable_sampler_does_not_scan_molecule_pool_per_batch_and_preserves_we
     two = TrainingSampler([_molecule(0, domain=True), _molecule(1)])
     counts = sum(two.select(1, rng)[0] == 0 for _ in range(6000))
     assert counts / 6000 == pytest.approx(5 / 6, abs=.02)
+
+
+def test_resume_state_binds_recipe_fold_and_valid_optimizer_progress(tmp_path):
+    from dataclasses import asdict, replace
+    import torch
+    from src.pipeline.stage3 import TrainingConfig, atomic_torch_save, validate_training_resume
+    cfg = TrainingConfig(pretrain_steps=5, finetune_steps=2)
+    provenance = {"excluded_training_folds": [0], "raw_train_sha256": "a" * 64}
+    payload = {"format": "casmi26-retriever-training-state-v1", "config": asdict(cfg),
+               "training_provenance": provenance, "graph_feature_schema": "fixture",
+               "training_progress": {"phase_index": 1, "next_step": 1, "optimizer_steps": 6},
+               "completed_phases": ["pretrain"], "tensor": torch.ones(2)}
+    path = tmp_path / "training_state.pt"
+    atomic_torch_save(payload, path)
+    loaded = torch.load(path, weights_only=True)
+    assert validate_training_resume(loaded, cfg, provenance, "fixture")["optimizer_steps"] == 6
+    assert not path.with_name(path.name + ".pending").exists()
+    with pytest.raises(ValueError, match="recipe"):
+        validate_training_resume(loaded, replace(cfg, learning_rate=.1), provenance, "fixture")
+    with pytest.raises(ValueError, match="provenance"):
+        validate_training_resume(loaded, cfg, {**provenance, "excluded_training_folds": [1]}, "fixture")
+    loaded["training_progress"]["optimizer_steps"] = 5
+    with pytest.raises(ValueError, match="progress"):
+        validate_training_resume(loaded, cfg, provenance, "fixture")
+
+
+def test_training_planner_reuses_ten_pair_models_for_twenty_nested_directions(tmp_path):
+    from scripts.plan_stage3_training import build_plan
+    arguments = {name: tmp_path / name for name in ("raw_train", "metadata", "cv_root", "cache", "identity_cache",
+                 "models_root", "candidate_db", "stage2_index", "stage2_fold_configs", "formula_config")}
+    plan, manifest = build_plan(**arguments)
+    assert plan["status"] == "PLANNED_NOT_EXECUTED" and len(plan["jobs"]) == 30
+    assert len(manifest["folds"]) == 5 and len(manifest["nested"]) == 20
+    checkpoints = {row["checkpoint"] for row in manifest["nested"]}
+    assert len(checkpoints) == 10
+    forward = next(r for r in manifest["nested"] if (r["outer_fold"], r["query_fold"]) == (0, 1))
+    reverse = next(r for r in manifest["nested"] if (r["outer_fold"], r["query_fold"]) == (1, 0))
+    assert forward["checkpoint"] == reverse["checkpoint"]
+    assert forward["train_indices"].endswith("training_manifest/train_indices.parquet")
+    assert forward["formula_train_indices"].endswith("formula_train_indices.parquet")
+
+
+def test_planner_remote_graph_cache_only_extends_evaluation_cache_configuration(tmp_path):
+    from scripts.plan_stage3_training import build_plan
+    arguments = {name: tmp_path / name for name in ('raw_train', 'metadata', 'cv_root', 'cache', 'identity_cache',
+        'models_root', 'candidate_db', 'stage2_index', 'stage2_fold_configs', 'formula_config')}
+    plain, offline_evaluation = build_plan(**arguments)
+    remote, evaluation = build_plan(**arguments, graph_cache=tmp_path / 'graphs')
+    assert 'mechanical_graph_cache' not in offline_evaluation and 'graph_cache_size' not in offline_evaluation
+    assert evaluation['mechanical_graph_cache'] == str((tmp_path / 'graphs').resolve())
+    assert evaluation['graph_cache_size'] == 300000
+    assert [j for j in plain['jobs'] if j['kind'] == 'formula'] == [j for j in remote['jobs'] if j['kind'] == 'formula']
+    for job in (j for j in remote['jobs'] if j['kind'] == 'retriever'):
+        assert job['argv'][-2:] == ['--graph-cache', str((tmp_path / 'graphs').resolve())]
+
+
+def test_planner_evaluation_uses_existing_verified_identity_cache_argument_only(tmp_path):
+    from scripts.plan_stage3_training import build_plan
+    arguments = {name: tmp_path / name for name in ('raw_train', 'metadata', 'cv_root', 'cache', 'identity_cache',
+        'models_root', 'candidate_db', 'stage2_index', 'stage2_fold_configs', 'formula_config')}
+    plan, evaluation = build_plan(**arguments)
+    assert evaluation['identity_cache'] == str(arguments['identity_cache'].resolve())
+    assert not arguments['identity_cache'].exists()  # Planning never rebuilds the frozen cache.
+    for job in plan['jobs']:
+        assert 'identity_cache' not in job
+        assert job['argv'].count('--identity-cache') == 1
+        position = job['argv'].index('--identity-cache')
+        assert job['argv'][position + 1] == evaluation['identity_cache']

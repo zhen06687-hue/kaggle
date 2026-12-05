@@ -346,6 +346,52 @@ def audit_training_exclusions(metadata_path, cv_root, excluded_folds, output_dir
     return molecules, audit
 
 
+def validate_cv_selection_report(path, *, metadata_sha256, raw_train_sha256):
+    """A production retrain must follow completed strict 1250-molecule CV."""
+    path = Path(path)
+    report = json.loads(path.read_text())
+    if (report.get("status") != "STAGE3_NESTED_OOF_EVALUATED"
+            or report.get("full_five_fold_cv_completed") is not True
+            or report.get("nested_fusion_completed") is not True
+            or report.get("metadata_sha256") != metadata_sha256
+            or report.get("raw_train_sha256") != raw_train_sha256
+            or report.get("synthetic") is True):
+        raise ValueError("Production training requires completed strict CV on the same real inputs")
+    for contrast in ("original", "expanded"):
+        metrics = report.get("candidate_contrasts", {}).get(contrast, {}).get("ablations", {}).get("nested_fusion", {})
+        if (metrics.get("overall", {}).get("molecules") != 1250
+                or metrics.get("natural_products", {}).get("molecules") != 250
+                or not math.isfinite(float(metrics.get("overall", {}).get("mrr_at_25", float("nan"))))):
+            raise ValueError("Production CV selection lacks complete original/expanded 1250/250 metrics")
+    return {"cv_selection_report_sha256": sha256_file(path), "cv_selection_status": report["status"]}
+
+
+def audit_production_training(metadata_path, output_directory, *, identity_cache_path=None,
+                              cv_selection_report_path, raw_train_sha256):
+    """Audit every clean training row for a final all-clean release model.
+
+    Empty held-out manifests are explicit: this is production supervision and
+    must never serve as an OOF checkpoint or claim a held-out score.
+    """
+    metadata_path, output = Path(metadata_path), Path(output_directory)
+    selected = validate_cv_selection_report(cv_selection_report_path,
+        metadata_sha256=sha256_file(metadata_path), raw_train_sha256=raw_train_sha256)
+    folder = output / "production_manifest"
+    folder.mkdir(parents=True, exist_ok=True)
+    metadata = pl.read_parquet(metadata_path, columns=["row_id", "is_clean"])
+    metadata.filter(pl.col("is_clean").fill_null(False)).select("row_id").sort("row_id").write_parquet(
+        folder / "train_indices.parquet", compression="zstd")
+    pl.DataFrame(schema={"row_id": pl.Int64, "molecule_id": pl.String}).write_parquet(folder / "query_indices.parquet")
+    pl.DataFrame(schema={"normalized_smiles": pl.String, "tautomer_inchikey14": pl.String,
+                         "molecule_id": pl.String, "novelty_class": pl.Int64}).write_parquet(folder / "ground_truth.parquet")
+    molecules, audit = audit_fold_training(metadata_path, folder, identity_cache_path=identity_cache_path)
+    audit.update(selected)
+    audit.update(purpose="production_all_clean", training_scope="all_clean_release", excluded_training_folds=[],
+                 training_indices_path=str((folder / "train_indices.parquet").resolve()),
+                 training_spectra=audit["train_spectra"])
+    return molecules, audit
+
+
 class TrainingSampler:
     """Precompute weighted pools once; each batch takes O(B log N) draws.
 
@@ -444,9 +490,47 @@ class TrainingConfig:
     d_model: int = 512
     spectrum_layers: int = 6
     graph_cache_size: int = 300000
+    graph_disk_cache: str | None = None
+    checkpoint_interval: int = 250
+    progress_interval: int = 20
 
 
-def train_fold(molecules, store, output, config=None, *, training_provenance=None):
+def atomic_torch_save(payload, path):
+    """Publish a complete checkpoint before replacing its previous generation."""
+    import torch
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".pending")
+    torch.save(payload, temporary)
+    temporary.replace(path)
+
+
+def validate_training_resume(payload, config, training_provenance, graph_schema):
+    """Reject a different fold, observation snapshot, recipe or smoke run."""
+    if payload.get("format") != "casmi26-retriever-training-state-v1":
+        raise ValueError("Unsupported retriever training state")
+    saved_config, actual_config = dict(payload.get("config") or {}), asdict(config)
+    # Optional verified CPU storage changes execution cost, never the learned
+    # recipe. Old checkpoints predate this key; every other field stays strict.
+    saved_config.pop("graph_disk_cache", None)
+    actual_config.pop("graph_disk_cache", None)
+    if config.smoke_seconds is not None or saved_config != actual_config:
+        raise ValueError("Resume requires the exact formal training recipe")
+    if payload.get("training_provenance") != training_provenance or payload.get("graph_feature_schema") != graph_schema:
+        raise ValueError("Resume checkpoint fold/data/feature provenance differs")
+    progress = payload.get("training_progress", {})
+    phase, step = progress.get("phase_index"), progress.get("next_step")
+    limits = [config.pretrain_steps, config.finetune_steps]
+    names = ["pretrain", "domain_finetune"]
+    if (type(phase) is not int or phase not in (0, 1) or type(step) is not int
+            or not 0 <= step <= limits[phase]
+            or payload.get("completed_phases") != names[:phase]
+            or progress.get("optimizer_steps") != sum(limits[:phase]) + step):
+        raise ValueError("Invalid resumable training progress")
+    return progress
+
+
+def train_fold(molecules, store, output, config=None, *, training_provenance=None, resume_path=None):
     """Train on an already audited fold; never run neural training on local CPU.
 
     Saves checkpoints and loss/provenance only. Retrieval and formula recall must
@@ -457,12 +541,13 @@ def train_fold(molecules, store, output, config=None, *, training_provenance=Non
     from src.models.jestr_mist_retriever import (
         HierarchicalSpectrumEncoder, MolecularGraphEncoder, molecular_graph_batch,
         GRAPH_FEATURE_SCHEMA_VERSION, configure_molecular_graph_cache,
+        configure_molecular_graph_disk_cache, molecular_graph_disk_cache_info,
     )
     cfg = config or TrainingConfig()
     if (cfg.pretrain_steps < 1 or cfg.finetune_steps < 1 or cfg.batch_size < 2
             or not 1 <= cfg.max_spectra <= 16
             or cfg.learning_rate <= 0 or cfg.finetune_learning_rate <= 0
-            or cfg.hard_negatives < 0):
+            or cfg.hard_negatives < 0 or cfg.checkpoint_interval < 1 or cfg.progress_interval < 1):
         raise ValueError("Training requires positive phase steps/rates, batch>=2 and 1..16 spectra")
     if not torch.cuda.is_available():
         raise RuntimeError("Stage 3 training requires the selected remote AutoDL GPU")
@@ -470,7 +555,14 @@ def train_fold(molecules, store, output, config=None, *, training_provenance=Non
         raise RuntimeError("Selected GPU does not support the required BF16 training")
     required_digests = ("training_audit_sha256", "train_indices_sha256", "metadata_sha256",
                         "raw_train_sha256", "observed_cache_manifest_sha256")
-    if (not training_provenance or not training_provenance.get("excluded_training_folds")
+    production = bool(training_provenance and training_provenance.get("purpose") == "production_all_clean")
+    valid_role = bool(training_provenance and training_provenance.get("excluded_training_folds"))
+    if production:
+        valid_role = (training_provenance.get("excluded_training_folds") == []
+                      and training_provenance.get("training_scope") == "all_clean_release"
+                      and isinstance(training_provenance.get("cv_selection_report_sha256"), str)
+                      and len(training_provenance["cv_selection_report_sha256"]) == 64)
+    if (not training_provenance or not valid_role
             or any(not isinstance(training_provenance.get(key), str)
                    or len(training_provenance[key]) != 64 for key in required_digests)):
         raise ValueError("Training requires checkpoint-bound audited fold provenance")
@@ -483,7 +575,8 @@ def train_fold(molecules, store, output, config=None, *, training_provenance=Non
         raise ValueError("Fold training pool smaller than batch size")
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
-    configure_molecular_graph_cache(maxsize=cfg.graph_cache_size)
+    configure_molecular_graph_cache(maxsize=cfg.graph_cache_size, preserve_existing=True)
+    configure_molecular_graph_disk_cache(cfg.graph_disk_cache, read_only=True)
     rng = random.Random(cfg.seed)
     torch.manual_seed(cfg.seed)
     torch.cuda.manual_seed_all(cfg.seed)
@@ -497,10 +590,41 @@ def train_fold(molecules, store, output, config=None, *, training_provenance=Non
     phases = [("pretrain", cfg.pretrain_steps, cfg.learning_rate),
               ("domain_finetune", cfg.finetune_steps, cfg.finetune_learning_rate)]
     start, history, scarcity, completed = time.monotonic(), [], 0, []
-    for phase, steps, rate in phases:
+    resume_phase, resume_step, optimizer_steps, previous_elapsed = 0, 0, 0, 0.
+    if resume_path is not None:
+        resumed = torch.load(resume_path, map_location="cpu", weights_only=True)
+        progress = validate_training_resume(resumed, cfg, training_provenance, GRAPH_FEATURE_SCHEMA_VERSION)
+        spectrum.load_state_dict(resumed["spectrum"], strict=True)
+        molecular.load_state_dict(resumed["molecular"], strict=True)
+        optimizer.load_state_dict(resumed["optimizer"])
+        rng.setstate(resumed["python_rng_state"])
+        torch.set_rng_state(resumed["torch_rng_state"])
+        torch.cuda.set_rng_state_all(resumed["cuda_rng_states"])
+        resume_phase, resume_step = progress["phase_index"], progress["next_step"]
+        optimizer_steps = progress["optimizer_steps"]
+        history, scarcity, completed = resumed["history"], resumed["hard_negative_shortage_examples"], resumed["completed_phases"]
+        previous_elapsed = float(resumed["elapsed_seconds"])
+        del resumed
+        print(json.dumps({"event": "retriever_resumed", "phase": phases[resume_phase][0],
+                          "next_step": resume_step, "optimizer_steps": optimizer_steps}), flush=True)
+    def snapshot(phase_index, next_step):
+        atomic_torch_save({"format": "casmi26-retriever-training-state-v1",
+            "spectrum": spectrum.state_dict(), "molecular": molecular.state_dict(),
+            "optimizer": optimizer.state_dict(), "config": asdict(cfg),
+            "training_provenance": dict(training_provenance), "graph_feature_schema": GRAPH_FEATURE_SCHEMA_VERSION,
+            "training_progress": {"phase_index": phase_index, "next_step": next_step, "optimizer_steps": optimizer_steps},
+            "completed_phases": list(completed), "history": history,
+            "hard_negative_shortage_examples": scarcity,
+            "elapsed_seconds": previous_elapsed + time.monotonic() - start,
+            "python_rng_state": rng.getstate(), "torch_rng_state": torch.get_rng_state(),
+            "cuda_rng_states": torch.cuda.get_rng_state_all()}, output / "training_state.pt")
+    for phase_index, (phase, steps, rate) in enumerate(phases):
+        if phase_index < resume_phase:
+            continue
         for group in optimizer.param_groups:
             group["lr"] = rate
-        for step in range(steps):
+        first_step = resume_step if phase_index == resume_phase else 0
+        for step in range(first_step, steps):
             if cfg.smoke_seconds is not None and time.monotonic() - start >= cfg.smoke_seconds:
                 break
             chosen, groups = sample_training_groups(molecules, cfg.batch_size, rng,
@@ -542,28 +666,42 @@ def train_fold(molecules, store, output, config=None, *, training_provenance=Non
             loss.backward()
             torch.nn.utils.clip_grad_norm_(list(spectrum.parameters()) + list(molecular.parameters()), 1.)
             optimizer.step()
-            if step % 20 == 0:
-                history.append({"phase": phase, "step": step, "loss": float(loss.detach()),
-                                "infonce": float(contrastive.detach()), "hard": float(hard.detach()),
-                                "fingerprint_focal_bce": float(focal.detach())})
+            optimizer_steps += 1
+            if step % cfg.progress_interval == 0 or step + 1 == steps:
+                event = {"phase": phase, "step": step + 1, "phase_steps": steps,
+                         "optimizer_steps": optimizer_steps, "loss": float(loss.detach()),
+                         "infonce": float(contrastive.detach()), "hard": float(hard.detach()),
+                         "fingerprint_focal_bce": float(focal.detach()),
+                         "elapsed_seconds": previous_elapsed + time.monotonic() - start,
+                         "peak_cuda_memory_bytes": torch.cuda.max_memory_allocated()}
+                if cfg.graph_disk_cache is not None:
+                    event["mechanical_graph_disk_cache"] = molecular_graph_disk_cache_info()
+                history.append(event)
+                write_json(output / "training_progress.json", event)
+                print(json.dumps({"event": "retriever_training", **event}), flush=True)
+            if cfg.smoke_seconds is None and (step + 1) % cfg.checkpoint_interval == 0:
+                snapshot(phase_index, step + 1)
         else:
             completed.append(phase)
         if cfg.smoke_seconds is not None and time.monotonic() - start >= cfg.smoke_seconds:
             break
     torch.cuda.synchronize()
     checkpoint = output / ("smoke_weights.pt" if cfg.smoke_seconds is not None else "retriever_weights.pt")
-    torch.save({"spectrum": spectrum.state_dict(), "molecular": molecular.state_dict(),
+    atomic_torch_save({"spectrum": spectrum.state_dict(), "molecular": molecular.state_dict(),
                 "config": asdict(cfg), "completed_phases": completed,
                 "training_provenance": dict(training_provenance),
                 "graph_feature_schema": GRAPH_FEATURE_SCHEMA_VERSION}, checkpoint)
-    report = {"kind": "gpu_smoke_test" if cfg.smoke_seconds is not None else "retriever_training",
+    report = {"kind": "gpu_smoke_test" if cfg.smoke_seconds is not None else "production_retriever_training" if production else "retriever_training",
               "completed_phases": completed, "formula_model_trained": False,
-              "full_five_fold_cv_completed": False, "elapsed_seconds": time.monotonic() - start,
+              "full_five_fold_cv_completed": False, "elapsed_seconds": previous_elapsed + time.monotonic() - start,
+              "optimizer_steps": optimizer_steps, "resumed": resume_path is not None,
               "gpu_name": torch.cuda.get_device_name(), "precision": "bf16", "history": history,
               "hard_negative_shortage_examples": scarcity, "checkpoint_sha256": sha256_file(checkpoint),
               "training_molecules": len(molecules), "config": asdict(cfg),
               "training_provenance": dict(training_provenance),
               "graph_feature_schema": GRAPH_FEATURE_SCHEMA_VERSION}
+    if cfg.graph_disk_cache is not None:
+        report["mechanical_graph_disk_cache"] = molecular_graph_disk_cache_info()
     write_json(output / "training_report.json", report)
     return report
 

@@ -1,0 +1,83 @@
+{
+  "run_id": "stage3-20261205-recovery1",
+  "kernel_ref": "zgs6666/casmi26-stage3-five-fold-gpu-ensemble",
+  "kernel_version": 3,
+  "public_notebook_status": "ERROR",
+  "error_category": "explicit_two_hour_engine_estimate_target_not_met",
+  "actual_inference_molecules": 3,
+  "fallback_molecules": 397,
+  "test_molecules": 400,
+  "test_spectra": 1213,
+  "actual_400_inference_executed": false,
+  "hidden_inference_status": "not_yet_verified",
+  "hidden_code_branch": "full current test input whenever rerun variable is nonempty OR current file SHA differs",
+  "public_commit_gate": {
+    "actual_test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "expected_public_test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "kaggle_is_competition_rerun": false,
+    "public_test_hash_matched": true
+  },
+  "gpu_name": "Tesla T4",
+  "python_target_executed": "3.13",
+  "fresh_inference_process": true,
+  "native_cuda_probe_passed": true,
+  "system_cuda_torch_preserved": true,
+  "module_origins_verified": {
+    "PIL": true,
+    "llvmlite": true,
+    "numba": true,
+    "numpy": true,
+    "polars": true,
+    "pyarrow": true,
+    "rdkit": true,
+    "torch": true
+  },
+  "formula_failure_queries": 0,
+  "formula_ensemble_successful_models_distribution": {
+    "5": 3
+  },
+  "submission_validation": {
+    "all_passed": true,
+    "assertions": {
+      "all_candidates_have_valid_identity": true,
+      "csv_roundtrip_integrity": true,
+      "exact_query_id_coverage": true,
+      "exact_two_column_schema": true,
+      "nonempty_string_values": true,
+      "nonempty_submission": true,
+      "one_to_twenty_five_nonempty_candidates": true,
+      "pinned_rdkit_version": true,
+      "unique_canonical_candidates_per_molecule": true,
+      "unique_molecule_ids": true
+    },
+    "assertions_count": 10,
+    "candidate_count_max": 25,
+    "candidate_count_min": 1,
+    "candidates": 472,
+    "expected_ids_source": "current test input molecule_id values; no hardcoded example IDs",
+    "molecules": 400
+  },
+  "wrapper_elapsed_seconds": 415.29498209899987,
+  "actual_three_worker_elapsed_seconds": 312.349457668,
+  "timing": {
+    "cold_start_seconds": 93.52251648599997,
+    "inference_loop_elapsed_seconds": 218.81324160099996,
+    "mean_inference_loop_seconds_per_query": 72.93774720033332,
+    "estimated_400_inference_loop_seconds": 29175.09888013333,
+    "estimated_400_total_seconds": 29268.621396619328,
+    "estimated_400_under_two_hours": false
+  },
+  "estimate_scope": "linear estimate from three real queries; excludes wrapper/bootstrap overhead; batch effects unknown",
+  "two_hour_target_met": false,
+  "competition_engine_nine_hour_check_passed": true,
+  "three_minute_or_five_minute_whole_notebook_target_met": false,
+  "whole_notebook_execution_log_final_time_seconds": 658.573050868,
+  "report_sha256": "e850afeb71edf8073020c9e27f9278bc06da4f9db0875599ba2315b12a56a19f",
+  "actual_three_report_sha256": "30e40804d29f6cf683db2d26bf9b20ec7c5791bba82d7d65dca1c15a110f2c61",
+  "csv_sha256": "001c171809041af1a34b8c41194c883346c7ce2bd945dbcf29e2b6d025e15c89",
+  "code_sha256": "5c4ca097a3b129cd0f61a4dbd9710d8bb04b5c47112d00ec5a849fe17e45d9f7",
+  "bundle_manifest_sha256": "960d923361e647722d3f795c664c5cd9213f99b7f933f9c7b4d0937d8308da16",
+  "private_log_sha256": "8677b610eefea63587e772dc64cba3b7a1ac195dbe4fe7a6dcf1f002a359931d",
+  "local_independent_current_400_ids_and_rdkit_ten_assertions_rechecked": true,
+  "generic_strict_verifier_issued_verified_receipt": false
+}

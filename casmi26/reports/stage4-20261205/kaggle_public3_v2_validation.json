@@ -63,11 +63,18 @@
       "sha256": "5bff72899f57824fec3e295158a931da33c37e49f378519a3898e1935494be63"
     }
   ],
-  "formal_competition_submission_status": "PENDING",
+  "formal_competition_submission_status": "COMPLETE",
   "formal_submission_client_timeout_field_present": false,
   "format": "CASMI26_STAGE4_KAGGLE_PUBLIC3_ACTUAL_VALIDATION_V1",
   "full_hidden_inference_required_by_dual_guard": true,
   "gpu_enabled": true,
+  "grading_completion_observation": {
+    "elapsed_from_submission_to_observation_seconds": 5269.280011,
+    "elapsed_includes_queue_and_polling": true,
+    "first_observed_complete_at_utc": "2026-12-07T09:45:53.607583+00:00",
+    "hidden_outputs_independently_downloaded": false,
+    "hidden_run_exact_duration_claimed": false
+  },
   "hidden400_execution_claimed": false,
   "hidden_rerun_inheritance_of_trial_timeout_verified": false,
   "independent_validator_python_version": "3.13.5",
@@ -78,7 +85,7 @@
   "kernel_status": "COMPLETE",
   "kernel_version": 2,
   "official_controller_verified": true,
-  "public_score": null,
+  "public_score": "0.215",
   "readonly_dataset_pacing": {
     "actual_submit_precheck_listtree_completions": 64,
     "actual_submit_precheck_listtree_failures": 0,
@@ -92,7 +99,7 @@
     "specialized_local_tests_passed": 123
   },
   "save_trial_session_timeout_seconds": 7200,
-  "score_checked_at_utc": "2026-12-07T08:19:19.975217+00:00",
+  "score_checked_at_utc": "2026-12-07T10:38:23.289638+00:00",
   "score_source": "Kaggle GetSubmission API",
   "submission_accepted_at_utc": "2026-12-07T08:18:04.327572+00:00",
   "submission_ref": 59483535,

@@ -1,0 +1,58 @@
+{
+  "scope": "Independent deployment canonical transport extension; not a scientific Source12 revision.",
+  "operation_policy_version": "casmi26-source12-google-json-resumable-endpoint14-policy-v1",
+  "module": "src/utils/kaggle_gcs_endpoint14_policy.py",
+  "module_sha256": "2f97f86ab3a091be826052f50af263a555da548ffdb0828e347dbb11bc855e9a",
+  "module_original_bytes_preserved": true,
+  "original_uri_policy_module_sha256": "c3c638f9be035a69fea49b43fe2a25d0ad0954d4f50d2f75e3bb478135176ad8",
+  "original_uri_policy_bytes_unchanged_by_this_task": true,
+  "publisher": "scripts/publish_stage4_kaggle.py",
+  "publisher_sha256": "cd2df7dc41ae185377dc6c8fc707d307f01fcfeb8ccbbc9febf8545f1bfea9d5",
+  "publisher_original_bytes_unchanged_by_this_task": true,
+  "test": "tests/test_kaggle_gcs_endpoint14_policy.py",
+  "test_sha256": "919ec2c06121d934211b1d4be9647d14f037a2d38852290ba9bef13a5d244f50",
+  "validation": {
+    "command": "python -B -m pytest -q tests/test_kaggle_gcs_endpoint14_policy.py",
+    "only_this_test_module_executed": true,
+    "passed": 42,
+    "pytest_elapsed_seconds": 0.08,
+    "network_tests": false,
+    "api_or_authentication_calls": false,
+    "all_upload_sessions_and_sdk_responses_synthetic": true,
+    "real_signed_urls_or_tokens_used": false,
+    "real_gcs_upload_or_platform_completion_verified": false
+  },
+  "covered_policy": {
+    "exact_official_google_storage_route_and_pinned_bucket": true,
+    "exact_single_value_query_parameters": true,
+    "canonical_transport_changes_only_https_host_and_default_port": true,
+    "path_query_and_encoded_session_value_preserved": true,
+    "legacy_storage_url_unchanged": true,
+    "other_hosts_routes_buckets_http_credentials_fragments_invalid_ports_and_queries_rejected": true,
+    "actual_original_publisher_installation_is_idempotent": true,
+    "actual_original_upload_method_and_existing_subclass_exercised": true,
+    "original_response_and_started_confirmed_receipt_uri_retained": true,
+    "fake_sdk_put_has_no_forwarded_authorization_and_disables_redirects": true,
+    "api_secure_session_and_tempdir_mappings_restored_after_success_and_seven_exception_points": true
+  },
+  "read_only_importer_review": {
+    "reviewed_source_sha256": "432fe779190008b62e2c9c59e009a57badbd807725761e8b7b7e77cbb88ae931",
+    "private_importer_executed": false,
+    "blocking_issue_identified_in_reviewed_logic": false,
+    "checks_reviewed": [
+      "Pinned unchanged publisher, canonical policy, original URI policy and native producer sources.",
+      "Bounded regular-member archive with exact SHA and manifest closure.",
+      "All 123 native assets confirmed and locally released, with original session and request records retained.",
+      "Original failed-attempt and session recovery backups remain SHA-bound.",
+      "Exclusive private import preserves original journal bytes and does not merge an existing transaction.",
+      "Import receipt explicitly does not claim a fresh control-node GCS probe or Dataset creation."
+    ],
+    "actual_handoff_or_server_evidence_validated_by_this_review": false
+  },
+  "scientific_freeze": {
+    "frozen_source12_158_files_modified_by_this_task": false,
+    "frozen_bundle_modified_by_this_task": false,
+    "cv_or_evaluation_origin_relabelled": false,
+    "active_upload_helper_modified_by_this_task": false
+  }
+}

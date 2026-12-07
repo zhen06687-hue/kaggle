@@ -1,0 +1,70 @@
+{
+  "status": "SOURCE10_PREFLIGHT_FAILED_SOURCE11_V7_PREPARED_LOCALLY",
+  "scope": "Actual preflight failure preservation and local repair verification; no successful performance, CV, native400 or Kaggle result",
+  "source10_preflight": {
+    "cpu4": {
+      "status": "FAILED",
+      "exit_code": 1,
+      "elapsed_seconds_approx": 33,
+      "failure_reason": "Single-fold development entry did not supply the complete global NP mask population",
+      "cpu_chemistry_scoring_executed": false,
+      "gpu_scoring_executed": false
+    },
+    "cpu20": {
+      "status": "BLOCKED",
+      "exit_code": 78
+    },
+    "both_preflight_jobs_owned_process_count": 0,
+    "main_four_tail_owned_process_count": 0,
+    "main_four_tail_specs_and_launch_intents_created": false,
+    "failed_preflight_misreported_as_success": false
+  },
+  "failure_evidence_preserved": {
+    "raw_contents_private": true,
+    "regular_leaves": 18,
+    "all_leaf_sha256_verified": true,
+    "archive_bytes": 698204,
+    "archive_sha256": "2660a42fe901c1d0feccc8581f30525f3cc135504a732e9ca99ed4c76dfb3e95",
+    "snapshot_manifest_sha256": "b018c5ad5d839df2a1dfd153236f7f58bfa1e023f252f968415961b8e8996f80"
+  },
+  "source11_repair": {
+    "implementation_sha256": {
+      "src/pipeline/stage4_evaluation.py": "473748963f57949447640e43ff8612ae7026c70dd9d0706c1ea34e03b2c831af",
+      "src/evaluation/stage4_np_views.py": "1b6c2cf30d3ca0e9a31025782ad2052b5a5747342a4af86cce3de725b38ff9da"
+    },
+    "global_np_mask_population": 250,
+    "selected_development_queries": 24,
+    "development_summary_explicit": true,
+    "formal_five_fold_1250_query_250_np_guards_relaxed": false,
+    "neural_training_or_catalogue_repeated": false
+  },
+  "verification": {
+    "targeted_tests_passed": 55,
+    "targeted_elapsed_seconds": 15.94,
+    "independent_readonly_review": "PASS",
+    "new_full_suite_executed": false,
+    "real_gpu_or_performance_proof": false
+  },
+  "frozen_source11": {
+    "archive_sha256": "979dade0c3b94dbba8492a0cd3bef4019de294321389a0e537556281a0ebd9c9",
+    "archive_bytes": 654403,
+    "regular_source_files": 157,
+    "inventory_sha256": "896d206811f1cbb9c3d56586ea026e3f319fef6302fdd8173b8a7401a44d2326"
+  },
+  "current_phase": {
+    "name": "v7",
+    "prepared_locally": true,
+    "deployed": false,
+    "scientific_jobs_launched": false
+  },
+  "kaggle_readonly_state": {
+    "available_gpu_hours_approx": 29.5679,
+    "gpu_quota_reserved": false,
+    "stage4_dataset_exists": false,
+    "stage4_notebook_exists": false
+  },
+  "stage4_cv_completed": false,
+  "stage4_native400_completed": false,
+  "stage4_kaggle_submission_completed": false,
+  "performance_or_quality_targets_verified": false
+}

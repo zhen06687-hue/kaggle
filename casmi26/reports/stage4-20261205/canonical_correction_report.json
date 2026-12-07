@@ -1,0 +1,108 @@
+{
+  "format": "casmi26-stage4-canonical-correction-public-counts-v1",
+  "scope": "Derived counts and SHA-256 commitments only; no catalogue identities, structures, observations, or private endpoints.",
+  "audit": {
+    "rows": 4230315,
+    "unique_formulas": 523060,
+    "formula_mass_rows_checked": 4230315,
+    "unparsed_formula_rows": 0,
+    "unparsed_unique_formulas": 0,
+    "formula_mismatch_rows": 0,
+    "mass_mismatch_rows": 102,
+    "rows_without_formula_mass_mismatch": 4230213,
+    "fresh_smiles_rows_checked": 102,
+    "fresh_smiles_parse_failures": 0,
+    "fresh_smiles_or_fingerprint_all_rows_claimed": false,
+    "fingerprint_mismatch_rows_among_examined": 76,
+    "np_likeness_mismatch_rows_among_examined": 76,
+    "gpu_used": false,
+    "models_or_embeddings_modified": false,
+    "rdkit_version": "2026.03.3"
+  },
+  "correction": {
+    "corrected_rows": 102,
+    "candidate_rows_retained": 4230315,
+    "np_seed_rows_total": 447771,
+    "corrected_np_seed_rows": 61,
+    "corrected_rows_below_legacy_min_mass_140": 6,
+    "minimum_corrected_mass_da": 131.094628656,
+    "all_rows_140_to_1200_claimed": false,
+    "runtime_fields_corrected": [
+      "mass",
+      "np_likeness",
+      "np_seed_ranking"
+    ]
+  },
+  "model_native_mechanics": {
+    "actual_checked_rows": 102,
+    "native_fingerprint_equal_index_rows": 102,
+    "graph_components_equal_original_producer_rows": 102,
+    "fingerprint_policy": "frozen_model_mechanics_retained_v1",
+    "all_base_index_files_unmodified": true,
+    "all_base_vectors_retained": true,
+    "trained_weights_unmodified": true,
+    "vector_patch_required": false,
+    "cuda_inference_executed": false,
+    "molecular_forward_executed": false,
+    "index_mechanical_fingerprints_full_sha_verified_this_run": true
+  },
+  "focused_reader_validation": {
+    "development_probe_only": true,
+    "overlay_rows_checked": 102,
+    "fresh_rdkit_parsed_mass_equal_rows": 102,
+    "new_mass_zero_ppm_self_hits": 102,
+    "old_mass_15ppm_self_exclusions": 102,
+    "per_query_mask_search_checks": 204,
+    "mask_lookup_rejections": 1836,
+    "native_fp_equal_original_index_byte_rows": 102,
+    "fold_vector_normalized_equal_rows": 510,
+    "fold_vector_max_absolute_difference": 0.0,
+    "gpu_forward_executed": false,
+    "training_executed": false,
+    "elapsed_seconds": 11.393464490771294
+  },
+  "full_sha_read": {
+    "bytes_hashed": 13595403161,
+    "hash_reads": 21,
+    "hash_seconds": 10.181378148496151,
+    "asset_bytes_copied": 0,
+    "persistent_receipt_used_to_skip_hashes": false
+  },
+  "verification_scope": {
+    "formal_cv_completed": false,
+    "native400_spectra_inference_completed": false,
+    "stage4_kaggle_submission_completed": false,
+    "focused_probe_included_400_spectra": false
+  },
+  "source12_regression": {
+    "full_suite_counts": {
+      "failed": 1,
+      "passed": 2372,
+      "skipped": 33
+    },
+    "full_suite_exit_code": 1,
+    "full_suite_elapsed_seconds": 191.78085614502197,
+    "runtime_source_files": 158,
+    "source_tree_stable": true,
+    "remaining_fixture_correction": "Added missing rdkit_version to stale fixture; its real spawn test then passed separately.",
+    "separate_spawn_test_passed": 1,
+    "separate_spawn_test_elapsed_seconds": 4.63,
+    "separate_catalogue_tests_passed": 18,
+    "separate_catalogue_tests_elapsed_seconds": 2.44,
+    "single_clean_full_suite_claimed": false
+  },
+  "sha256": {
+    "source12_archive": "dacadf07fa2c2dc3396a4b67837ac16691fb5422a9bda9181ee8339abc8a337e",
+    "source12_inventory": "9d33cefebc87c2929085e8d0f37fa37a23ed3912c0b2ac9e47a6dc5dcf329edd",
+    "audit_summary": "93e232ef0c70617b6a8b8a80d7f5718761da6c023afb0cfe2d51957c413809ee",
+    "canonical_properties": "5210a9968f9d0f66916dee8a26951f94b3c0d5bc229c805ddc0a07bc22710406",
+    "runtime_wrapper": "b82b2894ffaa4344cd64d5ff2909920a78a408104a320f74db689a113af63d43",
+    "native_mechanics_producer_proof": "5a48e49759c436df7b21465a88a836752c2c0a484e1e971b4a7f3094ae581db4",
+    "focused_reader_report": "a1a25c6ce5938cfbbf44706120acb9f533da04cb1afa86c6f09e38f2b895e1b1",
+    "reader_source": "c7ea42e784d2bb1c908cc88d83be71c0c5df17be5e71b0472c5177b24e81683a",
+    "base_catalogue_manifest": "03273644131dfb445f81ca710c26e37139e78a3154af69c167f2391e581ca92e",
+    "base_embedding_manifest": "89c3c60020547976b2cb4dea81afcea58611a65838389e4f9e96ebaf6a365611",
+    "base_source_flags": "fafbf5143e1473cc3597329ee244a61112ab454f89619da8d6b9bb17f3cc4281",
+    "index_mechanical_fingerprints": "4e35f3f8e1765b407847f17cba62d651b374d000633249aa6af44715f020c551"
+  }
+}

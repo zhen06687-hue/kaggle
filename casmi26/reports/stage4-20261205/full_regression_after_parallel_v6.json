@@ -1,0 +1,21 @@
+{
+  "status": "PUBLIC_REGRESSION_RESOLVED_WITH_TARGETED_FIXTURE_RERUN",
+  "full_run": {
+    "passed": 2253,
+    "skipped": 33,
+    "failed_old_fixture": 18,
+    "elapsed_seconds": 186.48644376400625
+  },
+  "archive_fixture_rerun": {
+    "passed": 48,
+    "elapsed_seconds": 17.64,
+    "new_negative_cases": 5,
+    "test_file_sha256": "ce0cfaa352f35fc45fd5a40116a594d75ff06203150964a5f46303a9744b0597"
+  },
+  "runtime_source_changed_for_fixture_fix": false,
+  "remaining_unresolved_failures": 0,
+  "independent_scientific_review": "no_blocking_findings",
+  "source_archive_sha256": "05c2fdf93087a9bb9378e14e6c4c83b47c2631c89d1403b696a4cfc58baa120c",
+  "source_files_verified_against_working_tree": 157,
+  "real_gpu_or_performance_proof": false
+}

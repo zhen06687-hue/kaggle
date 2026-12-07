@@ -1,0 +1,105 @@
+{
+  "status": "STAGE4_RETRIEVER_GPU_SMOKE_ONLY",
+  "release_eligible": false,
+  "formal_training_completed": false,
+  "full_five_fold_cv_completed": false,
+  "full400_runtime_measured": false,
+  "fold": 0,
+  "actual_gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "requested_batch_size": 256,
+  "actual_full_batch_observed": true,
+  "max_spectra_per_window": 8,
+  "all_spectra_preserved_via_multiple_windows": true,
+  "initialization": "same-fold Stage3 checkpoint; exact SHA in private/full checkpoint provenance",
+  "preflight_training_molecules": 1024,
+  "smoke_optimizer_steps": 4,
+  "peak_cuda_memory_bytes": 77907699712,
+  "peak_cuda_memory_gib": 72.55719947814941,
+  "optimizer_module_wall_seconds": 8.143679324537516,
+  "whole_remote_process_seconds": 23.66265320777893,
+  "first_step": {
+    "actual_batch_size": 256,
+    "batch_distinct_molecules": 218,
+    "loss": 6.847050666809082,
+    "retrieval_loss": 4.927000522613525,
+    "fingerprint_loss": 1.9200501441955566,
+    "fingerprint_shared_gradient_l2": 0.05010075494647026,
+    "retrieval_shared_gradient_l2": 0.21526385843753815,
+    "fingerprint_to_retrieval_shared_gradient_ratio": 0.23274113597200852,
+    "fingerprint_head_gradient_l2": 0.18664850294589996
+  },
+  "fingerprint_diagnostics_before": {
+    "molecules": 16,
+    "raw_weighted_head": {
+      "positive_bit_recall_at_half": 0.48285138607025146,
+      "positive_bit_precision_at_half": 0.7059980630874634,
+      "sample_average_precision": 0.6045210361480713,
+      "positive_bits": 1487,
+      "predicted_positive_bits": 1017,
+      "molecules_or_windows": 16,
+      "fingerprint_bits": 4263,
+      "target_positive_fraction": 0.02180096134543419,
+      "predicted_positive_fraction": 0.014910274185240269
+    },
+    "analytic_weight_debiasing": {
+      "positive_bit_recall_at_half": 0.01882985793054104,
+      "positive_bit_precision_at_half": 1.0,
+      "sample_average_precision": 0.6045210361480713,
+      "positive_bits": 1487,
+      "predicted_positive_bits": 28,
+      "molecules_or_windows": 16,
+      "fingerprint_bits": 4263,
+      "target_positive_fraction": 0.02180096134543419,
+      "predicted_positive_fraction": 0.0004105090338271111
+    },
+    "used_for_weight_selection": false,
+    "independent_validation_keys": true,
+    "retrieval_mrr_measured": false
+  },
+  "fingerprint_diagnostics_after": {
+    "molecules": 16,
+    "raw_weighted_head": {
+      "positive_bit_recall_at_half": 0.4895763397216797,
+      "positive_bit_precision_at_half": 0.698656439781189,
+      "sample_average_precision": 0.6002926826477051,
+      "positive_bits": 1487,
+      "predicted_positive_bits": 1042,
+      "molecules_or_windows": 16,
+      "fingerprint_bits": 4263,
+      "target_positive_fraction": 0.02180096134543419,
+      "predicted_positive_fraction": 0.015276799909770489
+    },
+    "analytic_weight_debiasing": {
+      "positive_bit_recall_at_half": 0.025554807856678963,
+      "positive_bit_precision_at_half": 1.0,
+      "sample_average_precision": 0.6002926826477051,
+      "positive_bits": 1487,
+      "predicted_positive_bits": 38,
+      "molecules_or_windows": 16,
+      "fingerprint_bits": 4263,
+      "target_positive_fraction": 0.02180096134543419,
+      "predicted_positive_fraction": 0.000557119376026094
+    },
+    "used_for_weight_selection": false,
+    "independent_validation_keys": true,
+    "retrieval_mrr_measured": false
+  },
+  "fingerprint_diagnostic_delta": {
+    "positive_bit_recall_at_half": 0.006724953651428223,
+    "sample_average_precision": -0.004228353500366211,
+    "significant_improvement_test_performed": false,
+    "retrieval_mrr_change_measured": false
+  },
+  "diagnostics_used_for_model_selection": false,
+  "significant_ap_improvement_claimed": false,
+  "prior_capacity_failure": {
+    "job_id": "nn-smoke-v1",
+    "requested_batch_size": 256,
+    "max_spectra": 16,
+    "actual_returncode": 1,
+    "error_class": "torch.OutOfMemoryError",
+    "artifact_preserved": true
+  },
+  "source_archive_sha256": "32ada2cd153b1102c53b17e6358fce33c48fe1395bfb326c230134c74a78b552",
+  "private_real_report_sha256": "4d121d3c0d74e1d2f892dba083a1e305ec6a7fbf370dc3fa0bd85135f962a5ee"
+}

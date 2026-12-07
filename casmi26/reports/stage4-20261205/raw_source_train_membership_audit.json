@@ -1,0 +1,46 @@
+{
+  "format": "casmi26-cv-source-train-membership-audit-v1",
+  "lookup_method": "vectorized_exact_membership_on_mass_sorted_keys_not_binary_key_search",
+  "overall": {
+    "queries": 1250,
+    "truth_in_catalogue": 1247,
+    "truth_raw_train_flag": 1247,
+    "truth_np_source_flag": 247,
+    "truth_external_only_with_no_train_flag": 0
+  },
+  "by_original_novelty_class": {
+    "1": {
+      "queries": 263,
+      "truth_in_catalogue": 260,
+      "truth_raw_train_flag": 260,
+      "truth_np_source_flag": 245,
+      "truth_external_only_with_no_train_flag": 0
+    },
+    "3": {
+      "queries": 492,
+      "truth_in_catalogue": 492,
+      "truth_raw_train_flag": 492,
+      "truth_np_source_flag": 0,
+      "truth_external_only_with_no_train_flag": 0
+    },
+    "2": {
+      "queries": 495,
+      "truth_in_catalogue": 495,
+      "truth_raw_train_flag": 495,
+      "truth_np_source_flag": 2,
+      "truth_external_only_with_no_train_flag": 0
+    }
+  },
+  "np250": {
+    "queries": 250,
+    "truth_in_catalogue": 247,
+    "truth_raw_train_flag": 247,
+    "truth_np_source_flag": 246,
+    "truth_external_only_with_no_train_flag": 0
+  },
+  "raw_truth_keys_or_ids_printed": false,
+  "source_flags_modified": false,
+  "live_training_action_performed": false,
+  "scope": "Physical catalogue provenance before any fold/view catalogue or reference masks; these counts are not candidate recall or evidence of runtime Class3 leakage.",
+  "required_feature_policy": "Effective train membership uses actual audited NN training identities union currently permitted indexed reference identities; raw source bit is audit-only."
+}

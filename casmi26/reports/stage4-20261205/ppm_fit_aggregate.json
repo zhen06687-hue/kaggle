@@ -1,0 +1,268 @@
+{
+  "actual_distinct_molecule_minimum": 8,
+  "eligible_public_np_timstof_spectra": 1184,
+  "fit_input_binding_sha256": "4cd74ae057d5ee2673aaf1a083bfd6a7896d7312db040bca9c93167239c0f0d4",
+  "format": "casmi26-stage4-train-only-ppm-fit-v1",
+  "full_five_fold_and_production_fit_completed": true,
+  "global_production_calibration_used_in_cv": false,
+  "gpu_used": false,
+  "ground_truth_tables_read": false,
+  "hidden_test_read": false,
+  "models": {
+    "fold_0": {
+      "accepted_spectra": 986,
+      "by_polarity": {
+        "negative": {
+          "empirical_mean_ppm": 0.13856676056281345,
+          "location_ppm": 0.13856676056281345,
+          "molecules": 124,
+          "sigma_left_ppm": 2.1325922256600247,
+          "sigma_right_ppm": 1.2404323159867439
+        },
+        "positive": {
+          "empirical_mean_ppm": 1.833288796613049,
+          "location_ppm": 1.833288796613049,
+          "molecules": 185,
+          "sigma_left_ppm": 1.6150284193690572,
+          "sigma_right_ppm": 1.5599152465250057
+        }
+      },
+      "empirical_mean_ppm": 1.2568764369728909,
+      "excluded_folds": [
+        0
+      ],
+      "location_ppm": 1.2568764369728909,
+      "molecules": 200,
+      "path": "fold_0/ppm_model.json",
+      "purpose": "cv",
+      "rejected": {
+        "not_target_acquisition": 0,
+        "outlier": 0,
+        "unsupported_or_invalid_mass": 0
+      },
+      "sha256": "6958d84524b41854afdac4103c725f8ff688e97c821cd8a455bf5ce13ae21ab7",
+      "sigma_left_ppm": 1.3872042700607714,
+      "sigma_right_ppm": 1.4438461753546277,
+      "status": "FITTED",
+      "training_manifest_sha256": "18708acaa7561008c3f66d872a709e8e33b29ac11d4208d005c8181e82911208"
+    },
+    "fold_1": {
+      "accepted_spectra": 939,
+      "by_polarity": {
+        "negative": {
+          "empirical_mean_ppm": 0.1835069044015463,
+          "location_ppm": 0.1835069044015463,
+          "molecules": 116,
+          "sigma_left_ppm": 1.9620186584734858,
+          "sigma_right_ppm": 1.587741341669921
+        },
+        "positive": {
+          "empirical_mean_ppm": 1.8719524634788083,
+          "location_ppm": 1.8719524634788083,
+          "molecules": 187,
+          "sigma_left_ppm": 1.61399607541684,
+          "sigma_right_ppm": 1.7607016854723154
+        }
+      },
+      "empirical_mean_ppm": 1.328713437128738,
+      "excluded_folds": [
+        1
+      ],
+      "location_ppm": 1.328713437128738,
+      "molecules": 200,
+      "path": "fold_1/ppm_model.json",
+      "purpose": "cv",
+      "rejected": {
+        "not_target_acquisition": 0,
+        "outlier": 0,
+        "unsupported_or_invalid_mass": 0
+      },
+      "sha256": "5ef4b8b3e32788c6eb0749d506d2b5828ac0c52186f6ecf427c1b61fbdc4fff1",
+      "sigma_left_ppm": 1.4312673717931372,
+      "sigma_right_ppm": 1.7214229873782005,
+      "status": "FITTED",
+      "training_manifest_sha256": "d4847b71c8cf40a2b53bc68d3a8fd3ed0c85497b4519c994e076fcf055eb3ea1"
+    },
+    "fold_2": {
+      "accepted_spectra": 948,
+      "by_polarity": {
+        "negative": {
+          "empirical_mean_ppm": 0.22887222021458578,
+          "location_ppm": 0.22887222021458578,
+          "molecules": 118,
+          "sigma_left_ppm": 1.7860015825762836,
+          "sigma_right_ppm": 1.4935676212949387
+        },
+        "positive": {
+          "empirical_mean_ppm": 1.948619423601641,
+          "location_ppm": 1.948619423601641,
+          "molecules": 184,
+          "sigma_left_ppm": 1.5221641721152435,
+          "sigma_right_ppm": 1.6896631827732513
+        }
+      },
+      "empirical_mean_ppm": 1.3866069446616103,
+      "excluded_folds": [
+        2
+      ],
+      "location_ppm": 1.3866069446616103,
+      "molecules": 200,
+      "path": "fold_2/ppm_model.json",
+      "purpose": "cv",
+      "rejected": {
+        "not_target_acquisition": 0,
+        "outlier": 0,
+        "unsupported_or_invalid_mass": 0
+      },
+      "sha256": "24c3c1e38824f16a5b88e3cf6fccb43d284fc790a8cff0b886300314091ea80f",
+      "sigma_left_ppm": 1.318394736868095,
+      "sigma_right_ppm": 1.7169981739934295,
+      "status": "FITTED",
+      "training_manifest_sha256": "7bd83b4a7de11bd1b3c9104ea85dbaba9940a072d6ac8dcd66602fe4295656c2"
+    },
+    "fold_3": {
+      "accepted_spectra": 937,
+      "by_polarity": {
+        "negative": {
+          "empirical_mean_ppm": 0.24578062984906174,
+          "location_ppm": 0.24578062984906174,
+          "molecules": 112,
+          "sigma_left_ppm": 2.114229042838984,
+          "sigma_right_ppm": 1.582614099300924
+        },
+        "positive": {
+          "empirical_mean_ppm": 1.9487803968386481,
+          "location_ppm": 1.9487803968386481,
+          "molecules": 188,
+          "sigma_left_ppm": 1.540927832640208,
+          "sigma_right_ppm": 1.7184154268039367
+        }
+      },
+      "empirical_mean_ppm": 1.4344216255226911,
+      "excluded_folds": [
+        3
+      ],
+      "location_ppm": 1.4344216255226911,
+      "molecules": 200,
+      "path": "fold_3/ppm_model.json",
+      "purpose": "cv",
+      "rejected": {
+        "not_target_acquisition": 0,
+        "outlier": 0,
+        "unsupported_or_invalid_mass": 0
+      },
+      "sha256": "2c6591b75ae6cd8102d533ca5425cf351041785fa9791c33d42f9dc577854525",
+      "sigma_left_ppm": 1.3515008246283458,
+      "sigma_right_ppm": 1.7475741264023594,
+      "status": "FITTED",
+      "training_manifest_sha256": "4ba95a13a2ece30fbba94c6cb19132b3455c00fc8f63c3b20b5419e783b6895b"
+    },
+    "fold_4": {
+      "accepted_spectra": 926,
+      "by_polarity": {
+        "negative": {
+          "empirical_mean_ppm": 0.08283486033760679,
+          "location_ppm": 0.08283486033760679,
+          "molecules": 122,
+          "sigma_left_ppm": 2.0164936602848944,
+          "sigma_right_ppm": 1.6443391670706136
+        },
+        "positive": {
+          "empirical_mean_ppm": 1.8913387795032544,
+          "location_ppm": 1.8913387795032544,
+          "molecules": 184,
+          "sigma_left_ppm": 1.4635042428373146,
+          "sigma_right_ppm": 1.600393272905899
+        }
+      },
+      "empirical_mean_ppm": 1.2677093721125472,
+      "excluded_folds": [
+        4
+      ],
+      "location_ppm": 1.2677093721125472,
+      "molecules": 200,
+      "path": "fold_4/ppm_model.json",
+      "purpose": "cv",
+      "rejected": {
+        "not_target_acquisition": 0,
+        "outlier": 0,
+        "unsupported_or_invalid_mass": 0
+      },
+      "sha256": "1fdf52648c1630bb49e40217801b15d301af0fc3ffc8b55d62bea81aecca5250",
+      "sigma_left_ppm": 1.376872813834321,
+      "sigma_right_ppm": 1.4835275985879963,
+      "status": "FITTED",
+      "training_manifest_sha256": "7d3f2e7fd7489e1f55c7c6831ae99dca0be404cbc586872794b2cbab143156a6"
+    },
+    "production": {
+      "accepted_spectra": 1184,
+      "by_polarity": {
+        "negative": {
+          "empirical_mean_ppm": 0.17417108903711537,
+          "location_ppm": 0.17417108903711537,
+          "molecules": 148,
+          "sigma_left_ppm": 2.0241843145486293,
+          "sigma_right_ppm": 1.4987292297192192
+        },
+        "positive": {
+          "empirical_mean_ppm": 1.8988540539018508,
+          "location_ppm": 1.8988540539018508,
+          "molecules": 232,
+          "sigma_left_ppm": 1.5407939525964893,
+          "sigma_right_ppm": 1.6811759671187938
+        }
+      },
+      "empirical_mean_ppm": 1.3348655632796953,
+      "excluded_folds": [],
+      "location_ppm": 1.3348655632796953,
+      "molecules": 250,
+      "path": "production/ppm_model.json",
+      "purpose": "production_all_clean",
+      "rejected": {
+        "not_target_acquisition": 0,
+        "outlier": 0,
+        "unsupported_or_invalid_mass": 0
+      },
+      "sha256": "7f748d857976a416caccc92929a0448b40b49f75eea3730b6c6768bffc71ac52",
+      "sigma_left_ppm": 1.3818436463338644,
+      "sigma_right_ppm": 1.6166554472132573,
+      "status": "FITTED",
+      "training_manifest_sha256": "0700fa82995028f8a53b894dd92cf11914e8e28001358cb4d02637ec0010cdd4"
+    }
+  },
+  "private_manifest_directory": "private",
+  "quality_score_improvement_claimed": false,
+  "query_molecule_components": 1250,
+  "raw_identities_and_row_ids_are_private": true,
+  "selection_counts": {
+    "public_np_spectra": 1184
+  },
+  "source_bindings": {
+    "cache_implementation_sha256": "46e1614d82782942d13050daebdcaba7db0293edb091aadfc4296a79e87548d7",
+    "calibrator_source_sha256": "f6781f6d055d43d167af417125c0d8c593cfaefb798bab935d2c2354c12cd728",
+    "fit_script_sha256": "270c5789a305d5fcda501c659c29cc3c0ac22392d586fe11ebb47ea6f4c90314",
+    "format": "casmi26-stage4-train-only-ppm-fit-v1",
+    "identities_sha256": "72321ee140e99336451581720f0b82bef19e6a0df369460c7fe113f5ca298b93",
+    "identity_cache_manifest_sha256": "27915df28469243ee80ecc71eada148d0a5eded448538ffcd13a1ae2cad19aa7",
+    "identity_method": "official-v14-remove-stereo-Canonicalize-original-string-v1",
+    "metadata_sha256": "d8f6fc105a7159f4bd956e9852d2ad4d6d8cd495dfa13543e5d785d37fd46c40",
+    "min_molecules": 8,
+    "official_identity_source_sha256": "43737fa657222b9bc05ba881ac01780f238a008a94e2c6af6e13cf6c80922c7b",
+    "query_indices_sha256_by_fold": {
+      "0": "4fab249fb7f9450026e225976a78b3eb27e0e8b2e09c1b7c3fbc3df35b3597d6",
+      "1": "757c5bcb20e72bbee9b706b09b086a9a41306e8d4c784f83e344180fe03d3f30",
+      "2": "d1c84b18fc87738ee8927c25015181dc29252d7968a61da2777222a48b7a47e3",
+      "3": "92a2cde34c30b3ff5505eb2cbbaafb49ce64e8718523cdd5c4ffede265addbd1",
+      "4": "eccdfaee205a86965f7fad7f638335d379f2994f6a442fcf91dfcad567ae9f61"
+    },
+    "raw_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "train_indices_sha256_by_fold": {
+      "0": "18708acaa7561008c3f66d872a709e8e33b29ac11d4208d005c8181e82911208",
+      "1": "d4847b71c8cf40a2b53bc68d3a8fd3ed0c85497b4519c994e076fcf055eb3ea1",
+      "2": "7bd83b4a7de11bd1b3c9104ea85dbaba9940a072d6ac8dcd66602fe4295656c2",
+      "3": "4ba95a13a2ece30fbba94c6cb19132b3455c00fc8f63c3b20b5419e783b6895b",
+      "4": "7d3f2e7fd7489e1f55c7c6831ae99dca0be404cbc586872794b2cbab143156a6"
+    }
+  },
+  "status": "STAGE4_TRAIN_ONLY_PPM_FITS_COMPLETED"
+}

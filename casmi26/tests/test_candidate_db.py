@@ -7,7 +7,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 from rdkit import Chem, DataStructs
-from rdkit.Chem import MACCSkeys, rdFingerprintGenerator
+from rdkit.Chem import MACCSkeys, rdFingerprintGenerator, rdMolDescriptors
 
 from src.chemistry.official_identity import canonicalize_smiles_to_ik14
 from src.retrieval.candidate_db import (
@@ -54,6 +54,24 @@ def test_official_identity_neutral_parent_and_filters():
     assert chemistry.canonicalize("C[Si](C)(C)CCCCCCCCCC") is None
     assert chemistry.canonicalize("CCCCCCCCCCCC[N+](C)(C)C") is None
     assert chemistry.canonicalize("bad") is None
+
+
+@pytest.mark.parametrize("smiles", [
+    "CCCCCCCCCC[18F]", "CC(=O)Oc1ccccc1[13C](=O)O",
+    "[2H]CCCCCCCCCC",
+])
+def test_exported_properties_describe_serialized_structure_after_isotope_removal(smiles):
+    chemistry = CandidateChemistry()
+    record = chemistry.canonicalize(smiles)
+    assert record is not None
+    serialized = Chem.MolFromSmiles(record["smiles"])
+    assert not any(atom.GetIsotope() for atom in serialized.GetAtoms())
+    assert record["mass"] == pytest.approx(rdMolDescriptors.CalcExactMolWt(serialized), abs=1e-10)
+    assert record["formula"] == rdMolDescriptors.CalcMolFormula(serialized)
+    fingerprint, score = chemistry.features(record["molecule"])
+    expected_fingerprint, expected_score = chemistry.features(serialized)
+    assert fingerprint == expected_fingerprint
+    assert score == expected_score
 
 
 def test_compact_roundtrip_and_real_fingerprints(catalogue):

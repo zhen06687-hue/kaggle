@@ -1,0 +1,2 @@
+# Stage4 additions. Retain the existing CUDA Torch environment; no Torch wheel.
+lightgbm==4.6.0

@@ -1,0 +1,9 @@
+{
+  "scope": "Full current repository CPU/test-fixture suite with actual installed Kaggle SDK types; credentials removed from child environment",
+  "actual_result": "2089 passed, 2 skipped, 21 warnings in 138.22s (0:02:18)",
+  "exit_code": 0,
+  "formal_gpu_training_or_full400_proven_by_this_test": false,
+  "live_api_writes_performed": false,
+  "applies_to": "Repository snapshot before shared-CF-cache recovery changes; not final validation of that forthcoming change",
+  "recorded_at_utc": "2026-12-05T12:37:53+00:00"
+}

@@ -175,6 +175,13 @@ class CandidateChemistry:
             Chem.RemoveStereochemistry(molecule)
             molecule = self.tautomers.Canonicalize(molecule)
             canonical_smiles = Chem.MolToSmiles(molecule, isomericSmiles=False)
+            # Every exported property must describe the exported string.
+            # isomericSmiles=False also removes isotope labels, so using the
+            # preceding molecule here can give that string an isotope's mass,
+            # fingerprint or NP score.
+            molecule = Chem.MolFromSmiles(canonical_smiles)
+            if molecule is None:
+                return None
             # Literal official identity is evaluated on the string that will be
             # returned at inference, including default bounded-enumeration cases.
             key = canonicalize_smiles_to_ik14(canonical_smiles)

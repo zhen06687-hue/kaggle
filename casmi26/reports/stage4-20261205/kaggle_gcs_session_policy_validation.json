@@ -1,0 +1,43 @@
+{
+  "scope": "Independent deployment compatibility extension; not a scientific Source12 revision.",
+  "operation_policy_version": "casmi26-source12-observed-google-json-resumable-policy-v1",
+  "module": "src/utils/kaggle_gcs_session_policy.py",
+  "module_sha256": "c3c638f9be035a69fea49b43fe2a25d0ad0954d4f50d2f75e3bb478135176ad8",
+  "module_original_bytes_preserved": true,
+  "publisher": "scripts/publish_stage4_kaggle.py",
+  "publisher_sha256": "cd2df7dc41ae185377dc6c8fc707d307f01fcfeb8ccbbc9febf8545f1bfea9d5",
+  "publisher_original_bytes_unchanged_by_this_task": true,
+  "test": "tests/test_kaggle_gcs_session_policy.py",
+  "test_sha256": "cb1cf28225aa7745def7aa451437dd084e8756cc2b04223f97ca2cc3bdf5a656",
+  "validation": {
+    "command": "python -B -m pytest -q tests/test_kaggle_gcs_session_policy.py",
+    "only_this_test_module_executed": true,
+    "passed": 50,
+    "pytest_elapsed_seconds": 0.07,
+    "network_tests": false,
+    "api_or_authentication_calls": false,
+    "all_upload_ids_synthetic": true,
+    "real_signed_urls_or_tokens_used": false,
+    "real_gcs_upload_or_platform_completion_verified": false
+  },
+  "covered_policy": {
+    "official_google_storage_route_and_pinned_bucket": true,
+    "exact_single_value_query_parameters": true,
+    "url_returned_unchanged": true,
+    "legacy_storage_host_delegates_original_policy": true,
+    "https_ports_accepted": [
+      null,
+      443
+    ],
+    "other_or_malformed_ports_rejected": true,
+    "other_hosts_and_non_storage_google_apis_rejected": true,
+    "http_credentials_fragments_missing_duplicate_or_invalid_query_rejected": true,
+    "actual_original_publisher_installation_and_idempotence": true,
+    "altered_or_symlinked_publisher_and_conflicting_bindings_rejected": true
+  },
+  "scientific_freeze": {
+    "frozen_source12_158_files_modified_by_this_task": false,
+    "frozen_bundle_modified_by_this_task": false,
+    "cv_or_evaluation_origin_relabelled": false
+  }
+}

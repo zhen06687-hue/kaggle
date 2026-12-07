@@ -1,0 +1,29 @@
+{
+  "recorded_at_utc": "2026-12-05T12:13:31.364029+00:00",
+  "scope": "CPU targeted regression groups, not actual formal training/CV",
+  "checks": [
+    {
+      "command": "stage3-venv pytest training/CLI/formula/features/ranker/NP/network/virtual/MetFrag/supervisor selected tests",
+      "exit_code": 0,
+      "actual_result": "240 passed in 7.46s"
+    },
+    {
+      "command": "stage3-venv pytest embeddings/runtime/probe/bundle/evaluation/publisher selected tests",
+      "exit_code": 0,
+      "actual_result": "203 passed, 13 skipped in 10.08s",
+      "skip_reason": "kagglesdk unavailable in default scientific venv; separate SDK-path publisher group required"
+    },
+    {
+      "command": "git diff --check; python -m compileall -q src scripts",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=kaggle-api-venv/site-packages stage3-venv pytest -q tests/test_publish_stage4_kaggle.py",
+      "exit_code": 0,
+      "actual_result": "73 passed in 0.95s",
+      "real_installed_sdk_types_exercised": true
+    }
+  ],
+  "actual_cuda_full_training_verified_by_these_tests": false,
+  "actual_full_400_verified_by_these_tests": false
+}

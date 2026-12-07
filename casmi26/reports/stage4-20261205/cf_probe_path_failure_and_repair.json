@@ -1,0 +1,66 @@
+{
+  "observed_at_utc": "2026-12-05T16:03:49.151684+00:00",
+  "actual_failed_phase": "v4",
+  "jobs": [
+    {
+      "job_id": "archive-run-v4",
+      "status": "BLOCKED",
+      "exit_code": 78
+    },
+    {
+      "job_id": "cf-fold-0-formal-v4",
+      "status": "BLOCKED",
+      "exit_code": 78
+    },
+    {
+      "job_id": "cf-fold-1-formal-v4",
+      "status": "BLOCKED",
+      "exit_code": 78
+    },
+    {
+      "job_id": "cf-fold-2-formal-v4",
+      "status": "BLOCKED",
+      "exit_code": 78
+    },
+    {
+      "job_id": "cf-fold-3-formal-v4",
+      "status": "BLOCKED",
+      "exit_code": 78
+    },
+    {
+      "job_id": "cf-fold-4-formal-v4",
+      "status": "BLOCKED",
+      "exit_code": 78
+    },
+    {
+      "job_id": "evaluate-five-fold-v4",
+      "status": "BLOCKED",
+      "exit_code": 78
+    },
+    {
+      "job_id": "offline-full400-v4",
+      "status": "BLOCKED",
+      "exit_code": 78
+    },
+    {
+      "job_id": "release-bundle-v4",
+      "status": "BLOCKED",
+      "exit_code": 78
+    },
+    {
+      "job_id": "cf-heavy-shared-smoke-v4",
+      "status": "FAILED",
+      "exit_code": 1
+    }
+  ],
+  "failure": "Path-only hashing utility received the string __file__",
+  "failure_before_cuda_model_allocation": true,
+  "actual_capacity_gpu_steps_measured": false,
+  "formal_cf_training_started": false,
+  "source_fix": "sha256_file(Path(__file__))",
+  "fixed_probe_sha256": "75a2b0ee8501a56edf811762bbd218ec4fa9a164318018c534a88b79e6c3ab01",
+  "nn_cf_core_and_caches_changed": false,
+  "replacement_phase": "v5",
+  "replacement_actually_queued": true,
+  "replacement_gpu_capacity_passed": false
+}

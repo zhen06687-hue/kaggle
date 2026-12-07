@@ -1,0 +1,84 @@
+{
+  "actual_audit_sha256": "25a2c233c589b3843e2445b6ed27066a23cb3c94068ec66586048f1c05cc259b",
+  "actual_batch_size": 64,
+  "actual_checkpoint_sha256": "b4421d826536ee928e9195e534aae60f94e2a08e7167cf878c2e90600f70286b",
+  "actual_excluded_training_folds": [
+    4
+  ],
+  "audit_sha_matches": true,
+  "audited_training_molecules": 272154,
+  "checkpoint_sha256": "b4421d826536ee928e9195e534aae60f94e2a08e7167cf878c2e90600f70286b",
+  "checkpoint_sha_matches": true,
+  "completed_molecular_epochs": 5,
+  "elapsed_seconds": 7349.714875116944,
+  "eligible_training_molecules": 252052,
+  "epoch_coverage": [
+    {
+      "eligible_pool_sha256": "2b3f73525511dd5cf35a59839b853090b17f26bf52c82bca77927d4f5f584c47",
+      "epoch": 0,
+      "molecules_optimized": 252052,
+      "optimizer_batches": 3939,
+      "replacement_sampling": false,
+      "tail_batch_size": 20
+    },
+    {
+      "eligible_pool_sha256": "2b3f73525511dd5cf35a59839b853090b17f26bf52c82bca77927d4f5f584c47",
+      "epoch": 1,
+      "molecules_optimized": 252052,
+      "optimizer_batches": 3939,
+      "replacement_sampling": false,
+      "tail_batch_size": 20
+    },
+    {
+      "eligible_pool_sha256": "2b3f73525511dd5cf35a59839b853090b17f26bf52c82bca77927d4f5f584c47",
+      "epoch": 2,
+      "molecules_optimized": 252052,
+      "optimizer_batches": 3939,
+      "replacement_sampling": false,
+      "tail_batch_size": 20
+    },
+    {
+      "eligible_pool_sha256": "2b3f73525511dd5cf35a59839b853090b17f26bf52c82bca77927d4f5f584c47",
+      "epoch": 3,
+      "molecules_optimized": 252052,
+      "optimizer_batches": 3939,
+      "replacement_sampling": false,
+      "tail_batch_size": 20
+    },
+    {
+      "eligible_pool_sha256": "2b3f73525511dd5cf35a59839b853090b17f26bf52c82bca77927d4f5f584c47",
+      "epoch": 4,
+      "molecules_optimized": 252052,
+      "optimizer_batches": 3939,
+      "replacement_sampling": false,
+      "tail_batch_size": 20
+    }
+  ],
+  "execution_mode": "cuda_bf16",
+  "fold": 4,
+  "formal_training_completed": true,
+  "frozen_formal_job_command_sha256": "51695119a257c27f6667af3df5623cc19722c899233369d144aa98b549728718",
+  "frozen_report_validator_sha256": "5a748dd54da8cddd22c661fd83d44ca147d50cc742aa9df5d7827c66cd49ab54",
+  "full_audited_training_molecule_coverage": false,
+  "kind": "stage4_formula_epoch_training",
+  "not_optimized_due_to_independent_universe_miss_or_failure": 20102,
+  "optimizer_steps": 19695,
+  "sampling_strategy": "uniform_no_replacement_eligible_molecules",
+  "scope": "One actual completed formal FormulaNet fold; not retrieval CV, full five-fold evaluation, native400 replay or online LB",
+  "tensor_payload_loaded": false,
+  "training_cache_rehashed": false,
+  "training_candidate_status_counts": {
+    "enumeration_budget_exceeded": 3693,
+    "enumeration_failure": 288,
+    "fragment_budget_exceeded": 85,
+    "mass_failure": 7,
+    "mass_hypotheses_truncated": 4,
+    "no_formula_candidates": 6,
+    "ok": 252052,
+    "training_truth_outside_universe": 15944,
+    "unsupported_training_formula": 75
+  },
+  "training_molecule_presentations": 1260260,
+  "training_report_sha256": "433afd666d5675567aebce1fa3c1740b1cec055f347c59d65585cb0a691f1914",
+  "truth_candidate_injection": false
+}

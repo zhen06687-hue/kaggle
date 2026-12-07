@@ -1,0 +1,805 @@
+{
+  "format": "casmi26-stage4-v9-actual-cv-public-counts-v1",
+  "status": "FORMAL_FIVE_FOLD_EVALUATION_COMPLETED",
+  "scope": "Aggregate validation metrics and source SHA-256 commitments only. No query identities, structures, features, observations, nonce, or private endpoints.",
+  "coverage": {
+    "unique_molecules": 1250,
+    "np_molecules": 250,
+    "unique_query_views": 2000,
+    "contexts": 20,
+    "methods": 12,
+    "anonymous_oof_metric_rows": 24000,
+    "per_fold_expanded_queries": 250,
+    "per_fold_queries_per_np_view": 50,
+    "ranker_training_views": [
+      "EXPANDED"
+    ],
+    "np_masked_views_are_additional_training_groups": false
+  },
+  "process_timings": {
+    "evaluation_started_at_utc": "2026-12-07T01:51:07Z",
+    "evaluation_completed_at_utc": "2026-12-07T02:14:39Z",
+    "evaluation_job_wall_seconds_rounded": 1412.68,
+    "evaluation_report_elapsed_seconds": 1388.1540514938533,
+    "bundle_job_wall_seconds_approximate": 40,
+    "timing_scopes_are_distinct": true
+  },
+  "metrics": {
+    "cosine_only": {
+      "expanded": {
+        "molecules": 1250,
+        "mrr_at_25": 0.27024331140793517,
+        "recall_at_1": 0.2,
+        "recall_at_25": 0.4672
+      },
+      "np_views": {
+        "NP_CLASS_1": {
+          "molecules": 250,
+          "mrr_at_25": 0.07967710824539873,
+          "recall_at_1": 0.016,
+          "recall_at_25": 0.396
+        },
+        "NP_CLASS_2": {
+          "molecules": 250,
+          "mrr_at_25": 0.07871474172303221,
+          "recall_at_1": 0.016,
+          "recall_at_25": 0.396
+        },
+        "NP_CLASS_3": {
+          "molecules": 250,
+          "mrr_at_25": 0.031510584141632735,
+          "recall_at_1": 0.012,
+          "recall_at_25": 0.136
+        }
+      },
+      "weighted_np_user_hypothesis": {
+        "mrr_at_25": 0.06330097202997269,
+        "recall_at_1": 0.01468,
+        "recall_at_25": 0.31020000000000003
+      }
+    },
+    "cosine_only_catalog_mass_pool": {
+      "expanded": {
+        "molecules": 1250,
+        "mrr_at_25": 0.26856530169969123,
+        "recall_at_1": 0.204,
+        "recall_at_25": 0.4456
+      },
+      "np_views": {
+        "NP_CLASS_1": {
+          "molecules": 250,
+          "mrr_at_25": 0.07487133689331563,
+          "recall_at_1": 0.016,
+          "recall_at_25": 0.368
+        },
+        "NP_CLASS_2": {
+          "molecules": 250,
+          "mrr_at_25": 0.07487133689331563,
+          "recall_at_1": 0.016,
+          "recall_at_25": 0.368
+        },
+        "NP_CLASS_3": {
+          "molecules": 250,
+          "mrr_at_25": 0.0,
+          "recall_at_1": 0.0,
+          "recall_at_25": 0.0
+        }
+      },
+      "weighted_np_user_hypothesis": {
+        "mrr_at_25": 0.05016379571852147,
+        "recall_at_1": 0.01072,
+        "recall_at_25": 0.24656
+      }
+    },
+    "cosine_only_full_pool": {
+      "expanded": {
+        "molecules": 1250,
+        "mrr_at_25": 0.2674011556575818,
+        "recall_at_1": 0.1984,
+        "recall_at_25": 0.4544
+      },
+      "np_views": {
+        "NP_CLASS_1": {
+          "molecules": 250,
+          "mrr_at_25": 0.07418087401777265,
+          "recall_at_1": 0.016,
+          "recall_at_25": 0.348
+        },
+        "NP_CLASS_2": {
+          "molecules": 250,
+          "mrr_at_25": 0.07300798117961667,
+          "recall_at_1": 0.016,
+          "recall_at_25": 0.348
+        },
+        "NP_CLASS_3": {
+          "molecules": 250,
+          "mrr_at_25": 0.02911631467349599,
+          "recall_at_1": 0.012,
+          "recall_at_25": 0.116
+        }
+      },
+      "weighted_np_user_hypothesis": {
+        "mrr_at_25": 0.05872312301508336,
+        "recall_at_1": 0.01468,
+        "recall_at_25": 0.27144
+      }
+    },
+    "fingerprint_only": {
+      "expanded": {
+        "molecules": 1250,
+        "mrr_at_25": 0.045674684009698145,
+        "recall_at_1": 0.0152,
+        "recall_at_25": 0.2224
+      },
+      "np_views": {
+        "NP_CLASS_1": {
+          "molecules": 250,
+          "mrr_at_25": 0.04948639453171826,
+          "recall_at_1": 0.024,
+          "recall_at_25": 0.228
+        },
+        "NP_CLASS_2": {
+          "molecules": 250,
+          "mrr_at_25": 0.04704255101025864,
+          "recall_at_1": 0.024,
+          "recall_at_25": 0.22
+        },
+        "NP_CLASS_3": {
+          "molecules": 250,
+          "mrr_at_25": 0.02343350900307422,
+          "recall_at_1": 0.02,
+          "recall_at_25": 0.064
+        }
+      },
+      "weighted_np_user_hypothesis": {
+        "mrr_at_25": 0.03966702054653592,
+        "recall_at_1": 0.022680000000000002,
+        "recall_at_25": 0.16988
+      }
+    },
+    "fingerprint_only_catalog_mass_pool": {
+      "expanded": {
+        "molecules": 1250,
+        "mrr_at_25": 0.0354598008718671,
+        "recall_at_1": 0.0128,
+        "recall_at_25": 0.1552
+      },
+      "np_views": {
+        "NP_CLASS_1": {
+          "molecules": 250,
+          "mrr_at_25": 0.03544698184168772,
+          "recall_at_1": 0.016,
+          "recall_at_25": 0.14
+        },
+        "NP_CLASS_2": {
+          "molecules": 250,
+          "mrr_at_25": 0.03544698184168772,
+          "recall_at_1": 0.016,
+          "recall_at_25": 0.14
+        },
+        "NP_CLASS_3": {
+          "molecules": 250,
+          "mrr_at_25": 0.0,
+          "recall_at_1": 0.0,
+          "recall_at_25": 0.0
+        }
+      },
+      "weighted_np_user_hypothesis": {
+        "mrr_at_25": 0.023749477833930773,
+        "recall_at_1": 0.01072,
+        "recall_at_25": 0.09380000000000001
+      }
+    },
+    "fingerprint_only_full_pool": {
+      "expanded": {
+        "molecules": 1250,
+        "mrr_at_25": 0.03613164146420278,
+        "recall_at_1": 0.0144,
+        "recall_at_25": 0.1544
+      },
+      "np_views": {
+        "NP_CLASS_1": {
+          "molecules": 250,
+          "mrr_at_25": 0.04345845791037607,
+          "recall_at_1": 0.024,
+          "recall_at_25": 0.14
+        },
+        "NP_CLASS_2": {
+          "molecules": 250,
+          "mrr_at_25": 0.041341370263723205,
+          "recall_at_1": 0.024,
+          "recall_at_25": 0.14
+        },
+        "NP_CLASS_3": {
+          "molecules": 250,
+          "mrr_at_25": 0.02225,
+          "recall_at_1": 0.02,
+          "recall_at_25": 0.044
+        }
+      },
+      "weighted_np_user_hypothesis": {
+        "mrr_at_25": 0.03540112297662554,
+        "recall_at_1": 0.022680000000000002,
+        "recall_at_25": 0.10832000000000001
+      }
+    },
+    "fixed_untrained_prior": {
+      "expanded": {
+        "molecules": 1250,
+        "mrr_at_25": 0.22568255626266018,
+        "recall_at_1": 0.1888,
+        "recall_at_25": 0.416
+      },
+      "np_views": {
+        "NP_CLASS_1": {
+          "molecules": 250,
+          "mrr_at_25": 0.9211809523809523,
+          "recall_at_1": 0.876,
+          "recall_at_25": 0.992
+        },
+        "NP_CLASS_2": {
+          "molecules": 250,
+          "mrr_at_25": 0.18431771197603342,
+          "recall_at_1": 0.056,
+          "recall_at_25": 0.744
+        },
+        "NP_CLASS_3": {
+          "molecules": 250,
+          "mrr_at_25": 0.011300372017118551,
+          "recall_at_1": 0.004,
+          "recall_at_25": 0.1
+        }
+      },
+      "weighted_np_user_hypothesis": {
+        "mrr_at_25": 0.25248874065842775,
+        "recall_at_1": 0.17824000000000004,
+        "recall_at_25": 0.57364
+      }
+    },
+    "formula_only": {
+      "expanded": {
+        "molecules": 1250,
+        "mrr_at_25": 0.0452708091671718,
+        "recall_at_1": 0.02,
+        "recall_at_25": 0.2008
+      },
+      "np_views": {
+        "NP_CLASS_1": {
+          "molecules": 250,
+          "mrr_at_25": 0.0872791674778012,
+          "recall_at_1": 0.044,
+          "recall_at_25": 0.34
+        },
+        "NP_CLASS_2": {
+          "molecules": 250,
+          "mrr_at_25": 0.07416888320321488,
+          "recall_at_1": 0.036,
+          "recall_at_25": 0.312
+        },
+        "NP_CLASS_3": {
+          "molecules": 250,
+          "mrr_at_25": 0.023260308571791947,
+          "recall_at_1": 0.016,
+          "recall_at_25": 0.084
+        }
+      },
+      "weighted_np_user_hypothesis": {
+        "mrr_at_25": 0.05959780190152499,
+        "recall_at_1": 0.03076,
+        "recall_at_25": 0.24152
+      }
+    },
+    "fp_logodds_only": {
+      "expanded": {
+        "molecules": 1250,
+        "mrr_at_25": 0.04638940605407963,
+        "recall_at_1": 0.0128,
+        "recall_at_25": 0.2472
+      },
+      "np_views": {
+        "NP_CLASS_1": {
+          "molecules": 250,
+          "mrr_at_25": 0.07159577677912042,
+          "recall_at_1": 0.028,
+          "recall_at_25": 0.34
+        },
+        "NP_CLASS_2": {
+          "molecules": 250,
+          "mrr_at_25": 0.07003673027007391,
+          "recall_at_1": 0.028,
+          "recall_at_25": 0.336
+        },
+        "NP_CLASS_3": {
+          "molecules": 250,
+          "mrr_at_25": 0.03075067113828724,
+          "recall_at_1": 0.02,
+          "recall_at_25": 0.12
+        }
+      },
+      "weighted_np_user_hypothesis": {
+        "mrr_at_25": 0.057337368663122217,
+        "recall_at_1": 0.02536,
+        "recall_at_25": 0.2654
+      }
+    },
+    "lgbm_exploratory": {
+      "expanded": {
+        "molecules": 1250,
+        "mrr_at_25": 0.5922307936507937,
+        "recall_at_1": 0.5816,
+        "recall_at_25": 0.6096
+      },
+      "np_views": {
+        "NP_CLASS_1": {
+          "molecules": 250,
+          "mrr_at_25": 0.9405539682539683,
+          "recall_at_1": 0.908,
+          "recall_at_25": 0.996
+        },
+        "NP_CLASS_2": {
+          "molecules": 250,
+          "mrr_at_25": 0.44501592587502536,
+          "recall_at_1": 0.264,
+          "recall_at_25": 0.912
+        },
+        "NP_CLASS_3": {
+          "molecules": 250,
+          "mrr_at_25": 0.08622620682812498,
+          "recall_at_1": 0.048,
+          "recall_at_25": 0.252
+        }
+      },
+      "weighted_np_user_hypothesis": {
+        "mrr_at_25": 0.41085678579396856,
+        "recall_at_1": 0.3022,
+        "recall_at_25": 0.70848
+      }
+    },
+    "metfrag_only": {
+      "expanded": {
+        "molecules": 1250,
+        "mrr_at_25": 0.29379635688775413,
+        "recall_at_1": 0.2128,
+        "recall_at_25": 0.5464
+      },
+      "np_views": {
+        "NP_CLASS_1": {
+          "molecules": 250,
+          "mrr_at_25": 0.21542341498214027,
+          "recall_at_1": 0.1,
+          "recall_at_25": 0.752
+        },
+        "NP_CLASS_2": {
+          "molecules": 250,
+          "mrr_at_25": 0.1878427096005653,
+          "recall_at_1": 0.084,
+          "recall_at_25": 0.676
+        },
+        "NP_CLASS_3": {
+          "molecules": 250,
+          "mrr_at_25": 0.0337455227203511,
+          "recall_at_1": 0.012,
+          "recall_at_25": 0.152
+        }
+      },
+      "weighted_np_user_hypothesis": {
+        "mrr_at_25": 0.14167935784496236,
+        "recall_at_1": 0.06296,
+        "recall_at_25": 0.516
+      }
+    },
+    "stage2_continuous": {
+      "expanded": {
+        "molecules": 1250,
+        "mrr_at_25": 0.20333576899073466,
+        "recall_at_1": 0.1904,
+        "recall_at_25": 0.2384
+      },
+      "np_views": {
+        "NP_CLASS_1": {
+          "molecules": 250,
+          "mrr_at_25": 0.9186076923076923,
+          "recall_at_1": 0.88,
+          "recall_at_25": 0.992
+        },
+        "NP_CLASS_2": {
+          "molecules": 250,
+          "mrr_at_25": 0.16985313633226676,
+          "recall_at_1": 0.1,
+          "recall_at_25": 0.368
+        },
+        "NP_CLASS_3": {
+          "molecules": 250,
+          "mrr_at_25": 0.13550317460317463,
+          "recall_at_1": 0.084,
+          "recall_at_25": 0.268
+        }
+      },
+      "weighted_np_user_hypothesis": {
+        "mrr_at_25": 0.28580592347748873,
+        "recall_at_1": 0.22732000000000002,
+        "recall_at_25": 0.44108
+      }
+    }
+  },
+  "lgbm_scope": {
+    "evaluation_mode": "exploratory_level2_crossfit",
+    "strict_nested": false,
+    "unbiased": false,
+    "truth_candidate_injection": false,
+    "base_model_indirect_target_exposure_risk": true,
+    "fold_rankers": [
+      {
+        "fold": 0,
+        "mode": "exploratory_level2_crossfit",
+        "objective": "lambdarank",
+        "rounds": 300,
+        "training_folds": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "training_queries": 1000,
+        "training_candidates": 149500,
+        "positive_queries": 611,
+        "strict_nested": false,
+        "unbiased": false,
+        "manifest_sha256": "8b590ccc6f6be69179f686a91674ea846ac9ac25ac308cb58534a8ece0ca1420"
+      },
+      {
+        "fold": 1,
+        "mode": "exploratory_level2_crossfit",
+        "objective": "lambdarank",
+        "rounds": 300,
+        "training_folds": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "training_queries": 1000,
+        "training_candidates": 149548,
+        "positive_queries": 612,
+        "strict_nested": false,
+        "unbiased": false,
+        "manifest_sha256": "4f0fdca9bd70bdfd68482e27c85722bc68b0053a6f736e2f3f31320cae67506f"
+      },
+      {
+        "fold": 2,
+        "mode": "exploratory_level2_crossfit",
+        "objective": "lambdarank",
+        "rounds": 300,
+        "training_folds": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "training_queries": 1000,
+        "training_candidates": 149549,
+        "positive_queries": 607,
+        "strict_nested": false,
+        "unbiased": false,
+        "manifest_sha256": "db7a38a32b63d5a71971c3f57f3f3e6e823c9d08eed31fee7ba66064df8c8355"
+      },
+      {
+        "fold": 3,
+        "mode": "exploratory_level2_crossfit",
+        "objective": "lambdarank",
+        "rounds": 300,
+        "training_folds": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "training_queries": 1000,
+        "training_candidates": 149577,
+        "positive_queries": 608,
+        "strict_nested": false,
+        "unbiased": false,
+        "manifest_sha256": "cb5fd3d6c49e978eaec15a16ab9ad5e3e819994bef7a7f60a299aea662bffe12"
+      },
+      {
+        "fold": 4,
+        "mode": "exploratory_level2_crossfit",
+        "objective": "lambdarank",
+        "rounds": 300,
+        "training_folds": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "training_queries": 1000,
+        "training_candidates": 149466,
+        "positive_queries": 610,
+        "strict_nested": false,
+        "unbiased": false,
+        "manifest_sha256": "4585de6b09620775b273e336771a9caf2aaa32b8475641bbb42ef628de63dc03"
+      }
+    ],
+    "production": {
+      "mode": "production_oof",
+      "model_sha256": "014dfcbd8911f512f8c9d5d3a9857dc9cc5113e9b56a34391a55ec350e958664",
+      "rounds": 300,
+      "training_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "training_queries": 1250
+    },
+    "production_ranker_is_not_an_additional_neural_model": true
+  },
+  "context_validation": {
+    "all_20_current_source12_integrity_verified": true,
+    "actual_file_and_features_sha256_verified": true,
+    "complete_test_network_and_cuda_origin_verified": true,
+    "per_query_candidate_limit": 150,
+    "per_query_metfrag_limit": 80,
+    "heldout_fold_and_no_truth_injection_verified": true,
+    "source11_whole_context_adopted": false,
+    "context_commitments": [
+      {
+        "fold": 0,
+        "view": "EXPANDED",
+        "queries": 250,
+        "candidates": 37410,
+        "metfrag_max": 80,
+        "file_sha256": "23c80dd330b1b9a0f802458db9112a279b4772b51e3ade2b58dfe0a1fc0ae3d2",
+        "features_sha256": "cc213b53abd9928ffea6dd6d20013c665ef93a7f3716e36a25f3f9a2384c9ee8",
+        "binding": "024ad5cbdc8fe9d20382f00e4c30a69594d152c9cf06d373c3bfd80ea43bf2f4"
+      },
+      {
+        "fold": 0,
+        "view": "NP_CLASS_1",
+        "queries": 50,
+        "candidates": 7410,
+        "metfrag_max": 80,
+        "file_sha256": "3cf6b0c2ae2d7e33a442ee4feb709cdd87d295fd68a037b2c28240e5df6fe524",
+        "features_sha256": "fad97ff5108004040590195adaa3c3ecdb4883993067a477e4b83b3b5f3c367f",
+        "binding": "c92f2c8930ca41f6265794fb87a2811ffc2a469871f9a938b3e87fbed3f9342e"
+      },
+      {
+        "fold": 0,
+        "view": "NP_CLASS_2",
+        "queries": 50,
+        "candidates": 7410,
+        "metfrag_max": 80,
+        "file_sha256": "a24f3c338a305c655fb845a3659577abcd0dd73870026e93b4f0e84d2e66e943",
+        "features_sha256": "ee7c9166096e174cc61026ac9c3ffb3b478b1d12ca47de8b898c3890c1eb3c7c",
+        "binding": "47baa17ad39fd25688c3612ce13853092d4017fe4ae3a622c83ecec14dcd331b"
+      },
+      {
+        "fold": 0,
+        "view": "NP_CLASS_3",
+        "queries": 50,
+        "candidates": 7409,
+        "metfrag_max": 80,
+        "file_sha256": "50e380af5e3ca06f6a99b4f31df9899bcde1675e67f84cc2fbc49808d282f431",
+        "features_sha256": "88fa6d5a1d49fbcf07695b175a30cadfe59e63c600aed14f7d9182b344598030",
+        "binding": "57dd13108a164b95e99a87c5f537f8551da9d098691acc6e88a20c242e3037c7"
+      },
+      {
+        "fold": 1,
+        "view": "EXPANDED",
+        "queries": 250,
+        "candidates": 37362,
+        "metfrag_max": 80,
+        "file_sha256": "f0e83cc641bc1f68fad604c5b56326df3480070de7b2d75e59c34d35d2a4c332",
+        "features_sha256": "c8eddbb5ede41ea528e22b3208629bd3953041a236c550d39be47d0c4ce10a0d",
+        "binding": "0e34c63389d91ab9cbe30294967f8725b9f3d678908a7bfe04745f60b009147f"
+      },
+      {
+        "fold": 1,
+        "view": "NP_CLASS_1",
+        "queries": 50,
+        "candidates": 7362,
+        "metfrag_max": 80,
+        "file_sha256": "ec4ae32972c3a69993a71e7f27a1c9552c405acbc2afa84131f6c8a830302fb2",
+        "features_sha256": "22f7bddbf20982b13db8d02192ac3617c7358e37ee1e5bfe53285c1497fdbe56",
+        "binding": "c30bc28bef36ae9b275081259799c0015774716079d405d57a6d46c7969a0319"
+      },
+      {
+        "fold": 1,
+        "view": "NP_CLASS_2",
+        "queries": 50,
+        "candidates": 7361,
+        "metfrag_max": 80,
+        "file_sha256": "26f6972c06bf030067c7e7e518a4b9e686f44f98621cfaf7f5ce7fc22c8480e0",
+        "features_sha256": "9fadfe4de72410e23c309aba38025828f068540aea823857eecd2d8cd17e7a8a",
+        "binding": "ff7b0ad0ded114d73adf25114365a41c2bfa540c4091e94310ea7c5a7e61bdba"
+      },
+      {
+        "fold": 1,
+        "view": "NP_CLASS_3",
+        "queries": 50,
+        "candidates": 7361,
+        "metfrag_max": 80,
+        "file_sha256": "ffdef655d1ff98353d382149e803aa6eb8d6212b1d88d9deb4ef72b92f9f0fdb",
+        "features_sha256": "8cda7d2e9f8891728d1770067bf2affac2ed868fa6ed34434e88021cc3d6cb8d",
+        "binding": "6ce65317e11cb664dc6b60e8f79dd1d8667209f3cb9732e06b0095898cd5a210"
+      },
+      {
+        "fold": 2,
+        "view": "EXPANDED",
+        "queries": 250,
+        "candidates": 37361,
+        "metfrag_max": 80,
+        "file_sha256": "42106318851348722f4214d4193eed8d55dea1f76225b77e851ed20ff0fc39dd",
+        "features_sha256": "58d3458330dd15398cefa3631ce693867d0b1019c3b4bfadfd6c30ffabd0a956",
+        "binding": "ed8896d6ebb616df803ad79333b8790499bf9f2d340bfe5a1956a54df93b3009"
+      },
+      {
+        "fold": 2,
+        "view": "NP_CLASS_1",
+        "queries": 50,
+        "candidates": 7361,
+        "metfrag_max": 80,
+        "file_sha256": "ad4fc752bc9d6ff3b9db56d3e333753242dbcfb02bdd996304e6f8c19ed7d31f",
+        "features_sha256": "9e98e56ba910ee55655de52aab90cf7f7d599a254f2e521aabfc614c16ea108c",
+        "binding": "971970a65d24223d96fed9a1bf9568737562ad7ad49972e83076c0277649f08e"
+      },
+      {
+        "fold": 2,
+        "view": "NP_CLASS_2",
+        "queries": 50,
+        "candidates": 7361,
+        "metfrag_max": 80,
+        "file_sha256": "cc8fe4276c590b8eace808c17f7e8d4d7e618fb514b1ebd0a03d60e70ed7067b",
+        "features_sha256": "3848042fe6246777f1d6e28b6bf7f26bcb09ef10f91dfe52d6a422bb39f5b461",
+        "binding": "b0db937e1e428304ceab23bc13c6609e15b6bf5651065d9f799c725b7a6e5686"
+      },
+      {
+        "fold": 2,
+        "view": "NP_CLASS_3",
+        "queries": 50,
+        "candidates": 7361,
+        "metfrag_max": 80,
+        "file_sha256": "8f21557f5bca25d1d0ac491e9e6034deefac23470f0ad49fbf4c1ba3d80e30d9",
+        "features_sha256": "da0ab06f4a9433da868a11ee87d0abc6b296d4be8a8198961079e738288ce48a",
+        "binding": "2a5e10814ac47ad2b71ae4f158fca22d15292ba0c9856e56168d8d3d00845584"
+      },
+      {
+        "fold": 3,
+        "view": "EXPANDED",
+        "queries": 250,
+        "candidates": 37333,
+        "metfrag_max": 80,
+        "file_sha256": "44843fc726af56c93fac1b689388d5e2055271200f12a3069f777dbbde2abd0f",
+        "features_sha256": "e2d060d288ce9b03b409cc3ca218e17e7bc2fa6a842c4c4620b83b0ea3720874",
+        "binding": "3c1c3eedf85721a569960a75253571193267c999722cfaf67ade505d8a461827"
+      },
+      {
+        "fold": 3,
+        "view": "NP_CLASS_1",
+        "queries": 50,
+        "candidates": 7343,
+        "metfrag_max": 80,
+        "file_sha256": "c7fe3c919b53a7e9b888442d02a6599f9527e9d4bbf025741320d3b9752862a2",
+        "features_sha256": "bbe893f3b3f806144ba2128f7e3854dc9b8c85fe725b3b391d8844c8b9e60a1d",
+        "binding": "e4aa657a2ae5f8a37af026beff59db530120156930886470db0634e412547af1"
+      },
+      {
+        "fold": 3,
+        "view": "NP_CLASS_2",
+        "queries": 50,
+        "candidates": 7349,
+        "metfrag_max": 80,
+        "file_sha256": "3ff2bc1ff37b9e105747cd8b10f4f4d2570c65b16033a8f2fa281a500cf64b7b",
+        "features_sha256": "1a9c9b5729097578718c696866c1e71ae1c481b2d784f2c6080f9998be360156",
+        "binding": "2e9da8db56cabbd60ac1c36292e02343e41c1bd4924a30c7dc881284e11a25bf"
+      },
+      {
+        "fold": 3,
+        "view": "NP_CLASS_3",
+        "queries": 50,
+        "candidates": 7349,
+        "metfrag_max": 80,
+        "file_sha256": "2b97e15fdbead941db8ddb346b5eadae3a28dd8eb37e27e68497f626d90473fb",
+        "features_sha256": "97ae0383d05a68dc37b39bb81541f56d8dd167debad76f306a2b18bd0ef18d64",
+        "binding": "d5e08c13ccdb3a2ab8e2f32a6c7301312b6a1d443ee7e890d2d10e4d20a81be8"
+      },
+      {
+        "fold": 4,
+        "view": "EXPANDED",
+        "queries": 250,
+        "candidates": 37444,
+        "metfrag_max": 80,
+        "file_sha256": "1c3de63215fbd36744a6c9ba97a22cc2c7cb492bc00b9f53f36bd02e7b801069",
+        "features_sha256": "b9d0ed3f98b6abdd0d69a22da1cece82b2677a857c307a72239e05097687b2a9",
+        "binding": "abc3c9855459ad96440fbe2fd1ef7d979dde3e1b5831b1416c83b5d0598d3ce5"
+      },
+      {
+        "fold": 4,
+        "view": "NP_CLASS_1",
+        "queries": 50,
+        "candidates": 7447,
+        "metfrag_max": 80,
+        "file_sha256": "e91174aa235b1e462caf7e7ede05598bbf37f65b31ce31412890cef2798f36e7",
+        "features_sha256": "10672d660bada766b30943beaffd9e52f337dd33144532f7aa6d7991322f90e9",
+        "binding": "3000ba74050a0e4c2fa18db8fafa1f89b96ebf30ef1bd24b2c3b72ead404e196"
+      },
+      {
+        "fold": 4,
+        "view": "NP_CLASS_2",
+        "queries": 50,
+        "candidates": 7447,
+        "metfrag_max": 80,
+        "file_sha256": "3635d3c90bacb452214d5e768d48c9e22869094bb3373b414e011474d450d189",
+        "features_sha256": "18c64546f0fa22ebb8af3a1edd13937767e22813300b967291831db932d4a3e4",
+        "binding": "71e6255bdc235486164c245a93658c3955dc482ec6d948dc5018ad25762e5153"
+      },
+      {
+        "fold": 4,
+        "view": "NP_CLASS_3",
+        "queries": 50,
+        "candidates": 7446,
+        "metfrag_max": 80,
+        "file_sha256": "3edaf5258eb69e0fe40296c4976d448676f552748fc2f2597602bc861f42ea41",
+        "features_sha256": "ffdc5ecf16eb5fefbdf3ce44c3bd49193f4387f23bbb57be2b6c0b92f95e1ef1",
+        "binding": "404ed6b4656cfa2dbbdf22c37e1f2830f0eca123ba554e56ff5c45e409828d10"
+      }
+    ]
+  },
+  "limits": {
+    "fingerprint_expanded_mrr_exceeds_0_15": false,
+    "np_class3_lgbm_mrr_is_below_same_run_stage2": true,
+    "weighted_np_distribution_is_user_hypothesis": {
+      "NP_CLASS_1": 0.17,
+      "NP_CLASS_2": 0.5,
+      "NP_CLASS_3": 0.33
+    },
+    "cv_is_not_a_kaggle_lb_forecast": true,
+    "native400_verified_success": false,
+    "stage4_archive_verified_success": false,
+    "stage4_kaggle_submission_completed": false
+  },
+  "sha256": {
+    "cv_metrics_projection": "0268bcfc26ebee041d88a2b615c8ff88a6a81151e2cb0b2328809574a6e07b51",
+    "ranker_scope_projection": "bd9eddbcf55cf123a558db5d749a73b20d68bd7837dda953bc4fe3a71461e18b",
+    "context_integrity_projection": "d18a75eeb2242adf04d24bb3e12e28ab374a08863f5b4aa8f6ca89f0c7fc3ca0",
+    "evaluation_summary": "d05200a176042cf2b7f2f129a75f4963ae6fcc559b4d61f3485fa4f727cf4dfb",
+    "anonymous_oof_csv": "72b153f3de48b5284dce96d9d211666613dd0cc168887deda79427690cc4834d",
+    "private_ranking_commitment_only": "233b4087f2f8291869b35e2e8d54a43e985b967a890e24ac0484bccce015a9a6",
+    "production_ranker_manifest": "9c6bc27c4b5195f3dbab36c360db90316014df78029cf7c92d4bff238848c452",
+    "release_evidence": "6214c21b272dba48d8f8cf1cb4b83dd83d7a255db64a6eadc8bd2f335e41eaa9",
+    "source12_archive": "dacadf07fa2c2dc3396a4b67837ac16691fb5422a9bda9181ee8339abc8a337e",
+    "final_cv_review": "ffe4ef9044f2675021e82085b02e76e550ee804a9b42a359a15be25bc504a89e",
+    "completed_base_training_review": "248d7db58827202a6217c584b33d8d4dd02edc81a469b8786f54999b6da63c96",
+    "native400_failed_guard": "919f70be9aeeebafa5cd5001f9d36fad3c366633cbe2e6d3f2a488597fa1dd85",
+    "native400_raw_log_commitment_only": "f4e02ec1db923356bdf5861cc61aa5e2488b66fe0dd26c2d6abcb76f1cf4496f"
+  },
+  "score_semantics": {
+    "rank_rr_and_all_aggregates_independently_recomputed_rows": 24000,
+    "first_hit_at_25_mathematical_semantics_checked": true,
+    "external_official_v14_full_smiles_rescoring_performed_in_this_audit": false
+  },
+  "completed_base_training_review": {
+    "models_checked": 10,
+    "all_formal_reports_complete": true,
+    "nn_folds": 5,
+    "pretrain_epochs_per_nn_fold": 6,
+    "finetune_epochs_per_nn_fold": 3,
+    "formula_folds": 5,
+    "eligible_epochs_per_formula_fold": 5,
+    "actual_heldout_provenance_and_checkpoint_sha_match_release_evidence": true
+  },
+  "native400_attempt": {
+    "status": "FAILED",
+    "exit_code": 1,
+    "guard_status": "GUARD_OR_INFERENCE_FAILED",
+    "error_class": "OSError",
+    "root_cause_confirmed": false,
+    "started_at_utc": "2026-12-07T02:15:39Z",
+    "finished_at_utc": "2026-12-07T02:24:21Z",
+    "wall_seconds_approximate": 522,
+    "actual_400_assertions_passed": false,
+    "archive_status": "BLOCKED",
+    "archive_exit_code": 78
+  }
+}

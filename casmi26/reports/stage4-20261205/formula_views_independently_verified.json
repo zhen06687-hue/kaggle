@@ -1,0 +1,91 @@
+{
+  "observed_at_utc": "2026-12-05T14:44:33.955300+00:00",
+  "status": "SHARED_FORMULA_VIEWS_ALL5_CPU_VERIFIED",
+  "actual_process_exit_code": 0,
+  "scope": "Actual all-five CPU provenance, rowset, full-hash and finite checkpoint tensor checks; not formal CF training or real CUDA model load. CUDA load remains the separate capacity probe.",
+  "cuda_calls_performed": 0,
+  "model_instances_allocated": 0,
+  "old_cache_or_weights_modified": false,
+  "folds": [
+    {
+      "fold": 0,
+      "status": "SHARED_FORMULA_VIEW_CPU_VERIFY_PASSED",
+      "audited_training_molecules": 272154,
+      "eligible_training_molecules": 252058,
+      "not_optimized_due_to_independent_universe_miss_or_failure": 20096,
+      "eligible_pool_sha256": "5b7855e6f19b6e27d5d74acf7dc483456988835338406d5a1da4660c22b3639e",
+      "source_database_sha256": {
+        "labels": "4c9ff1796f35a5733b272a754bf1b4ad00f047b812dda99d6829133ccc51055a",
+        "overlay": "07000f1e6b111f9e5a6ab5a0a888a6d266056e34d5e46706a270206ce65edac2",
+        "shared": "e0e3b1ce4adf7dc66c429dad4b6a2a759eef790e8532cc79d4954b22fdb38542"
+      },
+      "truth_candidate_injection": false,
+      "old_weights_metadata_verified": true,
+      "old_weights_cpu_state_tensors_finite": true
+    },
+    {
+      "fold": 1,
+      "status": "SHARED_FORMULA_VIEW_CPU_VERIFY_PASSED",
+      "audited_training_molecules": 272154,
+      "eligible_training_molecules": 252059,
+      "not_optimized_due_to_independent_universe_miss_or_failure": 20095,
+      "eligible_pool_sha256": "ee43f7607a1559397ea7bd9f97b9d578e177c805c34c640a4b7070fc0a877f13",
+      "source_database_sha256": {
+        "labels": "ecc8fc10a3ff68a1bc4ee51ae676898ce019a2cf5488d34c13d8530ba016c6d8",
+        "overlay": "07000f1e6b111f9e5a6ab5a0a888a6d266056e34d5e46706a270206ce65edac2",
+        "shared": "e0e3b1ce4adf7dc66c429dad4b6a2a759eef790e8532cc79d4954b22fdb38542"
+      },
+      "truth_candidate_injection": false,
+      "old_weights_metadata_verified": true,
+      "old_weights_cpu_state_tensors_finite": true
+    },
+    {
+      "fold": 2,
+      "status": "SHARED_FORMULA_VIEW_CPU_VERIFY_PASSED",
+      "audited_training_molecules": 272154,
+      "eligible_training_molecules": 252059,
+      "not_optimized_due_to_independent_universe_miss_or_failure": 20095,
+      "eligible_pool_sha256": "617c1af408065212fe91ff5f4d1ef4de06b45fec603c745313f1b8166c0ace19",
+      "source_database_sha256": {
+        "labels": "4a131970612b95264d040f073a70fbb107b6cad50d2ef31284cefa8a5f01fa4a",
+        "overlay": "07000f1e6b111f9e5a6ab5a0a888a6d266056e34d5e46706a270206ce65edac2",
+        "shared": "e0e3b1ce4adf7dc66c429dad4b6a2a759eef790e8532cc79d4954b22fdb38542"
+      },
+      "truth_candidate_injection": false,
+      "old_weights_metadata_verified": true,
+      "old_weights_cpu_state_tensors_finite": true
+    },
+    {
+      "fold": 3,
+      "status": "SHARED_FORMULA_VIEW_CPU_VERIFY_PASSED",
+      "audited_training_molecules": 272154,
+      "eligible_training_molecules": 252057,
+      "not_optimized_due_to_independent_universe_miss_or_failure": 20097,
+      "eligible_pool_sha256": "df6c42d49d0295fbe1e3edc6e97d5b13f81d8e4b6dd6e954c3b4d24017c57fe1",
+      "source_database_sha256": {
+        "labels": "62f5c66a763985820f195b8a1664bd7ac809528018a88995c64033318c6970d4",
+        "overlay": "07000f1e6b111f9e5a6ab5a0a888a6d266056e34d5e46706a270206ce65edac2",
+        "shared": "e0e3b1ce4adf7dc66c429dad4b6a2a759eef790e8532cc79d4954b22fdb38542"
+      },
+      "truth_candidate_injection": false,
+      "old_weights_metadata_verified": true,
+      "old_weights_cpu_state_tensors_finite": true
+    },
+    {
+      "fold": 4,
+      "status": "SHARED_FORMULA_VIEW_CPU_VERIFY_PASSED",
+      "audited_training_molecules": 272154,
+      "eligible_training_molecules": 252052,
+      "not_optimized_due_to_independent_universe_miss_or_failure": 20102,
+      "eligible_pool_sha256": "2b3f73525511dd5cf35a59839b853090b17f26bf52c82bca77927d4f5f584c47",
+      "source_database_sha256": {
+        "labels": "4c4b8a973d87f67bc3f686ecd8f6b8b4dbda0294072bb4adb966117e2968158c",
+        "overlay": "07000f1e6b111f9e5a6ab5a0a888a6d266056e34d5e46706a270206ce65edac2",
+        "shared": "e0e3b1ce4adf7dc66c429dad4b6a2a759eef790e8532cc79d4954b22fdb38542"
+      },
+      "truth_candidate_injection": false,
+      "old_weights_metadata_verified": true,
+      "old_weights_cpu_state_tensors_finite": true
+    }
+  ]
+}

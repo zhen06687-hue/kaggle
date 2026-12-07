@@ -1,0 +1,21 @@
+{
+  "batch_size": 256,
+  "pretrain_epochs": 6,
+  "finetune_epochs": 3,
+  "learning_rate": 0.0002,
+  "finetune_learning_rate": 2e-05,
+  "max_spectra": 8,
+  "hard_negatives": 15,
+  "fingerprint_weight": 1.0,
+  "fingerprint_pos_weight": 20.0,
+  "fingerprint_bce_weight": 1.0,
+  "fingerprint_tanimoto_weight": 1.0,
+  "fingerprint_cosine_weight": 1.0,
+  "seed": 42,
+  "d_model": 512,
+  "spectrum_layers": 6,
+  "checkpoint_interval": 100,
+  "progress_interval": 1,
+  "gradient_probe_interval": 100,
+  "diagnostic_batch_size": 16
+}

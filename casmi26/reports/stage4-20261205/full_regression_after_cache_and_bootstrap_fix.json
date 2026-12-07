@@ -1,0 +1,9 @@
+{
+  "at_utc": "2026-12-05T14:00:02.982267+00:00",
+  "source_archive_sha256": "f90cdafc2c5b777362884e4a89130c32cb77bbac574d08af45ba9e3e60369232",
+  "actual_result": "2120 passed, 2 skipped, 21 warnings in 150.67s (0:02:30)",
+  "exit_code": 0,
+  "includes_compact_cf_and_bootstrap_order_fix": true,
+  "actual_formal_gpu_or_cv_or_full400_proven_by_this_test": false,
+  "live_api_writes_performed": false
+}

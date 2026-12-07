@@ -1,0 +1,17 @@
+{
+  "actual_400_under_25_minutes_including_external_guard": true,
+  "actual_inference_molecules": 400,
+  "actual_test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+  "application_report_sha256": "573334c1a402eaa29b553b57df04bee3432bcc1cc6e858249679a7d950a9be03",
+  "assertions_count": 10,
+  "bundle_manifest_sha256": "79fb63cd0cfd99add99af9e4623b9a60b4f5471ef7506b6b4032fa25f68c87ab",
+  "fallback_molecules": 0,
+  "fresh_python313_cuda": true,
+  "independent_assertions_count": 10,
+  "model_scope": "5fold_ensemble",
+  "native_network_isolation_verified": true,
+  "platform_internet_off_verified_by_this_archive": false,
+  "submission_sha256": "05d9960f58c9f77e90235fc4ba9ccb5da43834c3fce83a9b1c947110edd53ef1",
+  "whole_fresh_process_wall_seconds": 468.93193977698684,
+  "worker_elapsed_seconds": 467.6055816709995
+}

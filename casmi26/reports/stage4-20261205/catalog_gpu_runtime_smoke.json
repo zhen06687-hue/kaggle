@@ -1,0 +1,123 @@
+{
+  "status": "baseline_weights_execution_smoke",
+  "smoke_passed": true,
+  "actual_cuda": true,
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "python_version": "3.12.3",
+  "neural_weights": "existing Stage3 outer-fold checkpoints; not Stage4 retraining",
+  "stage4_formal_training_completed": false,
+  "cv_or_quality_score_computed": false,
+  "model_provenance_sha256": "5f4d67c908e4199f85a6648f93a78f03870307d97bf6c32e6abf9efb81a45f09",
+  "input_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+  "queries": 3,
+  "query_spectra": [
+    4,
+    6,
+    2
+  ],
+  "full_mass_candidate_counts": [
+    1339,
+    3671,
+    1106
+  ],
+  "scored_candidate_counts": [
+    256,
+    256,
+    256
+  ],
+  "candidate_subsampled": true,
+  "full_candidate_coverage": false,
+  "known_chemistry_call_counts": {
+    "candidate_from_smiles": 0,
+    "canonicalize_smiles_to_ik14": 0,
+    "_immutable_molecular_features": 0,
+    "molecular_graph_batch": 0,
+    "rdkit_Canonicalize_c_call": 0
+  },
+  "known_molecular_forward_calls": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0
+  },
+  "known_graph_preparation_calls": 0,
+  "first_instrumented_known_seconds": 0.48652100935578346,
+  "warm_known_retrieval_seconds": 0.07156604155898094,
+  "numeric_parity": {
+    "compared_query_candidate_pairs": 48,
+    "max_absolute_cosine_difference": 0.00037673115730285645,
+    "max_absolute_soft_tanimoto_difference": 7.450580596923828e-09,
+    "cosine_tolerance": 0.0005,
+    "soft_tanimoto_tolerance": 2e-05,
+    "passed": true,
+    "comparison_scope": "Original fivefold FP32 dynamic GNN mean vs FP16 row-index mean; not ranking/CV parity"
+  },
+  "phases": {
+    "scientific_import_seconds": 1.4233735799789429,
+    "catalog_verify_and_mmap_seconds": 11.049198064953089,
+    "checkpoint_load_seconds": 2.1816310435533524,
+    "candidate_selection_seconds": 0.19653033465147018
+  },
+  "catalog": {
+    "rows": 4230315,
+    "folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "usage": "test_deployment_only",
+    "query_fold": null,
+    "catalog_manifest_sha256": "03273644131dfb445f81ca710c26e37139e78a3154af69c167f2391e581ca92e",
+    "embedding_manifest_sha256": "2fd6e5a394bf147bea833880afae722c6ad41d3ffcaa7db943951bddbcdbfd60",
+    "source_flags": {
+      "train": 1,
+      "coconut": 2,
+      "lotus": 4,
+      "npatlas": 8,
+      "hmdb": 16,
+      "chebi": 32,
+      "massspecgym": 64,
+      "pubchem": 128
+    },
+    "latent_vectors_averaged": false,
+    "read_only_mmaps": true,
+    "known_candidates_require_rdkit": false,
+    "integrity": {
+      "policy": "full_sha256_once_per_unchanged_file_entity_in_this_process",
+      "hash_reads": 19,
+      "same_process_cache_hits": 0,
+      "bytes_hashed": 14200363732,
+      "hash_seconds": 11.506585609167814,
+      "persistent_receipt_used_to_skip_hashes": false,
+      "asset_bytes_copied": 0
+    }
+  },
+  "known_retrieval_only_linear_estimate": {
+    "cold_start_seconds": 14.850733023136854,
+    "measured_inference_seconds": 0.07156604155898094,
+    "instrumented_one_time_inference_seconds": 0.0,
+    "measured_molecules": 3,
+    "expected_molecules": 400,
+    "warm_seconds_per_molecule": 0.02385534718632698,
+    "estimated_total_seconds": 24.392871897667646,
+    "under_30_minutes": true,
+    "under_25_minutes": true,
+    "is_full_run_measurement": false,
+    "estimate_scope": "linear measured warm work plus measured fixed costs; sample mix and cache effects may differ"
+  },
+  "full_stage4_pipeline_400_estimate_available": false,
+  "excluded_from_estimate": [
+    "Stage2 search/analog",
+    "FormulaNet",
+    "virtual/network expansion",
+    "MetFrag",
+    "LightGBM",
+    "final output writer"
+  ],
+  "total_probe_seconds": 16.003174427896738,
+  "raw_ids_or_structures_in_report": false,
+  "limitations": "Existing Stage3 weights and subsampled mass candidates; validates known-row execution and numerical tolerance, not Stage4 full-pipeline performance, ranking quality or full400 runtime."
+}

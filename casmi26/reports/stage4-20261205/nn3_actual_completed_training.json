@@ -1,0 +1,116 @@
+{
+  "actual_audit_sha256": "a58816af5f07bbfabd810696e4449bffd5a77400331ade77bb78c4f06815acd6",
+  "actual_checkpoint_sha256": "ecf790879d3d7c203f725145e84562ebd24816e66b74ff74eed4693aa96c7d94",
+  "actual_excluded_training_folds": [
+    3
+  ],
+  "audit_sha_matches": true,
+  "checkpoint_sha256": "ecf790879d3d7c203f725145e84562ebd24816e66b74ff74eed4693aa96c7d94",
+  "checkpoint_sha_matches": true,
+  "complete_molecule_epochs": {
+    "domain_finetune": 3,
+    "pretrain": 6
+  },
+  "diagnostic_metrics_used_for_model_selection": false,
+  "elapsed_seconds": 13177.965317845345,
+  "fingerprint_diagnostic_delta": {
+    "positive_bit_recall_at_half": 0.18682852387428284,
+    "retrieval_mrr_change_measured": false,
+    "sample_average_precision": 0.0536460280418396,
+    "significant_improvement_test_performed": false
+  },
+  "fingerprint_diagnostics_after": {
+    "analytic_weight_debiasing": {
+      "fingerprint_bits": 4263,
+      "molecules_or_windows": 250,
+      "positive_bit_precision_at_half": 0.822020411491394,
+      "positive_bit_recall_at_half": 0.42311161756515503,
+      "positive_bits": 24386,
+      "predicted_positive_bits": 12552,
+      "predicted_positive_fraction": 0.011777621693909168,
+      "sample_average_precision": 0.6559776663780212,
+      "target_positive_fraction": 0.022881539538502693
+    },
+    "independent_validation_keys": true,
+    "molecules": 250,
+    "raw_weighted_head": {
+      "fingerprint_bits": 4263,
+      "molecules_or_windows": 250,
+      "positive_bit_precision_at_half": 0.6047426462173462,
+      "positive_bit_recall_at_half": 0.6431559324264526,
+      "positive_bits": 24386,
+      "predicted_positive_bits": 25935,
+      "predicted_positive_fraction": 0.024334974586963654,
+      "sample_average_precision": 0.6559776663780212,
+      "target_positive_fraction": 0.022881539538502693
+    },
+    "retrieval_mrr_measured": false,
+    "used_for_weight_selection": false
+  },
+  "fingerprint_diagnostics_before": {
+    "analytic_weight_debiasing": {
+      "fingerprint_bits": 4263,
+      "molecules_or_windows": 250,
+      "positive_bit_precision_at_half": 0.9670658707618713,
+      "positive_bit_recall_at_half": 0.01324530504643917,
+      "positive_bits": 24386,
+      "predicted_positive_bits": 334,
+      "predicted_positive_fraction": 0.00031339432462118566,
+      "sample_average_precision": 0.6023316383361816,
+      "target_positive_fraction": 0.022881539538502693
+    },
+    "independent_validation_keys": true,
+    "molecules": 250,
+    "raw_weighted_head": {
+      "fingerprint_bits": 4263,
+      "molecules_or_windows": 250,
+      "positive_bit_precision_at_half": 0.7233489155769348,
+      "positive_bit_recall_at_half": 0.4563274085521698,
+      "positive_bits": 24386,
+      "predicted_positive_bits": 15384,
+      "predicted_positive_fraction": 0.014434904791414738,
+      "sample_average_precision": 0.6023316383361816,
+      "target_positive_fraction": 0.022881539538502693
+    },
+    "retrieval_mrr_measured": false,
+    "used_for_weight_selection": false
+  },
+  "formal_training_completed": true,
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "implementation_binding": {
+    "src/models/jestr_mist_retriever.py": "a0514bb21e10613c7f4852c50af70bdf80dedc96fde2dedcc08380316f06b960",
+    "src/models/stage4_losses.py": "b93989d08cbd09326b90425359e34f2d996134b1954f5f37cf0fb9b264d0466c",
+    "src/pipeline/stage3.py": "f7d2f0b54eef0d385e79690932ae3c45a6386454f7bc6e66d7319e30b93ea313",
+    "src/pipeline/stage4_training.py": "757e5ea0c44ad190915bb8d8083fc0ba11f5b3391c76a8a6dcf5486dd03ddc4a"
+  },
+  "kind": "stage4_retriever_training_completed",
+  "optimizer_steps": 13593,
+  "peak_cuda_memory_bytes": 78121062912,
+  "phase_targets": {
+    "domain_finetune": {
+      "molecules": 231920,
+      "spectra": 1660894,
+      "windows": 315425
+    },
+    "pretrain": {
+      "molecules": 272154,
+      "spectra": 2405489,
+      "windows": 421636
+    }
+  },
+  "precision": "bf16",
+  "scope": "Actual completed NN3 training and held-out fingerprint diagnostics; not retrieval CV, full five folds, CF training or online score",
+  "total_spectrum_presentations": 19415616,
+  "total_window_presentations": 3476091,
+  "training_molecules": 272154,
+  "training_pool_verification": {
+    "audit_sha256": "a58816af5f07bbfabd810696e4449bffd5a77400331ade77bb78c4f06815acd6",
+    "audited_spectra": 2405489,
+    "formal_full_pool_verified": true,
+    "provided_molecules": 272154,
+    "provided_spectra": 2405489,
+    "scope": "full_audited_fold",
+    "train_indices_sha256": "4ba95a13a2ece30fbba94c6cb19132b3455c00fc8f63c3b20b5419e783b6895b"
+  },
+  "training_report_sha256": "610d0bb541d1283fedce877c412a0bfdc84431264beed0b6ceabf83a380f7b7b"
+}

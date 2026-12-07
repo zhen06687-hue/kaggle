@@ -1,0 +1,32 @@
+{
+  "baseline_oof_source": "reports/stage3-20261205-recovery1/verified_archive/oof_metrics/expanded_level2_crossfit.csv",
+  "baseline_expanded_molecules": 1250,
+  "baseline_np_molecules": 250,
+  "baseline_np_novelty_counts": {
+    "1": 249,
+    "2": 1
+  },
+  "baseline_expanded_exploratory_recall_at_25": 0.5184,
+  "recall_is_oof_not_online_hidden_score": true,
+  "attachments_claims_are_not_measurements": true,
+  "verified_code_findings": [
+    "Stage3 used stage2_raw_score for evidence but reciprocal stage2_rank for final fused scalar",
+    "CandidateDB source_flags were read into Candidate but omitted from final five fused features",
+    "Known catalogue candidates were prepared as graphs even when precomputed embedding lookup later hit"
+  ],
+  "corrected_claims": [
+    "MassSpecGym membership does not prove synthetic origin",
+    "Existing 68 transformations are 44 elementary plus 24 two-step compositions",
+    "Stage3 8.13h was a three-query engine extrapolation, not measured full400 runtime or solely IO"
+  ],
+  "stage4_targets_are_not_guarantees": {
+    "public_lb": 0.45,
+    "fingerprint_only_cv_mrr_at_25": 0.15,
+    "kaggle_real400_seconds": 1500
+  },
+  "np_view_mix_is_user_hypothesis": {
+    "class1": 0.17,
+    "class2": 0.5,
+    "class3": 0.33
+  }
+}

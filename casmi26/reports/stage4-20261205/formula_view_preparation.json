@@ -1,0 +1,112 @@
+{
+  "observed_at_utc": "2026-12-05T14:36:18.600099+00:00",
+  "status": "SHARED_FORMULA_VIEWS_FROZEN",
+  "folds": [
+    {
+      "fold": 0,
+      "audited_training_molecules": 272154,
+      "counts": {
+        "observed_context_digest_computed": 272154,
+        "ok": 252058,
+        "source_shared": 272154,
+        "training_truth_covered": 252058,
+        "training_truth_not_covered": 20096,
+        "training_truth_outside_universe": 15937,
+        "enumeration_budget_exceeded": 3694,
+        "enumeration_failure": 288,
+        "fragment_budget_exceeded": 85,
+        "unsupported_training_formula": 75,
+        "no_formula_candidates": 6,
+        "mass_hypotheses_truncated": 4,
+        "mass_failure": 7
+      },
+      "elapsed_seconds": 5027.523845348507
+    },
+    {
+      "fold": 1,
+      "audited_training_molecules": 272154,
+      "counts": {
+        "observed_context_digest_reused_for_identical_selected_rows": 271904,
+        "ok": 252059,
+        "source_shared": 272154,
+        "training_truth_covered": 252059,
+        "training_truth_not_covered": 20095,
+        "training_truth_outside_universe": 15937,
+        "enumeration_budget_exceeded": 3694,
+        "enumeration_failure": 288,
+        "observed_context_digest_computed": 250,
+        "fragment_budget_exceeded": 84,
+        "unsupported_training_formula": 75,
+        "no_formula_candidates": 6,
+        "mass_hypotheses_truncated": 4,
+        "mass_failure": 7
+      },
+      "elapsed_seconds": 33.983086820691824
+    },
+    {
+      "fold": 2,
+      "audited_training_molecules": 272154,
+      "counts": {
+        "observed_context_digest_reused_for_identical_selected_rows": 272154,
+        "ok": 252059,
+        "source_shared": 272154,
+        "training_truth_covered": 252059,
+        "training_truth_not_covered": 20095,
+        "training_truth_outside_universe": 15937,
+        "enumeration_budget_exceeded": 3693,
+        "enumeration_failure": 288,
+        "fragment_budget_exceeded": 85,
+        "unsupported_training_formula": 75,
+        "no_formula_candidates": 6,
+        "mass_hypotheses_truncated": 4,
+        "mass_failure": 7
+      },
+      "elapsed_seconds": 25.73240376636386
+    },
+    {
+      "fold": 3,
+      "audited_training_molecules": 272154,
+      "counts": {
+        "observed_context_digest_reused_for_identical_selected_rows": 272154,
+        "ok": 252057,
+        "source_shared": 272154,
+        "training_truth_covered": 252057,
+        "training_truth_not_covered": 20097,
+        "training_truth_outside_universe": 15938,
+        "enumeration_budget_exceeded": 3694,
+        "enumeration_failure": 288,
+        "fragment_budget_exceeded": 85,
+        "unsupported_training_formula": 75,
+        "no_formula_candidates": 6,
+        "mass_hypotheses_truncated": 4,
+        "mass_failure": 7
+      },
+      "elapsed_seconds": 25.44543244689703
+    },
+    {
+      "fold": 4,
+      "audited_training_molecules": 272154,
+      "counts": {
+        "observed_context_digest_reused_for_identical_selected_rows": 272154,
+        "ok": 252052,
+        "source_shared": 272154,
+        "training_truth_covered": 252052,
+        "training_truth_not_covered": 20102,
+        "training_truth_outside_universe": 15944,
+        "enumeration_budget_exceeded": 3693,
+        "enumeration_failure": 288,
+        "fragment_budget_exceeded": 85,
+        "unsupported_training_formula": 75,
+        "no_formula_candidates": 6,
+        "mass_hypotheses_truncated": 4,
+        "mass_failure": 7
+      },
+      "elapsed_seconds": 25.639201745390892
+    }
+  ],
+  "elapsed_seconds": 5156.402514822781,
+  "overlay_unique_universes": 0,
+  "old_shared_database_unchanged": true,
+  "truth_candidate_injection": false,
+  "scope": "Actual compact label preparation; not formal training or all-five independent verification. Original deleted example database bytes were not reconstructed."
+}

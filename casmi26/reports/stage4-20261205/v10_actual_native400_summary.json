@@ -1,0 +1,92 @@
+{
+  "format": "casmi26-stage4-v10-actual-native400-public-counts-v1",
+  "observed_at_utc": "2026-12-07T03:04:14.045158+00:00",
+  "scope": "Aggregate native400 execution counts, timings, and source SHA-256 commitments only; final archive return verification is still pending.",
+  "completed_remote_jobs": [
+    {
+      "job_id": "evaluate-five-fold-v9",
+      "status": "SUCCEEDED",
+      "exit_code": 0,
+      "running": false
+    },
+    {
+      "job_id": "release-bundle-v9",
+      "status": "SUCCEEDED",
+      "exit_code": 0,
+      "running": false
+    },
+    {
+      "job_id": "offline-full400-v10",
+      "status": "SUCCEEDED",
+      "exit_code": 0,
+      "running": false
+    },
+    {
+      "job_id": "archive-run-v10",
+      "status": "SUCCEEDED",
+      "exit_code": 0,
+      "running": false
+    }
+  ],
+  "native_guard": {
+    "status": "ACTUAL_400_OS_OFFLINE_INFERENCE_VERIFIED",
+    "actual_400_assertions_passed": true,
+    "actual_full400_under_30_minutes_including_external_guard": true,
+    "actual_test_inference_executed": true,
+    "whole_fresh_process_wall_seconds": 468.93193977698684,
+    "error_class": null
+  },
+  "application": {
+    "status": "STAGE4_FULL_INFERENCE_COMPLETED",
+    "actual_cuda_scoring_verified": true,
+    "actual_inference_molecules": 400,
+    "test_molecules": 400,
+    "fallback_molecules": 0,
+    "elapsed_seconds": 467.6055816709995
+  },
+  "performance_scope": {
+    "autodl_cpu_workers": 20,
+    "same_source12_bundle9": true,
+    "chemistry_and_graph_caches_reused": true,
+    "fresh_learned_nn_and_formula_gpu_scoring_with_new_cache_namespace": true,
+    "fully_cold_chemistry_benchmark_claimed": false,
+    "kaggle_cpu4_t4_full400_verified": false,
+    "kaggle_25_minute_target_verified": false,
+    "cv9_and_bundle9_rerun": false
+  },
+  "prior_failure_preserved": {
+    "native_v9_exit_code": 1,
+    "archive_v9_exit_code": 78,
+    "native_v9_error_class": "OSError",
+    "native_v9_errno_known": false,
+    "native_v9_root_cause_confirmed": false,
+    "successful_retry_does_not_establish_disk_full_as_root_cause": true
+  },
+  "return_and_release_status": {
+    "cloud_collector_status_at_parent_observation": "RUNNING",
+    "planned_private_raw_log_files": 115,
+    "verified_return_entries_at_parent_observation": 68,
+    "collector_ready_verified": false,
+    "final_archive_return_sha256_verified": false,
+    "gcs_assets_published_verified": false,
+    "stage4_kaggle_completed": false,
+    "stage4_competition_submitted": false,
+    "git_commit_and_push_completed": false,
+    "platform_poweroff_verified": false
+  },
+  "source_integrity": {
+    "runtime_source_files": 158,
+    "source12_unchanged": true,
+    "postpublish_strict_source_tree_check_passed": true,
+    "preserved_pyc_files": 13,
+    "preserved_pyc_bytes": 468566,
+    "empty_directories_relocated": 7,
+    "known_bundle_hardlinks_checked": 62
+  },
+  "sha256": {
+    "actual_live_status_projection": "e8c0d0dd38c6a05222c141cb4f32c4f0571cc0e06f4a2664e26e02d41a453298",
+    "source12_archive": "dacadf07fa2c2dc3396a4b67837ac16691fb5422a9bda9181ee8339abc8a337e",
+    "source12_inventory": "9d33cefebc87c2929085e8d0f37fa37a23ed3912c0b2ac9e47a6dc5dcf329edd",
+    "bundle9_manifest": "79fb63cd0cfd99add99af9e4623b9a60b4f5471ef7506b6b4032fa25f68c87ab"
+  }
+}

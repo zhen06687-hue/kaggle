@@ -1,0 +1,77 @@
+{
+  "model_reports_verified": 6,
+  "records": [
+    {
+      "name": "fold_0",
+      "sha256": "6958d84524b41854afdac4103c725f8ff688e97c821cd8a455bf5ce13ae21ab7",
+      "actual_model_json_sha_verified": true,
+      "training_context_sha_verified": true,
+      "actual_selected_row_manifest_sha_verified": true,
+      "molecules": 200,
+      "purpose": "cv",
+      "excluded_folds": [
+        0
+      ]
+    },
+    {
+      "name": "fold_1",
+      "sha256": "5ef4b8b3e32788c6eb0749d506d2b5828ac0c52186f6ecf427c1b61fbdc4fff1",
+      "actual_model_json_sha_verified": true,
+      "training_context_sha_verified": true,
+      "actual_selected_row_manifest_sha_verified": true,
+      "molecules": 200,
+      "purpose": "cv",
+      "excluded_folds": [
+        1
+      ]
+    },
+    {
+      "name": "fold_2",
+      "sha256": "24c3c1e38824f16a5b88e3cf6fccb43d284fc790a8cff0b886300314091ea80f",
+      "actual_model_json_sha_verified": true,
+      "training_context_sha_verified": true,
+      "actual_selected_row_manifest_sha_verified": true,
+      "molecules": 200,
+      "purpose": "cv",
+      "excluded_folds": [
+        2
+      ]
+    },
+    {
+      "name": "fold_3",
+      "sha256": "2c6591b75ae6cd8102d533ca5425cf351041785fa9791c33d42f9dc577854525",
+      "actual_model_json_sha_verified": true,
+      "training_context_sha_verified": true,
+      "actual_selected_row_manifest_sha_verified": true,
+      "molecules": 200,
+      "purpose": "cv",
+      "excluded_folds": [
+        3
+      ]
+    },
+    {
+      "name": "fold_4",
+      "sha256": "1fdf52648c1630bb49e40217801b15d301af0fc3ffc8b55d62bea81aecca5250",
+      "actual_model_json_sha_verified": true,
+      "training_context_sha_verified": true,
+      "actual_selected_row_manifest_sha_verified": true,
+      "molecules": 200,
+      "purpose": "cv",
+      "excluded_folds": [
+        4
+      ]
+    },
+    {
+      "name": "production",
+      "sha256": "7f748d857976a416caccc92929a0448b40b49f75eea3730b6c6768bffc71ac52",
+      "actual_model_json_sha_verified": true,
+      "training_context_sha_verified": true,
+      "actual_selected_row_manifest_sha_verified": true,
+      "molecules": 250,
+      "purpose": "production_all_clean",
+      "excluded_folds": []
+    }
+  ],
+  "actual_formal_nn_or_cf_completion_verified": false,
+  "actual_cv_or_full400_verified": false
+}

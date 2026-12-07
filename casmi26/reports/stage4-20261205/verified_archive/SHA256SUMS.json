@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "path": "anonymous_oof.csv",
+      "bytes": 2683051,
+      "sha256": "e081b3d71c9cfc475949e083952c1d1a24d5254b1768966c410e1964049b72a3"
+    },
+    {
+      "path": "reports/feature_contract.json",
+      "bytes": 3643,
+      "sha256": "33a15331fcc4071365a89d0f72dbec01ca9df244292046d005243f28646a4c66"
+    },
+    {
+      "path": "reports/offline400_summary.json",
+      "bytes": 849,
+      "sha256": "45fd2f3c22ba05171309ef1dc06914e5f6924d7904a7f0c757798a3b19e95df0"
+    },
+    {
+      "path": "reports/recomputed_metrics.json",
+      "bytes": 63038,
+      "sha256": "6fe7d1de3a30c47890df8682c66e00681ebfa638333a50693f98d3a2a3a3dcd7"
+    },
+    {
+      "path": "reports/training_summary.json",
+      "bytes": 5496,
+      "sha256": "677bb64045550eab9bee3363385dea2e9a25f36d652dc9b19958537c39e22075"
+    },
+    {
+      "path": "source_commitments.json",
+      "bytes": 27215,
+      "sha256": "c33610ea33512d88a76eccb7bae8291c2c2bfddca8eded5a7898ebd047e2da85"
+    }
+  ]
+}

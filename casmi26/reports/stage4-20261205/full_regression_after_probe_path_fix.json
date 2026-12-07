@@ -1,0 +1,28 @@
+{
+  "at_utc": "2026-12-05T15:48:20.518790+00:00",
+  "scope": "Actual complete local CPU regression only; no formal remote training/CV/GPU400/Kaggle API success inferred",
+  "exit_code": 0,
+  "seconds": 171.3429255230003,
+  "counts": {
+    "tests": 2204,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2
+  },
+  "passed": 2202,
+  "source_files_unchanged": true,
+  "source_file_count": 155,
+  "source_inventory_sha256": "d64f21b941af84c9db6c70ec537e1a8690c9f3f970f43e76c990ceff434dd712",
+  "junit_sha256": "d622892b315cdce6d5f0918fc91663f039a50de0678a53b798c599ef15a2a918",
+  "sdk_dto_tests_use_existing_sdk_path_without_api_calls": true,
+  "skipped_cases": [
+    {
+      "module": "tests.test_stage3_offline_guard",
+      "name": "test_actual_cuda_allocation_is_initialized_after_guard_in_fresh_child"
+    },
+    {
+      "module": "tests.test_stage3_outer_metrics",
+      "name": "test_gpu_float64_tables_and_weights_match_cpu_when_cuda_available"
+    }
+  ]
+}

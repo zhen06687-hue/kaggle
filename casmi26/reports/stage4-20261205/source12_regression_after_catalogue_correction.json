@@ -1,0 +1,32 @@
+{
+  "at_utc": "2026-12-07T01:26:36.556657+00:00",
+  "full_regression": {
+    "at_utc": "2026-12-07T01:23:45.695160+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 191.78085614502197,
+    "counts": {
+      "failed": 1,
+      "passed": 2372,
+      "skipped": 33
+    },
+    "failure_test_names": [
+      "tests/test_stage4_parallel.py::test_real_properties_overlay_corrects_cpu_mmap_search_and_spawn_without_mutation"
+    ],
+    "runtime_source_files": 158,
+    "source_tree_stable": true,
+    "changed_runtime_paths": [],
+    "raw_log_private": true,
+    "formal_cv_or_gpu_inference_claimed": false
+  },
+  "followup": {
+    "change": "test fixture now declares the required pinned RDKit version; no runtime files changed",
+    "test": "tests/test_stage4_parallel.py::test_real_properties_overlay_corrects_cpu_mmap_search_and_spawn_without_mutation",
+    "passed": 1,
+    "failed": 0,
+    "elapsed_seconds": 4.63
+  },
+  "single_full_run_with_zero_failures_claimed": false,
+  "runtime_tests_complete_after_targeted_fixture_rerun": true,
+  "formal_cv_completed": false,
+  "native400_completed": false
+}

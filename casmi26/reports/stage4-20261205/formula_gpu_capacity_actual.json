@@ -1,0 +1,23 @@
+{
+  "status": "STAGE4_CF_CAPACITY_SMOKE_PASSED",
+  "smoke_only": true,
+  "formal_training_started": false,
+  "actual_optimizer_steps": 2,
+  "configured_batch_size": 64,
+  "all_requested_steps_executed": true,
+  "optimizer_loop_seconds": 13.175123330205679,
+  "optimizer_loop_seconds_per_completed_step": 6.5875616651028395,
+  "cold_preparation_seconds": 110.52002149820328,
+  "whole_probe_wall_seconds": 123.69514450058341,
+  "peak_cuda_memory_bytes": 27709277184,
+  "peak_cuda_reserved_bytes": 32036093952,
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "peak_padding": {
+    "target_peak_axis": 256,
+    "masked_zero_padding_only": true,
+    "padded_batches": 0,
+    "last_unpadded_peak_axis": 256
+  },
+  "actual_capacity_report_sha256": "5b2ae540819abef96c17576f2666d00e00cf2ea9e514b18929c5e98ac50be10a",
+  "scope": "Actual heaviest-batch CUDA BF16 capacity check, not full CF training, normal-epoch average speed or CV quality"
+}

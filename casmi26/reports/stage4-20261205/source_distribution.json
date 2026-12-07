@@ -1,0 +1,17 @@
+{
+  "rows": 4230315,
+  "source_flags_sha256": "fafbf5143e1473cc3597329ee244a61112ab454f89619da8d6b9bb17f3cc4281",
+  "per_source_counts_with_overlap": {
+    "train": 270747,
+    "coconut": 447526,
+    "lotus": 141995,
+    "npatlas": 31848,
+    "hmdb": 0,
+    "chebi": 121932,
+    "massspecgym": 3908748,
+    "pubchem": 0
+  },
+  "natural_product_seed_union_source_mask": 14,
+  "natural_product_seed_union_rows": 447771,
+  "membership_does_not_prove_synthetic": true
+}

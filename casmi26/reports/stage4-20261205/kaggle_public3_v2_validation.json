@@ -1,0 +1,115 @@
+{
+  "actual_public_validation": {
+    "actual_inference_molecules": 3,
+    "assertions_count": 10,
+    "fallback_molecules": 397,
+    "hidden400_execution_claimed": false,
+    "hidden_full_inference_policy_verified": true,
+    "independent_csv_assertions_count": 10,
+    "original_full400_autodl_archive_is_separate": true,
+    "projected_whole400_seconds": 11091.940897169674,
+    "projection_is_unverified": true,
+    "public_smoke_actual_inference_molecules": 3,
+    "public_smoke_fallback_molecules": 397,
+    "sample_independent_csv_assertions_count": 10,
+    "test_molecules": 400,
+    "whole_notebook_elapsed_seconds": 301.360883016
+  },
+  "bundle_manifest_sha256": "79fb63cd0cfd99add99af9e4623b9a60b4f5471ef7506b6b4032fa25f68c87ab",
+  "code_sha256": "363c552f4429c3dc39b126ba994ce4bfcf4efe0d4b46738e13db50bd339d9f22",
+  "dataset_ref": "zgs6666/casmi26-stage4-private-gpu-assets",
+  "dataset_version": 1,
+  "execution_environment": {
+    "cpu_only_torch": false,
+    "cuda_available": true,
+    "gpu_names": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "inference_device": "cuda",
+    "native_cuda_devices_probed": [
+      0,
+      1
+    ],
+    "native_cuda_probe_passed": true,
+    "python_version": "3.13.16",
+    "system_cuda_torch_preserved": true,
+    "torch_provider": "system_cuda"
+  },
+  "files": [
+    {
+      "bytes": 8165,
+      "path": "submission.csv",
+      "sha256": "7b48c7e59f6eda05c5bad9af67dc6e77b0943b1d93196de825ff9bdd82e2e483"
+    },
+    {
+      "bytes": 65660,
+      "path": "stage4_offline_inference_report.json",
+      "sha256": "a3a9923954a57290020d7f2475cfa58d1ceee52a9fce1976068ba21af1829e87"
+    },
+    {
+      "bytes": 3004,
+      "path": "stage4_public3/submission.csv",
+      "sha256": "8fd0015e36576f771c29940856b627bd33ed48c220dd59570f9f62ede9d98227"
+    },
+    {
+      "bytes": 63203,
+      "path": "stage4_public3/stage4_offline_inference_report.json",
+      "sha256": "b08348faa7090ef862d8d270bae0b58fee450b05524a64f5b88c8cd84b6de75a"
+    },
+    {
+      "bytes": 41184,
+      "path": "stage4_public3/test_first3.parquet",
+      "sha256": "5bff72899f57824fec3e295158a931da33c37e49f378519a3898e1935494be63"
+    }
+  ],
+  "formal_competition_submission_status": "PENDING",
+  "formal_submission_client_timeout_field_present": false,
+  "format": "CASMI26_STAGE4_KAGGLE_PUBLIC3_ACTUAL_VALIDATION_V1",
+  "full_hidden_inference_required_by_dual_guard": true,
+  "gpu_enabled": true,
+  "hidden400_execution_claimed": false,
+  "hidden_rerun_inheritance_of_trial_timeout_verified": false,
+  "independent_validator_python_version": "3.13.5",
+  "independent_validator_rdkit_version": "2026.03.3",
+  "internet_enabled": false,
+  "kernel_id": 150187576,
+  "kernel_ref": "zgs6666/casmi26-stage4-public3-hidden-full-gpu",
+  "kernel_status": "COMPLETE",
+  "kernel_version": 2,
+  "official_controller_verified": true,
+  "public_score": null,
+  "readonly_dataset_pacing": {
+    "actual_submit_precheck_listtree_completions": 64,
+    "actual_submit_precheck_listtree_failures": 0,
+    "actual_verify_listtree_completions": 128,
+    "actual_verify_listtree_failures": 0,
+    "automatic_retries": 0,
+    "fresh_reads_omitted": 0,
+    "initial_cooling_seconds": 70,
+    "minimum_interval_seconds": 1.5,
+    "source_sha256": "d8933f30191e30c6e9b65b33c6781728e793c83dfa6f2d7531fb1e8d13d06fdb",
+    "specialized_local_tests_passed": 123
+  },
+  "save_trial_session_timeout_seconds": 7200,
+  "score_checked_at_utc": "2026-12-07T08:19:19.975217+00:00",
+  "score_source": "Kaggle GetSubmission API",
+  "submission_accepted_at_utc": "2026-12-07T08:18:04.327572+00:00",
+  "submission_ref": 59483535,
+  "timing_estimate": {
+    "fixed_startup_seconds": 219.78860490299996,
+    "method": "observed fixed startup + 400 times measured three-query mean",
+    "notebook_overhead_seconds": 32.03249647499996,
+    "performance_target_enforced_from_projection": false,
+    "projected_400_seconds": 11091.940897169674,
+    "projected_400_whole_notebook_seconds": 11091.940897169674,
+    "projection_is_unverified": true,
+    "projection_scope": "measured Notebook overhead + worker fixed startup + 400 times measured three-query mean",
+    "sample_loop_seconds": 81.54114219200005,
+    "sample_mean_seconds_per_molecule": 27.180380730666684,
+    "worker_fixed_startup_seconds": 187.756108428,
+    "worker_projected_400_seconds": 11059.908400694674
+  },
+  "two_devices_probed_does_not_claim_both_used_by_predictor": true,
+  "verification_receipt_sha256": "4036782d64c752c6d003dc6e69d605a861a1a3b9718ed7557b4519adfde484b3"
+}

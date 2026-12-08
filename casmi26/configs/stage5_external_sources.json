@@ -1,0 +1,73 @@
+{
+  "format": "casmi26-stage5-external-acquisition-plan-v1",
+  "existing_catalogue_rows": 4230315,
+  "existing_catalogue_policy": "Immutable mixed biological/public structure catalogue; add reviewed snapshots in a new release only",
+  "external_source_disk_budget_bytes": 10737418240,
+  "chemistry_workers_autodl": 20,
+  "chemistry_workers_kaggle": 4,
+  "sources": [
+    {
+      "name": "pubchem_google_literature",
+      "status": "cid_selection_acquired_properties_not_yet_acquired",
+      "selection_query": "\"Google Patents\"[SourceName] AND \"pccompound_pubmed\"[Filter] AND 140:1200[MonoisotopicMass] AND 0[TotalFormalCharge] AND 1[CovalentUnitCount]",
+      "observed_selection_count_before_local_chemistry_and_overlap": 94921,
+      "observed_selection_sha256": "cdc0b21dc44dfe8c8e545f8c12310b5064b52c5753ee3aa4d4c697af6b9d37be",
+      "observed_cid_list_sha256": "1a347df6620b8552e0c58d88916d016ea254e39b3442bb74d8a2d71217ab6c22",
+      "property_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/property/ConnectivitySMILES,MonoisotopicMass,MolecularFormula/CSV",
+      "source_license_url": "https://ftp.ncbi.nlm.nih.gov/pubchem/Other/GooglePatents/description.txt",
+      "source_license_id": "CC-BY-4.0",
+      "source_license_description_acquired_sha256": "d54f8e1deb3e725944ed0954e7f814584ca7eca45e889b4f17f8966c12abaa0d",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Google Patents Research Data by Google, based on IFI CLAIMS Patent Services and OntoChem data",
+      "source_scope": "Source-qualified literature-linked public patent chemistry, not necessarily natural products",
+      "actual_property_snapshot_sha256": null,
+      "actual_new_unique_ik14_count": null
+    },
+    {
+      "name": "pubchem_pmid_counts",
+      "status": "metadata_checked_not_yet_acquired",
+      "url": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/CID-PMID.gz",
+      "filename": "CID-PMID.gz",
+      "observed_bytes": 326400588,
+      "provider_md5": "ea46bb397c50f3ee3e00fbe711222805",
+      "provider_md5_url": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/CID-PMID.gz.md5",
+      "schema_documentation": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/README-Extras",
+      "schema_documentation_acquired_sha256": "25cb8d5b4774b5be54bba8f9ddc91c1d7578afd7e9167c5ab3f6e77b05a1dbc4",
+      "competition_permission": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748882",
+      "permission_scope": "Public per-compound counts only; no article/patent text or identities exported in prior table",
+      "count_policy": "COUNT DISTINCT PMID after joining every retained CID to official IK14; link-type duplicate rows do not inflate counts",
+      "actual_snapshot_sha256": null
+    },
+    {
+      "name": "massbank",
+      "status": "release_metadata_and_prefix_checked_not_yet_acquired",
+      "release": "2026.11",
+      "release_url": "https://github.com/MassBank/MassBank-data/releases/tag/2026.11",
+      "original_record_archive_url": "https://api.github.com/repos/MassBank/MassBank-data/tarball/2026.11",
+      "record_format_url": "https://massbank.github.io/MassBank-documentation/MassBankRecordFormat.html",
+      "json_url": "https://github.com/MassBank/MassBank-data/releases/download/2026.11/MassBank.json",
+      "json_provider_sha256_not_locally_verified": "293e4738173558c3c344b7eb9ecb05187ada8e99922c65d216060f7b981e472d",
+      "json_provider_bytes": 556157573,
+      "record_license_policy": "Accept explicit CC-BY or CC0 records with primary experimental acquisition metadata; reject CC-BY-SA, NC, unknown, prohibited-source and simulated records",
+      "observed_caution": "The actual bounded JSON prefix contains CC-BY-SA4.0 records; this release is not uniformly CC-BY",
+      "actual_original_record_archive_sha256": null,
+      "actual_accepted_spectrum_count": null
+    },
+    {
+      "name": "gnps_external",
+      "status": "fail_closed_pending_individual_original_source_reviews",
+      "catalogue_url": "https://external.gnps2.org/gnpslibrary",
+      "example_original_export_url": "https://external.gnps2.org/gnpslibrary/GNPS-LIBRARY.json",
+      "policy": "Exact record SHA plus explicit primary experimental source URL/license and no proprietary-derived evidence required; GNPS membership alone is insufficient",
+      "actual_accepted_spectrum_count": 0
+    },
+    {
+      "name": "hmdb_direct",
+      "status": "blocked_license_and_current_http_403",
+      "url": "https://hmdb.ca/downloads",
+      "terms_url": "https://hmdb.ca/about",
+      "policy": "No direct HMDB permission inferred from publicly reachable data or MassSpecGym-specific organizer exception",
+      "actual_downloaded_records": 0
+    }
+  ]
+}

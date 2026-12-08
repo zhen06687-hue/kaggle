@@ -1,0 +1,215 @@
+{
+  "kind": "actual_stage5_iceberg_author_weights_tensor_cpu_validation",
+  "created_at_utc": "2026-12-07T13:30:12.500610+00:00",
+  "source_bindings": {
+    "src/models/stage5_iceberg_tensor.py": "7cc84bd8711a696aa224c62a56f149af56616334545fb8908be88bd32c7c1353",
+    "src/models/stage5_glacier_tensor.py": "f03f771403816719ce30aff22ece440c6cbd54964e1e55153e90124f3f3cc716",
+    "src/models/forward_sim_wrapper.py": "c3881ed8bc8fda9882e2822a6763a3084fe43b49c2ecbfaa9875b36aeda96037"
+  },
+  "python312_native_dgl_parity": {
+    "source_bindings_verified_unchanged_during_run": {
+      "src/models/stage5_iceberg_tensor.py": "7cc84bd8711a696aa224c62a56f149af56616334545fb8908be88bd32c7c1353",
+      "src/models/stage5_glacier_tensor.py": "f03f771403816719ce30aff22ece440c6cbd54964e1e55153e90124f3f3cc716",
+      "src/models/forward_sim_wrapper.py": "c3881ed8bc8fda9882e2822a6763a3084fe43b49c2ecbfaa9875b36aeda96037"
+    },
+    "kind": "stage5_iceberg_real_author_checkpoint_tensor_parity",
+    "runtime": {
+      "python": "3.12.14",
+      "torch": "2.15.0+cpu",
+      "device": "cpu",
+      "adapter": "casmi26-iceberg-author-methods-torch-v1",
+      "native_dgl_reference": false,
+      "state_dict_strict": true,
+      "native_dgl_scatter_lightning_required": false,
+      "precision": "float32",
+      "max_nodes": 100,
+      "threshold": 0.0,
+      "adapter_sha256": "7cc84bd8711a696aa224c62a56f149af56616334545fb8908be88bd32c7c1353",
+      "checkpoint_sha256": {
+        "gen": "2752e31fb7acbc51ce7c7b4de089fd57dbb66ce93349a4fb8521108ffc933109",
+        "inten": "b0d87deabc470dfa8379287f443067cfc2bec4999f17ef0f507702b3e4640b5b"
+      },
+      "generation_parameters": 3637718,
+      "intensity_parameters": 3427745
+    },
+    "reference": "native DGL 2.1 graph construction/subgraph/reorder and original author GatedGraphConv; torch scatter/pooling primitives share tested mathematical equivalents",
+    "examples": [
+      {
+        "example": 0,
+        "spectrum_shape": [
+          2600,
+          2
+        ],
+        "max_absolute_error": 8.940696716308594e-08,
+        "nonzero_intensities": 1752
+      },
+      {
+        "example": 1,
+        "spectrum_shape": [
+          2600,
+          2
+        ],
+        "max_absolute_error": 1.7881393432617188e-07,
+        "nonzero_intensities": 1928
+      },
+      {
+        "example": 2,
+        "spectrum_shape": [
+          1898,
+          2
+        ],
+        "max_absolute_error": 8.195638656616211e-08,
+        "nonzero_intensities": 1062
+      },
+      {
+        "example": 3,
+        "spectrum_shape": [
+          2600,
+          2
+        ],
+        "max_absolute_error": 8.940696716308594e-08,
+        "nonzero_intensities": 1802
+      },
+      {
+        "example": 4,
+        "spectrum_shape": [
+          1196,
+          2
+        ],
+        "max_absolute_error": 5.960464477539063e-08,
+        "nonzero_intensities": 730
+      },
+      {
+        "example": 5,
+        "spectrum_shape": [
+          546,
+          2
+        ],
+        "max_absolute_error": 0.0,
+        "nonzero_intensities": 206
+      }
+    ],
+    "actual_model_load_seconds": 0.670622865029145,
+    "actual_six_example_batch_seconds": 1.0697746829828247,
+    "max_absolute_error": 1.7881393432617188e-07,
+    "weights_strictly_loaded": true,
+    "offline_socket_guard": true,
+    "atol": 2e-06,
+    "rtol": 2e-05,
+    "actual_cuda": false,
+    "method_bodies_retained_from_pinned_author_source": true,
+    "source_commit": "e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6",
+    "checkpoint_sha256": {
+      "gen": "2752e31fb7acbc51ce7c7b4de089fd57dbb66ce93349a4fb8521108ffc933109",
+      "inten": "b0d87deabc470dfa8379287f443067cfc2bec4999f17ef0f507702b3e4640b5b"
+    }
+  },
+  "python313_offline_vs_native_reference": {
+    "source_bindings_verified_unchanged_during_run": {
+      "src/models/stage5_iceberg_tensor.py": "7cc84bd8711a696aa224c62a56f149af56616334545fb8908be88bd32c7c1353",
+      "src/models/stage5_glacier_tensor.py": "f03f771403816719ce30aff22ece440c6cbd54964e1e55153e90124f3f3cc716",
+      "src/models/forward_sim_wrapper.py": "c3881ed8bc8fda9882e2822a6763a3084fe43b49c2ecbfaa9875b36aeda96037"
+    },
+    "kind": "stage5_iceberg_real_author_checkpoint_tensor_parity",
+    "runtime": {
+      "python": "3.13.5",
+      "torch": "2.15.0+cpu",
+      "device": "cpu",
+      "adapter": "casmi26-iceberg-author-methods-torch-v1",
+      "native_dgl_reference": false,
+      "state_dict_strict": true,
+      "native_dgl_scatter_lightning_required": false,
+      "precision": "float32",
+      "max_nodes": 100,
+      "threshold": 0.0,
+      "adapter_sha256": "7cc84bd8711a696aa224c62a56f149af56616334545fb8908be88bd32c7c1353",
+      "checkpoint_sha256": {
+        "gen": "2752e31fb7acbc51ce7c7b4de089fd57dbb66ce93349a4fb8521108ffc933109",
+        "inten": "b0d87deabc470dfa8379287f443067cfc2bec4999f17ef0f507702b3e4640b5b"
+      },
+      "generation_parameters": 3637718,
+      "intensity_parameters": 3427745
+    },
+    "reference": "actual stored native DGL CPU312 reference full spectra",
+    "examples": [
+      {
+        "example": 0,
+        "spectrum_shape": [
+          2600,
+          2
+        ],
+        "max_absolute_error": 8.940696716308594e-08,
+        "nonzero_intensities": 1752
+      },
+      {
+        "example": 1,
+        "spectrum_shape": [
+          2600,
+          2
+        ],
+        "max_absolute_error": 1.7881393432617188e-07,
+        "nonzero_intensities": 1928
+      },
+      {
+        "example": 2,
+        "spectrum_shape": [
+          1898,
+          2
+        ],
+        "max_absolute_error": 8.195638656616211e-08,
+        "nonzero_intensities": 1062
+      },
+      {
+        "example": 3,
+        "spectrum_shape": [
+          2600,
+          2
+        ],
+        "max_absolute_error": 8.940696716308594e-08,
+        "nonzero_intensities": 1802
+      },
+      {
+        "example": 4,
+        "spectrum_shape": [
+          1196,
+          2
+        ],
+        "max_absolute_error": 5.960464477539063e-08,
+        "nonzero_intensities": 730
+      },
+      {
+        "example": 5,
+        "spectrum_shape": [
+          546,
+          2
+        ],
+        "max_absolute_error": 0.0,
+        "nonzero_intensities": 206
+      }
+    ],
+    "actual_model_load_seconds": 0.3671382030006498,
+    "actual_six_example_batch_seconds": 0.8403003169805743,
+    "max_absolute_error": 1.7881393432617188e-07,
+    "weights_strictly_loaded": true,
+    "offline_socket_guard": true,
+    "atol": 2e-06,
+    "rtol": 2e-05,
+    "actual_cuda": false,
+    "method_bodies_retained_from_pinned_author_source": true,
+    "source_commit": "e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6",
+    "checkpoint_sha256": {
+      "gen": "2752e31fb7acbc51ce7c7b4de089fd57dbb66ce93349a4fb8521108ffc933109",
+      "inten": "b0d87deabc470dfa8379287f443067cfc2bec4999f17ef0f507702b3e4640b5b"
+    }
+  },
+  "targeted_test_result": {
+    "passed": 21,
+    "seconds": 6.84,
+    "scope": "tests/test_stage5_iceberg_tensor.py plus tests/test_stage5_training.py",
+    "real_author_checkpoint_tests_included": true
+  },
+  "actual_cuda_validated": false,
+  "full400_runtime_validated": false,
+  "t4_45minute_target_validated": false,
+  "reference_boundary": "Native DGL graph/GGNN/subgraph/reorder; scatter and graph pooling use tested torch equivalents in both reference and adapter."
+}

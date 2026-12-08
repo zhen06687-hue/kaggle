@@ -1,0 +1,41 @@
+{
+  "competition_submission": {
+    "date": "2026-12-08T04:13:53.153Z",
+    "description": "Notebook CASMI26 Stage5 Clean GPU Ensemble | Version 2",
+    "fileName": "submission.csv",
+    "publicScore": null,
+    "ref": 59526033,
+    "status": "PENDING"
+  },
+  "hidden_completion_or_score_claimed": false,
+  "kernel": {
+    "code_sha256": "2acd8251c83bfb9f83191c222fb4ee8b55cba6b5607ceb0100585e9a63e080c8",
+    "competitions": [
+      "enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "datasets": [
+      "zgs6666/casmi26-stage5-clean-gpu-assets"
+    ],
+    "enable_gpu": true,
+    "enable_internet": false,
+    "is_private": true,
+    "kernel_id": 150405991,
+    "kernels": [],
+    "matches_prepared_numerical_code": true,
+    "models": [],
+    "ref": "zgs6666/casmi26-stage5-clean-gpu-ensemble",
+    "runtime": {
+      "has_failure_message": false,
+      "status": "RUNNING"
+    },
+    "version": 2
+  },
+  "not_a_fresh_status_query": true,
+  "observed_at_utc": "2026-12-08T04:16:37.238164+00:00",
+  "previous_version1_observed_at_utc": "2026-12-08T04:13:23.436593+00:00",
+  "previous_version1_observed_status": "CANCEL_ACKNOWLEDGED",
+  "public3_COMPLETE_or_output_validation_claimed": false,
+  "read_only_observation_Save_or_Submit_calls": 0,
+  "source_private_observation_sha256": "41d1939a39994cb62a73f45e096a90defb309c9e5230b872a2010d770413f182",
+  "status": "SAVED_READONLY_PLATFORM_SNAPSHOT"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "casmi26-stage5-author-forward-v1",
+  "deployment_status": "blocked_until_real_cuda_python313_smoke_and_latency_receipt",
+  "source_root": "vendor/ms-pred",
+  "source_commit": "e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6",
+  "source_tree_sha256": "9e03117d6e375948d2dddd36ac86a61327b63c40bc544028b2a138c39d24dbe7",
+  "device": "cuda:0",
+  "batch_size": 64,
+  "models": {
+    "iceberg": {
+      "release": "iceberg_msg_all",
+      "implementation": "tensor",
+      "checkpoints": {
+        "gen": "models/forward/iceberg_msg_all/gen/best.ckpt",
+        "inten": "models/forward/iceberg_msg_all/inten_contr/best.ckpt"
+      }
+    },
+    "glacier": {
+      "release": "glacier_msg",
+      "implementation": "tensor",
+      "checkpoints": {
+        "joint": "models/forward/glacier_msg/best.ckpt"
+      }
+    }
+  },
+  "top_k_per_view": 40,
+  "conditions": "Only exact supported adduct, explicit eV and declared QTOF/Orbitrap instrument; no silent polarity/energy proxy",
+  "score_aggregation": "Maximum observed weighted entropy and sqrt cosine over supported query spectra; z-score of channel mean over available candidates in current view",
+  "validated_runtime_receipt": null
+}

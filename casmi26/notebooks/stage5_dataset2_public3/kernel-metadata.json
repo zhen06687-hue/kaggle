@@ -1,0 +1,19 @@
+{
+  "code_file": "stage5-bound.ipynb",
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "dataset_sources": [
+    "zgs6666/casmi26-stage5-clean-gpu-assets/2"
+  ],
+  "enable_gpu": true,
+  "enable_internet": false,
+  "enable_tpu": false,
+  "id": "zgs6666/casmi26-stage5-clean-gpu-ensemble",
+  "is_private": true,
+  "kernel_sources": [],
+  "kernel_type": "notebook",
+  "language": "python",
+  "model_sources": [],
+  "title": "CASMI26 Stage5 Clean GPU Ensemble"
+}

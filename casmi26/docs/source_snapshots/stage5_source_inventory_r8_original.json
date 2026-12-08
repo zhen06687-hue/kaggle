@@ -1,0 +1,1390 @@
+{
+  "casmi26/COMPLIANCE_AUDIT.md": {
+    "bytes": 26347,
+    "sha256": "873a252b2a9f1daf9e9d7abbc2e2620519629d5c6677334e32d133b02bfb89db"
+  },
+  "casmi26/NOTICE.md": {
+    "bytes": 1023,
+    "sha256": "12b335e1656663833070538e304b24af6f3af8e0ebfbfb3d66c36a5fd478d3ff"
+  },
+  "casmi26/README.md": {
+    "bytes": 8051,
+    "sha256": "5c90389d43435332af5f3d1830044809f8414e772b1c61d1722cc871c3beeca9"
+  },
+  "casmi26/STAGE2_STATUS.md": {
+    "bytes": 4843,
+    "sha256": "5e97352a279f0292badca5e6c2950cd25b6487eb4a5174827d94e91086fc62ca"
+  },
+  "casmi26/STATUS.md": {
+    "bytes": 44161,
+    "sha256": "3c14b160011ec8142d6cadcae2d9a7a0cf0b9fdcaccb29a26b5e1262d3f072ca"
+  },
+  "casmi26/artifacts_manifest.json": {
+    "bytes": 7643,
+    "sha256": "de24b66887382ad064ed5e9850375a7c1e8eae57af37d4707c738efa6a34b7a7"
+  },
+  "casmi26/configs/stage1.json": {
+    "bytes": 515,
+    "sha256": "4301301c50d7bf09e89ad08e12ae29b6a1856407f344a137de1f88118cd30f6f"
+  },
+  "casmi26/configs/stage2.json": {
+    "bytes": 1513,
+    "sha256": "91fe622e4ca383c348b47fac73a133d21319c5c2afc23047c9d5d3d08d0bde71"
+  },
+  "casmi26/configs/stage3_acquisition.json": {
+    "bytes": 2791,
+    "sha256": "81f0fa5cfe9e10b01be054a1dfb6491540e9349bb55afe2f06d8a61a0c6ca4a0"
+  },
+  "casmi26/configs/stage3_formula_10elements.json": {
+    "bytes": 806,
+    "sha256": "e728ef52cd897dec1c68131eeaaa47e82ddd05848d8ceb8c26fa39f14edecdac"
+  },
+  "casmi26/configs/stage3_formula_a40_chnops.json": {
+    "bytes": 805,
+    "sha256": "9d1554baa0852589f1f701a254133bf736627508aa9604bbb1b7de513e86bd7b"
+  },
+  "casmi26/configs/stage4_formula.json": {
+    "bytes": 842,
+    "sha256": "4cc38e0c8c767c24be3731dfd1d60289feed95f90cd463d83e7f9a7155dd8042"
+  },
+  "casmi26/configs/stage4_retriever.json": {
+    "bytes": 525,
+    "sha256": "1a36ff451e015126ec68d570cba2d810f00b3ae6d6bd133d1bcfaec5bc65666d"
+  },
+  "casmi26/configs/stage5_external_sources.json": {
+    "bytes": 4771,
+    "sha256": "0e97e69a13c9f03ab1bba7007ec84f6abe414a6bfb654fe41520a8e3ae298d42"
+  },
+  "casmi26/configs/stage5_forward_models.json": {
+    "bytes": 1196,
+    "sha256": "fc6b7c42ed48fe54268f7a27ad74b76ee1309e11e6de07eb6dfdcbef2bf30740"
+  },
+  "casmi26/configs/stage5_retriever.json": {
+    "bytes": 524,
+    "sha256": "705a749c4fb388e6606b68bc4db15d8e15211d7c4cbaabaa0fd5996c804e0783"
+  },
+  "casmi26/docs/source_snapshots/stage5_forward_sim_wrapper_before_root_guard.py": {
+    "bytes": 25233,
+    "sha256": "c3881ed8bc8fda9882e2822a6763a3084fe43b49c2ecbfaa9875b36aeda96037"
+  },
+  "casmi26/pyproject.toml": {
+    "bytes": 376,
+    "sha256": "379e5650133636e8a7bd079e89560070cd583ba00ac230062a404c26e224e9eb"
+  },
+  "casmi26/requirements_lock.txt": {
+    "bytes": 841,
+    "sha256": "68a428c13bd4f5af216b49c494fb83e8befc2dd4af26f51f05a3b931320f34d1"
+  },
+  "casmi26/requirements_stage2_lock.txt": {
+    "bytes": 950,
+    "sha256": "1d207676e72f900158d80d40573342f2aaf49cfbd462c48855c4fab2eec0d525"
+  },
+  "casmi26/requirements_stage3_control.txt": {
+    "bytes": 57,
+    "sha256": "dbe60e8a1c071e56ff31f2b614dc5e67b648c1714bd351b7c807b7ca13a90ab4"
+  },
+  "casmi26/requirements_stage3_models.txt": {
+    "bytes": 46,
+    "sha256": "c4e6315c1edcbcbfaf927588b63dd85dafb60ff9a116124c93731835c9c9ba16"
+  },
+  "casmi26/requirements_stage4_models.txt": {
+    "bytes": 96,
+    "sha256": "53d72b934e042f38d62b922d0c71eed3caf623e27f647b172ceb06660af39b12"
+  },
+  "casmi26/scripts/archive_stage3_run.py": {
+    "bytes": 67615,
+    "sha256": "d246fa2ae60378feb4e88f51ba4801cb32d85de5df16f3f297a5a23d160cb54f"
+  },
+  "casmi26/scripts/archive_stage4_run.py": {
+    "bytes": 84326,
+    "sha256": "f492e24ada69fab77b867c63cf1ead6597961b9f982d00586b0ecd1c1cb47f8f"
+  },
+  "casmi26/scripts/audit_catalogue_properties.py": {
+    "bytes": 16644,
+    "sha256": "9184eca25908a3d536f528e0a48cea2db37281d5fe610289e1eec60930969e72"
+  },
+  "casmi26/scripts/audit_data.py": {
+    "bytes": 1111,
+    "sha256": "cfc6d67b0b5c9c626b18da51363516d9d782b29ba998630af77aa02af853e0a3"
+  },
+  "casmi26/scripts/audit_official_identity.py": {
+    "bytes": 37117,
+    "sha256": "368814ee9b7ee6f7faa8dc437612f809cdcc127ea290ccce34d16a5a18e596f0"
+  },
+  "casmi26/scripts/audit_stage5_msg_overlap.py": {
+    "bytes": 8878,
+    "sha256": "70438477d1d017f11c7d5cb565fa02af9aa7e467165866dc3f87f2201efced08"
+  },
+  "casmi26/scripts/audit_stage5_reference_cohorts.py": {
+    "bytes": 1600,
+    "sha256": "f77a2934472866d882ae30746fb42b6b6d3aaf1948ecc680fdf7df7160c72f86"
+  },
+  "casmi26/scripts/benchmark_stage3_catalog.py": {
+    "bytes": 9721,
+    "sha256": "77de60ccec7f6afb4a4ce36436987f3b6706d0359298a3a7154be00b25535d72"
+  },
+  "casmi26/scripts/build_stage3_graph_cache.py": {
+    "bytes": 1445,
+    "sha256": "aeb8befc9cf455816d00a430f405c69e7f56a85be568f7d0ce6369a8c0582721"
+  },
+  "casmi26/scripts/build_stage4_bundle.py": {
+    "bytes": 1085,
+    "sha256": "c81dbb8134e4e6bdb4c092bb2fb6fbc7211d9f75df0c450baa8fe035257854ef"
+  },
+  "casmi26/scripts/build_stage5_bundle.py": {
+    "bytes": 1298,
+    "sha256": "a50532974a0a5f5d4cdfabd027de575a361bb982a8d6ac172fd484e9a0623a48"
+  },
+  "casmi26/scripts/build_stage5_integrity.py": {
+    "bytes": 1717,
+    "sha256": "feffe4bca3ed4c6aae192cdeacab11dfd861a9771b79bd7ad6c6d8d77e1811a2"
+  },
+  "casmi26/scripts/build_stage5_membership_ancestry.py": {
+    "bytes": 819,
+    "sha256": "f507e394c84862cd1c91fec6a98527ae313fa6567510517a65525340b9b84d3b"
+  },
+  "casmi26/scripts/build_stage5_wheelhouse.py": {
+    "bytes": 9289,
+    "sha256": "985cdaf47e70fc0641ebd793c6982afc055dd94d40340a447851b0f056374aa1"
+  },
+  "casmi26/scripts/capture_stage3_feature_snapshot.py": {
+    "bytes": 2247,
+    "sha256": "0bfd5b854f7a8d2916f23708e9b6c95b4dd5d8cfad14fbf6d657b69c6d1e609a"
+  },
+  "casmi26/scripts/check_gpu_padding_invariance.py": {
+    "bytes": 1641,
+    "sha256": "fc761f3d8b658c6c8feac4fe91f4b4ea53ed4b5e5ddb0af8fe5c4bc3068e173e"
+  },
+  "casmi26/scripts/check_stage3_readiness.py": {
+    "bytes": 1260,
+    "sha256": "555b8190ce8c3eb88fc15a63292e6412a675e1146a9e5a2cd10ac533470e4f61"
+  },
+  "casmi26/scripts/collect_stage3_private_logs.py": {
+    "bytes": 16435,
+    "sha256": "397ca2a6fa8c535d90ebf446e59fb033317fce6bfd3c0e649f880f06a54a3282"
+  },
+  "casmi26/scripts/collect_stage5_contexts.py": {
+    "bytes": 1610,
+    "sha256": "5cd4ab306207d990e3e18e4a0f2ee8765bc07532c3cb5765dc2f33a093e855b9"
+  },
+  "casmi26/scripts/control_stage3_session.py": {
+    "bytes": 20987,
+    "sha256": "d7358e9f595c82faafdb6cee78a806803b8fe506232357ce57de5d3850c502d8"
+  },
+  "casmi26/scripts/embed_stage3_catalog.py": {
+    "bytes": 2745,
+    "sha256": "ce642f72587edcf6c0c58c82cf7930905ae2433aa188491354ca1baf95fe1304"
+  },
+  "casmi26/scripts/embed_stage4_catalog.py": {
+    "bytes": 1943,
+    "sha256": "365f49e1acbbd1528ce05f532fa2e22a4553722063f567a686879d99caa54586"
+  },
+  "casmi26/scripts/embed_stage5_catalog.py": {
+    "bytes": 2110,
+    "sha256": "9c31fd773415e98d372a1d420c27174b29ac6d91f5279fe7c646fbaa88006930"
+  },
+  "casmi26/scripts/evaluate_stage3.py": {
+    "bytes": 54654,
+    "sha256": "f99f2bfbefffac9f7c2b3dfb866ae494ba6fbe681922f7f6337f5ac5f84bdccc"
+  },
+  "casmi26/scripts/evaluate_stage4.py": {
+    "bytes": 3291,
+    "sha256": "7cd95865d8940611bb6cf633490aea6acae09ad7735bdd2315058cc4ec6a25bc"
+  },
+  "casmi26/scripts/evaluate_stage5.py": {
+    "bytes": 2483,
+    "sha256": "6820be0578c4a3811c4eb6fa020c8e9e465ee3adbb80ab903180d7bb680ca3d5"
+  },
+  "casmi26/scripts/export_stage5_cohort_audit_inputs.py": {
+    "bytes": 856,
+    "sha256": "5e5e8789c3c127b2db2bf233c3496557139743f4b12943dd1407675b61869cc0"
+  },
+  "casmi26/scripts/export_stage5_massbank_attribution.py": {
+    "bytes": 8745,
+    "sha256": "6a679849b5310fac0dac53e1b4463e319e111bdb2548519000c3ceaff5eb02ce"
+  },
+  "casmi26/scripts/fetch_stage3_sources.py": {
+    "bytes": 9764,
+    "sha256": "2586f5df3613630a04e3e65cea114caf1179874a94222d917cdef3a8da8ca805"
+  },
+  "casmi26/scripts/finish_stage3_kaggle.py": {
+    "bytes": 48253,
+    "sha256": "df409811af5d367afa42e325172fccff4eee90a6df07e01ad3992a0098025d23"
+  },
+  "casmi26/scripts/fit_stage4_ppm.py": {
+    "bytes": 18917,
+    "sha256": "270c5789a305d5fcda501c659c29cc3c0ac22392d586fe11ebb47ea6f4c90314"
+  },
+  "casmi26/scripts/handoff_stage3_evaluation.py": {
+    "bytes": 32197,
+    "sha256": "ea021269033d252fc72523f17e9ce6a8fdeebb000def91ceb11dcc28e1182fd6"
+  },
+  "casmi26/scripts/jobs/benchmark_core_catalog.sh": {
+    "bytes": 363,
+    "sha256": "ba2a6f8aff6bb55d70c70973957ad63f287da12e3db1a9de1b063ff01cff7b73"
+  },
+  "casmi26/scripts/jobs/bootstrap_stage1.sh": {
+    "bytes": 2088,
+    "sha256": "9c9426a583fc29e258459a47c32f7bc07bba632ca7c92a9177fc5d692a324fde"
+  },
+  "casmi26/scripts/jobs/prepare_catalog_inputs.sh": {
+    "bytes": 472,
+    "sha256": "d53f7ebfdf8542702592d76b50a126ba6df88586093dad889236f0efb71d6489"
+  },
+  "casmi26/scripts/jobs/prepare_identity_cache.sh": {
+    "bytes": 310,
+    "sha256": "14bc4ceb27dd123d13bfdad7bed2984b531bf3a9970252933cf5c174d75152f1"
+  },
+  "casmi26/scripts/jobs/prepare_observed_cache.sh": {
+    "bytes": 495,
+    "sha256": "d674742deca555b4c2f84561e0589e5fb3517cc6ef50a654a743ef449a8cfe82"
+  },
+  "casmi26/scripts/jobs/production_stage3.sh": {
+    "bytes": 2599,
+    "sha256": "280283c1b27d75e7aafbda77d54c706087314dbe0e10a66f5018194aad9479fa"
+  },
+  "casmi26/scripts/jobs/retriever_smoke.sh": {
+    "bytes": 521,
+    "sha256": "5c47150101cc69d139bad3fdeecdcd2c6374df497041d6120bedff82f53d291c"
+  },
+  "casmi26/scripts/jobs/train_formula_five_fold.sh": {
+    "bytes": 1481,
+    "sha256": "6cfc9a51e047acfcd18b439e1ed9d8f1e89caa81d4729db5af0bae8c9e61a6b9"
+  },
+  "casmi26/scripts/make_integration_fixture.py": {
+    "bytes": 3209,
+    "sha256": "5f29ff7d5ff309c137b2ace5c3dcd43ab511d77a357382157df4d08d031c8746"
+  },
+  "casmi26/scripts/plan_stage3_training.py": {
+    "bytes": 6902,
+    "sha256": "3cce1c8c87a75a2efddf3258d8f409caa78a39cb2a00b4ed35bfaf9f2103d817"
+  },
+  "casmi26/scripts/prefetch_stage3_formula.py": {
+    "bytes": 2655,
+    "sha256": "f8a87063c62ff8950947246c494d5f3760a0ffc4230173c13db3ac2601767ff6"
+  },
+  "casmi26/scripts/prepare_kaggle_dataset.py": {
+    "bytes": 11921,
+    "sha256": "0030f59f68ba753e89e2e082e9f43ed3f5e1f94a0d6a3ba96ad05fa96fab71fc"
+  },
+  "casmi26/scripts/prepare_stage3_bundle.py": {
+    "bytes": 5165,
+    "sha256": "2ebf917aed7ce554b3ca2ddb0b5dd6365daf718901e9036ba3bfc4e87f0db6a3"
+  },
+  "casmi26/scripts/prepare_stage3_catalog.py": {
+    "bytes": 11761,
+    "sha256": "abd1712bfdec939a6f2df36c0c09c4fe6370cc37b5c09d35b89b9ab25ec75f72"
+  },
+  "casmi26/scripts/prepare_stage3_gpu_runtime.py": {
+    "bytes": 30861,
+    "sha256": "f96612f2a188dbac938cbb6585ab8dd8be7ed0f0a4b044db57cf4d7e3b43bd1e"
+  },
+  "casmi26/scripts/prepare_stage3_identity_cache.py": {
+    "bytes": 979,
+    "sha256": "c49a4e1ad9f163becf0d5c45700661c2b56babed7c694ad15148fea4d8b41dae"
+  },
+  "casmi26/scripts/prepare_stage3_release_inputs.py": {
+    "bytes": 22029,
+    "sha256": "68d8fb8bada412549cdedcfa05ff1c2a91eab1e6222d3ec5d3256ef37ed7f079"
+  },
+  "casmi26/scripts/prepare_stage3_runtime.py": {
+    "bytes": 30919,
+    "sha256": "65b4e14987671f605f2ca6f2d70e57cb7718025f155dde8e1590ce792df5c70e"
+  },
+  "casmi26/scripts/prepare_stage3_source.py": {
+    "bytes": 14430,
+    "sha256": "3881d93e30b4ff73272f5b8491d1b1d0518fd5ca17fe112f143f174e71bf7696"
+  },
+  "casmi26/scripts/prepare_stage4_formula_views.py": {
+    "bytes": 2154,
+    "sha256": "f0bea1c958e4fdc41426fefd02140f621ce0c90de9e7dcc6b0b62b0a6d4b69bd"
+  },
+  "casmi26/scripts/prepare_stage5_external_data.py": {
+    "bytes": 22623,
+    "sha256": "823affa126d4282bbd320919a40608fafcad83cdba16139eb20a27fa8b779552"
+  },
+  "casmi26/scripts/prepare_stage5_mechanical_fingerprints.py": {
+    "bytes": 1371,
+    "sha256": "8c5f0ddabdefbc7efa7e7faab344cbd598378bfeec1de9669482348f934e1440"
+  },
+  "casmi26/scripts/prepare_stage5_numeric_graph_cache.py": {
+    "bytes": 1514,
+    "sha256": "99cbf8a648d760ca9e1be4a8e40ce786633c4a74ca2a333710cfe97a16612a74"
+  },
+  "casmi26/scripts/probe_stage3_fold_embeddings.py": {
+    "bytes": 9693,
+    "sha256": "00dc637d4b1f27677e9a197d84db7fcdeb80f10a0f6cc83d70121cc7b5cf0097"
+  },
+  "casmi26/scripts/probe_stage3_kaggle_upload.py": {
+    "bytes": 4577,
+    "sha256": "3f5e73178517e3f3f82fd47b1268def57d4a9cc6ae671e5663d3284adda5b67b"
+  },
+  "casmi26/scripts/probe_stage4_formula.py": {
+    "bytes": 14647,
+    "sha256": "75a2b0ee8501a56edf811762bbd218ec4fa9a164318018c534a88b79e6c3ab01"
+  },
+  "casmi26/scripts/probe_stage4_pipeline.py": {
+    "bytes": 25901,
+    "sha256": "76cb94fd3c05d26797782d93e07fddb4d55c95563ac95bcf885bec3c6cd8f05b"
+  },
+  "casmi26/scripts/probe_stage4_runtime.py": {
+    "bytes": 13218,
+    "sha256": "c086159429a6c89d0b4ac0d60ee30d2d16a9f09677bb02bb05a1457064823aaf"
+  },
+  "casmi26/scripts/probe_stage5_root_guard_gpu_v1.py": {
+    "bytes": 12901,
+    "sha256": "bfbb5ff16ec9db744eee9a544d98c1e7096d745d19cda7a7ea46b5907dccd8d0"
+  },
+  "casmi26/scripts/probe_stage5_runtime.py": {
+    "bytes": 4300,
+    "sha256": "e0a3b9c4945e035ba52f837a1f63a20c5c9f22e813b183d145c3b6190b1f54b0"
+  },
+  "casmi26/scripts/publish_stage4_kaggle.py": {
+    "bytes": 54515,
+    "sha256": "cd2df7dc41ae185377dc6c8fc707d307f01fcfeb8ccbbc9febf8545f1bfea9d5"
+  },
+  "casmi26/scripts/receive_stage3_assets.py": {
+    "bytes": 22508,
+    "sha256": "6fa6e20654505480fab6955c987e6bbc3ad1b6cbb43df5fe357641c25eac6b9d"
+  },
+  "casmi26/scripts/restore_stage2_for_stage3.py": {
+    "bytes": 15806,
+    "sha256": "bcdec9f310611afcd3f2dc735cb8427b6acae056eb393f621b5e2950adab7031"
+  },
+  "casmi26/scripts/run_autodl_job.py": {
+    "bytes": 4124,
+    "sha256": "a0472dce7a956624adbc99b53512dd1723458b0bc92918b7a8efb5505a3da250"
+  },
+  "casmi26/scripts/run_stage1.py": {
+    "bytes": 15923,
+    "sha256": "3a0698a73f123673a54da414e1a72ebf21af380b2d1e19bc2fec65c9976360fb"
+  },
+  "casmi26/scripts/run_stage2.py": {
+    "bytes": 17882,
+    "sha256": "85ef2ffb15f4ecb609ca86ed8b79c54faeab8c0e4bce303e70c7b23f3c89f763"
+  },
+  "casmi26/scripts/run_stage3_formula_plan.py": {
+    "bytes": 25288,
+    "sha256": "7215925443492886df54014f61ecf6f4b440e77f4c95e7c0bd4dc0bee6221ad9"
+  },
+  "casmi26/scripts/run_stage3_formula_schedule.py": {
+    "bytes": 18712,
+    "sha256": "abc5a1017cc78c93b22fb8c5f04443752b814d309f38e00248700f815e94148d"
+  },
+  "casmi26/scripts/run_stage3_offline_guard.py": {
+    "bytes": 14874,
+    "sha256": "3dd008047e53f60546f0c1364d55a595507720dc1d8df5c603a4e2122ec9f689"
+  },
+  "casmi26/scripts/run_stage3_plan.py": {
+    "bytes": 14299,
+    "sha256": "e2fdf0525fb2f1c1a555c1e2c2b09d81fa4ea65d9d55366db44a512748ba5e6c"
+  },
+  "casmi26/scripts/run_stage4_offline_guard.py": {
+    "bytes": 24373,
+    "sha256": "37289a80d760b4bbf44ea7129e90f4bdb3b4e3f79c04ab8231614c67ce3a878a"
+  },
+  "casmi26/scripts/run_stage5_offline_guard.py": {
+    "bytes": 22293,
+    "sha256": "c0797a240769fc109a38bfaf76e0f45a4e68741fd81abd643484b003bbfee44d"
+  },
+  "casmi26/scripts/stage3_kaggle_blob_upload_worker.py": {
+    "bytes": 13529,
+    "sha256": "9aae2a93e9aaadd680db0a8cbd392c47380e3e93ca4c48870ca61bd9393f117e"
+  },
+  "casmi26/scripts/stage5_training_capacity.py": {
+    "bytes": 5509,
+    "sha256": "c2854749072215633f784fabd70b7651b2a335a9f53748e82bc7102a8092ad41"
+  },
+  "casmi26/scripts/submit_stage4_kaggle.py": {
+    "bytes": 50670,
+    "sha256": "67007f7b32d98e4a1ad25733898ef8a6cd16528c44d87fa0819792b660b01ce6"
+  },
+  "casmi26/scripts/supervise_stage4_job.py": {
+    "bytes": 8282,
+    "sha256": "c91b699ba822835393ae6ba0a25df8ebd8fa394445b076668b42ff30744b2886"
+  },
+  "casmi26/scripts/train_stage3.py": {
+    "bytes": 6599,
+    "sha256": "4b1f9ada3cc261ced5103c5e315f938b7a2923c7b28b66c566951f7432f32eba"
+  },
+  "casmi26/scripts/train_stage3_formula.py": {
+    "bytes": 9595,
+    "sha256": "0fc66545c5193e287eb1044e0d0145856637c0355583173fcd7295a8bcc50aee"
+  },
+  "casmi26/scripts/train_stage4_retriever.py": {
+    "bytes": 5146,
+    "sha256": "41f378820c1fe5dedd89187ae6827bceb70c94ee8a338b25b1a5f22f94d8309b"
+  },
+  "casmi26/scripts/train_stage5_retriever.py": {
+    "bytes": 4990,
+    "sha256": "926c9bb6b8864f4bf872ed8449f726e07b6f9e5af553dc2deb33dada6c3d1fa6"
+  },
+  "casmi26/scripts/verify_stage3_private_log_return.py": {
+    "bytes": 13051,
+    "sha256": "7b7ddca7719b0667159166fd93512e6bc8fe36ed4c3ad05b7475e8e5dd01e3a1"
+  },
+  "casmi26/scripts/wait_stage3_asset_return.py": {
+    "bytes": 10815,
+    "sha256": "3f97d23cb4b20d95186399149d927a3ee428b7e0bbd1d6f8b53f91ced6d2a3da"
+  },
+  "casmi26/scripts/watch_stage3_archive.py": {
+    "bytes": 17036,
+    "sha256": "f8ed7b2f99c77e382a13608d8cd2560ed16b599e049e3fcc2cc152b41177e247"
+  },
+  "casmi26/src/__init__.py": {
+    "bytes": 82,
+    "sha256": "56ff4ebdf36ddab4a4c283851bdcc7253d5514709a11fc47385a6f6172ff859f"
+  },
+  "casmi26/src/analog/__init__.py": {
+    "bytes": 579,
+    "sha256": "06e297a550d4432cf0c76d7dce1e96326e3def4bcfb0fafab2f7109a7a908754"
+  },
+  "casmi26/src/analog/analog_propagation.py": {
+    "bytes": 16688,
+    "sha256": "160fe8b6a725cb311739dac57666dd2ca649a313d77a6c2d0398039bbe79a174"
+  },
+  "casmi26/src/analog/transformations.py": {
+    "bytes": 11148,
+    "sha256": "03d3d8d19485ff6c10eb7abca1f63ec36b4e71febfb4a5064975a99d0fbeb5f9"
+  },
+  "casmi26/src/chemistry/__init__.py": {
+    "bytes": 60,
+    "sha256": "f61daedb003ab1de0e55aa9ce477f4a773fe52a0503857ede7534a6a4f19860a"
+  },
+  "casmi26/src/chemistry/adducts.py": {
+    "bytes": 4916,
+    "sha256": "e571c6ecdcdfbe072779e1a906f5a12b2877f3dfbb5d2ba05cc38b52e1e687b1"
+  },
+  "casmi26/src/chemistry/mass_triangulation.py": {
+    "bytes": 12405,
+    "sha256": "48219a8e4ecbb695b2b2d312d458a8b527f10c8bd379c3ef3c2b9d13187e6977"
+  },
+  "casmi26/src/chemistry/mol_utils.py": {
+    "bytes": 10692,
+    "sha256": "36e2df8068a3d8e439240c0f4a2751059b5d48623cce708ee69316a794654f2d"
+  },
+  "casmi26/src/chemistry/official_identity.py": {
+    "bytes": 2338,
+    "sha256": "43737fa657222b9bc05ba881ac01780f238a008a94e2c6af6e13cf6c80922c7b"
+  },
+  "casmi26/src/chemistry/ppm_audit.py": {
+    "bytes": 2892,
+    "sha256": "166ee78d9faaf08378bcc1b8f4eab5b2b38117f7451346ddd4058a25b6c07a60"
+  },
+  "casmi26/src/data/__init__.py": {
+    "bytes": 205,
+    "sha256": "23b0ce03047d7b16b2d61e7a9817d8ee4fb43e73b99ca98386a83a642b39d1a3"
+  },
+  "casmi26/src/data/audit.py": {
+    "bytes": 19881,
+    "sha256": "425036d16185989465b0db150330f05bd33facc433f6289e893626bb3172aafe"
+  },
+  "casmi26/src/data/parquet.py": {
+    "bytes": 10707,
+    "sha256": "381ba32df102fd5cbd7177a0017e1cf60f9096c175beb6a6efa1f3c568f8006c"
+  },
+  "casmi26/src/data/spectra.py": {
+    "bytes": 5228,
+    "sha256": "eef392de2c4d38d089af4d01a9bb6c3254013b6be1e68380e641400154bd7f8d"
+  },
+  "casmi26/src/data/stage3_graph_cache.py": {
+    "bytes": 16599,
+    "sha256": "654b96d8213260d575e67520315409f8ce26ef7a1c91c2bf8019344edd97176e"
+  },
+  "casmi26/src/data/stage3_identity_cache.py": {
+    "bytes": 6575,
+    "sha256": "46e1614d82782942d13050daebdcaba7db0293edb091aadfc4296a79e87548d7"
+  },
+  "casmi26/src/data/stage3_portable_identity_cache.py": {
+    "bytes": 12178,
+    "sha256": "56b04a76dfc75b9be5a932818e5e3eb08fabff24b7f28acf5c335f146f72d60e"
+  },
+  "casmi26/src/data/stage3_prepared_graphs.py": {
+    "bytes": 14785,
+    "sha256": "a1bee147752820f5e75053e65edab796dbaf4ce55becfeb58b33bd10d3162256"
+  },
+  "casmi26/src/data/stage3_ready.py": {
+    "bytes": 15689,
+    "sha256": "8a8e524aa694de483e8446ab658ab7b1c43a91cbae6f497e332b55f954c68861"
+  },
+  "casmi26/src/denovo/__init__.py": {
+    "bytes": 82,
+    "sha256": "8a32a899885430f7b7db54f74d93a7072c344c7bfef23e606857643253c6e71f"
+  },
+  "casmi26/src/denovo/test_network_overlay.py": {
+    "bytes": 15516,
+    "sha256": "1a7ba260ef2916eb2e062597100ddb2175a09ebd501e0be54792893dec627b38"
+  },
+  "casmi26/src/denovo/virtual_np_expansion.py": {
+    "bytes": 16373,
+    "sha256": "2e72f32eb14aab7bc12f9dcc222beb35c06a87e2891b964e95941e099cfbfa36"
+  },
+  "casmi26/src/evaluation/cv.py": {
+    "bytes": 21641,
+    "sha256": "68f980e84660fd89f82f22e7460d1059be264609c0dc213026eaff885ec32bdc"
+  },
+  "casmi26/src/evaluation/metrics.py": {
+    "bytes": 6630,
+    "sha256": "e5e453dc789c1a2aa232c9fdde9b644368a8af235137d08b84dbc012f1d9ca8f"
+  },
+  "casmi26/src/evaluation/stage4_np_views.py": {
+    "bytes": 7301,
+    "sha256": "1b6c2cf30d3ca0e9a31025782ad2052b5a5747342a4af86cce3de725b38ff9da"
+  },
+  "casmi26/src/evaluation/stage5_cv.py": {
+    "bytes": 14996,
+    "sha256": "bde418bbfabb995b8dc3ebe6c73c4edef76d27f726687e25cffa9083afdd65c3"
+  },
+  "casmi26/src/evaluation/stage5_reference_cohort_audit.py": {
+    "bytes": 38923,
+    "sha256": "378727c934bf64d7323e6f45e8a586f2f5dff66eaa3a36145eafe6db7ba0a9d9"
+  },
+  "casmi26/src/inference/__init__.py": {
+    "bytes": 187,
+    "sha256": "aef904774ef40fbc6b4d53de62becd5296d69cfa7aa80714eb05c75c513774ff"
+  },
+  "casmi26/src/inference/bundle.py": {
+    "bytes": 9341,
+    "sha256": "e6077e446a0e1c811710b21f67e0748b933e162344df3e9dd38eeef55097fe63"
+  },
+  "casmi26/src/inference/pipeline.py": {
+    "bytes": 4977,
+    "sha256": "8a8dda54a1ad8f4c58af53d1ba6a1e21a6320c40b87e5e5647642b40a3d229d6"
+  },
+  "casmi26/src/inference/stage3_bundle.py": {
+    "bytes": 88413,
+    "sha256": "efd39744cf5b38819488210a8b6acd001e389c64e36fc7c91fe57254466779b9"
+  },
+  "casmi26/src/inference/stage3_commit_smoke.py": {
+    "bytes": 23606,
+    "sha256": "fa420f2d3419494eb726ad2fa72648869711cc0e7bf5ae908e97c317975d590a"
+  },
+  "casmi26/src/inference/stage3_deployment_preparation.py": {
+    "bytes": 11986,
+    "sha256": "624cee3cd0bcafb02b943726cbb515e39b96ebc0c93e9e81963d6020682403f6"
+  },
+  "casmi26/src/inference/stage3_ensemble.py": {
+    "bytes": 21783,
+    "sha256": "b9696677743676dcd47b814fa32040e948257225dfbe01f278108e3595ef7580"
+  },
+  "casmi26/src/inference/stage4_bundle.py": {
+    "bytes": 126659,
+    "sha256": "a2a04c3cf20a92145867e84b545acb3c2b0b246e51f097e79813e60f1e4a2a01"
+  },
+  "casmi26/src/inference/stage4_mechanical_cache.py": {
+    "bytes": 23520,
+    "sha256": "1196290cf815d15607f847a8a818ca261de7588f6a053bcfbdda11884d05ef1f"
+  },
+  "casmi26/src/inference/stage4_public3_accepted_v2.py": {
+    "bytes": 10132,
+    "sha256": "7b09fec12ea6a09c082f066de37ea14e3a8643fe71ba2fb125fcc3b12e900643"
+  },
+  "casmi26/src/inference/stage4_public3_control.py": {
+    "bytes": 31060,
+    "sha256": "ea5e9b3c31bb68c0a7a86d9991fe4b784a3fe0bfa8f79b9142afc97ad34344f4"
+  },
+  "casmi26/src/inference/stage4_runtime.py": {
+    "bytes": 46775,
+    "sha256": "7d5a7af3c59b9a6146ae03fa74be1c502c0bd6de3ec20d6ce6f5057e3ae67378"
+  },
+  "casmi26/src/inference/stage4_smoke_notebook.py": {
+    "bytes": 18422,
+    "sha256": "dc61ae99fe0da1183d45a025eb2878c4d845c905255f93e21453ee7743342d99"
+  },
+  "casmi26/src/inference/stage5_bundle.py": {
+    "bytes": 40232,
+    "sha256": "37813303194480ca0033064a7fd16ca8c18884583859133280ab89a6a6ecffdf"
+  },
+  "casmi26/src/inference/stage5_membership_ancestry.py": {
+    "bytes": 27170,
+    "sha256": "4d3e4c14aed44270e82de53fe0e21227acffd61b9aaaa3bc9c98ca26de78e215"
+  },
+  "casmi26/src/inference/stage5_native_offline.py": {
+    "bytes": 8757,
+    "sha256": "8aa4b7fb40f5240b2fb7f4ea14acff02f3fa67fe02086d1e7425dca02115f78f"
+  },
+  "casmi26/src/inference/stage5_runtime.py": {
+    "bytes": 34911,
+    "sha256": "56dd03a2685ee5e4c2b70a91dbab632cce4c2707aac19c11d0b857a82ae9d35f"
+  },
+  "casmi26/src/inference/stage5_smoke_notebook.py": {
+    "bytes": 16332,
+    "sha256": "cae7ffad997751673a7e6478cd9d597d33d164dfde9e5142af366d4db652cf7c"
+  },
+  "casmi26/src/inference/submission.py": {
+    "bytes": 4203,
+    "sha256": "5fdbfaf936bd5602e352b5d3c487c945e91b180efdc58ff51d377f76379e6b11"
+  },
+  "casmi26/src/inference/worker.py": {
+    "bytes": 4484,
+    "sha256": "a2c28bf9d4080fc9474e4cd522f7dee1ab8eed801f72dfa2aa70368c163b48d1"
+  },
+  "casmi26/src/models/__init__.py": {
+    "bytes": 60,
+    "sha256": "f688cc171e74150319c196b42bcc2327d92a0c4833d33f6603600ed345255e79"
+  },
+  "casmi26/src/models/formula_enum_accel.py": {
+    "bytes": 15291,
+    "sha256": "423b120449942a130a7ef29e3f0ffcacb918e6bff0c69466c662b2733d90ef9f"
+  },
+  "casmi26/src/models/formula_features.py": {
+    "bytes": 19787,
+    "sha256": "a1871e7665dc0e9e91638d55df7da92f50e564d1c68ccddda193fdb20a86aa73"
+  },
+  "casmi26/src/models/formula_net.py": {
+    "bytes": 17592,
+    "sha256": "6e34aafc6a67da6ec068355b0ae4f882aac44ab10ec818ea29299dfe9a812c84"
+  },
+  "casmi26/src/models/forward_sim_wrapper.py": {
+    "bytes": 30007,
+    "sha256": "79680a4dade1aaa963c59ab472c06dc7ec16d0aa57ab3d8b24539ca38b6414c1"
+  },
+  "casmi26/src/models/jestr_mist_retriever.py": {
+    "bytes": 21642,
+    "sha256": "a0514bb21e10613c7f4852c50af70bdf80dedc96fde2dedcc08380316f06b960"
+  },
+  "casmi26/src/models/stage4_losses.py": {
+    "bytes": 7713,
+    "sha256": "b93989d08cbd09326b90425359e34f2d996134b1954f5f37cf0fb9b264d0466c"
+  },
+  "casmi26/src/models/stage5_glacier_tensor.py": {
+    "bytes": 11508,
+    "sha256": "f03f771403816719ce30aff22ece440c6cbd54964e1e55153e90124f3f3cc716"
+  },
+  "casmi26/src/models/stage5_iceberg_tensor.py": {
+    "bytes": 21041,
+    "sha256": "7cc84bd8711a696aa224c62a56f149af56616334545fb8908be88bd32c7c1353"
+  },
+  "casmi26/src/pipeline/__init__.py": {
+    "bytes": 72,
+    "sha256": "db1c4413814bbdb940b89dc31745f24ee033ec0e5ecf384e49f9f08fafad0062"
+  },
+  "casmi26/src/pipeline/stage2.py": {
+    "bytes": 9353,
+    "sha256": "0932c96a21a36d4c8dc5133df8bfaed22378bc9fa9a47ece13c963b267771d1d"
+  },
+  "casmi26/src/pipeline/stage3.py": {
+    "bytes": 42085,
+    "sha256": "f7d2f0b54eef0d385e79690932ae3c45a6386454f7bc6e66d7319e30b93ea313"
+  },
+  "casmi26/src/pipeline/stage3_batched_formula.py": {
+    "bytes": 10798,
+    "sha256": "1fd23e36447823d2b5ffd53c99b6c3ee3399b9fe7f44405e0700eb1898643801"
+  },
+  "casmi26/src/pipeline/stage3_cpu_preparation.py": {
+    "bytes": 5815,
+    "sha256": "7d126a1f5a3513a7fb9a028f9b9b25ad0f47ff1f1b493a5f91017bd6471e3f58"
+  },
+  "casmi26/src/pipeline/stage3_evaluation.py": {
+    "bytes": 43563,
+    "sha256": "2a201e0f501d57e46041a04a5ce956e9c769ef734e52bbe2c22d2c9e562fb45f"
+  },
+  "casmi26/src/pipeline/stage3_feature_artifacts.py": {
+    "bytes": 23557,
+    "sha256": "9c9d69e467e182c0a1f4d30fcf729edbf6c7a184aa26e87948e63257dab7d3d0"
+  },
+  "casmi26/src/pipeline/stage3_formula.py": {
+    "bytes": 72357,
+    "sha256": "8097caae61951475e6339b53ad1d6f6b4732a955285ec425535f5a35744db10d"
+  },
+  "casmi26/src/pipeline/stage3_gpu_scoring.py": {
+    "bytes": 24905,
+    "sha256": "8dbf0937fed953da59753378331d821f1dc5bde68f42c7759034a4326e85fcfa"
+  },
+  "casmi26/src/pipeline/stage3_outer_metrics.py": {
+    "bytes": 8193,
+    "sha256": "809c0f331cc157de9646af43a98a1b374bd410620f5f8b16d72c8ba33954eb65"
+  },
+  "casmi26/src/pipeline/stage4_evaluation.py": {
+    "bytes": 138285,
+    "sha256": "a44315dfeedea6639c53db712345438b4656dea36707ad436d1a04dcfa638379"
+  },
+  "casmi26/src/pipeline/stage4_features.py": {
+    "bytes": 36070,
+    "sha256": "8adf2ce7e75614e3c7f4ae1b696771c3ff33446a88157a54cb390b50bba7ed18"
+  },
+  "casmi26/src/pipeline/stage4_formula_training.py": {
+    "bytes": 32086,
+    "sha256": "ff0d8b696ef5daf7dd83ecdac69cc2282d49b5c17a21d653ff03c799c23a6cd4"
+  },
+  "casmi26/src/pipeline/stage4_parallel.py": {
+    "bytes": 59625,
+    "sha256": "eb49cd7436ecf82d972c181c364596ee501659259dc858ef3b2c7e1342908ec5"
+  },
+  "casmi26/src/pipeline/stage4_shared_formula_cache.py": {
+    "bytes": 32266,
+    "sha256": "f08101f139d8b01aaf194e32639e9d18d9ea2b2aeb6d9a8501eb24e4f8a5fa31"
+  },
+  "casmi26/src/pipeline/stage4_training.py": {
+    "bytes": 46590,
+    "sha256": "757e5ea0c44ad190915bb8d8083fc0ba11f5b3391c76a8a6dcf5486dd03ddc4a"
+  },
+  "casmi26/src/pipeline/stage5_evaluation.py": {
+    "bytes": 26192,
+    "sha256": "b35335e253b7fbbfb7d3c086d2ced52056c28bc3cc7b175eacfd49eb09b5b808"
+  },
+  "casmi26/src/pipeline/stage5_features.py": {
+    "bytes": 19521,
+    "sha256": "41ec1fa96c37f3075c5731e330ae0eccfde52f6bf000506e005e4dc936e12183"
+  },
+  "casmi26/src/pipeline/stage5_source_audit.py": {
+    "bytes": 10771,
+    "sha256": "a7855863841f1bfae897a67cd2a2612013025c353adb1776cbfc8420734afc5f"
+  },
+  "casmi26/src/pipeline/stage5_training.py": {
+    "bytes": 35202,
+    "sha256": "a55ddfb649283acda0503007f7318e436a007fb07d210ac83885cf34aa41fcbf"
+  },
+  "casmi26/src/reranker/lgbm_ranker.py": {
+    "bytes": 17102,
+    "sha256": "0fc8b8fe97f8996833c3b655fcd5964a2a17ce17bfa2e57e58ebd3fa28d074f1"
+  },
+  "casmi26/src/reranker/metfrag_shield.py": {
+    "bytes": 31103,
+    "sha256": "f6781f6d055d43d167af417125c0d8c593cfaefb798bab935d2c2354c12cd728"
+  },
+  "casmi26/src/reranker/stage5_ranker.py": {
+    "bytes": 32574,
+    "sha256": "8d0153300d291873f0cb956b21198b90e98603163c5306c494d3fb1224bc0ee0"
+  },
+  "casmi26/src/retrieval/__init__.py": {
+    "bytes": 342,
+    "sha256": "0a2a81934f92ee7f3a7c2d2d8ee75ca313ebb408fc3751da45ede37074d6b9f4"
+  },
+  "casmi26/src/retrieval/candidate_db.py": {
+    "bytes": 29247,
+    "sha256": "817b717715c93f1ec851a02b672fbf641e6b8137a26ed84939d1e06dfa6e5ba0"
+  },
+  "casmi26/src/retrieval/catalog_embeddings.py": {
+    "bytes": 49851,
+    "sha256": "31f97e6505117635893ae7d368f4eedc69f5802c6bf5641d9ccf6c3ba680ac63"
+  },
+  "casmi26/src/retrieval/index.py": {
+    "bytes": 13683,
+    "sha256": "943d37086ae26c1f2371367cb8f6104eae912d43c8540257274837d97c6361b1"
+  },
+  "casmi26/src/retrieval/spectral_library.py": {
+    "bytes": 27455,
+    "sha256": "38831e6f63ff827e1a1042c733bb4555e801a6404a597c38fdc6ecc94a384760"
+  },
+  "casmi26/src/retrieval/stage4_catalog.py": {
+    "bytes": 41693,
+    "sha256": "c7ea42e784d2bb1c908cc88d83be71c0c5df17be5e71b0472c5177b24e81683a"
+  },
+  "casmi26/src/retrieval/stage4_embeddings.py": {
+    "bytes": 34636,
+    "sha256": "22dcb915e75da1322823e807a8cddfae6fbd4973aabe0363c4b2ec7145208691"
+  },
+  "casmi26/src/retrieval/stage5_catalog_builder.py": {
+    "bytes": 27054,
+    "sha256": "2c351b0bd96cfa10e7df3d3251b26983cc0cab3fb8afd0b82f7104749f44d8e3"
+  },
+  "casmi26/src/retrieval/stage5_external_data.py": {
+    "bytes": 15592,
+    "sha256": "b77a8d1869f44b4d30a649213cab588221fb30c4a722c956e56eac4daf6616b3"
+  },
+  "casmi26/src/retrieval/stage5_mechanical_fingerprints.py": {
+    "bytes": 22057,
+    "sha256": "d1d4fc382173f326a014d3beb684d2db2c3f06cf14d2ae5495079bc89f013e90"
+  },
+  "casmi26/src/retrieval/stage5_numeric_graph_cache.py": {
+    "bytes": 27593,
+    "sha256": "413354b8d58493d2e7a3d1baf609715c95f17ca03c3fe0a232967ece02e3149a"
+  },
+  "casmi26/src/retrieval/stage5_spectral_library.py": {
+    "bytes": 18021,
+    "sha256": "062ab2396312df1de826e2ceeafeb5942c04a668a3827c4f57dbf736e15c1123"
+  },
+  "casmi26/src/retrieval/stage5_training_embeddings.py": {
+    "bytes": 13685,
+    "sha256": "fc30413b8f258b6ebc0bc0550384157c6d16e4ca6eded80ab0146d6525f7622c"
+  },
+  "casmi26/src/utils/__init__.py": {
+    "bytes": 55,
+    "sha256": "5c6a62b7a8f23dbf51492e2b0b5ad68c27a9d42ba478ffa1fb2c6a61908babb2"
+  },
+  "casmi26/src/utils/artifacts.py": {
+    "bytes": 1356,
+    "sha256": "c9bf814f452887160b8dbde5adf10cb87694927795d60bb75c9f73bd11da0693"
+  },
+  "casmi26/src/utils/autodl_parallel_download.py": {
+    "bytes": 19273,
+    "sha256": "0a8fefe568bbc1fb758fa0047161cb968a11cb0fa17703241b40053b81118bc3"
+  },
+  "casmi26/src/utils/autodl_remote.py": {
+    "bytes": 45766,
+    "sha256": "ef5bd44df57b2a3dccc5039484aee70880c420ee9fea6a551db51317aca9b8e1"
+  },
+  "casmi26/src/utils/kaggle_gcs_endpoint14_policy.py": {
+    "bytes": 5438,
+    "sha256": "2f97f86ab3a091be826052f50af263a555da548ffdb0828e347dbb11bc855e9a"
+  },
+  "casmi26/src/utils/kaggle_gcs_session_policy.py": {
+    "bytes": 3561,
+    "sha256": "c3c638f9be035a69fea49b43fe2a25d0ad0954d4f50d2f75e3bb478135176ad8"
+  },
+  "casmi26/src/utils/offline_guard.py": {
+    "bytes": 21557,
+    "sha256": "fb76dcec183af607804a8944001eccb26bab596d3e9c14b1c87e8d9b1840d140"
+  },
+  "casmi26/src/utils/runtime.py": {
+    "bytes": 7708,
+    "sha256": "2750383ac2f56076a18664a3b2694b0b945d3a3e90d236d6f795735e54779e6b"
+  },
+  "casmi26/src/utils/stage4_kernel_metadata_projection15.py": {
+    "bytes": 8412,
+    "sha256": "eb57c3c4ace62c1cced3421d523c9e808e00b338b899a8387217ca05d8cfa2cb"
+  },
+  "casmi26/src/utils/stage4_readonly_dataset_pacing.py": {
+    "bytes": 5867,
+    "sha256": "d8933f30191e30c6e9b65b33c6781728e793c83dfa6f2d7531fb1e8d13d06fdb"
+  },
+  "casmi26/stage2_artifacts_manifest.json": {
+    "bytes": 3916,
+    "sha256": "4f62d12a9e7894a3e8ae91e72b63e98e25e663b8161696f4cba98892e924993f"
+  },
+  "casmi26/tests/stage4_properties_fixture.py": {
+    "bytes": 4660,
+    "sha256": "3683747958740f7823c43f5de43b6a6bc5f314876fc47ce26326d1bddad6b19d"
+  },
+  "casmi26/tests/test_analog.py": {
+    "bytes": 7680,
+    "sha256": "3b59a78063a9e3411d38e9aa96804c7f9f4f08a45e0e047ce9ff71f45f5588ff"
+  },
+  "casmi26/tests/test_archive_stage4_run.py": {
+    "bytes": 35455,
+    "sha256": "ce0cfaa352f35fc45fd5a40116a594d75ff06203150964a5f46303a9744b0597"
+  },
+  "casmi26/tests/test_audit_catalogue_properties.py": {
+    "bytes": 7418,
+    "sha256": "0d37bb7093a56dbdfa12dc7bd4cd36fe68c621a49e367d3530f6f0d8ad0c71e7"
+  },
+  "casmi26/tests/test_autodl_job.py": {
+    "bytes": 1993,
+    "sha256": "b0826603f57512ab1cb64e60959efc0644fbfe9a45d179349919ceaa366427c1"
+  },
+  "casmi26/tests/test_autodl_parallel_download.py": {
+    "bytes": 17461,
+    "sha256": "ab32a72936026616bef75d7906d7834e8b362a56d3c1426ec31936f510c6562a"
+  },
+  "casmi26/tests/test_autodl_remote.py": {
+    "bytes": 24107,
+    "sha256": "194a0891876d0af78d87b6f7b57698cc64f83a2fea8c7cb9f2d0a98045d939b1"
+  },
+  "casmi26/tests/test_autodl_remote_stream.py": {
+    "bytes": 14024,
+    "sha256": "829b18983703b33ce98872afe831e30648afb0bffdfeaa363cc84ae47198a031"
+  },
+  "casmi26/tests/test_benchmark_stage3_catalog.py": {
+    "bytes": 4898,
+    "sha256": "6770e56f51ae6da75963d4e56acc63ec1930c98d55228f8c265911b81513ec69"
+  },
+  "casmi26/tests/test_candidate_db.py": {
+    "bytes": 10716,
+    "sha256": "2dc6c4e19416a44208f030cf2d153f30ed091ee631eaf319e552fe17818a2eb7"
+  },
+  "casmi26/tests/test_canonical_property_overlay.py": {
+    "bytes": 9205,
+    "sha256": "4e25f37bbee17b9fc41544d9ee8da08c41b012a84d0a6cce966df1e7f540dc0f"
+  },
+  "casmi26/tests/test_catalog_embeddings.py": {
+    "bytes": 12612,
+    "sha256": "be4d177851d2ebea3f86b561e058a6fcde9d58b5025e23d60573d333bf551ad1"
+  },
+  "casmi26/tests/test_chemistry_adducts.py": {
+    "bytes": 2281,
+    "sha256": "59c4b82345ea1540056747e116f31ab85014131d175420fce42cbf1ea647ea36"
+  },
+  "casmi26/tests/test_chemistry_molecules.py": {
+    "bytes": 4356,
+    "sha256": "4ef5ff69b3a8fa0071fd399e8b2309626c7a5607b75f540f574cab9a3cdc7b13"
+  },
+  "casmi26/tests/test_collect_stage3_private_logs.py": {
+    "bytes": 8790,
+    "sha256": "8a4cd1d41a1b339e56f45f822debb7c741ecb4ce3890418512d7c62087ca51de"
+  },
+  "casmi26/tests/test_cv.py": {
+    "bytes": 11933,
+    "sha256": "01debac46e6486e2b69af204e2812c69e8d3475f1d274e5810feeee5ceb87c49"
+  },
+  "casmi26/tests/test_eda.py": {
+    "bytes": 8794,
+    "sha256": "137d445f0d58377918ed49a8cdbf2710cfdabd7e094fb48b0b2d9ae9de16aa30"
+  },
+  "casmi26/tests/test_finish_stage3_kaggle.py": {
+    "bytes": 53069,
+    "sha256": "ecb279ea9f79723cdf28bd0539b4ef106415d233537e92fa3fe45c1031b162c7"
+  },
+  "casmi26/tests/test_fold_catalog_embeddings.py": {
+    "bytes": 8391,
+    "sha256": "317ef079f1f3a5ee996d193f627d3ee7d67fea76894ebc6abde6242df5f5dd4f"
+  },
+  "casmi26/tests/test_formula_enum_accel.py": {
+    "bytes": 6300,
+    "sha256": "aef353628bc78f6735d7c1431a0c91276c05275500747072bcdf531bbb0a22bd"
+  },
+  "casmi26/tests/test_forward_sim_wrapper.py": {
+    "bytes": 6339,
+    "sha256": "d6688b557282358f59924528e3dcf0936fa778ed49908b83f74f915b14372cbb"
+  },
+  "casmi26/tests/test_handoff_stage3_evaluation.py": {
+    "bytes": 14391,
+    "sha256": "d716343e4a5da1bf21311593652a26e46a281f5c42ee70a9e594f316d5dfdfa4"
+  },
+  "casmi26/tests/test_kaggle_gcs_endpoint14_policy.py": {
+    "bytes": 11463,
+    "sha256": "919ec2c06121d934211b1d4be9647d14f037a2d38852290ba9bef13a5d244f50"
+  },
+  "casmi26/tests/test_kaggle_gcs_session_policy.py": {
+    "bytes": 8676,
+    "sha256": "cb1cf28225aa7745def7aa451437dd084e8756cc2b04223f97ca2cc3bdf5a656"
+  },
+  "casmi26/tests/test_mass_triangulation.py": {
+    "bytes": 5543,
+    "sha256": "6be1d5de22a5cc9c553eb612e1432d59cb4f183cf87385d23d77dcfd9faa1dc7"
+  },
+  "casmi26/tests/test_metfrag_shield.py": {
+    "bytes": 12894,
+    "sha256": "6b4a5ce31f89e9280344f57303567925aaeda6ff42aa7ff3261365f99e5017c8"
+  },
+  "casmi26/tests/test_metrics.py": {
+    "bytes": 3207,
+    "sha256": "d9dad042375455098dd9eedec6b05339f1ab1be02e16a81d33b792e7d21c678f"
+  },
+  "casmi26/tests/test_official_identity.py": {
+    "bytes": 5880,
+    "sha256": "70c78fdda2e1852997df7c69d30eefa459667cdb0051ec5a15c2cab1c9984c75"
+  },
+  "casmi26/tests/test_offline_submission.py": {
+    "bytes": 19597,
+    "sha256": "91d9e3088f69e5e080be28a3710418464e0e723efd55587b172c6fe1f6c604cc"
+  },
+  "casmi26/tests/test_ppm_audit.py": {
+    "bytes": 1322,
+    "sha256": "03b3c4ff60eb8aa050ced809bcd12fc012663ca9630ee83390196c40fbe09798"
+  },
+  "casmi26/tests/test_prepare_stage3_catalog.py": {
+    "bytes": 6078,
+    "sha256": "f3afbb9c38f463d097d9097fd315aba418d4e018827eaa5f775ddef7e8c87be2"
+  },
+  "casmi26/tests/test_prepare_stage3_release_inputs.py": {
+    "bytes": 10706,
+    "sha256": "75928c922c36134c87e54839e5982f8ed5a0cc441fcd138c34f09e465a5807e5"
+  },
+  "casmi26/tests/test_prepare_stage3_source.py": {
+    "bytes": 12317,
+    "sha256": "f8102b124b18df2055625dc7b3a7ccb65462290fb598fcd99e060f2de7805dc7"
+  },
+  "casmi26/tests/test_prepare_stage5_external_data.py": {
+    "bytes": 3763,
+    "sha256": "9972408c6d19b59a9d01344b79dfc02ffb0eae03ae636a083af7a7ed43252543"
+  },
+  "casmi26/tests/test_probe_stage3_fold_embeddings.py": {
+    "bytes": 2998,
+    "sha256": "95ed0fc03eb765b5142632c7c485b19f71181a683fcfe6e5a533e94700bbe614"
+  },
+  "casmi26/tests/test_probe_stage4_pipeline.py": {
+    "bytes": 5765,
+    "sha256": "ed8d557b8a5a5348b1a35d8f2ec7c5ab28ab94e022eb527387801323b7b80aaa"
+  },
+  "casmi26/tests/test_probe_stage4_runtime.py": {
+    "bytes": 2145,
+    "sha256": "7d85516c78e4340ee30b3044f67d75ae81a6ee2c02a6c5fca925a369938414f1"
+  },
+  "casmi26/tests/test_publish_stage4_kaggle.py": {
+    "bytes": 38635,
+    "sha256": "98c47b0e932eef24b1d041cd46e774e7f2163b3a8fccf46510ec6b72afad4653"
+  },
+  "casmi26/tests/test_receive_stage3_assets.py": {
+    "bytes": 15719,
+    "sha256": "afade875eb3f5683732761a144a64ee8ee077544d095e1b8ec6fe33868e6184d"
+  },
+  "casmi26/tests/test_restore_stage2_for_stage3.py": {
+    "bytes": 9218,
+    "sha256": "74e3aeb328e57ee6e61b7ec84ccd72cad88b5465040e6b1cbe11395a55904df2"
+  },
+  "casmi26/tests/test_retrieval.py": {
+    "bytes": 9402,
+    "sha256": "b47f6899a311a0eaeefd380ead4f1a46950cb30990508923c18641d35444da02"
+  },
+  "casmi26/tests/test_retrieval_index.py": {
+    "bytes": 5425,
+    "sha256": "0c44ff3be3f1699d58fbc7aafd535d1fdd158b449a7f599a5ee79b7ea6f0a848"
+  },
+  "casmi26/tests/test_run_stage3_formula_plan.py": {
+    "bytes": 16013,
+    "sha256": "2d3bea34c13a589e1c6b477b2c8757140495e69ecb5782e7ccf169024340aefe"
+  },
+  "casmi26/tests/test_run_stage3_formula_schedule.py": {
+    "bytes": 8290,
+    "sha256": "91941eec80635058de822e3bb5151539391e3436e4fa6635b6f992a5f95f885b"
+  },
+  "casmi26/tests/test_run_stage3_plan.py": {
+    "bytes": 8904,
+    "sha256": "f37bb6ffe8e7bf8cc17b445ca22400de6abb03a6774a6d680e53172da1418f60"
+  },
+  "casmi26/tests/test_runtime.py": {
+    "bytes": 3717,
+    "sha256": "2f2e7ab88869d7fea48acd0ce190692f6b72a18495897ff170407aea5411fd05"
+  },
+  "casmi26/tests/test_spectra.py": {
+    "bytes": 3359,
+    "sha256": "8540f713cc70512f70811d6477f1df2339323f83f5bcc8f48da0a7e5c0d904ac"
+  },
+  "casmi26/tests/test_stage1_managed.py": {
+    "bytes": 4151,
+    "sha256": "1ce358b406acd03ec46a7fa7f87afb616cd6df8a0a389eee10323e7797c9d4f9"
+  },
+  "casmi26/tests/test_stage2_cv_protocol.py": {
+    "bytes": 14844,
+    "sha256": "e996a7f96ee52bcb4b7408bc2cd5a5d27e61bb362feb2fd302c0a43a46d07a55"
+  },
+  "casmi26/tests/test_stage2_pipeline.py": {
+    "bytes": 2503,
+    "sha256": "945a49ec119f70f32ec58bd96b6df980adbc664833613931da76ac7f2b9abcdf"
+  },
+  "casmi26/tests/test_stage3_acquisition.py": {
+    "bytes": 10321,
+    "sha256": "33f758eaacd1ca95a6fe9c203fb45c75587dfbbe066d973f9bea8e55bfdbb0bf"
+  },
+  "casmi26/tests/test_stage3_batched_formula.py": {
+    "bytes": 11622,
+    "sha256": "95243a7404529129b27edbe45c1a923ab3bea0d4eea9132c323298b12ba518c1"
+  },
+  "casmi26/tests/test_stage3_bundle.py": {
+    "bytes": 27730,
+    "sha256": "96509bdf0518b4a2070d3e5aed327e7abbe3838e8c960d1207b99905f0f9cf92"
+  },
+  "casmi26/tests/test_stage3_commit_notebook.py": {
+    "bytes": 4796,
+    "sha256": "f85821c2cad2cedfd9eb92bf78dd069ce1fe2a2c7c8a9071b9ec614a650f9980"
+  },
+  "casmi26/tests/test_stage3_commit_smoke.py": {
+    "bytes": 14929,
+    "sha256": "c2a4beaeabfe1400819e7b0ad65173cc3f7af0418380edc8698555f822c29883"
+  },
+  "casmi26/tests/test_stage3_cpu_preparation.py": {
+    "bytes": 6305,
+    "sha256": "866fc3500d2408f1776f10ca5481e4632593629c699dc713e1158458c4462e10"
+  },
+  "casmi26/tests/test_stage3_deployment_preparation.py": {
+    "bytes": 10657,
+    "sha256": "f61198247c57b81ea3eaf5a275be9d852d403b836f90807d9fae833e2b133f15"
+  },
+  "casmi26/tests/test_stage3_ensemble_bundle.py": {
+    "bytes": 21673,
+    "sha256": "5663c68af8a710551c60e526fa87f809628082af2c4ec283eb007f9861a81ec4"
+  },
+  "casmi26/tests/test_stage3_evaluation.py": {
+    "bytes": 27907,
+    "sha256": "1b28e780dd1b53cfcbeab1b619b09ed11143db9e83ad655b857552acc38d779a"
+  },
+  "casmi26/tests/test_stage3_evaluation_identity_cache.py": {
+    "bytes": 11791,
+    "sha256": "40b75461d9f61fdac419990b98c4895a3a3102d930c816a56b35e72656482b17"
+  },
+  "casmi26/tests/test_stage3_feature_artifacts.py": {
+    "bytes": 10004,
+    "sha256": "0b5eacb83275c7c9022f56d7748f20b3c996328c0978fc51de7fa4b117e53a8d"
+  },
+  "casmi26/tests/test_stage3_feature_snapshot.py": {
+    "bytes": 5088,
+    "sha256": "df1e35693df16310ed6965521113c6c7e66f7be920037f8fb8afb26f30e861d6"
+  },
+  "casmi26/tests/test_stage3_final_archive.py": {
+    "bytes": 36399,
+    "sha256": "62ddd12aa68e368bf26cbe9dc50a7928d65477c0b72ced6d9385ed1a0e93f6d1"
+  },
+  "casmi26/tests/test_stage3_formula_features.py": {
+    "bytes": 12087,
+    "sha256": "7253408b34ece98de71ef316f4fc6578dcf567a36ca705ceafe7446825e68c65"
+  },
+  "casmi26/tests/test_stage3_formula_net.py": {
+    "bytes": 9551,
+    "sha256": "927521402e849eb08d60f8bf39dddd00e12051e8452cd706e82fb451a9c76013"
+  },
+  "casmi26/tests/test_stage3_formula_pipeline.py": {
+    "bytes": 37845,
+    "sha256": "ba0c366b25b459752b74b886e27966f707fc45df470db363c793e2a14513b848"
+  },
+  "casmi26/tests/test_stage3_formula_prefetch.py": {
+    "bytes": 6788,
+    "sha256": "12fc72a0ae99ba7194d6fc429837fd6fd3f655674b16cea406209a81244ee3c5"
+  },
+  "casmi26/tests/test_stage3_gpu_notebook.py": {
+    "bytes": 7370,
+    "sha256": "18d8b63f3a3286865d14e47d5e9ab04f9a374d8dc45d15d04ed656d209d77892"
+  },
+  "casmi26/tests/test_stage3_gpu_runtime.py": {
+    "bytes": 13232,
+    "sha256": "1d6bb6b78d109b33ed42a5496d3d0370dd3a59a7885405109282460a70634e51"
+  },
+  "casmi26/tests/test_stage3_gpu_scoring.py": {
+    "bytes": 16904,
+    "sha256": "776c3b1d557ad4b8eecc55f845525eecba8e8761a0fa316cc5a972f2018f1061"
+  },
+  "casmi26/tests/test_stage3_graph_cache.py": {
+    "bytes": 10393,
+    "sha256": "ee902022a7ecf20589032e1850108650a91ce45f1627677e816dbaa0fd3cff31"
+  },
+  "casmi26/tests/test_stage3_identity_cache.py": {
+    "bytes": 4013,
+    "sha256": "2e202af28bd39efdf761afb3adb7b64a8d98d1d9065a5b4d9e0bc6fdcd75e615"
+  },
+  "casmi26/tests/test_stage3_kaggle_blob_probe.py": {
+    "bytes": 13323,
+    "sha256": "539b0e90134a444cab19b3b8c6110efd316d75e8c8694d9c413c7c0208aa3cd3"
+  },
+  "casmi26/tests/test_stage3_offline_guard.py": {
+    "bytes": 17305,
+    "sha256": "f755817303922355a91f4e20e601e703fdf657c8c4c5ac7110cbd5ea5c21bd8c"
+  },
+  "casmi26/tests/test_stage3_outer_driver.py": {
+    "bytes": 3864,
+    "sha256": "bfe059a7b516aec21afef06f8a3a6bb1949f201f0904e61f04444e47cc6a79f8"
+  },
+  "casmi26/tests/test_stage3_outer_driver_integration.py": {
+    "bytes": 4167,
+    "sha256": "cdc4a17e8172c2a65a763f58148aded40c20b456f357dcec48a4ac861d1f3f6d"
+  },
+  "casmi26/tests/test_stage3_outer_metrics.py": {
+    "bytes": 7147,
+    "sha256": "89b18b0c64848cbd951718ef81d23cce67b8b26e1c78048000c13f46fc2c89c8"
+  },
+  "casmi26/tests/test_stage3_partial_features.py": {
+    "bytes": 19784,
+    "sha256": "bfc04d3223a4d2a4fd05cbb1f7178708e66741f96045770d42bcff2a09779867"
+  },
+  "casmi26/tests/test_stage3_pipeline.py": {
+    "bytes": 12794,
+    "sha256": "9c03934f1ec8623c60576119e4f2784bb38e8b3839b7a397354ae2b2f89abfba"
+  },
+  "casmi26/tests/test_stage3_portable_identity_cache.py": {
+    "bytes": 11875,
+    "sha256": "f0c77057fd339736983c9a49d49ab2bfc9bf927263ace89efa6c167c8fd57556"
+  },
+  "casmi26/tests/test_stage3_preflight_gate.py": {
+    "bytes": 4657,
+    "sha256": "9ed72f3f6d1253fdee5fa0c2aba9f17d0e4b18df2d76a231a4a8de6ff6987b01"
+  },
+  "casmi26/tests/test_stage3_prepared_graphs.py": {
+    "bytes": 9010,
+    "sha256": "918f23d0561732b8181566bcdff0b1956ea2829f9bb653ba05e48bb74ec9d56f"
+  },
+  "casmi26/tests/test_stage3_ready.py": {
+    "bytes": 9739,
+    "sha256": "f08fc6cb3996ae03b0a576b4b5f079ce805a77950e639e64d2c61993323f5c70"
+  },
+  "casmi26/tests/test_stage3_retriever_models.py": {
+    "bytes": 8934,
+    "sha256": "733a5c50adccc919ae4dda9501ebada36457aa22e5aa5e7c2072729035fa87be"
+  },
+  "casmi26/tests/test_stage3_runtime_bootstrap.py": {
+    "bytes": 11107,
+    "sha256": "22124475cfb9859562eaee3f8bea0d522e1b3ade507a33bcd6c645f9eb327bb9"
+  },
+  "casmi26/tests/test_stage3_session.py": {
+    "bytes": 25065,
+    "sha256": "ad513e1662635e74cc7534cc48b7bb20a025679077fe5fe178b9b94d77f9fcad"
+  },
+  "casmi26/tests/test_stage4_bundle.py": {
+    "bytes": 52433,
+    "sha256": "e0ef3e5d14edd94a01235c7922e41a65694a4c6c157cfe3a47ca66a2bd9908e1"
+  },
+  "casmi26/tests/test_stage4_embeddings.py": {
+    "bytes": 14985,
+    "sha256": "239d5ed1534a082b5e4a2f693d2706b51ad13e16b695f9aff8f5981f7af13307"
+  },
+  "casmi26/tests/test_stage4_evaluation.py": {
+    "bytes": 30477,
+    "sha256": "faf8d30e766ca0b0f7383166d2fd4e1f9fe77dbb565be10fdb6f48f1f824d6f5"
+  },
+  "casmi26/tests/test_stage4_features.py": {
+    "bytes": 17530,
+    "sha256": "212628abd8600a2928f04e1209de76997d8db3ade424330edcb6afad0883cc84"
+  },
+  "casmi26/tests/test_stage4_formula_probe.py": {
+    "bytes": 8518,
+    "sha256": "e209672ab93d5895129e78a506a689c327a63603bb083ef2173f4c097445325f"
+  },
+  "casmi26/tests/test_stage4_formula_training.py": {
+    "bytes": 18261,
+    "sha256": "9b5d076ddf55f9c511cb7a82941c5a46b618f2006074fe354d86c421cd47533b"
+  },
+  "casmi26/tests/test_stage4_job_supervisor.py": {
+    "bytes": 6844,
+    "sha256": "fbdb92d12b9a740f712e75458f242349a2953d974c3b59890eac9570fe249469"
+  },
+  "casmi26/tests/test_stage4_lgbm_ranker.py": {
+    "bytes": 7708,
+    "sha256": "13bbd1ba8601ace88ca3775675fc9efd8fc170111b70570ddefc6e11913f7fbe"
+  },
+  "casmi26/tests/test_stage4_mechanical_cache.py": {
+    "bytes": 8554,
+    "sha256": "17061ac9e5ecf254bd0ba04e11429c109682a5f8771df50b12b6acfb6688b604"
+  },
+  "casmi26/tests/test_stage4_native_sdk_transport.py": {
+    "bytes": 8762,
+    "sha256": "0d4ad656f037d3ecc51d0d82e512f53b86ae4395b5892b23eec08d3d58f630c8"
+  },
+  "casmi26/tests/test_stage4_network_deterministic.py": {
+    "bytes": 3716,
+    "sha256": "e7dd5b0d0521b4410cebc74671fd64db697cd32cc83a9b53beb78bb6c9375041"
+  },
+  "casmi26/tests/test_stage4_network_overlay.py": {
+    "bytes": 6982,
+    "sha256": "3afaa35c02b315227db322d1ef0a56b6dc807075e88777d3890809d5d19cd4a2"
+  },
+  "casmi26/tests/test_stage4_np_views.py": {
+    "bytes": 4428,
+    "sha256": "5279eb0e637de0a89a9c49f11760038fd48a607c10c929ebd668a2c4786423e5"
+  },
+  "casmi26/tests/test_stage4_offline_guard.py": {
+    "bytes": 13569,
+    "sha256": "27d83d2115677d4d4e255d8603aaebe018a884f16bd2951481c7476e8e8eb710"
+  },
+  "casmi26/tests/test_stage4_parallel.py": {
+    "bytes": 28904,
+    "sha256": "34f3869861cd6cd749c68ebd1d321a4cabc32e95cf3c99b8571317ebde0e071f"
+  },
+  "casmi26/tests/test_stage4_parallel_archive.py": {
+    "bytes": 5832,
+    "sha256": "440988bf71ff0cb724a711dad640e323abc944fea58a3b41ee1a684f54474e98"
+  },
+  "casmi26/tests/test_stage4_parallel_evaluation.py": {
+    "bytes": 38289,
+    "sha256": "570dc17fa4ca2e93e713fbeffc410d8429487dbffef44d24a0677e0e4fd713a6"
+  },
+  "casmi26/tests/test_stage4_ppm.py": {
+    "bytes": 13729,
+    "sha256": "285ed60c4f247bfb5e2d6076800ddf35799061ea997cd8f737a7b1ce2e83f4b9"
+  },
+  "casmi26/tests/test_stage4_properties_deployment.py": {
+    "bytes": 6778,
+    "sha256": "1ff93cd58c157ab3edf9d26f5a043ba38b758dc37aeafeeb4d28d11ccddfcaf3"
+  },
+  "casmi26/tests/test_stage4_public3_accepted_v2.py": {
+    "bytes": 7114,
+    "sha256": "f410c1644dec6d155ee403ad0f4b4f2225202072ae2d08fc18732f264d202c3d"
+  },
+  "casmi26/tests/test_stage4_public3_control.py": {
+    "bytes": 15626,
+    "sha256": "c205891a64b648a31ee28bb6c26d22b5c3b2d0dfc956ff0d9ee1894aa29b16cc"
+  },
+  "casmi26/tests/test_stage4_readonly_dataset_pacing.py": {
+    "bytes": 5220,
+    "sha256": "a3deba5d43e105be946131f16cd0eaa43a0d2c49d19ed3a04e1695ce165a39bd"
+  },
+  "casmi26/tests/test_stage4_runtime.py": {
+    "bytes": 34304,
+    "sha256": "38260da77ad589464b829d5725cf0de726ac714878fd25b956ed2e0c399a54e8"
+  },
+  "casmi26/tests/test_stage4_shared_formula_cache.py": {
+    "bytes": 17955,
+    "sha256": "33cf89a9526f8b254d1882e6807fe2f4cc4b787a268f9f80a0f097c16f74b24a"
+  },
+  "casmi26/tests/test_stage4_smoke_notebook.py": {
+    "bytes": 13259,
+    "sha256": "c2ea4557958d4d78172a8da39b1beffd31b5656c0c521e175f80bcc3524a0fed"
+  },
+  "casmi26/tests/test_stage4_source11_archive_adoption.py": {
+    "bytes": 16743,
+    "sha256": "2e7a55d6dbda459a5d7e8cae3ed93e631a950f8d1969b666ae1fca00a0c75583"
+  },
+  "casmi26/tests/test_stage4_source11_score_adoption.py": {
+    "bytes": 8140,
+    "sha256": "31f0bc95ac9af046e9c0c25e4a193b039eb332d994ef8ecb461db15deef66c88"
+  },
+  "casmi26/tests/test_stage4_training.py": {
+    "bytes": 17334,
+    "sha256": "84d63b3e8958561cd86f320df5885a20c15e8b56ae89dcb55618cb2c9d189052"
+  },
+  "casmi26/tests/test_stage4_virtual_np_expansion.py": {
+    "bytes": 7831,
+    "sha256": "265e65fa185efcf62adcaa01ab458bfb51a55d967e4eb32f43133d9d98b63866"
+  },
+  "casmi26/tests/test_stage5_catalog_builder.py": {
+    "bytes": 20388,
+    "sha256": "49bbb3c8d0c85a08ac94ddd4cf51384f34b5dbc08ac5f2e0eff58f52ce5e719e"
+  },
+  "casmi26/tests/test_stage5_compliance_exports.py": {
+    "bytes": 7658,
+    "sha256": "c29dff02ccd89a6bce2afde2378922bb4b0206994cb50857b932dcde6c67e75c"
+  },
+  "casmi26/tests/test_stage5_cv.py": {
+    "bytes": 2937,
+    "sha256": "6b2e64604d628f0b4da66c1943cd355331c6d7de2eaa458724baa55e08d7e5da"
+  },
+  "casmi26/tests/test_stage5_evaluation.py": {
+    "bytes": 4075,
+    "sha256": "d081c294c5e7b6ca7d68e313414883e94a53a70db293c1ba375759509b0395ae"
+  },
+  "casmi26/tests/test_stage5_external_data.py": {
+    "bytes": 6796,
+    "sha256": "39fcdd8f8a6b4f7bfcc88fa38227dce2791ad15b77ccd586708ad1aa56cd4330"
+  },
+  "casmi26/tests/test_stage5_features.py": {
+    "bytes": 14128,
+    "sha256": "aeb460e5e2a79b3a6b504fd87a4df77e5ce5acd60f2169f92ef289712c43a4ba"
+  },
+  "casmi26/tests/test_stage5_glacier_tensor.py": {
+    "bytes": 1910,
+    "sha256": "c88b75be7fc03bdd089376faeae567143a1f2e750cb1d9e4218d28d2d148663d"
+  },
+  "casmi26/tests/test_stage5_iceberg_tensor.py": {
+    "bytes": 5532,
+    "sha256": "9364599957cfbdcfcd4a33bc759e5ce3c2efab85a4068a086b9fc46b13b0a976"
+  },
+  "casmi26/tests/test_stage5_mechanical_fingerprints.py": {
+    "bytes": 9229,
+    "sha256": "a9e0664306f50733fbb78429bee28869aa03d6ea4a474d8d6631264b9b6898fd"
+  },
+  "casmi26/tests/test_stage5_membership_ancestry.py": {
+    "bytes": 14640,
+    "sha256": "0fa2364b9f9be662dbac1c7fcfef152d9c1b5e018c1b08f43f2e88f02e398cd3"
+  },
+  "casmi26/tests/test_stage5_native_offline_guard.py": {
+    "bytes": 3699,
+    "sha256": "4704fd119ce916d9f570da471d8d2d869ee2a5e1c4acc591ae41b23aa2359ded"
+  },
+  "casmi26/tests/test_stage5_numeric_graph_cache.py": {
+    "bytes": 9887,
+    "sha256": "7506e26adc6a773dbe32daf33b72930e824b87fe056e3e597573a909a870caae"
+  },
+  "casmi26/tests/test_stage5_ranker.py": {
+    "bytes": 11448,
+    "sha256": "f5053e487604398c10377484d1cce5c95c6e09d45f44d64997d0b3c1f80db3d8"
+  },
+  "casmi26/tests/test_stage5_reference_cohort_audit.py": {
+    "bytes": 13428,
+    "sha256": "652817ce561f1c8c39c92b27ba86ab0037f2bae42b8735fd863f84c940a4cb57"
+  },
+  "casmi26/tests/test_stage5_runtime_delivery.py": {
+    "bytes": 16484,
+    "sha256": "151ca624483abb109ecea0e895e87ef693b790ba7c290e3ee45f1d512c8c1dc0"
+  },
+  "casmi26/tests/test_stage5_spectral_library.py": {
+    "bytes": 7038,
+    "sha256": "0017431ddd900a12f7bf41325f9a2629a413402a7658ead6b839b2a58350d14e"
+  },
+  "casmi26/tests/test_stage5_training.py": {
+    "bytes": 9920,
+    "sha256": "22e9731585aa4faefa706426b8081996002780d678cfc287fab0a7107b404964"
+  },
+  "casmi26/tests/test_submit_stage4_kaggle.py": {
+    "bytes": 34373,
+    "sha256": "d1dec6f9ef02b06334831fdff386d01270b797b2ac8353065391bd641f9c4ce5"
+  },
+  "casmi26/tests/test_train_stage4_retriever_cli.py": {
+    "bytes": 2757,
+    "sha256": "3fa6a1f8908116c778988f7810aa55faf455354062bd1a242d41be8bbf6c1532"
+  },
+  "casmi26/tests/test_verify_stage3_private_log_return.py": {
+    "bytes": 6342,
+    "sha256": "89a4d941717a45e6795404d3907e0c99258dfa860d9bde0e10906fbbc724d100"
+  },
+  "casmi26/tests/test_wait_stage3_asset_return.py": {
+    "bytes": 7402,
+    "sha256": "23dc4177caaca0de3c07269309d54b3b237b686b63dc182cae8cfd33cbe3846a"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "actual_runtime": {
+    "compute_capability": [
+      12,
+      0
+    ],
+    "cuda": "12.8",
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true,
+    "device_total_memory_bytes": 101975851008,
+    "float32_matmul_precision": "highest",
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "torch_cpu_threads": 4,
+    "torch_interop_threads": 1
+  },
+  "allocator_cap_bytes": 10737418240,
+  "control_master_pretty_copy_sha256": "3217c08c97ca5099cca7769ccd05c64457f367da5d35c294e566899ba9146dc1",
+  "frozen_forward_source_sha256": {
+    "forward_sim_wrapper.py": "c3881ed8bc8fda9882e2822a6763a3084fe43b49c2ecbfaa9875b36aeda96037",
+    "stage5_glacier_tensor.py": "f03f771403816719ce30aff22ece440c6cbd54964e1e55153e90124f3f3cc716",
+    "stage5_iceberg_tensor.py": "7cc84bd8711a696aa224c62a56f149af56616334545fb8908be88bd32c7c1353"
+  },
+  "models": {
+    "glacier": {
+      "actual_B64_batches": 3,
+      "actual_nn_simulations": 192,
+      "conditioned_predictions": 192,
+      "control_copy_is_json_reserialization_not_claimed_original_bytes": true,
+      "control_pretty_copy_sha256": "3eeb02d4b537f4a3b8689b88863994510c08177dee32e480eaf4ce00f97fcd0f",
+      "dedicated_group_B64_elapsed_seconds": {
+        "high_mass": [
+          1.9373172000050545
+        ],
+        "ordinary": [
+          0.5328746158629656
+        ]
+      },
+      "elapsed_seconds": 3.472082829102874,
+      "model_fingerprint": "3c8f6543bcb59fc9a2b5d979e4543b4604376199b1932791b3274facb45dc81a",
+      "nn_simulations_per_second": 55.29821995911586,
+      "nonempty_predictions": 192,
+      "observed_at_utc": "2026-12-07T15:24:02.284372+00:00",
+      "parameter_count_including_fixed_parameters": 15108154,
+      "peak_allocated_bytes": 2452127744,
+      "peak_reserved_bytes": 3791650816,
+      "postfilter_sparse_peak_rows": 731714,
+      "prediction_cache_hits": 0,
+      "source_remote_report_received_bytes_sha256": "983a6c19116db2a733c88e22bfa92c8a76aedb805aa70967c2785abaea3dba3b",
+      "state_dict_tensor_numel": 15108154,
+      "status": "REAL_FORWARD_R1_B64_192_CAP10GIB_COMPLETE",
+      "strict_state_dict": true,
+      "weight_sha256": {
+        "joint": "59c8d1d7f8838fda53282bed99af3988d070f1c9928a4d78d8a96b4d7265dd2a"
+      }
+    },
+    "iceberg": {
+      "actual_B64_batches": 3,
+      "actual_nn_simulations": 192,
+      "conditioned_predictions": 192,
+      "control_copy_is_json_reserialization_not_claimed_original_bytes": true,
+      "control_pretty_copy_sha256": "20700e422dd9e90fbb0578ba1d24a11b25ac91a55ec78c209833807d22269241",
+      "dedicated_group_B64_elapsed_seconds": {
+        "high_mass": [
+          1.8926023319363594
+        ],
+        "ordinary": [
+          1.5727302264422178
+        ]
+      },
+      "elapsed_seconds": 5.390878524631262,
+      "model_fingerprint": "2dfaf6dbaea129f3ff3193a2c8f2d3a7c27bb2a3eedec9ace0918ae3993b7f46",
+      "nn_simulations_per_second": 35.61571627383922,
+      "nonempty_predictions": 192,
+      "observed_at_utc": "2026-12-07T15:23:54.638774+00:00",
+      "parameter_count_including_fixed_parameters": 7065463,
+      "peak_allocated_bytes": 5510049792,
+      "peak_reserved_bytes": 8447328256,
+      "postfilter_sparse_peak_rows": 238938,
+      "prediction_cache_hits": 0,
+      "source_remote_report_received_bytes_sha256": "cc951776cc609754e65d8036dec5ad1d5f94b801357bd57e1c992621c6a64cc6",
+      "state_dict_tensor_numel": 10451575,
+      "status": "REAL_FORWARD_R1_B64_192_CAP10GIB_COMPLETE",
+      "strict_state_dict": true,
+      "weight_sha256": {
+        "gen": "2752e31fb7acbc51ce7c7b4de089fd57dbb66ce93349a4fb8521108ffc933109",
+        "inten": "b0d87deabc470dfa8379287f443067cfc2bec4999f17ef0f507702b3e4640b5b"
+      }
+    }
+  },
+  "sampling": {
+    "cv_test_or_ground_truth_inputs_read": false,
+    "explicit_QTOF_Hplus_collision_energies_ev": [
+      10.0,
+      20.0,
+      40.0
+    ],
+    "high_mass_quantile_structures": 32,
+    "high_mass_quantiles": [
+      0.9,
+      0.999
+    ],
+    "ordinary_mass_quantile_structures": 32,
+    "ordinary_quantiles": [
+      0.01,
+      0.89
+    ],
+    "original_candidate_count": 4230315,
+    "public_structures": 64,
+    "selection_sha256": "779be08a63bf9bd25644c02c39e42834557b39036297a35b6e4e38a83407e466"
+  },
+  "scope": {
+    "actual_competition_queries": 0,
+    "actual_network_connections": 0,
+    "automatic_oom_split_or_cpu_fallback": false,
+    "cv_completed_by_probe": false,
+    "full400_completed": false,
+    "interpretation": "Concurrent-workload RTX PRO 6000 measurements with a per-process 10GiB Torch allocator cap; not T4 compute/kernel/memory validation, not complete 10NN/CF co-residency, and no end-to-end 400-query runtime guarantee.",
+    "kaggle_runtime_tested": false,
+    "nn_cf_models_loaded": 0,
+    "nn_cf_vram_reserve_assumption_bytes": 4294967296,
+    "other_gpu_process_allocator_limits_modified": false,
+    "runtime_large_catalogue_full_sha_repeated": false,
+    "t4_hardware_tested": false
+  },
+  "source_master_received_bytes_sha256": "dba3aa6895c247a4029dd11df7e1ac15e959329a4475cb933c07df7e0d7721ba",
+  "source_probe_sha256": "c1d0410e48ec607e85e979e5ba0ee93675492ff719edf29c728f7cf9aa68d9f7",
+  "status": "REAL_RTX_FORWARD_B64_ALLOCATOR_BUDGET_PROBE_AGGREGATED"
+}

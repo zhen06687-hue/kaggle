@@ -1,0 +1,1159 @@
+{
+  "aggregate": {
+    "fingerprint_diagnostic_molecules_per_fold": 24,
+    "fingerprint_diagnostic_raw_sample_ap_fold_mean_after": 0.6620657563209533,
+    "fingerprint_diagnostic_raw_sample_ap_fold_mean_before": 0.6626096844673157,
+    "fingerprint_diagnostic_raw_sample_ap_fold_mean_delta": -0.0005439281463623935,
+    "fingerprint_diagnostic_sample_ap_is_not_retrieval_mrr": true,
+    "fingerprint_diagnostics_used_for_weight_selection": false,
+    "fold_seconds_max": 2127.3261633049697,
+    "fold_seconds_min": 2103.0871249586344,
+    "optimizer_steps_all_five_folds": 15282,
+    "retrieval_targets_020_cosine_and_012_fingerprint_measured_by_training_reports": false,
+    "sum_reported_fold_training_hours": 2.936332130357623,
+    "sum_reported_fold_training_seconds": 10570.795669287443
+  },
+  "architecture": {
+    "d_model": 512,
+    "fingerprint_dimensions": 4263,
+    "model_source_sha256": "a0514bb21e10613c7f4852c50af70bdf80dedc96fde2dedcc08380316f06b960",
+    "molecular_gine_layers": 5,
+    "name": "hierarchical_spectrum_transformer_and_molecular_GINE_dual_encoder",
+    "parameter_count_method": "CPU-instantiated architecture from the exact model source SHA in all five completed training reports; inherited formula, forward and tree models excluded",
+    "parameter_counts": {
+      "fingerprint_head_subset": 2186919,
+      "five_independent_retrievers_total": 151212380,
+      "molecular_encoder": 2626309,
+      "spectrum_encoder_including_both_heads": 27616167,
+      "total_per_fold": 30242476,
+      "trainable_per_fold": 30242476
+    },
+    "retrieval_embedding_dimensions": 256,
+    "single_spectrum_layers": 6,
+    "spectrum_set_aggregation_layers": 2
+  },
+  "evidence_scope": {
+    "checkpoint_tensor_bytes_loaded_locally_for_this_summary": false,
+    "completed_retriever_finetuning_folds": 5,
+    "embedding_manifest_sha256": "dd744565d1bb81913b656037bfd38e02b55411a6f79863e412ae9a0a67756b1e",
+    "ground_truth_or_private_paths_included": false,
+    "report_and_checkpoint_shas_bound_to_completed_cuda_embedding_manifest": true,
+    "retrieval_cv_metrics_or_kaggle_scores_reported_here": false
+  },
+  "fixed_finetuning_recipe": {
+    "batch_size": 160,
+    "d_model": 512,
+    "epochs": 3,
+    "fingerprint_bce_weight": 1.25,
+    "fingerprint_cosine_weight": 1.5,
+    "fingerprint_pos_weight": 30.0,
+    "fingerprint_tanimoto_weight": 1.0,
+    "fingerprint_weight": 1.5,
+    "hard_negatives": 15,
+    "hard_weight": 1.0,
+    "learning_rate": 5e-05,
+    "learning_rate_schedule": "cosine 5e-5 to 5e-6 over each fold full scheduled steps",
+    "max_spectra": 8,
+    "minimum_learning_rate": 5e-06,
+    "natural_fraction": 0.8,
+    "optimizer": "AdamW continued from the verified same-fold Stage4 state",
+    "seed": 42,
+    "spectrum_layers": 6
+  },
+  "folds": [
+    {
+      "actual_cuda": true,
+      "checkpoint_and_report_sha256_match_completed_embedding_manifest": true,
+      "checkpoint_sha256": "d79087c5e4902e7075bf88732bb831e13c0e787d5d3fad42ffb1151b62ee0634",
+      "elapsed_seconds_reported": 2103.0871249586344,
+      "epoch_coverage": [
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1018,
+          "distinct_spectra_presented": 946611,
+          "domain_windows_presented": 32549,
+          "epoch": 1,
+          "natural_windows_presented": 130194,
+          "spectrum_presentations": 946611,
+          "window_schedule_sha256": "b91bbce27a3b14fd36c907308c16d9d73b59449af733c05147042edab963afcb"
+        },
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1018,
+          "distinct_spectra_presented": 945845,
+          "domain_windows_presented": 32549,
+          "epoch": 2,
+          "natural_windows_presented": 130194,
+          "spectrum_presentations": 945845,
+          "window_schedule_sha256": "a843850beb4aa2858f75691224b7f3af761f5d6155903a1d279f97b5e0060a36"
+        },
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1018,
+          "distinct_spectra_presented": 946061,
+          "domain_windows_presented": 32549,
+          "epoch": 3,
+          "natural_windows_presented": 130194,
+          "spectrum_presentations": 946061,
+          "window_schedule_sha256": "70f49ff54801679065d8384e2b68014349134bdae6b989fd71d838d023e3b142"
+        }
+      ],
+      "epoch_targets": [
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219861,
+          "batches": 1018,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32549,
+          "domain_windows_not_presented": 187312,
+          "natural_fraction_actual": 0.799997542136989,
+          "natural_spectra": 775829,
+          "natural_windows": 130194,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 162743
+        },
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219861,
+          "batches": 1018,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32549,
+          "domain_windows_not_presented": 187312,
+          "natural_fraction_actual": 0.799997542136989,
+          "natural_spectra": 775829,
+          "natural_windows": 130194,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 162743
+        },
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219861,
+          "batches": 1018,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32549,
+          "domain_windows_not_presented": 187312,
+          "natural_fraction_actual": 0.799997542136989,
+          "natural_spectra": 775829,
+          "natural_windows": 130194,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 162743
+        }
+      ],
+      "epochs_completed": 3,
+      "fingerprint_diagnostics": {
+        "after": {
+          "analytic_weight_debiasing": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.8299758434295654,
+            "positive_bit_recall_at_half": 0.4460805654525757,
+            "positive_bits": 2309,
+            "predicted_positive_bits": 1241,
+            "predicted_positive_fraction": 0.012129564769566059,
+            "sample_average_precision": 0.6658514142036438,
+            "target_positive_fraction": 0.022568222135305405
+          },
+          "independent_validation_keys": true,
+          "molecules": 24,
+          "raw_weighted_head": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.5664636492729187,
+            "positive_bit_recall_at_half": 0.6847119927406311,
+            "positive_bits": 2309,
+            "predicted_positive_bits": 2791,
+            "predicted_positive_fraction": 0.02727930247783661,
+            "sample_average_precision": 0.6658514142036438,
+            "target_positive_fraction": 0.022568222135305405
+          },
+          "retrieval_mrr_measured": false,
+          "used_for_weight_selection": false
+        },
+        "before": {
+          "analytic_weight_debiasing": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.845096230506897,
+            "positive_bit_recall_at_half": 0.3993070721626282,
+            "positive_bits": 2309,
+            "predicted_positive_bits": 1091,
+            "predicted_positive_fraction": 0.010663460940122604,
+            "sample_average_precision": 0.6621992588043213,
+            "target_positive_fraction": 0.022568222135305405
+          },
+          "independent_validation_keys": true,
+          "molecules": 24,
+          "raw_weighted_head": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.612162709236145,
+            "positive_bit_recall_at_half": 0.658293604850769,
+            "positive_bits": 2309,
+            "predicted_positive_bits": 2483,
+            "predicted_positive_fraction": 0.024268902838230133,
+            "sample_average_precision": 0.6621992588043213,
+            "target_positive_fraction": 0.022568222135305405
+          },
+          "retrieval_mrr_measured": false,
+          "used_for_weight_selection": false
+        },
+        "metric_is_fingerprint_bit_average_precision_not_retrieval_mrr": true,
+        "molecules_per_fold": 24,
+        "used_for_weight_selection": false
+      },
+      "fold": 0,
+      "formal_finetuning_completed": true,
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gradient_evidence": {
+        "fingerprint_head_l2_before_clipping": {
+          "maximum": 0.1807955652475357,
+          "mean": 0.16411815559671772,
+          "minimum": 0.1563669741153717,
+          "positive_events": 186,
+          "recorded_events": 186
+        },
+        "fingerprint_shared_l2": {
+          "maximum": 0.20981493592262268,
+          "mean": 0.12625353086379268,
+          "minimum": 0.07112163305282593,
+          "positive_events": 31,
+          "recorded_events": 31
+        },
+        "fingerprint_to_retrieval_shared_ratio": {
+          "maximum": 1.0796951390178005,
+          "mean": 0.47151246327135526,
+          "minimum": 0.2626583713748355,
+          "positive_events": 31,
+          "recorded_events": 31
+        },
+        "retrieval_shared_l2": {
+          "maximum": 0.5080435872077942,
+          "mean": 0.2925092001115122,
+          "minimum": 0.139432892203331,
+          "positive_events": 31,
+          "recorded_events": 31
+        }
+      },
+      "optimizer_steps": 3054,
+      "peak_cuda_memory_bytes": 48929998336,
+      "precision": "bf16",
+      "stage5_resumed_from_steps": 0,
+      "trainable_retriever_parameters": 30242476,
+      "training_pool": {
+        "eligible_spectra": 1928368,
+        "membership_sources": [
+          "coconut",
+          "lotus",
+          "npatlas",
+          "hmdb"
+        ],
+        "molecules": 235048,
+        "outer_identity_overlap_count": 0,
+        "pluskal_requires_np_metabolite_membership": true,
+        "public_sources_all_proven_natural_products": false,
+        "source_spectrum_counts": {
+          "enveda180_timstof": 1152539,
+          "public_np:enveda-np-examples": 986,
+          "public_np:gnps": 202465,
+          "public_np:massbank": 91309,
+          "public_np:mona": 86109,
+          "public_np:pluskal-ms2": 89816,
+          "public_np:riken": 305144
+        }
+      },
+      "training_report_sha256": "f69652c1dd893c7b3e6797d25ef4c3b4a34451b965428a62486057d0e8a92504",
+      "warm_start": {
+        "excluded_training_folds": [
+          0
+        ],
+        "external_pretrained_base_used": false,
+        "same_fold_parent_verified": true,
+        "stage4_optimizer_reused": true,
+        "stage4_parent_checkpoint_sha256": "02c755961e32152fd2979f63d147fd18eb4aa3d21e0c904f3637f6f674e258f1",
+        "stage4_parent_completed_domain_finetune_epochs": 3,
+        "stage4_parent_completed_pretrain_epochs": 6,
+        "stage4_parent_optimizer_steps": 13599,
+        "stage4_weights_optimizer_and_source_files_preserved": true
+      }
+    },
+    {
+      "actual_cuda": true,
+      "checkpoint_and_report_sha256_match_completed_embedding_manifest": true,
+      "checkpoint_sha256": "a9969ae8e040f37b699fe11e683838d04874229aa8279da3aaeff8cbec6acaa3",
+      "elapsed_seconds_reported": 2118.9947256352752,
+      "epoch_coverage": [
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1018,
+          "distinct_spectra_presented": 947417,
+          "domain_windows_presented": 32564,
+          "epoch": 1,
+          "natural_windows_presented": 130253,
+          "spectrum_presentations": 947417,
+          "window_schedule_sha256": "b262cba3d659a673427a557feb09d143f973472f2d8ede500c73b18e6d07a6d0"
+        },
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1018,
+          "distinct_spectra_presented": 947153,
+          "domain_windows_presented": 32564,
+          "epoch": 2,
+          "natural_windows_presented": 130253,
+          "spectrum_presentations": 947153,
+          "window_schedule_sha256": "44dc73f9a341eb1fde8ef046e0a36e670c4e6edb72036b9af4fb5db8d3973782"
+        },
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1018,
+          "distinct_spectra_presented": 947121,
+          "domain_windows_presented": 32564,
+          "epoch": 3,
+          "natural_windows_presented": 130253,
+          "spectrum_presentations": 947121,
+          "window_schedule_sha256": "8fa2c254aa5c608f6cf05929bc8e11688867a7e0ecc6b0dfc29e7a74f15cf59e"
+        }
+      ],
+      "epoch_targets": [
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219855,
+          "batches": 1018,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32564,
+          "domain_windows_not_presented": 187291,
+          "natural_fraction_actual": 0.7999963148811242,
+          "natural_spectra": 776291,
+          "natural_windows": 130253,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 162817
+        },
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219855,
+          "batches": 1018,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32564,
+          "domain_windows_not_presented": 187291,
+          "natural_fraction_actual": 0.7999963148811242,
+          "natural_spectra": 776291,
+          "natural_windows": 130253,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 162817
+        },
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219855,
+          "batches": 1018,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32564,
+          "domain_windows_not_presented": 187291,
+          "natural_fraction_actual": 0.7999963148811242,
+          "natural_spectra": 776291,
+          "natural_windows": 130253,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 162817
+        }
+      ],
+      "epochs_completed": 3,
+      "fingerprint_diagnostics": {
+        "after": {
+          "analytic_weight_debiasing": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.827343761920929,
+            "positive_bit_recall_at_half": 0.45548388361930847,
+            "positive_bits": 2325,
+            "predicted_positive_bits": 1280,
+            "predicted_positive_fraction": 0.012510751374065876,
+            "sample_average_precision": 0.6769827008247375,
+            "target_positive_fraction": 0.022724607959389687
+          },
+          "independent_validation_keys": true,
+          "molecules": 24,
+          "raw_weighted_head": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.5590634942054749,
+            "positive_bit_recall_at_half": 0.6778494715690613,
+            "positive_bits": 2325,
+            "predicted_positive_bits": 2819,
+            "predicted_positive_fraction": 0.027552975341677666,
+            "sample_average_precision": 0.6769827008247375,
+            "target_positive_fraction": 0.022724607959389687
+          },
+          "retrieval_mrr_measured": false,
+          "used_for_weight_selection": false
+        },
+        "before": {
+          "analytic_weight_debiasing": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.8572719097137451,
+            "positive_bit_recall_at_half": 0.40817204117774963,
+            "positive_bits": 2325,
+            "predicted_positive_bits": 1107,
+            "predicted_positive_fraction": 0.010819844901561737,
+            "sample_average_precision": 0.6748414039611816,
+            "target_positive_fraction": 0.022724607959389687
+          },
+          "independent_validation_keys": true,
+          "molecules": 24,
+          "raw_weighted_head": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.6113131046295166,
+            "positive_bit_recall_at_half": 0.6507526636123657,
+            "positive_bits": 2325,
+            "predicted_positive_bits": 2475,
+            "predicted_positive_fraction": 0.024190710857510567,
+            "sample_average_precision": 0.6748414039611816,
+            "target_positive_fraction": 0.022724607959389687
+          },
+          "retrieval_mrr_measured": false,
+          "used_for_weight_selection": false
+        },
+        "metric_is_fingerprint_bit_average_precision_not_retrieval_mrr": true,
+        "molecules_per_fold": 24,
+        "used_for_weight_selection": false
+      },
+      "fold": 1,
+      "formal_finetuning_completed": true,
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gradient_evidence": {
+        "fingerprint_head_l2_before_clipping": {
+          "maximum": 0.1889432966709137,
+          "mean": 0.1643703090407515,
+          "minimum": 0.15466967225074768,
+          "positive_events": 186,
+          "recorded_events": 186
+        },
+        "fingerprint_shared_l2": {
+          "maximum": 0.3282066285610199,
+          "mean": 0.15587394420177705,
+          "minimum": 0.07863504439592361,
+          "positive_events": 31,
+          "recorded_events": 31
+        },
+        "fingerprint_to_retrieval_shared_ratio": {
+          "maximum": 1.0978007061493853,
+          "mean": 0.45307958371402907,
+          "minimum": 0.15976306607069837,
+          "positive_events": 31,
+          "recorded_events": 31
+        },
+        "retrieval_shared_l2": {
+          "maximum": 0.9104393720626831,
+          "mean": 0.38569304683516104,
+          "minimum": 0.18997009098529816,
+          "positive_events": 31,
+          "recorded_events": 31
+        }
+      },
+      "optimizer_steps": 3054,
+      "peak_cuda_memory_bytes": 48930091008,
+      "precision": "bf16",
+      "stage5_resumed_from_steps": 0,
+      "trainable_retriever_parameters": 30242476,
+      "training_pool": {
+        "eligible_spectra": 1928804,
+        "membership_sources": [
+          "coconut",
+          "lotus",
+          "npatlas",
+          "hmdb"
+        ],
+        "molecules": 235048,
+        "outer_identity_overlap_count": 0,
+        "pluskal_requires_np_metabolite_membership": true,
+        "public_sources_all_proven_natural_products": false,
+        "source_spectrum_counts": {
+          "enveda180_timstof": 1152513,
+          "public_np:enveda-np-examples": 939,
+          "public_np:gnps": 203025,
+          "public_np:massbank": 91289,
+          "public_np:mona": 86195,
+          "public_np:pluskal-ms2": 89875,
+          "public_np:riken": 304968
+        }
+      },
+      "training_report_sha256": "a241ee975d37cbfb4b8e123ab3d1d0bcbb74a56308fcd0eee808b678416b9844",
+      "warm_start": {
+        "excluded_training_folds": [
+          1
+        ],
+        "external_pretrained_base_used": false,
+        "same_fold_parent_verified": true,
+        "stage4_optimizer_reused": true,
+        "stage4_parent_checkpoint_sha256": "e02dc1b9394a805b6783dfc881af7216f52f2ad0986a994ca1d63cd0f7a410b0",
+        "stage4_parent_completed_domain_finetune_epochs": 3,
+        "stage4_parent_completed_pretrain_epochs": 6,
+        "stage4_parent_optimizer_steps": 13602,
+        "stage4_weights_optimizer_and_source_files_preserved": true
+      }
+    },
+    {
+      "actual_cuda": true,
+      "checkpoint_and_report_sha256_match_completed_embedding_manifest": true,
+      "checkpoint_sha256": "1355bde209eb7154fc68fc6f6f99ec5755ade2f80491eb2f1448c2bef76531ce",
+      "elapsed_seconds_reported": 2115.9900780171156,
+      "epoch_coverage": [
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1021,
+          "distinct_spectra_presented": 950290,
+          "domain_windows_presented": 32644,
+          "epoch": 1,
+          "natural_windows_presented": 130576,
+          "spectrum_presentations": 950290,
+          "window_schedule_sha256": "95d6192b1672c1aba030418e12eaad60219180684ed9a9e651456bd9603360e5"
+        },
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1021,
+          "distinct_spectra_presented": 950809,
+          "domain_windows_presented": 32644,
+          "epoch": 2,
+          "natural_windows_presented": 130576,
+          "spectrum_presentations": 950809,
+          "window_schedule_sha256": "d9e925ff09936fbbf220e35ff1d5dc82600a690360add96696004a4cb2e4b2c9"
+        },
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1021,
+          "distinct_spectra_presented": 950334,
+          "domain_windows_presented": 32644,
+          "epoch": 3,
+          "natural_windows_presented": 130576,
+          "spectrum_presentations": 950334,
+          "window_schedule_sha256": "105d17b659839e547fb33dc3c3cbcd0115032f50da285f815754e79d5db0ba20"
+        }
+      ],
+      "epoch_targets": [
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219860,
+          "batches": 1021,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32644,
+          "domain_windows_not_presented": 187216,
+          "natural_fraction_actual": 0.8,
+          "natural_spectra": 778862,
+          "natural_windows": 130576,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 163220
+        },
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219860,
+          "batches": 1021,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32644,
+          "domain_windows_not_presented": 187216,
+          "natural_fraction_actual": 0.8,
+          "natural_spectra": 778862,
+          "natural_windows": 130576,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 163220
+        },
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219860,
+          "batches": 1021,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32644,
+          "domain_windows_not_presented": 187216,
+          "natural_fraction_actual": 0.8,
+          "natural_spectra": 778862,
+          "natural_windows": 130576,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 163220
+        }
+      ],
+      "epochs_completed": 3,
+      "fingerprint_diagnostics": {
+        "after": {
+          "analytic_weight_debiasing": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.8292682766914368,
+            "positive_bit_recall_at_half": 0.45702648162841797,
+            "positive_bits": 2455,
+            "predicted_positive_bits": 1353,
+            "predicted_positive_fraction": 0.013224255293607712,
+            "sample_average_precision": 0.6753275394439697,
+            "target_positive_fraction": 0.023995229974389076
+          },
+          "independent_validation_keys": true,
+          "molecules": 24,
+          "raw_weighted_head": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.5664101839065552,
+            "positive_bit_recall_at_half": 0.6896130442619324,
+            "positive_bits": 2455,
+            "predicted_positive_bits": 2989,
+            "predicted_positive_fraction": 0.029214559122920036,
+            "sample_average_precision": 0.6753275394439697,
+            "target_positive_fraction": 0.023995229974389076
+          },
+          "retrieval_mrr_measured": false,
+          "used_for_weight_selection": false
+        },
+        "before": {
+          "analytic_weight_debiasing": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.8610169291496277,
+            "positive_bit_recall_at_half": 0.4138492941856384,
+            "positive_bits": 2455,
+            "predicted_positive_bits": 1180,
+            "predicted_positive_fraction": 0.011533348821103573,
+            "sample_average_precision": 0.677418053150177,
+            "target_positive_fraction": 0.023995229974389076
+          },
+          "independent_validation_keys": true,
+          "molecules": 24,
+          "raw_weighted_head": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.6205564141273499,
+            "positive_bit_recall_at_half": 0.6541751623153687,
+            "positive_bits": 2455,
+            "predicted_positive_bits": 2588,
+            "predicted_positive_fraction": 0.02529517561197281,
+            "sample_average_precision": 0.677418053150177,
+            "target_positive_fraction": 0.023995229974389076
+          },
+          "retrieval_mrr_measured": false,
+          "used_for_weight_selection": false
+        },
+        "metric_is_fingerprint_bit_average_precision_not_retrieval_mrr": true,
+        "molecules_per_fold": 24,
+        "used_for_weight_selection": false
+      },
+      "fold": 2,
+      "formal_finetuning_completed": true,
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gradient_evidence": {
+        "fingerprint_head_l2_before_clipping": {
+          "maximum": 0.18026606738567352,
+          "mean": 0.16420369208815264,
+          "minimum": 0.15702950954437256,
+          "positive_events": 187,
+          "recorded_events": 187
+        },
+        "fingerprint_shared_l2": {
+          "maximum": 0.3193301856517792,
+          "mean": 0.1473103591030644,
+          "minimum": 0.07608772069215775,
+          "positive_events": 31,
+          "recorded_events": 31
+        },
+        "fingerprint_to_retrieval_shared_ratio": {
+          "maximum": 0.7335171792796137,
+          "mean": 0.45254940608324423,
+          "minimum": 0.21132850903879402,
+          "positive_events": 31,
+          "recorded_events": 31
+        },
+        "retrieval_shared_l2": {
+          "maximum": 0.8226739168167114,
+          "mean": 0.3445226271306315,
+          "minimum": 0.187900573015213,
+          "positive_events": 31,
+          "recorded_events": 31
+        }
+      },
+      "optimizer_steps": 3063,
+      "peak_cuda_memory_bytes": 48930075648,
+      "precision": "bf16",
+      "stage5_resumed_from_steps": 0,
+      "trainable_retriever_parameters": 30242476,
+      "training_pool": {
+        "eligible_spectra": 1931380,
+        "membership_sources": [
+          "coconut",
+          "lotus",
+          "npatlas",
+          "hmdb"
+        ],
+        "molecules": 235048,
+        "outer_identity_overlap_count": 0,
+        "pluskal_requires_np_metabolite_membership": true,
+        "public_sources_all_proven_natural_products": false,
+        "source_spectrum_counts": {
+          "enveda180_timstof": 1152518,
+          "public_np:enveda-np-examples": 948,
+          "public_np:gnps": 203412,
+          "public_np:massbank": 91410,
+          "public_np:mona": 86327,
+          "public_np:pluskal-ms2": 89978,
+          "public_np:riken": 306787
+        }
+      },
+      "training_report_sha256": "cc84696ef9f67aa8e85c82b23bac204b7feb3ac33e1bde1dc939d2755024852c",
+      "warm_start": {
+        "excluded_training_folds": [
+          2
+        ],
+        "external_pretrained_base_used": false,
+        "same_fold_parent_verified": true,
+        "stage4_optimizer_reused": true,
+        "stage4_parent_checkpoint_sha256": "b9a812352ed014b703c36dc4cb628144c6ba4cc052f9b9a5dadd66d350190d00",
+        "stage4_parent_completed_domain_finetune_epochs": 3,
+        "stage4_parent_completed_pretrain_epochs": 6,
+        "stage4_parent_optimizer_steps": 13611,
+        "stage4_weights_optimizer_and_source_files_preserved": true
+      }
+    },
+    {
+      "actual_cuda": true,
+      "checkpoint_and_report_sha256_match_completed_embedding_manifest": true,
+      "checkpoint_sha256": "f632bb40cf910a9fa37698f583bdd125a9fd20719e560317aafe18ea66ffe4f2",
+      "elapsed_seconds_reported": 2105.3975773714483,
+      "epoch_coverage": [
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1017,
+          "distinct_spectra_presented": 946778,
+          "domain_windows_presented": 32537,
+          "epoch": 1,
+          "natural_windows_presented": 130148,
+          "spectrum_presentations": 946778,
+          "window_schedule_sha256": "635b3b06810841168051155cf34800a5b7250f3465c0a1014b5c0034a2b8b895"
+        },
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1017,
+          "distinct_spectra_presented": 945698,
+          "domain_windows_presented": 32537,
+          "epoch": 2,
+          "natural_windows_presented": 130148,
+          "spectrum_presentations": 945698,
+          "window_schedule_sha256": "134b06165e58bc572840b5c19fc8138d7ef83f3749960c716ddaeca1e2f164e1"
+        },
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1017,
+          "distinct_spectra_presented": 945296,
+          "domain_windows_presented": 32537,
+          "epoch": 3,
+          "natural_windows_presented": 130148,
+          "spectrum_presentations": 945296,
+          "window_schedule_sha256": "c9056a298973df3a4fa4649a8c79aa9af2b92159ddbc43ddcf073ac54a564e4d"
+        }
+      ],
+      "epoch_targets": [
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219867,
+          "batches": 1017,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32537,
+          "domain_windows_not_presented": 187330,
+          "natural_fraction_actual": 0.8,
+          "natural_spectra": 775443,
+          "natural_windows": 130148,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 162685
+        },
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219867,
+          "batches": 1017,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32537,
+          "domain_windows_not_presented": 187330,
+          "natural_fraction_actual": 0.8,
+          "natural_spectra": 775443,
+          "natural_windows": 130148,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 162685
+        },
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219867,
+          "batches": 1017,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32537,
+          "domain_windows_not_presented": 187330,
+          "natural_fraction_actual": 0.8,
+          "natural_spectra": 775443,
+          "natural_windows": 130148,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 162685
+        }
+      ],
+      "epochs_completed": 3,
+      "fingerprint_diagnostics": {
+        "after": {
+          "analytic_weight_debiasing": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.8009631037712097,
+            "positive_bit_recall_at_half": 0.4350479543209076,
+            "positive_bits": 2294,
+            "predicted_positive_bits": 1246,
+            "predicted_positive_fraction": 0.012178434990346432,
+            "sample_average_precision": 0.6463679671287537,
+            "target_positive_fraction": 0.022421611472964287
+          },
+          "independent_validation_keys": true,
+          "molecules": 24,
+          "raw_weighted_head": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.5562723875045776,
+            "positive_bit_recall_at_half": 0.6765475273132324,
+            "positive_bits": 2294,
+            "predicted_positive_bits": 2790,
+            "predicted_positive_fraction": 0.027269529178738594,
+            "sample_average_precision": 0.6463679671287537,
+            "target_positive_fraction": 0.022421611472964287
+          },
+          "retrieval_mrr_measured": false,
+          "used_for_weight_selection": false
+        },
+        "before": {
+          "analytic_weight_debiasing": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.8240740895271301,
+            "positive_bit_recall_at_half": 0.38796859979629517,
+            "positive_bits": 2294,
+            "predicted_positive_bits": 1080,
+            "predicted_positive_fraction": 0.01055594626814127,
+            "sample_average_precision": 0.6521634459495544,
+            "target_positive_fraction": 0.022421611472964287
+          },
+          "independent_validation_keys": true,
+          "molecules": 24,
+          "raw_weighted_head": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.6004048585891724,
+            "positive_bit_recall_at_half": 0.6464690566062927,
+            "positive_bits": 2294,
+            "predicted_positive_bits": 2470,
+            "predicted_positive_fraction": 0.024141840636730194,
+            "sample_average_precision": 0.6521634459495544,
+            "target_positive_fraction": 0.022421611472964287
+          },
+          "retrieval_mrr_measured": false,
+          "used_for_weight_selection": false
+        },
+        "metric_is_fingerprint_bit_average_precision_not_retrieval_mrr": true,
+        "molecules_per_fold": 24,
+        "used_for_weight_selection": false
+      },
+      "fold": 3,
+      "formal_finetuning_completed": true,
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gradient_evidence": {
+        "fingerprint_head_l2_before_clipping": {
+          "maximum": 0.17859649658203125,
+          "mean": 0.16583044138005984,
+          "minimum": 0.1560216248035431,
+          "positive_events": 186,
+          "recorded_events": 186
+        },
+        "fingerprint_shared_l2": {
+          "maximum": 0.4329640865325928,
+          "mean": 0.2118864033010698,
+          "minimum": 0.12073571234941483,
+          "positive_events": 31,
+          "recorded_events": 31
+        },
+        "fingerprint_to_retrieval_shared_ratio": {
+          "maximum": 0.7380507897984281,
+          "mean": 0.44130449761159435,
+          "minimum": 0.25218131636229524,
+          "positive_events": 31,
+          "recorded_events": 31
+        },
+        "retrieval_shared_l2": {
+          "maximum": 0.9498814940452576,
+          "mean": 0.5164661715107579,
+          "minimum": 0.21047130227088928,
+          "positive_events": 31,
+          "recorded_events": 31
+        }
+      },
+      "optimizer_steps": 3051,
+      "peak_cuda_memory_bytes": 48929967616,
+      "precision": "bf16",
+      "stage5_resumed_from_steps": 0,
+      "trainable_retriever_parameters": 30242476,
+      "training_pool": {
+        "eligible_spectra": 1928018,
+        "membership_sources": [
+          "coconut",
+          "lotus",
+          "npatlas",
+          "hmdb"
+        ],
+        "molecules": 235048,
+        "outer_identity_overlap_count": 0,
+        "pluskal_requires_np_metabolite_membership": true,
+        "public_sources_all_proven_natural_products": false,
+        "source_spectrum_counts": {
+          "enveda180_timstof": 1152575,
+          "public_np:enveda-np-examples": 937,
+          "public_np:gnps": 203084,
+          "public_np:massbank": 91094,
+          "public_np:mona": 86251,
+          "public_np:pluskal-ms2": 89779,
+          "public_np:riken": 304298
+        }
+      },
+      "training_report_sha256": "a6272a8ab7290b9d04cd1a4aa3f525eb35bdcfaac1d919aa02cfd894473bdd1b",
+      "warm_start": {
+        "excluded_training_folds": [
+          3
+        ],
+        "external_pretrained_base_used": false,
+        "same_fold_parent_verified": true,
+        "stage4_optimizer_reused": true,
+        "stage4_parent_checkpoint_sha256": "ecf790879d3d7c203f725145e84562ebd24816e66b74ff74eed4693aa96c7d94",
+        "stage4_parent_completed_domain_finetune_epochs": 3,
+        "stage4_parent_completed_pretrain_epochs": 6,
+        "stage4_parent_optimizer_steps": 13593,
+        "stage4_weights_optimizer_and_source_files_preserved": true
+      }
+    },
+    {
+      "actual_cuda": true,
+      "checkpoint_and_report_sha256_match_completed_embedding_manifest": true,
+      "checkpoint_sha256": "645de0c4cb4e738a06a6cc274f9203c5727565312224974ccc66b6027fe498c9",
+      "elapsed_seconds_reported": 2127.3261633049697,
+      "epoch_coverage": [
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1020,
+          "distinct_spectra_presented": 949370,
+          "domain_windows_presented": 32627,
+          "epoch": 1,
+          "natural_windows_presented": 130506,
+          "spectrum_presentations": 949370,
+          "window_schedule_sha256": "b470a2f01043246bf054ecb3f28d649904bebefcfa87c092548c0dc237a53285"
+        },
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1020,
+          "distinct_spectra_presented": 948681,
+          "domain_windows_presented": 32627,
+          "epoch": 2,
+          "natural_windows_presented": 130506,
+          "spectrum_presentations": 948681,
+          "window_schedule_sha256": "c701609227d9b88432e2e8bd020d4078591f71a7d36cc3b4aea2763e4a1370ed"
+        },
+        {
+          "all_scheduled_batches_completed": true,
+          "batches_completed": 1020,
+          "distinct_spectra_presented": 949463,
+          "domain_windows_presented": 32627,
+          "epoch": 3,
+          "natural_windows_presented": 130506,
+          "spectrum_presentations": 949463,
+          "window_schedule_sha256": "35e47ce411a351e977a83c5c16150dda5bca26ef36d5596d7c4622cba15c5b39"
+        }
+      ],
+      "epoch_targets": [
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219863,
+          "batches": 1020,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32627,
+          "domain_windows_not_presented": 187236,
+          "natural_fraction_actual": 0.799997548012971,
+          "natural_spectra": 778268,
+          "natural_windows": 130506,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 163133
+        },
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219863,
+          "batches": 1020,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32627,
+          "domain_windows_not_presented": 187236,
+          "natural_fraction_actual": 0.799997548012971,
+          "natural_spectra": 778268,
+          "natural_windows": 130506,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 163133
+        },
+        {
+          "all_domain_rows_covered": false,
+          "available_domain_windows": 219863,
+          "batches": 1020,
+          "domain_sampling_repeated_windows": 0,
+          "domain_window_presentations": 32627,
+          "domain_windows_not_presented": 187236,
+          "natural_fraction_actual": 0.799997548012971,
+          "natural_spectra": 778268,
+          "natural_windows": 130506,
+          "public_np_all_rows_covered": true,
+          "window_presentations": 163133
+        }
+      ],
+      "epochs_completed": 3,
+      "fingerprint_diagnostics": {
+        "after": {
+          "analytic_weight_debiasing": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.8060377240180969,
+            "positive_bit_recall_at_half": 0.44930586218833923,
+            "positive_bits": 2377,
+            "predicted_positive_bits": 1325,
+            "predicted_positive_fraction": 0.012950582429766655,
+            "sample_average_precision": 0.6457991600036621,
+            "target_positive_fraction": 0.023232856765389442
+          },
+          "independent_validation_keys": true,
+          "molecules": 24,
+          "raw_weighted_head": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.5760233998298645,
+            "positive_bit_recall_at_half": 0.6630206108093262,
+            "positive_bits": 2377,
+            "predicted_positive_bits": 2736,
+            "predicted_positive_fraction": 0.02674173191189766,
+            "sample_average_precision": 0.6457991600036621,
+            "target_positive_fraction": 0.023232856765389442
+          },
+          "retrieval_mrr_measured": false,
+          "used_for_weight_selection": false
+        },
+        "before": {
+          "analytic_weight_debiasing": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.8378854393959045,
+            "positive_bit_recall_at_half": 0.40008413791656494,
+            "positive_bits": 2377,
+            "predicted_positive_bits": 1135,
+            "predicted_positive_fraction": 0.011093517765402794,
+            "sample_average_precision": 0.646426260471344,
+            "target_positive_fraction": 0.023232856765389442
+          },
+          "independent_validation_keys": true,
+          "molecules": 24,
+          "raw_weighted_head": {
+            "fingerprint_bits": 4263,
+            "molecules_or_windows": 24,
+            "positive_bit_precision_at_half": 0.6236025094985962,
+            "positive_bit_recall_at_half": 0.6335717439651489,
+            "positive_bits": 2377,
+            "predicted_positive_bits": 2415,
+            "predicted_positive_fraction": 0.023604270070791245,
+            "sample_average_precision": 0.646426260471344,
+            "target_positive_fraction": 0.023232856765389442
+          },
+          "retrieval_mrr_measured": false,
+          "used_for_weight_selection": false
+        },
+        "metric_is_fingerprint_bit_average_precision_not_retrieval_mrr": true,
+        "molecules_per_fold": 24,
+        "used_for_weight_selection": false
+      },
+      "fold": 4,
+      "formal_finetuning_completed": true,
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gradient_evidence": {
+        "fingerprint_head_l2_before_clipping": {
+          "maximum": 0.18012404441833496,
+          "mean": 0.16550914003797199,
+          "minimum": 0.15640081465244293,
+          "positive_events": 184,
+          "recorded_events": 184
+        },
+        "fingerprint_shared_l2": {
+          "maximum": 0.19941498339176178,
+          "mean": 0.1266536806379595,
+          "minimum": 0.06331931054592133,
+          "positive_events": 31,
+          "recorded_events": 31
+        },
+        "fingerprint_to_retrieval_shared_ratio": {
+          "maximum": 0.8243764221364982,
+          "mean": 0.4222284069966382,
+          "minimum": 0.16740311445675862,
+          "positive_events": 31,
+          "recorded_events": 31
+        },
+        "retrieval_shared_l2": {
+          "maximum": 0.609190046787262,
+          "mean": 0.3291985277206667,
+          "minimum": 0.18215924501419067,
+          "positive_events": 31,
+          "recorded_events": 31
+        }
+      },
+      "optimizer_steps": 3060,
+      "peak_cuda_memory_bytes": 48930634240,
+      "precision": "bf16",
+      "stage5_resumed_from_steps": 0,
+      "trainable_retriever_parameters": 30242476,
+      "training_pool": {
+        "eligible_spectra": 1930794,
+        "membership_sources": [
+          "coconut",
+          "lotus",
+          "npatlas",
+          "hmdb"
+        ],
+        "molecules": 235048,
+        "outer_identity_overlap_count": 0,
+        "pluskal_requires_np_metabolite_membership": true,
+        "public_sources_all_proven_natural_products": false,
+        "source_spectrum_counts": {
+          "enveda180_timstof": 1152526,
+          "public_np:enveda-np-examples": 926,
+          "public_np:gnps": 203091,
+          "public_np:massbank": 91189,
+          "public_np:mona": 86241,
+          "public_np:pluskal-ms2": 89742,
+          "public_np:riken": 307079
+        }
+      },
+      "training_report_sha256": "38cf9f8b5a2505f3af605b53b73abda8726fa4f03fdb31bed279475f07c45d0a",
+      "warm_start": {
+        "excluded_training_folds": [
+          4
+        ],
+        "external_pretrained_base_used": false,
+        "same_fold_parent_verified": true,
+        "stage4_optimizer_reused": true,
+        "stage4_parent_checkpoint_sha256": "7f211e527d42bbcab877427f3e0f8639c36bedf47e6c9eb3fdf3e6ea016cc2d3",
+        "stage4_parent_completed_domain_finetune_epochs": 3,
+        "stage4_parent_completed_pretrain_epochs": 6,
+        "stage4_parent_optimizer_steps": 13611,
+        "stage4_weights_optimizer_and_source_files_preserved": true
+      }
+    }
+  ],
+  "format": "casmi26-stage5-training-actual-public-summary-v1",
+  "limitations": [
+    "The five before/after fingerprint diagnostics are 24-molecule per-fold diagnostics; their bit-ranking AP is not retrieval MRR or competition score.",
+    "Raw fingerprint AP rises in folds 0 and 1, falls in folds 2, 3 and 4, and its fold mean declines slightly; this is not evidence of a retrieval score gain.",
+    "Reported training elapsed sums exclude candidate embedding, retrieval CV, packaging, upload and Kaggle processing.",
+    "The completed Stage4 parent evidence establishes six pretraining and three domain-finetuning epochs, not an 80% synthetic-domain sampling claim.",
+    "No DreaMS or MIST external pretrained checkpoint was used for these five retriever warm starts."
+  ],
+  "run_tag": "stage5-20261207",
+  "sampling_interpretation": {
+    "all_enveda180_windows_covered_each_epoch": false,
+    "denominator": "scheduled spectrum windows presented, not molecules, all spectra, chemical purity or candidate-library structures",
+    "pluskal_subset_requires_external_np_metabolite_membership": true,
+    "public_np_windows_all_covered_each_epoch": true,
+    "public_sources_are_not_all_proven_natural_products": true,
+    "stage4_80_percent_synthetic_domain_mixture_proven_by_these_reports": false,
+    "target_enveda180_timstof_window_fraction": 0.2,
+    "target_public_np_window_fraction": 0.8
+  }
+}

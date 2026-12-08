@@ -1,0 +1,18 @@
+{
+  "CreateDatasetVersion_performed": false,
+  "actual_description_sha256": "4a0006f8b1791d95c2d006f4b673ded9031f6458fc44fbd320004f1839e69c1c",
+  "actual_new_deployment_molecules": 30,
+  "all_other_settings_preserved": true,
+  "all_requested_visible_scope_text_preserved_exactly": true,
+  "correction_helper_sha256": "3a53f978196188b01470b34b952447022ddebd14e9117deabe7b9015f2951d50",
+  "dataset_ref": "zgs6666/casmi26-stage5-clean-gpu-assets",
+  "dataset_version": 2,
+  "description_byte_exact_readback_claimed": false,
+  "full400_is_historical_evidence_only": true,
+  "old_immutable_version_note_deployment400_wording_is_stale": true,
+  "one_UpdateDatasetMetadata_accepted": true,
+  "private": true,
+  "provider_removed_only_the_HTML_comment_marker": true,
+  "status": "DATASET2_DESCRIPTION_SCOPE_CONTENT_VERIFIED",
+  "strict_marker_helper_rejection_preserved": true
+}

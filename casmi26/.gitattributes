@@ -1,2 +1,3 @@
 # Preserve exact verified archive CSV bytes and accept their standard CRLF records.
 reports/stage3-20261205-recovery1/verified_archive/oof_metrics/*.csv -text whitespace=cr-at-eol
+reports/stage5-20261207/verified-return/anonymous_oof.csv -text whitespace=cr-at-eol

@@ -1,0 +1,129 @@
+{
+  "format": "casmi26-stage5-source-review-method-snapshot-v1",
+  "method_sources_are_exact_bytes_of_used_execution_copies": true,
+  "methods": [
+    {
+      "path": "scripts/prepare_stage5_actual_asset_review.py",
+      "sha256": "a3a95a9c5f142d7b511a6a67c64defc16b36f47adb9ca8703bf30a82716a52ff",
+      "size_bytes": 23745
+    },
+    {
+      "path": "scripts/package_stage5_source_context.py",
+      "sha256": "abc61cdeb46e6bcc506a130cc2de48a2569e732e7cf67b489f1984571318a75a",
+      "size_bytes": 5279
+    },
+    {
+      "path": "scripts/remap_stage5_source_context_packet.py",
+      "sha256": "7b22ede71981325f19323f8d669d47e1e04e92cc297c08d1f8771f1092af11ec",
+      "size_bytes": 3799
+    },
+    {
+      "path": "scripts/complete_stage5_actual_dev_source_context.py",
+      "sha256": "785afdf0ec2a8bfbff2cd591735ebbb6ccd5ef9ab3f4e48701edd1fdfc83983d",
+      "size_bytes": 29868
+    },
+    {
+      "path": "scripts/assemble_stage5_science_context_descriptors.py",
+      "sha256": "ac390f15b5198a5f42026c5514feae14be227f68bd511c060be8f011f91e2a93",
+      "size_bytes": 16765
+    },
+    {
+      "path": "scripts/close_stage5_current_source_roots.py",
+      "sha256": "02bf9cfee2c26eacf67fec8778aefa0c3aec236ffb8cc2b7cf65e985c86665b7",
+      "size_bytes": 12918
+    },
+    {
+      "path": "scripts/freeze_stage5_current_source_context.py",
+      "sha256": "a7e6e7944b0729dcdcda7948e21c2ede2ee04cb5cf06af3e53270742755d75e2",
+      "size_bytes": 5434
+    },
+    {
+      "path": "scripts/prepare_stage5_source_context_seed.py",
+      "sha256": "0f7f8df9bdd7bb5d1fe78f7f2dc1e82a6fad93b0d2bbb1bfeb0481c5546e906f",
+      "size_bytes": 16798
+    },
+    {
+      "path": "scripts/prepare_stage5_nn_producer_descriptors.py",
+      "sha256": "341be13f2e992e6f62c9d29761513955d27926ca007698c9fdb5c54906b63192",
+      "size_bytes": 12829
+    },
+    {
+      "path": "scripts/prepare_stage5_membership_ppm_descriptors.py",
+      "sha256": "e78188af5e7e786f9f0b3bddcf3a3e93c53e3954a032f7cc52f4c0659144b52d",
+      "size_bytes": 16136
+    },
+    {
+      "path": "scripts/prepare_known_stage3_training_source_review.py",
+      "sha256": "285f31dc699bfb7dfd27f3433591a431c9f2986c410dda6ac97fe1dd788b9a2b",
+      "size_bytes": 15593
+    },
+    {
+      "path": "scripts/prepare_inherited_source_registry_seed.py",
+      "sha256": "d8eb9cdb3736ca4bb8d00fb1bf2a9e8880f88a17fccc4f9c4d2e4cf8970eb70b",
+      "size_bytes": 14175
+    },
+    {
+      "path": "scripts/prepare_forward_official_source_seed.py",
+      "sha256": "e211b12b455cdd153439c939424b21e00d243df6e3de275bffcc11e37dc04aa8",
+      "size_bytes": 12367
+    },
+    {
+      "path": "scripts/verify_official_zip_training_member_bridge.py",
+      "sha256": "26e2b8ddb66f53f5716bf4c50a5a61387a57be0d6887c28cca6ffa333182745a",
+      "size_bytes": 6226
+    },
+    {
+      "path": "scripts/verify_stage5_prior_wheel_primary_origin.py",
+      "sha256": "954d9f11652c3b6564e906b848a370877bb9d0f176a8d35a5f788e31c17758c1",
+      "size_bytes": 14042
+    }
+  ],
+  "private_execution_copies_modified": false,
+  "private_runtime_contexts_receipts_logs_query_gt_or_model_payloads_included": false,
+  "runtime_or_compliance_success_claimed": false,
+  "scope": "Methods used to assemble and transport recorded-source evidence; this snapshot is code identity, not release approval.",
+  "test_changes": "Only import/module locations and repository roots were made repository-relative.",
+  "tests": [
+    {
+      "path": "tests/test_prepare_stage5_actual_asset_review.py",
+      "sha256": "8b74d542be864dfd5569c005ef5f32c3a4e78be3eecc6b5ef93ba66753901509",
+      "source_test_sha256": "f7f8b4827b6551a491377b04bb42b5601f0569d404e9bb7b01b93a1fa7ae7e8e"
+    },
+    {
+      "path": "tests/test_complete_stage5_actual_dev_source_context.py",
+      "sha256": "b229f7b4c0603d0a55252108592850ff9d34f9c157e939a0d10bfdf6995def27",
+      "source_test_sha256": "2ef9a5e5adc599717d19510ae1f2e1039f5fa5631a40d3c573ef71ee44dafc9e"
+    },
+    {
+      "path": "tests/test_prepare_inherited_source_registry_seed.py",
+      "sha256": "2b4a8ee8a28b6aa08b0b2e0022583aaea1ca5fbdf4311e0b366209e5dcd67864",
+      "source_test_sha256": "718ef4a22236aad8161b9c85e7507ff1e29466ebe2847c995783cf13eb78018d"
+    },
+    {
+      "path": "tests/test_prepare_forward_official_source_seed.py",
+      "sha256": "3058603d3baf27a722122d80236e32aeeef2dbad39aa70b38b90f695c144356d",
+      "source_test_sha256": "05561b588cae2cc1e5407783e623bc3b45621f7e4694c6472f27ea1413a0b8d5"
+    },
+    {
+      "path": "tests/test_official_zip_training_member_bridge.py",
+      "sha256": "6e67206c94d3a57294351c8232a44867963d7ee39233866c794cbc1c7c8b5802",
+      "source_test_sha256": "4da4bc132797c3bebd3857956e2477de1a1220c9ab2d4100eaf9c19338616e90"
+    },
+    {
+      "path": "tests/test_prepare_known_stage3_training_source_review.py",
+      "sha256": "9c8ad79b1013e6e591fd9990c9a943b1d55527421eab76756a9244df1f296b4b",
+      "source_test_sha256": "74392b33914a0547ebe6eabe88241c64e9af1d9ef6885693838ca3e03f0130a1"
+    },
+    {
+      "path": "tests/test_verify_stage5_prior_wheel_primary_origin.py",
+      "sha256": "197fe26e504a92bf0e0cd8aa0608c95b8e37835e5100ebbdb2eb65c2f301d986",
+      "source_test_sha256": "9dbc678d76de0d4b9569fff9a0898e4fdb6a84f9b1f5ef51e08a0b69222a20fd"
+    }
+  ],
+  "tests_actual_result": {
+    "duration_seconds": 0.61,
+    "passed": 90,
+    "scope": "seven listed fixture files plus independent roster gate and metadata packet fixture tests; no API, remote job, model, CUDA or publication execution"
+  },
+  "tests_with_actual_private_fixtures_included": false
+}

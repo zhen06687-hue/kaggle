@@ -1,0 +1,103 @@
+{
+  "actual_remote_inference_claimed_by_this_local_suite": false,
+  "additional_small_evidence_return_suite": {
+    "collector_source_sha256": "c1edd334eeed9746e17b8d560a43a03923ee6567257fb9f9acd0adcdf6b3c120",
+    "command": "python -m pytest tests/test_collect_stage5_small_return.py tests/test_stage5_return_metrics.py -q",
+    "counts_not_combined_with_prior_suite": true,
+    "elapsed_seconds": 15.08,
+    "metrics_source_sha256": "90725d66e1375bcbfbceda31612e3de6678cfbda5472d08fc39622e63a7d8b36",
+    "passed": 34,
+    "private_original_log_sha256": "5c92ec7afff6c08844cbcab6174704e2eb254352450f4485e9c5dd5f23075108",
+    "scope": "authored fixtures and validator tests; no actual scientific CV, native400, API or Dataset result claimed",
+    "skip_reason": "two optional actual private reference-input fixtures unavailable in the public test configuration",
+    "skipped": 2,
+    "utc": "2026-12-07T19:41:33.448902+00:00"
+  },
+  "additional_v3_deployment_return_contract_suite": {
+    "counts_not_combined_with_prior_suites": true,
+    "elapsed_seconds": 17.1,
+    "passed": 130,
+    "private_original_log_sha256": "df3706fef599ebafa33cafaa907fd2c4dacba281aaceae1867bfd3f07c08bd28",
+    "scope": "LICENSE supplementation, fresh v3 phase, v3 small evidence return, v2 actual-report renderer and pinned metrics contracts; no actual molecular execution or API completion inferred",
+    "skip_reason": "two optional private reference-input fixtures unavailable in test configuration; final real archive verifier must run actual reference closure",
+    "skipped": 2,
+    "utc": "2026-12-07T23:13:15.051694+00:00"
+  },
+  "deployment30_delivery_contracts_root_actual_run": {
+    "actual_GPU_execution_claimed_by_this_pytest_run": false,
+    "elapsed_seconds": 1.36,
+    "junit": "pytest-deployment30-delivery-final.xml",
+    "not_summed_with_other_runs": true,
+    "passed": 174,
+    "scope": "public deployment30 / bridge / nested return / report / zero-byte Dataset2 compatibility contracts",
+    "skip_reasons": [
+      "Private actual manifests not distributed as public fixtures; actual formal7 gate independently executed",
+      "Private actual zero-byte projection not distributed; original real two-empty-file checks passed separately"
+    ],
+    "skipped": 2,
+    "subtests_passed": 12
+  },
+  "elapsed_seconds": 49.18,
+  "final_collector_v5_contract_runs": {
+    "actual_science_CV_native400_formal_or_Kaggle_executed_here": false,
+    "collector_sha256": "0d228f110b9c5c7364ceb6213ab4ac42f1820aee706207887db19370ac5d2b28",
+    "runs": [
+      {
+        "elapsed_seconds": 15.8,
+        "exit_code": 0,
+        "passed": 94,
+        "scope": "public25new+immutableV3regressions+metrics+optionalCF",
+        "skipped": 10
+      },
+      {
+        "elapsed_seconds": 0.11,
+        "exit_code": 0,
+        "passed": 8,
+        "scope": "explicit_original_private_CF_metadata_readonly_contract",
+        "skipped": 0
+      }
+    ],
+    "runs_not_summed_as_one_suite": true,
+    "status": "LOCAL_FINAL_COLLECTOR_V5_TESTS_COMPLETED_NOT_SCIENCE_CLOSURE",
+    "synthetic_temporary_fixtures_removed": true
+  },
+  "git_delivery_contracts_root_actual_run": {
+    "elapsed_seconds": 1.93,
+    "junit": "pytest-git-delivery-contracts.xml",
+    "new_remote_or_Kaggle_execution_claimed": false,
+    "not_summed_with_other_runs": true,
+    "passed": 195,
+    "scope": "public deployment30, bridge, return, render, zero-byte publisher and metadata correction contracts",
+    "skip_scope": "two private real-data fixtures omitted from public distribution; their actual checks were separately completed",
+    "skipped": 2,
+    "subtests_passed": 12
+  },
+  "passed": 362,
+  "private_log_sha256": "cc650e9c33612fc96358cce9e64de5db498629ddf36b24a8c5a09c16c3398cfc",
+  "r8_recovery_broad_suite_after_historical_fixture_fix": {
+    "counts_not_combined_with_prior_suites": true,
+    "elapsed_seconds": 71.5,
+    "passed": 604,
+    "prior_failure_preserved": {
+      "elapsed_seconds": 71.58,
+      "failed": 4,
+      "original_log_sha256": "32fd74bf72f12dd3aa60de474401454fa355af774c932b67f70ee92bdecb590c",
+      "passed": 598,
+      "reason": "Historical source-contract fixtures incorrectly selected current wrapper; fixtures now use actual c388 snapshot and original adapters; production guard unchanged.",
+      "skipped": 7,
+      "subtests_passed": 18
+    },
+    "private_original_log_sha256": "0a6292c48d770633a70b05ed103db827dd13e525e3e9470ed5c65808f0ce7735",
+    "scope": "Stage5 source, recovery/orchestration/portable proof, small return/metrics, report, preservation and forward tests; actual author-source and returned small metadata opt-ins; no actual CV/native400/Kaggle result claimed by local tests",
+    "skipped": 7,
+    "subtests_passed": 18,
+    "utc": "2026-12-07T22:47:29.480617+00:00",
+    "warnings": 6
+  },
+  "runner": "pytest",
+  "skipped": 5,
+  "skipped_scope": "3 optional real-author-weight integrations, 1 original primary-host receipt fixture and 1 external frozen R7 inventory fixture were not enabled; actual remote inference proofs are separate.",
+  "status": "PASSED",
+  "subtests_passed": 18,
+  "suite": "tests/test_stage5*.py tests/test_prepare_stage5*.py tests/test_forward_sim_wrapper.py"
+}

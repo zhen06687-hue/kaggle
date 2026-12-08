@@ -1,0 +1,36 @@
+{
+  "dataset_version": 2,
+  "historical_native400_molecules": 400,
+  "new400_execution_claimed": false,
+  "new_deployment_molecules": 30,
+  "private_archive_sha256": "1c4d7b7dd1759401e2f2c3bd82ca916755fe47a1b7582e82558aeb10931e5f1e",
+  "private_archives_or_raw_bridge_promoted": false,
+  "public_files": [
+    {
+      "path": "anonymous_oof.csv",
+      "sha256": "4fe66283e84979475d3ffb7ede1f83bf5932185d185944e82d208c1d534e673c",
+      "size_bytes": 3619836
+    },
+    {
+      "path": "reports/stage5_delivery30_actual.json",
+      "sha256": "f25ed3906c8fa8ace8acf8657ee496a22d69ac139212cbd37c2078e15deea8d5",
+      "size_bytes": 2262
+    },
+    {
+      "path": "reports/stage5_metrics_actual.json",
+      "sha256": "433cdfd4d1a0a23fcb462c5714d5b18d9f47a2f1338afb7a7fd3015e4c86f802",
+      "size_bytes": 56561
+    },
+    {
+      "path": "reports/stage5_reference_cohorts_actual.json",
+      "sha256": "57aa1fb985969ffbae1df7daecb7457ddee79a755cad7f733f402584fbf7a836",
+      "size_bytes": 304791
+    },
+    {
+      "path": "source_commitments.json",
+      "sha256": "e9e9e44cfc1b89609d75b4a539f92db57297a8baaea217cd5524e2ccfcc5a6c5",
+      "size_bytes": 6075
+    }
+  ],
+  "status": "VERIFIED_PUBLIC_PAYLOAD_PROMOTED_BYTE_FOR_BYTE"
+}

@@ -1,0 +1,80 @@
+{
+  "kind": "stage5_numeric_graph_cache_authored_cpu_validation",
+  "created_at_utc": "2026-12-07T14:32:13.309483+00:00",
+  "source_bindings": {
+    "src/retrieval/stage5_numeric_graph_cache.py": "413354b8d58493d2e7a3d1baf609715c95f17ca03c3fe0a232967ece02e3149a",
+    "src/retrieval/stage5_training_embeddings.py": "fc30413b8f258b6ebc0bc0550384157c6d16e4ca6eded80ab0146d6525f7622c",
+    "scripts/prepare_stage5_numeric_graph_cache.py": "99cbf8a648d760ca9e1be4a8e40ce786633c4a74ca2a333710cfe97a16612a74",
+    "scripts/embed_stage5_catalog.py": "9c31fd773415e98d372a1d420c27174b29ac6d91f5279fe7c646fbaa88006930",
+    "src/retrieval/stage5_mechanical_fingerprints.py": "d1d4fc382173f326a014d3beb684d2db2c3f06cf14d2ae5495079bc89f013e90",
+    "scripts/prepare_stage5_mechanical_fingerprints.py": "8c5f0ddabdefbc7efa7e7faab344cbd598378bfeec1de9669482348f934e1440",
+    "tests/test_stage5_numeric_graph_cache.py": "7506e26adc6a773dbe32daf33b72930e824b87fe056e3e597573a909a870caae",
+    "tests/test_stage5_mechanical_fingerprints.py": "a9e0664306f50733fbb78429bee28869aa03d6ea4a474d8d6631264b9b6898fd"
+  },
+  "targeted_regression": {
+    "passed": 45,
+    "seconds": 38.02,
+    "files": [
+      "tests/test_stage4_embeddings.py",
+      "tests/test_stage5_numeric_graph_cache.py",
+      "tests/test_stage5_mechanical_fingerprints.py"
+    ]
+  },
+  "fixture": {
+    "molecules": 4,
+    "shard_rows": 2,
+    "compressed_cache_bytes": 6068,
+    "catalogue_graph_record_canonicalize_true_bytes_equal_to_original_graph_task": true,
+    "model_class": "MolecularGraphEncoder default hidden256 layers5 embedding256",
+    "neural_folds": 5,
+    "inference_precision": "fp32 CPU",
+    "stored_precision": "float16",
+    "fold_arrays": [
+      {
+        "fold": 0,
+        "array_bytes_equal": true,
+        "sha256": "5afee53828120f6a30caa45ee11222de9521a5c5aa11a34c1bba99709ae0a526"
+      },
+      {
+        "fold": 1,
+        "array_bytes_equal": true,
+        "sha256": "57e06009e89a9dc62c134fb1d207ff70ccb50e79175059f57e2afb6c2ced49a5"
+      },
+      {
+        "fold": 2,
+        "array_bytes_equal": true,
+        "sha256": "ecf1603f99880339163bc63cfe1dc4e9c7702af6ffa8749d64e34461093aab7c"
+      },
+      {
+        "fold": 3,
+        "array_bytes_equal": true,
+        "sha256": "9c8aa9ce201f2e42eced8c6c4f0a8d8ee8a02286a0139c551cf384d91c89d822"
+      },
+      {
+        "fold": 4,
+        "array_bytes_equal": true,
+        "sha256": "5ab9a7f4184fdfc32d9e729a047a266c43e2ba71191c1973c4e9642a06ef5d80"
+      }
+    ],
+    "fresh_literal_canonicalizations": 4,
+    "cached_literal_canonicalizations": 0
+  },
+  "verified_failure_boundaries": [
+    "partial row interruption preserves committed data prefix and bitmap, fills only missing rows",
+    "explicit disk-budget failure never publishes complete manifest",
+    "source helper binding change rejected",
+    "fingerprint row mutation rejected at load and live use",
+    "misordered and duplicated reads rejected",
+    "missing and replayed shards rejected",
+    "worker missing/duplicated/reordered rows rejected before commit",
+    "old metadata/FP consumers remain compatible"
+  ],
+  "formal_five_fold_weights_used": false,
+  "production_catalogue_completed": false,
+  "actual_cuda": false,
+  "new_gpu_embedding_batch_size_default": 8192,
+  "new_gpu_embedding_precision_default": "bf16",
+  "learned_vectors_cached": false,
+  "old_training_source_modified": false,
+  "independent_readonly_review_performed": true
+}

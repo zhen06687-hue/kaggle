@@ -1,0 +1,63 @@
+{
+  "accepted_at_utc": "2026-12-08T12:37:19.426998+00:00",
+  "actual_full400_and_ten_assertions_and_nonzero_difference_verified": false,
+  "competition_submission_id": null,
+  "format": "stage6b-timeout-only-v2-manual-handoff-public-summary-v1",
+  "github_push_completed_by_this_document_update": false,
+  "handoff": {
+    "Kaggle_v2_left_running": true,
+    "automatic_submit_after_handoff": false,
+    "competition_submit_calls_during_handoff": 0,
+    "local_readonly_monitor_stopped": true,
+    "required_before_manual_submission": "COMPLETE plus actual full400 output, ten format assertions and nonzero same-run ranking difference verified",
+    "user_will_submit_competition_manually": true
+  },
+  "internal_safety_elapsed_seconds": 31500,
+  "internal_safety_hours": 8.75,
+  "internal_safety_minutes": 525,
+  "kernel_id": 150486004,
+  "kernel_ref": "zgs6666/casmi26-slot1-0531-plus-ours-fusion",
+  "last_readonly_native_status": "RUNNING",
+  "last_readonly_observation_at_asia_shanghai": "2026-12-08 20:39:57",
+  "metadata_sha256": "186b30ce859d3a26dc8c64fc6dae915d83e48828de6f42d42d965a383e2922f7",
+  "new_CV_or_LB_claimed": false,
+  "numerical_code_sha256": "1185a3c295af945075edf036051289fe6b543b8492edd32c1225676ef6ab5fc9",
+  "platform_timeout_minutes": 540,
+  "platform_timeout_seconds": 32400,
+  "private_gpu_offline_configuration_independently_verified_by_controller": true,
+  "receipt_SHA256": {
+    "accepted_v2_save_journal": "5d8899773f9721840ab702db38d448d52ce7af904982ee7332e27dbf2b958a9c",
+    "timeout_only_source_delta": "254aa0193cc6ccea0bad6177211809ecf281b036c030a86d3200326640e1adbf",
+    "user_manual_submission_handoff": "212f8f941723a6dc121e18f605055f37262b6fff01d80241618575477c7747c5"
+  },
+  "recorded_at_utc": "2026-12-08T12:42:51.087409+00:00",
+  "requested_accelerator": "T4 x2",
+  "save_calls": 1,
+  "save_status": "SAVE_ACCEPTED",
+  "scope": "Aggregate actual launch/handoff/source-delta receipts only; no raw molecule IDs, SMILES, logs, credentials or remote entries. Timeout limits are upper bounds, not a completion-time estimate.",
+  "source_file_sha256": "3a340c064aa27a49950d345c380bf7c5fb1adf1e1cfec4ff4251c49d35d84b48",
+  "timeout_only_change": {
+    "actual_gpu_tests_rerun_for_timeout_change": false,
+    "all_nonpolicy_notebook_code_cells_byte_unchanged": true,
+    "builder_validator_delivery_policy_normalized_AST_unchanged": true,
+    "changed_policy_or_markdown_cells": [
+      0,
+      44
+    ],
+    "protected_original_baseline_unchanged": true,
+    "scientific_files_byte_unchanged": 8,
+    "status": "TIMEOUT_ONLY_SOURCE_DELTA_VERIFIED",
+    "targeted_local_tests_elapsed_seconds": 3.81,
+    "targeted_local_tests_passed": 64
+  },
+  "v1_history": {
+    "cause": "platform maximum execution duration exceeded",
+    "native_terminal_status": "CANCEL_ACKNOWLEDGED",
+    "platform_timeout_seconds": 3600,
+    "public_aggregate": "autodl_diagnostic_and_launch_actual_summary.json",
+    "required_artifacts_missing": 8,
+    "submission_csv_returned": false
+  },
+  "version": 2,
+  "wire_bytes": 984074
+}

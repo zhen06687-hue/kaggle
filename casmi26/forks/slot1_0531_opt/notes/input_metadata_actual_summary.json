@@ -1,0 +1,331 @@
+{
+  "format": "casmi26-stage6b-baseline-input-metadata-summary-v1",
+  "scope": "Public subset of actual official metadata reads supplied by Root; no new API calls by audit agent. Dataset license declarations are not per-record or training-membership verification.",
+  "baseline_source_sha256": "ad960bf93b412612ed26d4d9cc3fe0e7945ca9265da386f5aa4a73706221609a",
+  "counts": {
+    "datasets": 23,
+    "kernel_sources": 1,
+    "competition_sources": 1,
+    "total_mounted_inputs": 25
+  },
+  "declared_license_counts": {
+    "CC-BY-NC-SA-4.0": 8,
+    "apache-2.0": 1,
+    "CC0-1.0": 6,
+    "other": 6,
+    "unknown": 2
+  },
+  "dataset_version_binding_verified": false,
+  "datasets": [
+    {
+      "baseline_dataset_index": 0,
+      "ref": "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+      "dataset_id": 12067949,
+      "title": "CASMI 2026 Spectral Library (MassBank,harmonized)",
+      "declared_dataset_licenses": [
+        "CC-BY-NC-SA-4.0"
+      ],
+      "description_present": true,
+      "description_sha256": "94fb623bf2f4e634090f0b3deec7611f3d2c1331dc70cecf40ddf7816d62528e",
+      "root_supplied_actual_metadata_sha256": "6cd091262e091bf4c24f5da6857172b4caf1cfc0d606c822bfef23da62869ed9",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 1,
+      "ref": "sanpier/casmi-spectrum-model-v1",
+      "dataset_id": 12807110,
+      "title": "casmi_spectrum_model_v1",
+      "declared_dataset_licenses": [
+        "apache-2.0"
+      ],
+      "description_present": true,
+      "description_sha256": "cf495062c6831ca4d558a2fa6b198b168950f817c6dc7cb4988bf27414e285b9",
+      "root_supplied_actual_metadata_sha256": "e7bf35c7be11037427c5e5e00fb560f754086a69a29ab2618007e8e209886562",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 2,
+      "ref": "sanpier/catalogue-experiment-saner",
+      "dataset_id": 12823240,
+      "title": "CASMI26 Catalogue Experiment Artifacts",
+      "declared_dataset_licenses": [
+        "CC0-1.0"
+      ],
+      "description_present": true,
+      "description_sha256": "980061ca961b43b6500f8cb6f74f004522e1f9efd7b7f7ebeaadb5e9be1977cc",
+      "root_supplied_actual_metadata_sha256": "986cbd89ba53554eb139b3ef8224cbb4de0e4972f7391b19a72c3d8e0b853f80",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 3,
+      "ref": "taeyangg4/casmi26-extlib-gnps-full",
+      "dataset_id": 13212649,
+      "title": "CASMI26 extlib rebuilt from GNPS (provenance)",
+      "declared_dataset_licenses": [
+        "CC-BY-NC-SA-4.0"
+      ],
+      "description_present": true,
+      "description_sha256": "9ed641c2723553f22530a3b68c6bf18785a06a6334c914a2931bbc51aa39e30d",
+      "root_supplied_actual_metadata_sha256": "c5cbbef14cdc73e03985f1a30fb96e4801af7c173b71bf55044ce76fe64954af",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 4,
+      "ref": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "dataset_id": 12294307,
+      "title": "CASMI26 Fold-Safe FPNet: Training and Checkpoints",
+      "declared_dataset_licenses": [
+        "other"
+      ],
+      "description_present": true,
+      "description_sha256": "cd2ec14d458d15ae2901015cde50bb0116544bf5204470023094848c61ad5607",
+      "root_supplied_actual_metadata_sha256": "4175db12a14ad37a61514381726e0d38d507c5a3404caeb718999efb4a6bcb26",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 5,
+      "ref": "taeyangg4/casmi26-fr3to25-clean",
+      "dataset_id": 13341221,
+      "title": "CASMI26 FR 3-25 reranker (train-set weights)",
+      "declared_dataset_licenses": [
+        "CC-BY-NC-SA-4.0"
+      ],
+      "description_present": true,
+      "description_sha256": "c574aeac61abae64e9c4019f3b31e07e3f36f3160a34b0b29343e8c17c9ba40e",
+      "root_supplied_actual_metadata_sha256": "925c38df54a4595bd1c1889dc3be411fe2eaec59e6e0b94bd8dd1e1412ac31a6",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 6,
+      "ref": "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "dataset_id": 12286675,
+      "title": "CASMI26 Natural Product Knowledge Table",
+      "declared_dataset_licenses": [
+        "other"
+      ],
+      "description_present": true,
+      "description_sha256": "814dc35133446174473f7a9d029a71c202e26c630082432c83fe6265321ae86c",
+      "root_supplied_actual_metadata_sha256": "b93f6f03eef7aaccaae7a79013d5dc1c6f56b8648e9da6755b8a16caeac14275",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 7,
+      "ref": "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "dataset_id": 12288074,
+      "title": "CASMI26 Natural-Product Panel Benchmark",
+      "declared_dataset_licenses": [
+        "other"
+      ],
+      "description_present": true,
+      "description_sha256": "079418d44abee11eb9b71391cc9541934f84cbd0cadd624baf12d0eb711259ce",
+      "root_supplied_actual_metadata_sha256": "50ccd8828b722baa8e62edb06dca9a208dcc9d1f89847911e2c6b8daa84cf585",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 8,
+      "ref": "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dataset_id": 12284543,
+      "title": "CASMI26 PubChem Popularity Prior",
+      "declared_dataset_licenses": [
+        "other"
+      ],
+      "description_present": true,
+      "description_sha256": "cca1041f3264296339dadf4b897094aa70f2e4ee2f77003e295c460b715dd6f9",
+      "root_supplied_actual_metadata_sha256": "7b2f23acc4d9197e7e9e3f43c8625d2f47d4751246d0177409e73c08ef063b06",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 9,
+      "ref": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "dataset_id": 12249083,
+      "title": "CASMI26 Public Models and Candidate Sets",
+      "declared_dataset_licenses": [
+        "CC-BY-NC-SA-4.0"
+      ],
+      "description_present": true,
+      "description_sha256": "a466bfafc28a2c62d2b90cd6a8d81f394f033d8837da74a6f61c1262241a3f17",
+      "root_supplied_actual_metadata_sha256": "2fd80d93849e23224e80613541d384e9a0860d22024c89a5a66fc8763a7e8c2c",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 10,
+      "ref": "jnliang/casmi26-scorer-v10-fwdfrag",
+      "dataset_id": 13946123,
+      "title": "CASMI26 Scorer V10 FwdFrag GPS Rearrange",
+      "declared_dataset_licenses": [
+        "CC0-1.0"
+      ],
+      "description_present": false,
+      "description_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root_supplied_actual_metadata_sha256": "e737915070e35a89e61f0f18f5fd8d0d3402bbe690c6b33a1a5c457b0a445302",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 11,
+      "ref": "jnliang/casmi26-scorer-v11-isomercross",
+      "dataset_id": 13961750,
+      "title": "CASMI26 Scorer V11 MultiSpec IsomerCrossPhys GPS",
+      "declared_dataset_licenses": [
+        "CC0-1.0"
+      ],
+      "description_present": false,
+      "description_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root_supplied_actual_metadata_sha256": "a7f917bdd84365cccafdff0bb3fd312fbed75f05f28847dbfa0f9b63e8cf58af",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 12,
+      "ref": "bgunshui/casmi26-scorer-v2-model",
+      "dataset_id": 13034914,
+      "title": "CASMI26 scorer v2 model",
+      "declared_dataset_licenses": [
+        "unknown"
+      ],
+      "description_present": false,
+      "description_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root_supplied_actual_metadata_sha256": "055d6596530149246cb192fa0adca5c18240aa28eb7acf52981710ba72c39f20",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 13,
+      "ref": "jnliang/casmi26-scorer-v7-crossphys",
+      "dataset_id": 13863201,
+      "title": "CASMI26 Scorer V7 CrossPhys",
+      "declared_dataset_licenses": [
+        "CC0-1.0"
+      ],
+      "description_present": false,
+      "description_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root_supplied_actual_metadata_sha256": "5220e947da8c2a29b6b85ac88304669cef526c262b9f4bb51362faa528a7a86d",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 14,
+      "ref": "jnliang/casmi26-scorer-v7-xinst",
+      "dataset_id": 13854853,
+      "title": "CASMI26 Scorer V7-XInst (Cross-Inst + 2D GNN)",
+      "declared_dataset_licenses": [
+        "CC0-1.0"
+      ],
+      "description_present": false,
+      "description_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root_supplied_actual_metadata_sha256": "ac1b4ce7ea2781e1a9fa83d5648afadd6b712057cae86452afcf0c60480b9033",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 15,
+      "ref": "ishankarnick/casmi-scorer-x1full",
+      "dataset_id": 13181051,
+      "title": "CASMI26 Spectrum-Structure Scorer (x1full)",
+      "declared_dataset_licenses": [
+        "CC-BY-NC-SA-4.0"
+      ],
+      "description_present": true,
+      "description_sha256": "ee26540f9b00f8a28f7bfda4d7565fee67c7f5654eb232fd9cff19bbff6f4d44",
+      "root_supplied_actual_metadata_sha256": "bfb6c79ad5192bc1a41e48c6fed0fd408901ea79777fef11044f82d36af27947",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 16,
+      "ref": "ishankarnick/casmi26-vt0",
+      "dataset_id": 13224901,
+      "title": "CASMI26 Virtual Natural-Product Tier (47.7M)",
+      "declared_dataset_licenses": [
+        "CC-BY-NC-SA-4.0"
+      ],
+      "description_present": true,
+      "description_sha256": "282cc93b0c399db7363bf4f1bf2c07b294404e6ad510cf26ebbb68a92289ee7e",
+      "root_supplied_actual_metadata_sha256": "73d2257d607a63d627e0ec2e2acdb72db02884d141f0245863cf98bfd32ca8c2",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 17,
+      "ref": "ishankarnick/casmi26-vtlp",
+      "dataset_id": 13229779,
+      "title": "CASMI26 Virtual Tier: Learned Prior",
+      "declared_dataset_licenses": [
+        "CC-BY-NC-SA-4.0"
+      ],
+      "description_present": true,
+      "description_sha256": "5f5d75fdb5681d41d43face1cbc43836a9262d6051ed1c0eb489a3ae377640b0",
+      "root_supplied_actual_metadata_sha256": "bee3b4c44db43ef4ce8bbe6278615e6fb18e5452867e3d5ec3513e3ef5f207c1",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 18,
+      "ref": "ishankarnick/casmi26-vtpid",
+      "dataset_id": 13729463,
+      "title": "CASMI26 Virtual Tier: Parent Structures",
+      "declared_dataset_licenses": [
+        "CC-BY-NC-SA-4.0"
+      ],
+      "description_present": true,
+      "description_sha256": "6dcee05fc28ccd11462c2ea7aa046a647232fad3bae962521f151fec27d2108b",
+      "root_supplied_actual_metadata_sha256": "1a8715a4b2cb16edb035b80724c73efacef8b2f5befb7e7543dcbd54b75465b5",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 19,
+      "ref": "ahmedberatozer/casmi26-glacier",
+      "dataset_id": 12248560,
+      "title": "casmi26-glacier",
+      "declared_dataset_licenses": [
+        "other"
+      ],
+      "description_present": true,
+      "description_sha256": "a812f12d748eeb68806d7cf6e3f3e9c82f6933401c10e8233f21897b7a2bd60a",
+      "root_supplied_actual_metadata_sha256": "d76816d2e1d62241db87dac16401645f54a40affee6caa41f9d186c447267719",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 20,
+      "ref": "ahmedberatozer/casmi26-iceberg",
+      "dataset_id": 12205763,
+      "title": "casmi26-iceberg",
+      "declared_dataset_licenses": [
+        "other"
+      ],
+      "description_present": true,
+      "description_sha256": "b605ddcdf454fa4ca4f16aae39e491504c624e601e03b528afd380bfcb733833",
+      "root_supplied_actual_metadata_sha256": "5cc24b1dcf622ee7c7dc4cb810a3f710106794d46ae0c689ccb7adcf10a28824",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 21,
+      "ref": "jnliang/casmi26-scorer-v9-fwdfrag",
+      "dataset_id": 13882869,
+      "title": "casmi26-scorer-v9-fwdfrag",
+      "declared_dataset_licenses": [
+        "CC0-1.0"
+      ],
+      "description_present": false,
+      "description_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root_supplied_actual_metadata_sha256": "ed7c20c19675bf44bdc9429e95143edf8613092c9be615e0c45bb181ac8771ea",
+      "version_identifier_in_this_response": false
+    },
+    {
+      "baseline_dataset_index": 22,
+      "ref": "metric/rdkit-2026-3-3-wheel",
+      "dataset_id": 11951175,
+      "title": "rdkit 2026.3.3 wheel",
+      "declared_dataset_licenses": [
+        "unknown"
+      ],
+      "description_present": false,
+      "description_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root_supplied_actual_metadata_sha256": "68e37a20aa94c8b3e680f1782b0a19389c70ca7eccf8df8cd71f6846aa7235a2",
+      "version_identifier_in_this_response": false
+    }
+  ],
+  "other_inputs": [
+    {
+      "type": "kernel",
+      "ref": "popwenman/casmi26-scorer-train-v80",
+      "version_binding_verified": false
+    },
+    {
+      "type": "competition",
+      "ref": "enveda-CASMI26-molecule-id-mass-spectra"
+    }
+  ]
+}

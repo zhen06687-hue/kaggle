@@ -1,0 +1,21 @@
+{
+  "format": "stage6b-stage5-adapter-local-tests-actual-v1",
+  "observed_at_utc": "2026-12-08T05:18:07.000443+00:00",
+  "test_scope": "tiny_real_CPU_models_and_real_chemistry_interface_checks_only",
+  "passed": 13,
+  "failed": 0,
+  "skipped": 0,
+  "elapsed_seconds": 3.77,
+  "python_executable": "/workspace/stage3-venv/bin/python",
+  "rdkit_version": "2026.03.3",
+  "torch_version": "2.15.0+cpu",
+  "cuda_exercised": false,
+  "production_checkpoint_inference_performed": false,
+  "full_NP_CV_performed": false,
+  "leaderboard_gain_claimed": false,
+  "files_sha256": {
+    "ours_adapter.py": "567121955eaeb0426aa8d4ef289409e9998d869e8c14432cd82ab5dd897968bb",
+    "tests/test_ours_adapter.py": "266bf1b44928e384a88b72e31eb3aba740cf3433665455ee2746e9c6122a2188"
+  },
+  "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=/workspace/kaggle/casmi26 /workspace/stage3-venv/bin/python -m pytest -q casmi26/forks/slot1_0531_opt/tests/test_ours_adapter.py --disable-warnings"
+}

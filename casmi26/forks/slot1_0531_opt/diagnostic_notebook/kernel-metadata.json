@@ -1,0 +1,20 @@
+{
+  "id": "zgs6666/casmi26-slot1-stage5-topk-diagnostic",
+  "title": "CASMI26 Slot1 Stage5 TopK Diagnostic",
+  "code_file": "stage5-topk-diagnostic.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "zgs6666/casmi26-stage5-clean-gpu-assets/2"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

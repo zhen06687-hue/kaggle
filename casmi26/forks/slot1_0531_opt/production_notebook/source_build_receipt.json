@@ -1,0 +1,317 @@
+{
+  "format": "stage6b-fixed-prior-production-source-build-v1",
+  "status": "SOURCE_BUILT_NOT_EXECUTED",
+  "kernel_ref": "zgs6666/casmi26-slot1-0531-plus-ours-fusion",
+  "baseline_sha256": "ad960bf93b412612ed26d4d9cc3fe0e7945ca9265da386f5aa4a73706221609a",
+  "source_commitments": {
+    "resource_probe.py": "7a8f7497e4a6fe8988b9c7276c375463b8eb361429a93b1e17b6b75fb14cc7ff",
+    "fusion_hooks.py": "396d509dbd226ea1e4a004398dd73552676b67bc685248772aaa8e1b0d87be1e",
+    "counterfactual.py": "0e2c2d6c7544ea5a8a0337b6e4770b1e5e927304cad04b270b6e0ee9631bb273",
+    "ours_adapter.py": "567121955eaeb0426aa8d4ef289409e9998d869e8c14432cd82ab5dd897968bb",
+    "spectrum_quality.py": "9ced37b54de007a77b6862149a64353a6746673d4218cb4fda5817d6aff6b095",
+    "production_runtime.py": "e4135b7b4d92e7e79947017f03c0f5283aa96a794f821c87009eb002599aab66",
+    "production_validation.py": "0b7c579bc00d6eb79eb8e09ab501d25c1cfbfddcfa236a9703ec62736cfd8830"
+  },
+  "actual_diagnostic_evidence_sha256": "e71ccbbd6e2c86b30c4e2af278b6e0d72f522114c4054a9eed973396cd6b8614",
+  "diagnostic_provider": "autodl_rtx_pro_6000",
+  "independent_diagnostic_qualification_sha256": "5d33aca1cc098da3437a4c46463862fd06df6c03bdd970b176db24fa39747836",
+  "routing": {
+    "format": "stage6b-full-production-routing-v1",
+    "baseline_sha256": "ad960bf93b412612ed26d4d9cc3fe0e7945ca9265da386f5aa4a73706221609a",
+    "test_view_directory": "/kaggle/working/stage6b_production/input",
+    "full_benchmark_flag": "S6B_FULL_PRODUCTION_BENCHMARK",
+    "KAGGLE_IS_COMPETITION_RERUN_modified": false,
+    "original_IS_RERUN_assignments_preserved": true,
+    "query_identity_exclusions_applied": false,
+    "reference_masking_inserted": false,
+    "original_training_reference_file_required": true,
+    "original_official_mount_allowlist_preserved": true,
+    "exact_validated_shared_view_added_to_preflight": true,
+    "actual_baseline_fallback_fill_points_instrumented": true,
+    "actual_baseline_fallback_event_count_verified_by_static_transform": false,
+    "all_original_notebook_metadata_preserved": true,
+    "reviewed_outer_source_override_sha256": {
+      "36": "45a80df40b771d8054dd29e9249ffa766ddd6fb8a66230fd82ee4479793f5571",
+      "39": "998f9819960545a842a8eccc73221b50cee7dc86cc3fe9e0a14b880901e94660"
+    },
+    "routing_changes": [
+      {
+        "kind": "shared_input_path",
+        "file": "<directory>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "<directory>"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "test.parquet"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "<directory>"
+      },
+      {
+        "kind": "exact_shared_view_preflight_allowlist",
+        "file": "<nested28>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "<directory>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "actual_baseline_fill_event_tracking",
+        "file": "<nested43>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "test.parquet"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "test.parquet"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "train.parquet"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "test.parquet"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "test.parquet"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "test.parquet"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "test.parquet"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "train.parquet"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "train.parquet"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "test.parquet"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "test.parquet"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "train.parquet"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "train.parquet"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "train.parquet"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "train.parquet"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "train.parquet"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "train.parquet"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "sample_submission.csv"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "shared_input_path",
+        "file": "test.parquet"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      },
+      {
+        "kind": "explicit_full_production_branch",
+        "file": "<mode>"
+      }
+    ],
+    "new_cell_count": 42,
+    "baseline_executed": false,
+    "actual_runtime_or_score_claimed": false
+  },
+  "all_original_mounts_preserved": true,
+  "metadata_input_versions_finalized_by_root": true,
+  "new_250_np_validation_run": false,
+  "new_250_np_validation_waived_by_user": true,
+  "full_current_input_required": true,
+  "models_executed_by_builder": false,
+  "original_notebook_overwritten": false,
+  "competition_submission_performed": false,
+  "at_utc": "2026-12-08T12:37:10.773229+00:00",
+  "historical_scored_original_input_versions_claimed": false,
+  "actual_autodl_qualification_sha256": "62d139635dac9b1ce7c5c9f75c3c52a817904e2b356d96988b6f34820bbe8fbf",
+  "actual_kaggle_t4_diagnostic_claimed": false,
+  "actual_kaggle_full400_completed": false,
+  "numerical_code_sha256": "1185a3c295af945075edf036051289fe6b543b8492edd32c1225676ef6ab5fc9",
+  "wire_bytes": 984074,
+  "source_file_sha256": "3a340c064aa27a49950d345c380bf7c5fb1adf1e1cfec4ff4251c49d35d84b48",
+  "parent_source_file_sha256": "c5dea1e126c1940ec38d40c7a3644b9d2db9375943bec706f2abbfaba6a3c743",
+  "platform_timeout_seconds": 32400,
+  "internal_safety_elapsed_seconds": 31500,
+  "timeout_only_rebuild": true,
+  "remote_scientific_validation_ancestor_source_sha256": "c5dea1e126c1940ec38d40c7a3644b9d2db9375943bec706f2abbfaba6a3c743",
+  "new_notebook_remote_execution_claimed": false
+}

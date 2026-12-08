@@ -1,3 +1,17 @@
+<!-- STAGE6B_CURRENT_STATUS_BEGIN -->
+# 当前状态：Stage 6B v2 已启动，监控停止，用户手动提交
+
+报告更新：**2026-12-08 20:42（Asia/Shanghai）**。新私有 Notebook **`zgs6666/casmi26-slot1-0531-plus-ours-fusion`，kernel 150486004／v2** 已于北京时间 **20:37:19 SAVE_ACCEPTED**；最后一次只读核验 **20:39:57 为 RUNNING**，T4 x2、断网、私有配置已核验。**只停止本地监控，Kaggle v2 保持运行，由用户在 COMPLETE 和真实验收通过后手动 Submit；代理不会自动提交。当前没有完整 400 题／十项断言／非零差异通过证明、新比赛提交、CV 或 LB。**
+
+最新用户将时限调整为平台 **540 分钟（32,400 秒）**、内部 **525 分钟（31,500 秒，8.75 小时）**，替代旧 60／180 分钟；仅改时间策略，8 份科学文件、全部非策略 Notebook 代码单元逐字不变，只有第 0／44 单元变化。原 0.531 Notebook 保持；64 项针对时间策略测试通过（3.81 秒），不是 GPU 或 400 题成绩。
+
+v1 的真实历史仍保留：平台 60 分钟时限停止（CANCEL_ACKNOWLEDGED），只回传观察谱、缺八项产物且无 CSV，因此没有提交。AutoDL 已实际通过 12 题／41 谱诊断（300 NN／299 CF，纯打分13.460377秒、完整15.736673秒）及远端276项测试、519 Python＋3 Notebook AST。回传核验后曾授权发送一次关机请求，WS及三次入口断连，但无命令退出 ACK 或平台电源／计费独立证明，不冒称停费。
+
+用户已跳过本轮 NP250 重算，固定先验与全部算法保持。本次代码与报告按最后核验快照交付，后续提交和评分另补。见 [最新报告](reports/stage6B_slot1_fusion_report.md)、[v2 启动／手动交接证据](reports/stage6b-20261208/kaggle_v2_timeout_only_launch_actual_summary.json) 及 [v1／AutoDL 历史证据](reports/stage6b-20261208/autodl_diagnostic_and_launch_actual_summary.json)。以下为上一阶段历史快照，不代表当前状态。
+<!-- STAGE6B_CURRENT_STATUS_END -->
+
+---
+
 <!-- STAGE5_CURRENT_STATUS_BEGIN -->
 # 当前状态：Stage 5 已提交59526033；最后核验为RUNNING／PENDING
 

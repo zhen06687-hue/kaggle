@@ -1,0 +1,11 @@
+{
+  "format": "stage6b-adapter-diagnostic-build-v1",
+  "kernel_ref": "zgs6666/casmi26-slot1-stage5-topk-diagnostic",
+  "molecules": 8,
+  "candidates": 200,
+  "baseline_submission_sha256": "af9aec508539438eabd1922e05290a670e7dfa38dcfe09c27b732bbf290a037c",
+  "adapter_source_sha256": "567121955eaeb0426aa8d4ef289409e9998d869e8c14432cd82ab5dd897968bb",
+  "notebook_sha256": "1d53686b34fd023280873157470729c12d49917e5c19671a56299ca1c0e15655",
+  "model_inference_executed_by_builder": false,
+  "competition_submission_created": false
+}

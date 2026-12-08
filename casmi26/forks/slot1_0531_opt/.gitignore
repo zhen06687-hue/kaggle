@@ -1,0 +1,16 @@
+# Readable copies derived from the frozen baseline are local inspection aids.
+inspection/
+notes/provenance_inspection/
+# The user explicitly waived this prepared, never-executed NP250 Notebook.
+validation_notebook/
+__pycache__/
+.pytest_cache/
+tests/__pycache__/
+private-*/
+local-*/
+outputs/
+*.pt
+*.pth
+*.npz
+*.npy
+*.parquet

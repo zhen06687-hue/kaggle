@@ -1,6 +1,6 @@
 # 6C Clean 合规审计
 
-> 状态：独立私有 Notebook v2 通过验收，Kaggle 已受理正式提交，评分中。  
+> 状态：独立私有 Notebook v3 已通过公开复验，正式提交 59646952 已受理，等待评分。  
 > 本文记录隔离重建的来源、许可、构建、评估和发布证据。  
 > 本文不包含凭证、官方原始谱图行、私有分子身份或测试标签。
 
@@ -24,7 +24,7 @@
 | 六来源结构重建 | 5,496,086 条去重原始结构全部由 RDKit 处理，产出 4,231,441 个规范候选 | 候选 v4 构建完成，另生成 250,000 个虚拟候选 |
 | 30 个公共测试分子 | 124 张谱、7 种加合物，断网推理实测完成 | 10 项格式断言全通过，T4 外推 3.539 小时 |
 | Atlas | 匿名访问返回 401，样本读取 0 字节 | 未使用，不尝试受限访问 |
-| 独立 Kaggle Notebook v2 | 私有、断网、双 T4；400 个分子与 10 项格式检查全部通过 | 正式提交编号 59639912 已受理，等待公开评分 |
+| 独立 Kaggle Notebook v2 | 私有、断网、双 T4；400 个分子与 10 项格式检查全部通过 | 正式提交编号 59639912 隐藏重跑报错，无公开分数 |
 
 官方谱库 v2、prepare v2、Stage5 完整消融、NegPhys v2 训练/assessment、forward 当前 gate 报告现已回收本地并计算文件 SHA。排序分区、独立 MassBank 伴随库和正向模型离线 ABI 测试的实际回执已回收。六来源候选库已完成，由真实 manifest 和两份 Parquet 哈希绑定。发布前须将全部报告与最终输入 manifest 一并归档。
 
@@ -417,8 +417,31 @@ AutoDL 在主数据集 v1 确认 READY 且日志回传后执行关机。关机�
 | 提交断言 | 10 项全部通过，RDKit `2026.03.3` |
 | 实推耗时 | 3899.243 秒 |
 | 提交 CSV SHA-256 | `0d9450b19cbf6c987542fc4f817d659eaf6727fbe9bf3edee0d834363714ed19` |
-| 正式提交 | 编号 `59639912`，绑定 Notebook v2 及 `submission.csv`，等待公开评分 |
+| 正式提交 | 编号 `59639912`，绑定 Notebook v2 及 `submission.csv`，隐藏重跑报错，无公开分数 |
 
 来自 Kaggle 的顶层 CSV、分块目录 CSV 与运行回执中的 SHA-256 完全一致。本地独立核验回执为 `217d9bc3e77f4df5a23b8e1ad2b7a19eeccf0d0cdb7ca08c13e52c747bc57992`。实际 v2 源代码与从 Kaggle 回拉的代码逐字节相同。 [Notebook v2](https://www.kaggle.com/code/zgs6666/casmi26-6c-clean-rebuild-20261210) [比赛提交记录](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/submissions)
 
 本轮正式提交使用独立新 Notebook。原 0.531 的 Notebook 与历史提交继续保留。本地运行证据保存在 `D:/gpt/work/evidence`，v2 实际输出另存于 `D:/gpt/work/kaggle6c_commit_v2`。GitHub 发布包含源码、测试、构建快照及本审计记录。
+
+
+## 9. 隐藏重跑故障与输入边界复验
+
+正式提交 `59639912` 的后台处理已结束。Kaggle 返回通用的隐藏重跑异常，公开分数和私有分数均为空。平台未返回具体 traceback，因此实际触发原因未能确认。公开 v2 验收结果见第 8 节。 [Kaggle 官方错误说明](https://www.kaggle.com/code-competition-debugging)
+
+v3 在冻结主链外增加独立生产护栏。未知加合物或无效峰数据只在读取实测谱时按原因记录并排除。Stage5 只使用有仪器和碰撞能量的谱，再对保留谱的权重归一化。质量窗内没有任何候选时，从验证过的原候选库按实测质量给出最近候选。完全没有可评分谱但仍有实测质量的分子也使用这一明确标记的质量后备路径。资产哈希、模型完整性以及其他未知错误继续触发失败。
+
+v3 继续绑定 v2 的原始谱库、模型、候选池、阈值和融合回执。所有代码通过 200 项本地测试。Kaggle 配置元数据与 v2 逐字节相同。v3 Notebook 审计 SHA-256 为 `8627984610731495ccc58fada9155d4d75bac90c9276ad7e7e56f1bdbb36dd03`。公开 400 题复验已完成。
+
+
+### v3 Kaggle 复验及正式提交
+
+| 检查 | 实际结果 |
+|---|---|
+| Notebook | 相同独立私有 Notebook 版本 3，状态 COMPLETE |
+| 公开推理 | 400 个分子，实际全流程 3791.263 秒 |
+| 输入护栏 | 无空候选池、无异常实测谱被排除、Stage5 无元数据降级 |
+| 官方格式 | 10 项全部通过 |
+| 输出 CSV | 与 v2 逐字节相同，SHA-256 为 `0d9450b19cbf6c987542fc4f817d659eaf6727fbe9bf3edee0d834363714ed19` |
+| 正式提交 | 编号 `59646952`，绑定 Notebook v3，等待隐藏重跑评分 |
+
+从 Kaggle 回收的两份 v3 CSV 与 v2 的原始哈希一致。v3 验收回执 SHA-256 为 `794d87b05639611959ad3c5b563271b557cb44320143f8facb5542a51dbfc6cf`。 [独立 Notebook](https://www.kaggle.com/code/zgs6666/casmi26-6c-clean-rebuild-20261210) [比赛提交记录](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/submissions)

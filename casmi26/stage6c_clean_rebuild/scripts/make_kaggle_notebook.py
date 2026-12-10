@@ -183,7 +183,9 @@ subprocess.run([sys.executable, '-c', 'import importlib.metadata as m; import Li
 
 import torch
 devices = [torch.cuda.get_device_name(index) for index in range(torch.cuda.device_count())]
-if len(devices) != 2 or any('T4' not in name for name in devices):
+if not devices:
+    raise RuntimeError('No CUDA device available')
+if RESILIENT_RUNNER is None and (len(devices) != 2 or any('T4' not in name for name in devices)):
     raise RuntimeError(f'Expected two T4 GPUs, observed {devices}')
 print(json.dumps({'accelerator_devices': devices, 'gpu_count': len(devices)}))
 
@@ -215,9 +217,20 @@ if not competition_roots:
 test = exactly_one(test_files, 'competition test file')
 print(json.dumps({'competition_mount': test.parent.relative_to(mount).as_posix(),
                   'test_file': test.name}))
-subprocess.run([sys.executable, str(root / 'src/clean_pipeline.py'), 'run', '--test-parquet', str(test),
-                '--config', str(validated_config), '--output-dir', str(work / 'run_6c'), '--full-hidden-run'],
-               check=True, env={**os.environ, 'OMP_NUM_THREADS': '4', 'OPENBLAS_NUM_THREADS': '1'})
+runtime_environment = {**os.environ, 'OMP_NUM_THREADS': '4', 'OPENBLAS_NUM_THREADS': '1'}
+run_flags = ['--test-parquet', str(test), '--config', str(validated_config),
+             '--output-dir', str(work / 'run_6c')]
+if RESILIENT_RUNNER is None:
+    command = [sys.executable, str(root / 'src/clean_pipeline.py'), 'run',
+               *run_flags, '--full-hidden-run']
+else:
+    runner = work / 'run_6c_production_guard.py'
+    runner.write_bytes(RESILIENT_RUNNER.encode('utf-8'))
+    if digest(runner) != RESILIENT_RUNNER_SHA:
+        raise RuntimeError('Production input guard differs from the reviewed source')
+    runtime_environment['PYTHONPATH'] = str(root / 'src')
+    command = [sys.executable, str(runner), *run_flags]
+subprocess.run(command, check=True, env=runtime_environment)
 summary = json.loads((work / 'run_6c/run_summary.json').read_text())
 if summary.get('status') != 'READY' or len(summary['assertions']) != 10 or not all(summary['assertions'].values()):
     raise RuntimeError('6C full submission checks did not pass')
@@ -226,7 +239,8 @@ print(json.dumps({k: summary[k] for k in ('real_molecules_processed', 'elapsed_s
 '''.strip()
 
 
-def write_notebook(output, notebook, dataset, archive_sha, manifest_sha, *, archive_transport=None):
+def write_notebook(output, notebook, dataset, archive_sha, manifest_sha, *,
+                   archive_transport=None, resilient_runner=None):
     identity = r'[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*'
     if not re.fullmatch(identity, notebook) or not re.fullmatch(identity, dataset):
         raise ValueError('Use full Kaggle owner and resource slugs')
@@ -243,6 +257,13 @@ def write_notebook(output, notebook, dataset, archive_sha, manifest_sha, *, arch
     competition = 'enveda-casmi26-molecule-id-mass-spectra'
     constants = f'DATASET = {dataset!r}\nARCHIVE_SHA = {archive_sha!r}\nMANIFEST_SHA = {manifest_sha!r}\nCOMPETITION = {competition!r}\n'
     constants += f'ARCHIVE_TRANSPORT = {archive_transport!r}\n'
+    runner_source = runner_sha = None
+    if resilient_runner is not None:
+        runner_bytes = Path(resilient_runner).read_bytes()
+        runner_source = runner_bytes.decode('utf-8')
+        compile(runner_source, 'casmi26_production_input_guard', 'exec')
+        runner_sha = hashlib.sha256(runner_bytes).hexdigest()
+    constants += f'RESILIENT_RUNNER = {runner_source!r}\nRESILIENT_RUNNER_SHA = {runner_sha!r}\n'
     source = constants + BOOT + '\n'
     compile(source, 'casmi26_clean_bootstrap', 'exec')
     document = {'cells': [{'cell_type': 'markdown', 'id': 'casmi26-6c', 'metadata': {},
@@ -271,6 +292,7 @@ if __name__ == '__main__':
     parser.add_argument('--archive-sha', required=True)
     parser.add_argument('--manifest-sha', required=True)
     parser.add_argument('--archive-transport')
+    parser.add_argument('--resilient-runner', type=Path)
     arg = parser.parse_args()
     write_notebook(arg.output, arg.notebook, arg.dataset, arg.archive_sha, arg.manifest_sha,
-                   archive_transport=arg.archive_transport)
+                   archive_transport=arg.archive_transport, resilient_runner=arg.resilient_runner)
